@@ -1,0 +1,562 @@
+---
+/* The Demo for Antojitos del Mar: https://demo.esensee.app/antojitos-del-mar/
+
+   Everything this Demo needs lives in this folder: its page, its styles (the
+   <style> below), its fonts, and its photos and logo in _assets/.
+   Deleting the folder takes the Demo down.
+
+   Where the facts come from (read 2026-11-13):
+   - Name, address, phone, hours, description, rating: its Google listing.
+   - "Casa de los Tacos de Camarones", "Desde 1984": its Instagram bio and its sign.
+   - Menu and prices: its menu on Postmates.
+   - Quotes: Google reviews, word for word.
+   - Logo and storefront: its Google listing. Food photo: its Uber Eats listing. */
+import { Image } from 'astro:assets';
+import Demo from '../../layouts/Demo.astro';
+import T from './_T.astro';
+import logo from './_assets/logo.png';
+import tacos from './_assets/tacos-y-caldos.jpg';
+import fachada from './_assets/fachada.jpg';
+
+const TEL = 'tel:+17877261596';
+const PHONE = '(787) 726-1596';
+const MAPS = 'https://www.google.com/maps?cid=14319860148931948840';
+const INSTAGRAM = 'https://www.instagram.com/antojitosdelmarpr/';
+const FACEBOOK = 'https://www.facebook.com/antojitosdelmarpr/';
+
+const menu = [
+  {
+    es: 'Tacos', en: 'Tacos',
+    noteEs: 'Empanadillas largas, fritas.', noteEn: 'Long fried turnovers.',
+    items: [
+      { es: 'Taco de camarones', en: 'Shrimp', price: '$7.25' },
+      { es: 'Taco de langosta', en: 'Lobster', price: '$7.25' },
+      { es: 'Taco de jueyes', en: 'Land crab', price: '$7.25' },
+      { es: 'Taco mixto', en: 'Mixed seafood', price: '$7.25' },
+      { es: 'Taco de pollo', en: 'Chicken', price: '$5.00' },
+      { es: 'Taco de queso', en: 'Cheese', price: '$3.00' },
+      { es: 'Surtido de mini tacos', en: 'Mini taco assortment', price: '$22.30' },
+    ],
+  },
+  {
+    es: 'Caldos y asopaos', en: 'Broths and stews',
+    items: [
+      { es: 'Caldo de langosta, pequeño', en: 'Lobster broth, small', price: '$6.25' },
+      { es: 'Asopaos', en: 'Soupy rice stews', price: '$10–12' },
+    ],
+  },
+  {
+    es: 'Y más', en: 'And more',
+    items: [
+      { es: 'Arepas de mariscos', en: 'Seafood arepas', price: '$6.00' },
+      { es: 'Arepas de pollo', en: 'Chicken arepas', price: '$5.00' },
+      { es: 'Ensaladas de mariscos', en: 'Seafood salads', price: '$18.00' },
+      { es: 'Salmorejo de jueyes', en: 'Stewed land crab', price: '$7.00' },
+      { es: 'Tostones', en: 'Fried plantains', price: '$4.00' },
+    ],
+  },
+];
+
+/* Google reviews, word for word, in the language they were written in. */
+const quotes = [
+  { text: 'Si llegas antes de las 11am debes esperar afuera… los tacos están hechos al momento, vale cada centavo (están rellenos de lado a lado) y el caldo de langosta es riquísimo.', who: 'Yas R.', when: '2026' },
+  { text: 'Sabor excelente como siempre. Hice mi orden por teléfono y al llegar estaba lista.', who: 'Madeline O.', when: '2026' },
+  { text: 'Voy a este lugar desde el 1992 no existe mejor spot.', who: 'Jorge P.', when: '2025' },
+];
+---
+<Demo
+  business="Antojitos del Mar"
+  description="La casa de los tacos de camarones desde 1984, en la Calle Degetau de Santurce. Llama y ordena: (787) 726-1596."
+  lang="es"
+  brand="#155790"
+>
+  <header class="top">
+    <a class="top-name" href="#inicio">Antojitos del Mar</a>
+    <button class="lang" type="button" data-lang-toggle aria-label="Read this page in English">
+      <span class="es" aria-hidden="true">English</span><span class="en" aria-hidden="true">Español</span>
+    </button>
+  </header>
+
+  <main id="inicio">
+    <section class="hero">
+      <img class="hero-logo" src={logo.src} width={logo.width} height={logo.height} alt="Antojitos del Mar, since 1984">
+      <h1>
+        <T es="La casa de los tacos de" en="The home of the" />
+        <span class="tag"><T es="camarones" en="shrimp taco" /></span>
+      </h1>
+      <p class="hero-sub">
+        <T es="Desde 1984 en Santurce. Carry-out y salón." en="In Santurce since 1984. Carry-out and dining room." />
+      </p>
+
+      <a class="call" href={TEL} data-call>
+        <span class="call-label"><T es="Llamar y ordenar" en="Call and order" /></span>
+        <span class="call-num">{PHONE}</span>
+      </a>
+
+      <p class="hours-line">
+        <span class="dot" data-open-dot aria-hidden="true"></span>
+        <span data-open-text><T es="Todos los días, 11am a 7pm" en="Every day, 11am to 7pm" /></span>
+      </p>
+    </section>
+
+    <Image
+      class="hero-photo"
+      src={tacos}
+      widths={[480, 800, 1200, 1600]}
+      sizes="(min-width: 900px) 860px, 100vw"
+      loading="eager"
+      alt="Tres tacos en canastas rojas, dos caldos, limón y pique sobre la mesa."
+    />
+
+    <section class="explain" aria-labelledby="h-taco">
+      <h2 id="h-taco"><T es="¿Qué es un taco de aquí?" en="What's a taco here?" /></h2>
+      <p class="explain-big">
+        <T
+          es="No es mexicano. Es una empanadilla puertorriqueña: larga, frita, y rellena de camarones, langosta o jueyes."
+          en="Not the Mexican kind. It's a Puerto Rican empanadilla: a long fried turnover filled with shrimp, lobster or land crab."
+        />
+      </p>
+    </section>
+
+    <section class="menu" aria-labelledby="h-menu">
+      <h2 id="h-menu"><T es="El menú" en="The menu" /></h2>
+      {menu.map((group) => (
+        <div class="menu-group">
+          <h3><T es={group.es} en={group.en} /></h3>
+          {group.noteEs && <p class="menu-note"><T es={group.noteEs} en={group.noteEn} /></p>}
+          <ul>
+            {group.items.map((item) => (
+              <li>
+                <span class="dish">
+                  <span class="dish-es" lang="es">{item.es}</span>
+                  <span class="en dish-en" lang="en">{item.en}</span>
+                </span>
+                <span class="leader" aria-hidden="true"></span>
+                <span class="price">{item.price}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))}
+      <p class="menu-source">
+        <T
+          es="Precios según su menú en Postmates. En el mostrador pueden variar."
+          en="Prices as listed on their Postmates menu. They may differ at the counter."
+        />
+      </p>
+      <a class="call call-on-dark" href={TEL}>
+        <span class="call-label"><T es="Ordena por teléfono" en="Order by phone" /></span>
+        <span class="call-num">{PHONE}</span>
+      </a>
+    </section>
+
+    <section class="reviews" aria-labelledby="h-reviews">
+      <h2 id="h-reviews">
+        <span class="score">4.6</span>
+        <span class="score-of">
+          <span class="stars" aria-hidden="true">★★★★★</span>
+          <T es="656 reseñas en Google" en="656 Google reviews" />
+        </span>
+      </h2>
+      <ul class="quotes">
+        {quotes.map((quote) => (
+          <li>
+            <blockquote lang="es">
+              <p>“{quote.text}”</p>
+              <footer>{quote.who} · Google, {quote.when}</footer>
+            </blockquote>
+          </li>
+        ))}
+      </ul>
+      <a class="text-link" href={MAPS} target="_blank" rel="noopener">
+        <T es="Leer las reseñas en Google" en="Read the reviews on Google" />
+      </a>
+    </section>
+
+    <section class="story" aria-labelledby="h-story">
+      <Image
+        class="story-photo"
+        src={fachada}
+        widths={[480, 800, 1200]}
+        sizes="(min-width: 900px) 860px, 100vw"
+        alt="La fachada azul de Antojitos del Mar con su letrero: La casa de los tacos de camarones."
+      />
+      <div class="story-text">
+        <h2 id="h-story"><T es="Desde 1984" en="Since 1984" /></h2>
+        <blockquote>
+          <p class="es">
+            “Desde el 1984, abrimos nuestras puertas para ofrecer a nuestra clientela la mejor empanadilla ‘taco’ de
+            camarones que han podido degustar. Entre nuestros ingredientes principales podrán encontrar langosta,
+            camarones o jueyes. ¡Visítanos y verás!”
+          </p>
+          <p class="en" lang="en">
+            “Since 1984 our doors have been open to offer our customers the best shrimp empanadilla ‘taco’ they have
+            ever tasted. Among our main ingredients you'll find lobster, shrimp or land crab. Come by and see!”
+          </p>
+          <footer><T es="Antojitos del Mar, en sus propias palabras" en="Antojitos del Mar, in their own words (translated)" /></footer>
+        </blockquote>
+      </div>
+    </section>
+
+    <section class="visit" aria-labelledby="h-visit">
+      <h2 id="h-visit"><T es="Pasa por acá" en="Come by" /></h2>
+      <dl>
+        <div>
+          <dt><T es="Horario" en="Hours" /></dt>
+          <dd><T es="Todos los días" en="Every day" /><br>11:00 am – 7:00 pm</dd>
+        </div>
+        <div>
+          <dt><T es="Dirección" en="Address" /></dt>
+          <dd>
+            208 Calle Degetau<br>Santurce, San Juan, PR 00911<br>
+            <a class="text-link" href={MAPS} target="_blank" rel="noopener"><T es="Cómo llegar" en="Get directions" /></a>
+          </dd>
+        </div>
+        <div>
+          <dt><T es="Teléfono" en="Phone" /></dt>
+          <dd>
+            <a class="text-link" href={TEL}>{PHONE}</a><br>
+            <T es="Ordena por teléfono y recoge." en="Order by phone and pick up." />
+          </dd>
+        </div>
+        <div>
+          <dt><T es="Bueno saber" en="Good to know" /></dt>
+          <dd>
+            <T es="Estacionamiento en la calle." en="Street parking." /><br>
+            <T es="Entrada y mesas accesibles en silla de ruedas." en="Wheelchair-accessible entrance and seating." /><br>
+            <T es="También en Uber Eats y Postmates." en="Also on Uber Eats and Postmates." />
+          </dd>
+        </div>
+      </dl>
+      <p class="social">
+        <a class="text-link" href={INSTAGRAM} target="_blank" rel="noopener">Instagram</a>
+        <a class="text-link" href={FACEBOOK} target="_blank" rel="noopener">Facebook</a>
+      </p>
+    </section>
+  </main>
+
+  <a class="callbar" href={TEL} data-callbar>
+    <T es="Llamar y ordenar" en="Call and order" /> · {PHONE}
+  </a>
+</Demo>
+
+<script is:inline>
+  (() => {
+    const root = document.documentElement;
+    const button = document.querySelector('[data-lang-toggle]');
+
+    // The language button: Spanish first, English on request.
+    button.addEventListener('click', () => {
+      const en = root.lang !== 'en';
+      root.lang = en ? 'en' : 'es';
+      button.setAttribute('aria-label', en ? 'Leer esta página en español' : 'Read this page in English');
+      paintHours();
+    });
+
+    // Open or closed right now, by Puerto Rico's clock (UTC-4 all year): every day 11am to 7pm.
+    function paintHours() {
+      const now = new Date();
+      const minutes = (now.getUTCHours() * 60 + now.getUTCMinutes() + 1200) % 1440;
+      const open = minutes >= 660 && minutes < 1140;
+      const en = root.lang === 'en';
+      document.querySelector('[data-open-dot]').dataset.open = open;
+      document.querySelector('[data-open-text]').textContent = open
+        ? (en ? 'Open now, until 7pm' : 'Abierto ahora, hasta las 7pm')
+        : (en ? 'Closed now. Every day, 11am to 7pm' : 'Cerrado ahora. Todos los días, 11am a 7pm');
+    }
+    paintHours();
+
+    // The call bar at the bottom appears once the big call button has scrolled away.
+    const bar = document.querySelector('[data-callbar]');
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(([entry]) => {
+        bar.dataset.show = !entry.isIntersecting && entry.boundingClientRect.top < 0;
+      }).observe(document.querySelector('[data-call]'));
+    }
+  })();
+</script>
+
+<style is:global>
+  /* This Demo's look, and only this Demo's: the navy and shrimp red of its
+     logo, the dark wood of its sign, the white paper its tacos come in. */
+  @font-face {
+    font-family: 'Syne';
+    src: url('./_assets/syne.woff2') format('woff2');
+    font-weight: 600 800;
+    font-display: swap;
+  }
+  @font-face {
+    font-family: 'Figtree';
+    src: url('./_assets/figtree.woff2') format('woff2');
+    font-weight: 400 800;
+    font-display: swap;
+  }
+
+  :root {
+    --navy: #155790;
+    --navy-deep: #0d3458;
+    --red: #e63b3e;
+    --red-deep: #c4262a;
+    --paper: #fffdf8;
+    --cream: #f8efdf;
+    --wood: #2a2320;
+    --wood-line: #4a3f39;
+    --ink: #1c2a38;
+    --muted: #55606b;
+    --display: 'Syne', 'Arial Black', system-ui, sans-serif;
+    --body: 'Figtree', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font: 400 1.0625rem/1.55 var(--body);
+    overflow-wrap: break-word;
+  }
+  img { display: block; max-width: 100%; height: auto; }
+  h1, h2, h3, p, ul, dl, dd, blockquote { margin: 0; padding: 0; }
+  ul { list-style: none; }
+  a { color: inherit; }
+  :focus-visible { outline: 3px solid var(--navy); outline-offset: 3px; border-radius: 4px; }
+  .menu :focus-visible, .callbar:focus-visible { outline-color: #fff; }
+
+  /* Two languages in the page; one shows. */
+  .en { display: none; }
+  html[lang='en'] .en { display: revert; }
+  html[lang='en'] .es { display: none; }
+
+  main > section, .top { padding-inline: 20px; }
+  main > section > *, .top { max-width: 620px; margin-inline: auto; }
+
+  /* Top */
+  .top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-block: 12px;
+    max-width: none;
+  }
+  .top-name {
+    font: 800 0.8125rem/1 var(--display);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    text-decoration: none;
+    color: var(--navy);
+  }
+  .lang {
+    font: 600 0.875rem/1 var(--body);
+    color: var(--navy);
+    background: none;
+    border: 1.5px solid currentColor;
+    border-radius: 999px;
+    padding: 0 16px;
+    min-height: 44px;
+    cursor: pointer;
+  }
+
+  /* Hero */
+  .hero { text-align: center; padding-block: 8px 32px; overflow: hidden; }
+  .hero-logo { width: min(58vw, 230px); margin-inline: auto; }
+  h1 {
+    margin-top: 20px;
+    font: 800 clamp(1.6rem, 7.2vw, 2.5rem)/1.12 var(--display);
+    letter-spacing: -0.01em;
+    color: var(--navy);
+    text-wrap: balance;
+  }
+  .tag {
+    display: block;
+    width: fit-content;
+    margin: 10px auto 0;
+    padding: 0.12em 0.5em 0.18em;
+    background: var(--red-deep);
+    color: #fff;
+    text-transform: uppercase;
+    letter-spacing: 0.02em;
+    font-size: 1em;
+    max-width: 100%;
+    transform: rotate(-2deg);
+    border-radius: 3px 10px 4px 8px;
+  }
+  .hero-sub { margin-top: 20px; color: var(--muted); }
+
+  .call {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    margin-top: 24px;
+    padding: 16px 20px 18px;
+    background: var(--navy);
+    color: #fff;
+    text-decoration: none;
+    border-radius: 14px;
+    box-shadow: 0 6px 0 var(--navy-deep);
+    transition: transform 0.12s, box-shadow 0.12s;
+  }
+  .call:active { transform: translateY(4px); box-shadow: 0 2px 0 var(--navy-deep); }
+  .call-label { font: 600 0.875rem/1.2 var(--body); letter-spacing: 0.1em; text-transform: uppercase; }
+  .call-num { font: 800 clamp(1.3rem, 6.4vw, 1.75rem)/1.1 var(--display); white-space: nowrap; }
+
+  .hours-line {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 22px;
+    font-weight: 600;
+    font-size: 0.9375rem;
+  }
+  .dot { width: 10px; height: 10px; border-radius: 50%; background: var(--muted); flex: none; }
+  .dot[data-open='true'] { background: #1e8a4c; }
+  .dot[data-open='false'] { background: var(--red-deep); }
+
+  .hero-photo { width: 100%; max-width: 860px; margin-inline: auto; aspect-ratio: 5 / 4; object-fit: cover; }
+
+  /* What a taco is here */
+  .explain { background: var(--cream); padding-block: 44px; }
+  h2 {
+    font: 800 0.875rem/1.2 var(--display);
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--red-deep);
+  }
+  .explain-big {
+    margin-top: 14px;
+    font: 700 clamp(1.3rem, 5.6vw, 1.75rem)/1.28 var(--display);
+    color: var(--navy-deep);
+    text-wrap: pretty;
+  }
+
+  /* Menu: the dark wood board over their door */
+  .menu {
+    background:
+      repeating-linear-gradient(180deg, transparent 0 63px, rgb(0 0 0 / 0.28) 63px 64px),
+      var(--wood);
+    color: #fbf3e4;
+    padding-block: 48px 52px;
+  }
+  .menu h2 { color: #fff; font-size: clamp(1.75rem, 8vw, 2.25rem); letter-spacing: 0.02em; }
+  .menu-group { margin-top: 32px; }
+  .menu h3 {
+    display: inline-block;
+    font: 800 0.9375rem/1 var(--display);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    background: var(--red-deep);
+    color: #fff;
+    padding: 7px 12px 8px;
+    border-radius: 3px 8px 3px 6px;
+    transform: rotate(-1.5deg);
+  }
+  .menu-note { margin-top: 10px; font-size: 0.9375rem; color: #d9cdbb; }
+  .menu ul { margin-top: 10px; }
+  .menu li {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    padding: 9px 0;
+  }
+  .dish { font-weight: 600; font-size: 1.0625rem; }
+  .dish-en { display: none; }
+  html[lang='en'] .dish-en { display: block; font-weight: 400; font-size: 0.9375rem; color: #d9cdbb; }
+  .leader { flex: 1; min-width: 16px; border-bottom: 2px dotted var(--wood-line); transform: translateY(-4px); }
+  .price { font: 700 1.0625rem/1 var(--display); font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .menu-source { margin-top: 26px; font-size: 0.875rem; color: #d9cdbb; }
+  .call-on-dark { background: #fff; color: var(--navy-deep); box-shadow: 0 6px 0 #b9ad9b; }
+  .call-on-dark:active { box-shadow: 0 2px 0 #b9ad9b; }
+
+  /* Reviews */
+  .reviews { padding-block: 48px; }
+  .reviews h2 {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    letter-spacing: 0;
+    text-transform: none;
+    color: var(--ink);
+  }
+  .score { font: 800 3.75rem/1 var(--display); color: var(--navy); }
+  .score-of { display: flex; flex-direction: column; gap: 4px; font: 600 0.9375rem/1.2 var(--body); color: var(--muted); }
+  .stars { color: var(--red); font-size: 1.25rem; letter-spacing: 0.1em; }
+  .quotes { margin-top: 26px; display: grid; gap: 14px; }
+  .quotes blockquote {
+    background: #fff;
+    border: 1.5px solid #eadfcd;
+    border-radius: 4px 16px 4px 16px;
+    padding: 18px 18px 16px;
+  }
+  .quotes p { font-size: 1.0625rem; }
+  .quotes footer { margin-top: 10px; font-size: 0.875rem; font-weight: 600; color: var(--muted); }
+  .text-link {
+    color: var(--navy);
+    font-weight: 700;
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 4px;
+    display: inline-block;
+    padding-block: 10px;
+  }
+  .reviews > .text-link { display: block; margin-top: 10px; }
+
+  /* Since 1984 */
+  .story { background: var(--navy); color: #fff; padding: 0 0 48px; }
+  main > .story > .story-photo { max-width: 860px; width: 100%; aspect-ratio: 2 / 1; object-fit: cover; }
+  .story-text { padding: 36px 20px 0; }
+  .story h2 { color: #fff; font-size: clamp(2.25rem, 11vw, 3.25rem); letter-spacing: -0.01em; text-transform: none; }
+  .story blockquote p { margin-top: 16px; font-size: 1.1875rem; line-height: 1.5; }
+  .story blockquote footer { margin-top: 14px; font-size: 0.875rem; font-weight: 600; color: #d5e3f1; }
+
+  /* Visit */
+  .visit { padding-block: 48px 40px; }
+  .visit dl { margin-top: 8px; }
+  .visit dl > div { padding: 18px 0; border-bottom: 1.5px solid #eadfcd; }
+  .visit dt { font: 800 0.75rem/1.2 var(--display); letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); }
+  .visit dd { margin-top: 6px; font-size: 1.0625rem; }
+  .visit dd .text-link { padding-block: 6px; }
+  .social { display: flex; gap: 28px; margin-top: 14px; }
+
+  /* The call bar that follows down the page */
+  .callbar {
+    position: fixed;
+    inset: auto 0 0 0;
+    z-index: 10;
+    padding: 16px 16px calc(16px + env(safe-area-inset-bottom));
+    background: var(--red-deep);
+    color: #fff;
+    font: 700 1.0625rem/1.2 var(--body);
+    text-align: center;
+    text-decoration: none;
+    transform: translateY(110%);
+    visibility: hidden;
+    transition: transform 0.25s ease, visibility 0.25s;
+  }
+  .callbar[data-show='true'] { transform: none; visibility: visible; }
+
+  /* The layout's footer: the Demo note and the Credit */
+  .demo-footer {
+    background: var(--cream);
+    color: var(--muted);
+    text-align: center;
+    font-size: 0.875rem;
+    padding: 28px 20px calc(92px + env(safe-area-inset-bottom));
+  }
+  .demo-footer p { max-width: 46ch; margin-inline: auto; }
+  .demo-footer p + p { margin-top: 12px; }
+  .demo-footer a { color: var(--navy-deep); }
+
+  @media (min-width: 900px) {
+    .hero { padding-block: 24px 48px; }
+    .hero-photo, main > .story > .story-photo { border-radius: 6px 28px 6px 28px; }
+    .story { padding-top: 48px; }
+    .quotes { grid-template-columns: 1fr; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .call, .callbar { transition: none; }
+  }
+</style>
