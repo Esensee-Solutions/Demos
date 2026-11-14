@@ -1,83 +1,66 @@
-# [Business name]
+# Esensee Demos
 
-This is the website of [business name], [what it does] in [town], Puerto Rico. The site is for
-`[domain]`, in [Spanish and English / Spanish / English].
-
-*Client:* [Business name] is an Esensee **Client** on the [Starter / Business / Custom] Plan.
-*Founding Partner:* [Business name] is an Esensee **Founding Partner**: Esensee runs its site and
-email for free in exchange for promotion. It is not a Client and never pays.
-
-Read `docs/brief.md` (the Design brief) before changing anything. Every change is checked against it.
+Every **Demo** Esensee makes lives here: a pitch page for a business that isn't a Client yet,
+made from what's public about it, to show the owner what their site could be. Each Demo answers
+at `https://demo.esensee.app/<business>/`.
 
 ## Words
 
 Use these in code, commits and pull requests.
 
-- **Esensee**: the business that builds and runs this site. The owner, working with AI assistants.
-- **Client** (or **Founding Partner**): [business name]. Never "customer" or "user" for them.
-- **Customer**: someone who buys from [business name]. The people this site is for.
-- **Design brief**: `docs/brief.md`. The business, its Customers, the site's one job, and the one detail only this business has.
-- **Site kit**: the invisible parts every Client site has (SEO, language switch, contact buttons, build and deploy). Never the look. Here they are plain files, listed in `README.md`; they become a private package later.
-- **Update**: a small content change [business name] asks for (text, prices, hours, photos).
-- **Change request**: anything bigger than an Update (a new page or section, a new feature).
-- **Launch**: the day the site is live on `[domain]` and the Mailboxes work.
+- **Esensee**: the business that makes the Demos. The owner, working with AI assistants.
+- **Demo**: one business's pitch page, in its own folder (`src/pages/<business>/`). Not a
+  Client's site and not a Design direction: if the business signs, its site is designed from
+  its Design brief in its own repository.
+- **The business**: who a Demo is for. Never "Client" (it hasn't signed) and never "customer".
+- **Customer**: someone who buys from the business. The people its site would be for.
+- **Credit**: the "Built by Esensee Solutions" line, the last line of every Demo.
 
-## How the site works
+## How it works
 
 - Astro, static output: `npm run dev` to work, `npm run build` to make `dist/`. Details in `README.md`.
-- All copy lives in `src/content/site.ts`, under each language with the same keys. Components look text up with `t('key')`.
-- The business's facts (name, domain, languages, phone, address, brand color) are in `src/settings.ts`.
-- Every page is listed once in `src/pages.ts`.
-- Cloudflare serves `dist/` from the Worker `[worker]` (`wrangler.jsonc`). There is no Worker code.
+- `npm run new -- cafe-luna "Café Luna"` starts a Demo at `src/pages/cafe-luna/index.astro`.
+- A Demo's page, styles, photos and logo all live in its folder. Deleting the folder takes it down.
+- Every Demo page uses `src/layouts/Demo.astro`, which holds no look: it keeps the page out of
+  Google, says it's a Demo, and carries the Credit.
+- Cloudflare serves `dist/` from one Worker, `demos` (`wrangler.jsonc`). There is no Worker code.
 
 ## From pull request to live
 
-Every change reaches the site the same way. The pull request is the unit of approval.
+1. **Pull request.** GitHub Actions (`.github/workflows/site.yml`) builds and checks it, uploads
+   it as a preview version and comments its link: `https://pr-<number>-demos.<account>.workers.dev`.
+   The Demo is at that link plus `/<business>/`.
+2. **Esensee looks at it on a phone.** A Demo goes to a business only after Esensee's yes.
+3. **Merge into `main`.** GitHub Actions deploys it: the Demo is live within a minute at
+   `https://demo.esensee.app/<business>/`. That is the link sent to the business.
 
-1. **Pull request.** GitHub Actions (`.github/workflows/site.yml`) checks and builds it, uploads
-   it as a preview version and comments its link on the pull request:
-   `https://pr-<number>-[worker].<account>.workers.dev`.
-2. **Approval.** Esensee opens the preview link on a phone. For a Design direction or a Change
-   request, Esensee sends the link to [business name] and waits for their yes. The link only
-   shows the change; approving is the yes, and nothing goes live from it.
-3. **Merge into `main`.** GitHub Actions deploys it: the change is live within a minute.
-
-Where "live" is:
-
-- **Before Launch**: the Worker's own address, `https://[worker].<account>.workers.dev`.
-- **From Launch**: `https://[domain]` only, with `www` forwarding to it. At Launch, the pull
-  request that connects the domain adds the `routes` custom domain in `wrangler.jsonc` and sets
-  `"workers_dev": false`, so the site answers on one address. `"preview_urls": true` stays
-  written out, which keeps step 1's preview links working.
-- **Going back**: `npx wrangler rollback` returns to the previous version. A Paused site is a new
-  version (the Paused site page), and restoring is a rollback to the version before it.
-
-Links sent to [business name] or anyone outside Esensee are preview links (for a yes) or
-`https://[domain]` (after Launch).
+Going back: `npx wrangler rollback` returns to the previous version.
 
 ## Rules
 
-- **Update or Change request.** If a request is more than text, prices, hours, photos or links,
-  stop and say it's a Change request. *Client:* Esensee quotes it first. *Founding Partner:*
-  Esensee decides on it first. Build it after the yes.
-- **The look belongs to this site.** [Palette, fonts, the one visual detail] (see `README.md`).
-  The brand color is `BRAND` in `src/settings.ts`, which sets `--brand` on `:root` and
-  `<meta name="theme-color">`; the Credit in the footer takes its mark's color from there.
-  Every design choice comes from the brief, never from another site.
-- **Every language together.** Every text change is made in [Spanish and English] in the same pull request.
-- **What the site never says** (from the brief): [the brief's Avoid list]. The same list is `NEVER_SAY` in `check.mjs`.
-- **Sitemap, robots and llms.** The site always answers with `/sitemap.xml`, `/robots.txt` and
-  `/llms.txt`, made from `src/pages.ts`. A new page is added there in the same pull request, and
-  `robots.txt` never blocks AI crawlers. If a page or fact changes (hours, phone, address,
-  services), check `llms.txt` says the same.
-- **Legal pages.** If the site starts setting cookies or tracking, including Cloudflare Web
-  Analytics, the Privacy Policy changes in the same pull request.
+- **Each Demo's look is its own.** Designed for that business, from its logo, its photos and
+  what its Customers need first. Never copied from another Demo or from a Client's site, and no
+  shared styles: a Demo's CSS stays in its folder.
+- **Only what's public and true.** A Demo uses the business's real name, hours, phone, address
+  and services as the business publishes them (its Google Business Profile, Facebook or
+  Instagram). No invented reviews, prices, awards, staff or claims. Where a fact isn't known,
+  leave the section out; never fill it with something made up.
+- **Their photos, or none.** Use photos the business has posted publicly, or none. No stock
+  photos passed off as the business, and no AI-made photos of its place, food or people.
+- **It always says it's a Demo.** The Demo note and the Credit stay on every Demo page (the
+  `Demo` layout puts them there). Nobody should take a Demo for the business's official site.
+- **Hidden.** Every page is kept out of Google (`noindex`, on the page and in the headers), there
+  is no sitemap, and no page lists or links to another business's Demo. The front page shows nothing.
+- **Nothing that works for real.** No contact form, no booking, no payment, no tracking. Call,
+  WhatsApp and Maps links may point to the business's real ones.
+- **Taken down when the pitch ends.** If the business says no, or signs, delete its folder in a
+  pull request. When it signs, its site starts over in a repository made from `client-template`.
 - **Phone first.** No horizontal scroll at 390px. WCAG AA contrast, and the reduced-motion setting respected.
 - **Secrets live in GitHub.** The Cloudflare token and account ID are organization secrets; the
   repository holds none.
 
 ## Working
 
-- Work on a branch and open a pull request into `main`. Merging puts the site live.
-- Before every pull request: `npm run check` and `npm run build`, then the change in a
-  browser at phone width, in every language.
+- Work on a branch and open a pull request into `main`. Merging puts it live.
+- Before every pull request: `npm run build`, then `npm run check`, then the Demo in a browser
+  at phone width.

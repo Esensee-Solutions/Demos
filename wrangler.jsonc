@@ -1,22 +1,22 @@
-// The site on Cloudflare Workers (Esensee ADR 0003). There is no Worker code:
-// Cloudflare serves the built files in dist/ as they are. GitHub Actions builds
-// and deploys (.github/workflows/site.yml).
+// Every Demo, on one Cloudflare Worker. There is no Worker code: Cloudflare
+// serves the built files in dist/ as they are, with the headers in
+// dist/_headers. GitHub Actions builds and deploys (.github/workflows/site.yml).
 {
   "$schema": "node_modules/wrangler/config-schema.json",
-  // The Worker's name: the repository's name without "client-" (cafe-luna).
-  "name": "[worker]",
+  "name": "demos",
   "compatibility_date": "2026-09-25",
   "assets": {
     "directory": "./dist",
-    // /en and /en/ both serve en/index.html.
-    "html_handling": "auto-trailing-slash"
+    // /cafe-luna and /cafe-luna/ both serve cafe-luna/index.html.
+    "html_handling": "auto-trailing-slash",
+    // A Demo that was taken down, or a mistyped address, gets dist/404.html.
+    "not_found_handling": "404-page"
   },
-  // Before Launch the site answers on the Worker's own workers.dev address.
-  // At Launch, the pull request that connects the domain uncomments "routes"
-  // (with the real domain) and sets "workers_dev" to false, so the site answers
-  // on one address. www forwards to it with a Cloudflare Redirect Rule
-  // (dashboard), not from here.
-  // "routes": [{ "pattern": "[domain]", "custom_domain": true }],
+  // Until demo.esensee.app is on Esensee's Cloudflare account, the Demos answer
+  // on the Worker's own workers.dev address. The pull request that connects the
+  // domain uncomments "routes" and sets "workers_dev" to false, so they answer
+  // on one address.
+  // "routes": [{ "pattern": "demo.esensee.app", "custom_domain": true }],
   "workers_dev": true,
   // Keeps the per-version preview links that pull requests get.
   "preview_urls": true,

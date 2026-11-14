@@ -1,0 +1,46 @@
+---
+/* Every Demo page: a <head> that keeps it out of Google, the page, and a
+   footer that says it's a Demo and carries the Credit.
+
+   This file holds no look. Each Demo's look is its own: its header, type,
+   colors and sections are written in its own folder (src/pages/<business>/),
+   never copied from another Demo. */
+import DemoNote from '../components/DemoNote.astro';
+import Credit from '../components/Credit.astro';
+
+interface Props {
+  /** The business's name, as it writes it: "Café Luna". */
+  business: string;
+  /** What a shared link shows under the name. One sentence. */
+  description: string;
+  lang?: 'es' | 'en';
+  /** The business's brand color. The Credit's mark takes it. */
+  brand?: string;
+}
+
+const { business, description, lang = 'es', brand = '#000000' } = Astro.props;
+---
+<!doctype html>
+<html lang={lang} style={`--brand: ${brand}`}>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>{business}</title>
+<meta name="description" content={description}>
+<meta name="theme-color" content={brand}>
+<meta property="og:title" content={business}>
+<meta property="og:description" content={description}>
+<slot name="head" />
+</head>
+<body>
+
+<slot />
+
+<footer class="demo-footer">
+  <DemoNote lang={lang} business={business} />
+  <p><Credit lang={lang} /></p>
+</footer>
+
+</body>
+</html>

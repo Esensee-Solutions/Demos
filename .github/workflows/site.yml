@@ -1,11 +1,10 @@
 # Checks and builds every pull request, and puts it on a preview link.
-# Merging into main puts the site live on Cloudflare Workers (Esensee ADR 0003).
+# Merging into main puts the Demos live on Cloudflare Workers.
 #
 # Needs two secrets from the esensee-solutions organization, shared with this
 # repository: CLOUDFLARE_API_TOKEN (permission: Workers Scripts, Edit) and
 # CLOUDFLARE_ACCOUNT_ID. Until they're there, the checks and build still run
-# and the upload steps are skipped. They're also skipped in the template
-# repository itself, which has no Worker.
+# and the upload steps are skipped.
 name: Site
 on:
   pull_request:
@@ -27,7 +26,6 @@ jobs:
     env:
       CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
       CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-      IS_TEMPLATE: ${{ github.event.repository.is_template }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -35,12 +33,13 @@ jobs:
           node-version-file: .node-version
           cache: npm
       - run: npm ci
-      - run: npm run check
       - run: npm run build
+      # After the build: it reads dist/ to see every page is kept out of Google.
+      - run: npm run check
 
       - name: Upload a preview
         id: preview
-        if: github.event_name == 'pull_request' && env.CLOUDFLARE_API_TOKEN != '' && env.IS_TEMPLATE != 'true'
+        if: github.event_name == 'pull_request' && env.CLOUDFLARE_API_TOKEN != ''
         run: |
           # Without pipefail, tee's success hides a failed upload.
           set -o pipefail
@@ -63,5 +62,5 @@ jobs:
             --body "Preview of this pull request: $URL. Updates on every push."
 
       - name: Put the site live
-        if: github.event_name == 'push' && env.CLOUDFLARE_API_TOKEN != '' && env.IS_TEMPLATE != 'true'
+        if: github.event_name == 'push' && env.CLOUDFLARE_API_TOKEN != ''
         run: npx wrangler deploy --message "main @ ${GITHUB_SHA::7}"

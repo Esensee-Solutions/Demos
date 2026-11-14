@@ -1,0 +1,5 @@
+# Nothing here is blocked, on purpose: a search engine has to be able to open a
+# page to see that it asks not to be listed (noindex, on every page and in
+# every response's headers). There is no sitemap.
+User-agent: *
+Allow: /

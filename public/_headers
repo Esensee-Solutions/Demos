@@ -1,0 +1,4 @@
+# Every Demo is kept out of Google and other search engines. The pages say so
+# too (<meta name="robots">); this covers images and anything else.
+/*
+  X-Robots-Tag: noindex, nofollow

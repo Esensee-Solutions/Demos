@@ -1,0 +1,12 @@
+---
+/* The line that says this page is a Demo, so nobody takes it for the
+   business's own site. On every Demo page, above the Credit. It takes the
+   footer's look, like the Credit. */
+interface Props { lang: 'es' | 'en'; business: string }
+const { lang, business } = Astro.props;
+const text = {
+  es: `Esta página es una muestra que Esensee Solutions preparó para ${business}. No es la página oficial del negocio.`,
+  en: `This page is a demo Esensee Solutions made for ${business}. It is not the business's official website.`,
+};
+---
+<p class="demo-note" data-demo-note>{text[lang]}</p>
