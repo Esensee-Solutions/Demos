@@ -1,0 +1,431 @@
+---
+/* The Demo for ¡Qué PezCa'o!: https://demo.esensee.app/que-pezcao/
+
+   Everything this Demo needs lives in this folder: its page, its styles (the
+   <style> below), its fonts, and its photos and logo in _assets/.
+   Deleting the folder takes the Demo down.
+
+   Where the facts come from (read 2026-11-13):
+   - Name, address, phone, hours, description, rating: its Google listing.
+   - "La Casa de los Nachos de Ceviche": its Instagram bio.
+   - Menu, prices, last reservation times and the table photo: its OpenTable page.
+   - Quotes: Google reviews, word for word.
+   - Logo (cut to its circle) and the photo of the terrace: its Google listing. */
+import { Image } from 'astro:assets';
+import Demo from '../../layouts/Demo.astro';
+import T from './_T.astro';
+import logo from './_assets/logo.png';
+import mesa from './_assets/mesa.jpg';
+import terraza from './_assets/terraza.jpg';
+
+const TEL = 'tel:+17879777290';
+const PHONE = '(787) 977-7290';
+const RESERVE = 'https://www.opentable.com/restaurant/profile/1394119';
+const MAPS = 'https://www.google.com/maps?cid=10547696722647931148';
+const INSTAGRAM = 'https://www.instagram.com/quepezcaopr/';
+const FACEBOOK = 'https://www.facebook.com/quepezcaopr';
+
+const menu = [
+  {
+    es: 'Para picar', en: 'To share',
+    items: [
+      { es: 'Sorullitos', en: 'Corn fritters', price: 6 },
+      { es: 'Mini bacalaítos', en: 'Mini salt cod fritters', price: 7 },
+      { es: 'Queso frito', en: 'Fried cheese', price: 8 },
+      { es: 'Croquetas de bacalao', en: 'Salt cod croquettes', price: 8 },
+      { es: 'Alitas', en: 'Wings', price: 11 },
+      { es: 'Chicharrón', en: 'Chicharrón', price: 15 },
+      { es: 'Calamares', en: 'Calamari', price: 17 },
+      { es: 'Fish bites', en: 'Fish bites', price: 17 },
+    ],
+  },
+  {
+    es: 'Del mar', en: 'From the sea',
+    items: [
+      { es: 'Taquitos de corvina', en: 'Corvina taquitos', price: 15 },
+      { es: 'Mini mofongos con ceviche de dorado', en: 'Mini mofongos with mahi-mahi ceviche', price: 17 },
+      { es: 'Filete de corvina', en: 'Corvina fillet', price: 17 },
+      { es: 'Ceviche de camarón sobre bacalaítos', en: 'Shrimp ceviche on salt cod fritters', price: 18 },
+      { es: 'Camarones jumbo en coco', en: 'Jumbo coconut shrimp', price: 19 },
+    ],
+  },
+  {
+    es: 'De la tierra', en: 'From the land',
+    items: [
+      { es: 'Pollo frito', en: 'Fried chicken', price: 13 },
+      { es: 'Cerdo encebollado', en: 'Pork with onions', price: 16 },
+    ],
+  },
+];
+
+/* Google reviews, word for word, in the language they were written in. */
+const quotes = [
+  { lang: 'es', text: 'Comí los nachos con ceviche… su esposo comió un chillo con arroz mamposteao y todo estuvo delicioso. También había música y es Viernes.', who: 'Marianne D.', when: '2026' },
+  { lang: 'en', text: 'Before ordering, they offered us a small glass of fish soup… every sip felt like tasting the sea… It’s a simple place, but with excellent, high-quality food.', who: 'Pedro B.', when: '2026' },
+  { lang: 'es', text: 'Pedimos los sorullitos, que estaban bieeeeen suavecitos por dentro, los bacalaitos y el chillo frito que, ¡WOOOOOW! superó mis expectativas.', who: 'Kathleen W.', when: '2026' },
+];
+---
+<Demo
+  business="¡Qué PezCa'o!"
+  description="La casa de los nachos de ceviche: pescado fresco al aire libre, frente al mar, en la Villa Pesquera de Santurce. Reserva o llama al (787) 977-7290."
+  lang="es"
+  brand="#fb2c02"
+>
+  <header class="mast">
+    <a class="mast-name" href="#arriba">¡Qué PezCa'o!</a>
+    <button class="mast-lang" type="button" data-lang-toggle aria-label="Read this page in English">
+      <span class="es" aria-hidden="true">EN</span><span class="en" aria-hidden="true">ES</span>
+    </button>
+    <a class="mast-book" href={RESERVE} target="_blank" rel="noopener"><T es="Reservar" en="Reserve" /></a>
+  </header>
+
+  <main id="arriba">
+    <section class="splash">
+      <img class="splash-logo" src={logo.src} width={logo.width} height={logo.height} alt="¡Qué PezCa'o!">
+      <h1><T es="La casa de los nachos de ceviche" en="The home of ceviche nachos" /></h1>
+      <p class="splash-sub">
+        <T
+          es="Pescado fresco del Caribe y cocina puertorriqueña, al aire libre y frente al mar."
+          en="Fresh Caribbean fish and Puerto Rican cooking, open-air and right in front of the sea."
+        />
+      </p>
+      <p class="splash-acts">
+        <a class="act act-dark" href={RESERVE} target="_blank" rel="noopener"><T es="Reservar mesa" en="Reserve a table" /></a>
+        <a class="act act-light" href={TEL}><T es="Llamar" en="Call" /> {PHONE}</a>
+      </p>
+      <Image
+        class="plate"
+        src={mesa}
+        widths={[480, 800, 1280]}
+        sizes="(min-width: 760px) 680px, 100vw"
+        loading="eager"
+        alt="Pescado frito entero, nachos de ceviche y tostones sobre la mesa, junto al menú de ¡Qué PezCa'o!"
+      />
+    </section>
+
+    <section class="soup">
+      <p>
+        <T es="Te recibimos con un" en="We welcome you with a" />{' '}
+        <em><T es="caldito de pescado" en="little fish soup" /></em>{' '}
+        <T es="por la casa." en="on the house." />
+      </p>
+    </section>
+
+    <section class="carta" aria-labelledby="h-carta">
+      <h2 id="h-carta"><T es="La carta" en="The menu" /></h2>
+
+      <div class="catch">
+        <p class="catch-name"><T es="Pescado del día" en="Catch of the day" /></p>
+        <p>
+          <T
+            es="Estamos al lado de la pescadería. El pescado entero se cobra según su tamaño."
+            en="We're right beside the fish market. Whole fish is priced by size."
+          />
+        </p>
+      </div>
+
+      {menu.map((group) => (
+        <div class="course">
+          <h3><T es={group.es} en={group.en} /></h3>
+          <ul>
+            {group.items.map((item) => (
+              <li>
+                <span class="dish">
+                  <span lang="es">{item.es}</span>
+                  {item.en !== item.es && <span class="en gloss" lang="en">{item.en}</span>}
+                </span>
+                <span class="tag"><span aria-hidden="true">$</span><span class="sr">$</span>{item.price}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))}
+      <p class="small">
+        <T es="Precios según su menú en OpenTable. En el restaurante pueden variar." en="Prices as listed on their OpenTable menu. They may differ at the restaurant." />
+      </p>
+    </section>
+
+    <section class="when" aria-labelledby="h-when">
+      <h2 id="h-when"><T es="Abrimos a las 11" en="We open at 11" /></h2>
+      <div class="clocks">
+        <p>
+          <span class="clocks-days"><T es="Domingo a miércoles" en="Sunday to Wednesday" /></span>
+          <span class="clocks-till"><T es="hasta las" en="until" /> <b>6</b> pm</span>
+          <span class="clocks-last"><T es="Última reservación 5:45 pm" en="Last reservation 5:45 pm" /></span>
+        </p>
+        <p>
+          <span class="clocks-days"><T es="Jueves a sábado" en="Thursday to Saturday" /></span>
+          <span class="clocks-till"><T es="hasta las" en="until" /> <b>9</b> pm</span>
+          <span class="clocks-last"><T es="Última reservación 8:45 pm" en="Last reservation 8:45 pm" /></span>
+        </p>
+      </div>
+      <ul class="perks">
+        <li><T es="Al aire libre" en="Open-air" /></li>
+        <li><T es="Mascotas bienvenidas" en="Pet friendly" /></li>
+        <li><T es="Libre de humo" en="Smoke free" /></li>
+        <li><T es="Barra completa" en="Full bar" /></li>
+        <li><T es="Estacionamiento gratis" en="Free parking" /></li>
+        <li><T es="Accesible en silla de ruedas" en="Wheelchair accessible" /></li>
+      </ul>
+    </section>
+
+    <section class="talk" aria-labelledby="h-talk">
+      <h2 id="h-talk">
+        <b>4.7</b>
+        <span><span class="talk-stars" aria-hidden="true">★★★★★</span><T es="3,405 reseñas en Google" en="3,405 Google reviews" /></span>
+      </h2>
+      <ol>
+        {quotes.map((quote) => (
+          <li>
+            <blockquote lang={quote.lang}>
+              <p>{quote.text}</p>
+              <footer>{quote.who} · Google, {quote.when}</footer>
+            </blockquote>
+          </li>
+        ))}
+      </ol>
+      <a class="plain" href={MAPS} target="_blank" rel="noopener"><T es="Leer las reseñas en Google" en="Read the reviews on Google" /></a>
+    </section>
+
+    <section class="find" aria-labelledby="h-find">
+      <Image
+        class="find-photo"
+        src={terraza}
+        widths={[480, 800, 1081]}
+        sizes="(min-width: 760px) 680px, 100vw"
+        alt="La terraza de ¡Qué PezCa'o! con sombrillas rojas bajo un cielo azul."
+      />
+      <h2 id="h-find"><T es="Al final de la Villa Pesquera" en="At the end of the Villa Pesquera" /></h2>
+      <address>
+        Final Villa Pesquera del Parque Central<br>C. Cerra, Santurce, San Juan, PR 00907
+      </address>
+      <p class="find-acts">
+        <a class="act act-dark" href={MAPS} target="_blank" rel="noopener"><T es="Cómo llegar" en="Get directions" /></a>
+        <a class="act act-line" href={RESERVE} target="_blank" rel="noopener"><T es="Reservar mesa" en="Reserve a table" /></a>
+      </p>
+      <p class="find-more">
+        <a class="plain" href={TEL}>{PHONE}</a>
+        <a class="plain" href={INSTAGRAM} target="_blank" rel="noopener">Instagram</a>
+        <a class="plain" href={FACEBOOK} target="_blank" rel="noopener">Facebook</a>
+      </p>
+    </section>
+  </main>
+</Demo>
+
+<script is:inline>
+  (() => {
+    // The language button: Spanish first, English on request.
+    const root = document.documentElement;
+    const button = document.querySelector('[data-lang-toggle]');
+    button.addEventListener('click', () => {
+      const en = root.lang !== 'en';
+      root.lang = en ? 'en' : 'es';
+      button.setAttribute('aria-label', en ? 'Leer esta página en español' : 'Read this page in English');
+    });
+  })();
+</script>
+
+<style is:global>
+  /* This Demo's look, and only this Demo's: the vermilion disc, black ring
+     and cyan fish of its logo, the turquoise of its roof and menu, and white
+     oval plates on a table in daylight. */
+  @font-face {
+    font-family: 'Fraunces';
+    src: url('./_assets/fraunces.woff2') format('woff2');
+    font-weight: 500 900;
+    font-display: swap;
+  }
+  @font-face {
+    font-family: 'Instrument Sans';
+    src: url('./_assets/instrument-sans.woff2') format('woff2');
+    font-weight: 400 700;
+    font-display: swap;
+  }
+
+  :root {
+    --red: #fb2c02;
+    --red-ink: #c12100;
+    --black: #14110f;
+    --cyan: #5ee6ea;
+    --teal: #0c7078;
+    --teal-pale: #dff3f2;
+    --plate: #fffdf9;
+    --table: #f3ead9;
+    --grey: #5b5550;
+    --serif: 'Fraunces', Georgia, 'Times New Roman', serif;
+    --text: 'Instrument Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+  html { scroll-behavior: smooth; scroll-padding-top: 64px; -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--plate);
+    color: var(--black);
+    font: 400 1.0625rem/1.5 var(--text);
+    overflow-wrap: break-word;
+  }
+  img { display: block; max-width: 100%; height: auto; }
+  h1, h2, h3, p, ul, ol, blockquote, address { margin: 0; padding: 0; font-style: normal; }
+  ul, ol { list-style: none; }
+  a { color: inherit; }
+  :focus-visible { outline: 3px solid var(--black); outline-offset: 3px; }
+  .mast :focus-visible, .soup :focus-visible, .when :focus-visible { outline-color: #fff; }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+
+  /* Two languages in the page; one shows. */
+  .en { display: none; }
+  html[lang='en'] .en { display: revert; }
+  html[lang='en'] .es { display: none; }
+
+  main > section { padding-inline: 20px; }
+  main > section > * { max-width: 640px; margin-inline: auto; }
+
+  /* Mast: stays at the top, with the table always one tap away */
+  .mast {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 12px 8px 20px;
+    background: var(--black);
+    color: #fff;
+  }
+  .mast-name { margin-right: auto; font: 800 1.125rem/1 var(--serif); text-decoration: none; }
+  .mast-lang, .mast-book {
+    display: grid;
+    place-items: center;
+    min-height: 44px;
+    padding: 0 14px;
+    border-radius: 999px;
+    font: 700 0.9375rem/1 var(--text);
+  }
+  .mast-lang { border: 1.5px solid #6d6660; background: none; color: #fff; cursor: pointer; }
+  .mast-book { background: var(--red); color: var(--black); text-decoration: none; }
+
+  /* Splash: all vermilion, like the disc of the logo */
+  .splash { background: var(--red); padding-block: 26px 0; }
+  main > .splash > .splash-logo { width: 132px; margin-left: max(0px, calc((100% - 640px) / 2)); }
+  h1 {
+    margin-top: 18px;
+    font: 900 clamp(2.5rem, 12.5vw, 4rem)/0.96 var(--serif);
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+  }
+  .splash-sub { margin-top: 16px; font-size: 1.125rem; font-weight: 500; max-width: 30ch; }
+  main > .splash > .splash-sub { margin-left: max(0px, calc((100% - 640px) / 2)); }
+  .splash-acts, .find-acts { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
+  .act {
+    flex: 1 1 150px;
+    display: grid;
+    place-items: center;
+    min-height: 54px;
+    padding: 10px 16px;
+    border-radius: 999px;
+    font-weight: 700;
+    text-align: center;
+    text-decoration: none;
+  }
+  .act-dark { background: var(--black); color: #fff; }
+  .act-light { background: var(--plate); color: var(--black); }
+  .act-line { border: 2px solid var(--black); }
+  /* The table photo, served on an oval plate that hangs over the edge */
+  main > .splash > .plate {
+    max-width: min(100%, 680px);
+    width: 100%;
+    margin-top: 30px;
+    margin-bottom: -70px;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 10px solid var(--plate);
+    box-shadow: 0 14px 30px rgb(20 17 15 / 0.28);
+    position: relative;
+  }
+
+  /* The welcome */
+  .soup { background: var(--black); color: #fff; padding-block: 112px 44px; }
+  .soup p { font: 500 clamp(1.5rem, 7vw, 2.1rem)/1.2 var(--serif); text-wrap: balance; }
+  .soup em { font-style: italic; font-weight: 800; color: var(--cyan); }
+
+  h2 { font: 900 clamp(2rem, 9.5vw, 2.8rem)/1 var(--serif); letter-spacing: -0.01em; text-wrap: balance; }
+
+  /* The menu: prices on round tags */
+  .carta { background: var(--table); padding-block: 48px; }
+  .catch { margin-top: 22px; padding: 18px; background: var(--teal); color: #fff; border-radius: 18px; }
+  .catch-name { font: 800 italic 1.375rem/1.1 var(--serif); margin-bottom: 6px; }
+  .course { margin-top: 34px; }
+  .course h3 { font: 800 italic 1.5rem/1 var(--serif); color: var(--red-ink); }
+  .course ul { margin-top: 12px; display: grid; gap: 8px; }
+  .course li {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    min-height: 60px;
+    padding: 8px 8px 8px 20px;
+    background: var(--plate);
+    border-radius: 999px;
+  }
+  .dish { font-weight: 600; line-height: 1.25; min-width: 0; }
+  .gloss { font-weight: 400; font-size: 0.875rem; color: var(--grey); }
+  html[lang='en'] .gloss { display: block; }
+  .tag {
+    flex: none;
+    display: grid;
+    place-items: center;
+    grid-auto-flow: column;
+    width: 46px;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: var(--black);
+    color: #fff;
+    font: 800 1.0625rem/1 var(--serif);
+  }
+  .small { margin-top: 18px; font-size: 0.875rem; color: var(--grey); }
+
+  /* When: two closing times, big */
+  .when { background: var(--teal); color: #fff; padding-block: 48px; }
+  .clocks { margin-top: 24px; display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .clocks p { display: grid; gap: 4px; align-content: start; }
+  .clocks-days { font-weight: 700; line-height: 1.25; min-height: 2.5em; }
+  .clocks-till { font: 500 1.0625rem/1 var(--serif); }
+  .clocks-till b { display: block; font: 900 clamp(4.5rem, 22vw, 6.5rem)/0.9 var(--serif); color: var(--cyan); }
+  .clocks-last { font-size: 0.875rem; color: #d3eeee; margin-top: 6px; }
+  .perks { margin-top: 30px; padding-top: 22px; border-top: 1.5px solid rgb(255 255 255 / 0.35); columns: 2; column-gap: 14px; }
+  .perks li { break-inside: avoid; padding-block: 5px; font-weight: 600; line-height: 1.3; }
+
+  /* Talk: quotes passed back and forth across the table */
+  .talk { padding-block: 48px; }
+  .talk h2 { display: flex; align-items: center; gap: 14px; }
+  .talk h2 b { font-size: clamp(3.5rem, 17vw, 4.75rem); color: var(--red-ink); }
+  .talk h2 > span { display: grid; gap: 2px; font: 600 0.9375rem/1.2 var(--text); letter-spacing: 0; }
+  .talk-stars { color: var(--red-ink); font-size: 1.125rem; letter-spacing: 0.08em; }
+  .talk ol { margin-top: 26px; display: grid; gap: 14px; }
+  .talk li { width: 90%; }
+  .talk li:nth-child(even) { justify-self: end; }
+  .talk blockquote { padding: 16px 18px; background: var(--teal-pale); border-radius: 22px 22px 22px 4px; }
+  .talk li:nth-child(even) blockquote { background: var(--table); border-radius: 22px 22px 4px 22px; }
+  .talk blockquote footer { margin-top: 8px; font-size: 0.875rem; font-weight: 700; color: var(--grey); }
+  .plain { display: inline-block; padding-block: 11px; font-weight: 700; text-decoration-thickness: 2px; text-underline-offset: 4px; }
+  .talk > .plain { display: block; margin-top: 10px; }
+
+  /* Find us */
+  .find { background: var(--red); padding-block: 0 44px; }
+  main > .find > .find-photo { max-width: min(100%, 680px); width: 100%; border-radius: 0 0 28px 28px; margin-bottom: 30px; }
+  main > .find { padding-inline: 20px; }
+  address { margin-top: 14px; font-size: 1.125rem; font-weight: 500; }
+  .find-more { margin-top: 12px; display: flex; flex-wrap: wrap; gap: 0 24px; }
+
+  /* The layout's footer: the Demo note and the Credit */
+  .demo-footer { background: var(--black); color: #cfc8c1; font-size: 0.875rem; padding: 28px 20px 36px; }
+  .demo-footer p { max-width: 640px; margin-inline: auto; }
+  .demo-footer p + p { margin-top: 12px; }
+  .demo-footer a { color: #fff; }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+  }
+</style>
