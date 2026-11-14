@@ -57,12 +57,6 @@ const menu = [
   },
 ];
 
-/* Sunday first, the way the clock counts them. Open all seven. */
-const days = [
-  { es: 'D', en: 'S' }, { es: 'L', en: 'M' }, { es: 'M', en: 'T' }, { es: 'M', en: 'W' },
-  { es: 'J', en: 'T' }, { es: 'V', en: 'F' }, { es: 'S', en: 'S' },
-];
-
 /* Google reviews, word for word, in the language they were written in. */
 const quotes = [
   { text: 'Si llegas antes de las 11am debes esperar afuera… los tacos están hechos al momento, vale cada centavo (están rellenos de lado a lado) y el caldo de langosta es riquísimo.', who: 'Yas R.', when: '2026' },
@@ -100,14 +94,10 @@ const quotes = [
       </a>
 
       <div class="week">
-        <ol class="days" aria-hidden="true">
-          {days.map((day, index) => <li data-day={index}><T es={day.es} en={day.en} /></li>)}
-        </ol>
         <p class="week-hours">
           <span class="week-every"><T es="Abierto todos los días" en="Open every day" /></span>
           <span class="week-time">11am – 7pm</span>
         </p>
-        <p class="open-now" data-open-now hidden><T es="Abierto ahora" en="Open now" /></p>
       </div>
     </section>
 
@@ -264,13 +254,6 @@ const quotes = [
       button.setAttribute('aria-label', en ? 'Leer esta página en español' : 'Read this page in English');
     });
 
-    // Today's day lights up, and "open now" shows while they're open, by Puerto Rico's
-    // clock (UTC-4 all year): every day 11am to 7pm. Outside those hours it says nothing more.
-    const local = new Date(Date.now() - 4 * 3600 * 1000);
-    const minutes = local.getUTCHours() * 60 + local.getUTCMinutes();
-    document.querySelector(`[data-day="${local.getUTCDay()}"]`).dataset.today = true;
-    document.querySelector('[data-open-now]').hidden = !(minutes >= 660 && minutes < 1140);
-
     // The call bar at the bottom appears once the big call button has scrolled away.
     const bar = document.querySelector('[data-callbar]');
     if ('IntersectionObserver' in window) {
@@ -406,38 +389,10 @@ const quotes = [
   .call-label { font: 600 0.875rem/1.2 var(--body); letter-spacing: 0.1em; text-transform: uppercase; }
   .call-num { font: 800 clamp(1.3rem, 6.4vw, 1.75rem)/1.1 var(--display); white-space: nowrap; }
 
-  /* The week: seven days, all lit. */
-  .week { margin-top: 30px; }
-  .days { display: flex; justify-content: center; gap: 6px; list-style: none; margin: 0; padding: 0; }
-  .days li {
-    display: grid;
-    place-items: center;
-    width: 38px;
-    aspect-ratio: 1;
-    border-radius: 50%;
-    background: var(--navy);
-    color: #fff;
-    font: 800 0.8125rem/1 var(--display);
-  }
-  .days li[data-today] { background: var(--red-deep); transform: scale(1.14); }
-  .week-hours { margin-top: 14px; display: flex; flex-direction: column; gap: 2px; }
+  .week { margin-top: 26px; }
+  .week-hours { display: flex; flex-direction: column; gap: 2px; }
   .week-every { font-weight: 600; font-size: 0.9375rem; color: var(--muted); }
   .week-time { font: 800 1.625rem/1.15 var(--display); color: var(--navy); white-space: nowrap; }
-  .open-now {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    margin-top: 12px;
-    padding: 6px 14px 6px 12px;
-    border-radius: 999px;
-    background: #e3f3e8;
-    color: #14633a;
-    font-weight: 700;
-    font-size: 0.9375rem;
-  }
-  .open-now[hidden] { display: none; }
-  .open-now::before { content: ''; width: 10px; height: 10px; border-radius: 50%; background: #1e8a4c; }
-
   .hero-photo { width: 100%; max-width: 860px; margin-inline: auto; aspect-ratio: 5 / 4; object-fit: cover; }
 
   /* What a taco is here */
