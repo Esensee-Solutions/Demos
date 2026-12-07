@@ -29,6 +29,10 @@ const directory = [
   { name: 'Resident agent', note: 'PR address', to: '#resident-agent' },
 ];
 
+/* The booking preview: the days and hours ThnkTank is open (Mon to Fri, 9 to 5). */
+const days = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'];
+const times = ['9:00 am', '10:00 am', '11:00 am', '12:00 pm', '1:00 pm', '2:00 pm', '3:00 pm', '4:00 pm'];
+
 const perks = [
   {
     name: 'Front desk support',
@@ -207,6 +211,49 @@ const perks = [
         </dl>
       </section>
 
+      <section class="reception" id="reception" aria-labelledby="reception-title">
+        <div class="reception-words">
+          <p class="eyebrow">Preview · not live</p>
+          <h2 id="reception-title">Book the conference room online. Get a text back.</h2>
+          <p class="lede">
+            What online booking and text confirmations could look like on this site. Pick a day and
+            a time to see it. This is a preview only: nothing is booked and no text is sent.
+          </p>
+        </div>
+
+        <div class="reception-demo">
+          <div class="booker" data-booker>
+            <p class="booker-title">Conference room <span>$30 / hr members · $50 / hr visitors</span></p>
+            <fieldset>
+              <legend>Day</legend>
+              <div class="chips">
+                {days.map((day, i) => (
+                  <label><input type="radio" name="tt-day" value={day} checked={i === 1}><span>{day.slice(0, 3)}</span></label>
+                ))}
+              </div>
+            </fieldset>
+            <fieldset>
+              <legend>Start time</legend>
+              <div class="chips">
+                {times.map((time, i) => (
+                  <label><input type="radio" name="tt-time" value={time} checked={i === 1}><span>{time}</span></label>
+                ))}
+              </div>
+            </fieldset>
+            <p class="booker-note">Preview only. Nothing is booked.</p>
+          </div>
+
+          <div class="texts" aria-label="Sample text messages">
+            <p class="texts-head">Text message · sample</p>
+            <p class="bubble" aria-live="polite">
+              ThnkTank: your conference room is booked for <span data-slot>Tuesday at 10:00 am</span>.
+              1064 Ave. Ponce de León, Suite 507.
+            </p>
+            <p class="bubble">ThnkTank: a reminder that your conference room booking starts in 1 hour.</p>
+          </div>
+        </div>
+      </section>
+
       <section class="visit" id="visit" aria-labelledby="visit-title">
         <div class="plate">
           <p class="plate-suite">Suite 507</p>
@@ -249,6 +296,15 @@ const perks = [
       : 'Closed now. Open Monday to Friday, 9:00 am – 5:00 pm';
     line.toggleAttribute('data-is-open', open);
   }
+
+  // The booking preview: picking a day and time only rewrites the sample text. Nothing is sent.
+  const booker = document.querySelector('[data-booker]');
+  const slot = document.querySelector('[data-slot]');
+  booker?.addEventListener('change', () => {
+    const day = booker.querySelector('input[name="tt-day"]:checked')?.value;
+    const time = booker.querySelector('input[name="tt-time"]:checked')?.value;
+    if (slot && day && time) slot.textContent = `${day} at ${time}`;
+  });
 </script>
 
 <style is:global>
@@ -490,6 +546,60 @@ const perks = [
   .plate-hours dd { white-space: nowrap; }
   .plate-hours { font-size: 0.9375rem; }
   .visit-actions { display: grid; gap: 0.75rem; align-content: center; }
+
+  /* Reception preview: online booking and texts. Looks unlike the rest on purpose: it isn't live. */
+  .reception {
+    background: #fff;
+    padding: clamp(3rem, 9vw, 5.5rem) clamp(1.25rem, 5vw, 3rem);
+    display: grid;
+    gap: 2rem;
+  }
+  .reception > * { max-width: 60rem; width: 100%; margin: 0 auto; }
+  .reception .eyebrow {
+    display: inline-block;
+    padding: 0.3rem 0.7rem;
+    border: 1.5px dashed var(--brass-ink);
+    color: var(--brass-ink);
+  }
+  .reception .lede { margin-top: 1rem; max-width: 38rem; color: var(--muted); }
+  .reception-demo { display: grid; gap: 1.5rem; }
+  .booker { border: 1.5px dashed var(--paper-edge); padding: 1.25rem; background: var(--paper); }
+  .booker-title { font-family: var(--serif); font-weight: 700; font-size: 1.25rem; color: var(--navy); }
+  .booker-title span { display: block; font: 400 0.875rem/1.5 var(--sans); color: var(--muted); }
+  .booker fieldset { border: 0; margin: 1.1rem 0 0; padding: 0; min-width: 0; }
+  .booker legend { padding: 0; font-size: 0.8125rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
+  .chips { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.6rem; }
+  .chips label { position: relative; }
+  .chips input { position: absolute; inset: 0; opacity: 0; margin: 0; cursor: pointer; }
+  .chips span {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    padding: 0.4rem 0.9rem;
+    background: #fff;
+    border: 1px solid var(--paper-edge);
+    border-radius: 999px;
+    font-size: 0.9375rem;
+    font-weight: 600;
+    color: var(--text);
+  }
+  .chips input:checked + span { background: var(--navy); border-color: var(--navy); color: #fff; }
+  .chips input:focus-visible + span { outline: 3px solid var(--brass-ink); outline-offset: 2px; }
+  .booker-note { margin-top: 1.1rem; font-size: 0.875rem; color: var(--muted); }
+  .texts { align-self: start; display: grid; gap: 0.6rem; justify-items: start; }
+  .texts-head { font-size: 0.8125rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
+  .bubble {
+    max-width: 22rem;
+    padding: 0.7rem 0.95rem;
+    background: #e9ecf2;
+    border-radius: 1.1rem 1.1rem 1.1rem 0.3rem;
+    font-size: 0.9375rem;
+    line-height: 1.45;
+  }
+  .bubble [data-slot] { font-weight: 600; }
+  @media (min-width: 48rem) {
+    .reception-demo { grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 2.5rem; }
+  }
 
   /* The Demo note and the Credit */
   .demo-footer {
