@@ -1,0 +1,518 @@
+---
+/* The Demo for ThnkTank: https://demo.esensee.app/thnktank/
+
+   Everything this Demo needs lives in this folder: its page, its styles (the
+   <style> below) and its logo in _assets/. Deleting the folder takes the Demo down.
+
+   Where each fact comes from (all public):
+   - thnktank.com: services, what each plan includes, rates, perks, phone, WhatsApp.
+   - Its Google Business Profile: street address (1064 PR-25, Ste 507; PR-25 is
+     Ave. Ponce de León), hours (Mon to Fri, 9 to 5), phone.
+   No photos: the pictures on thnktank.com are stock or look computer-made, so
+   this Demo uses none (CLAUDE.md, "Their photos, or none"). */
+import Demo from '../../layouts/Demo.astro';
+import logo from './_assets/logo.png';
+
+const tel = 'tel:+17875872469';
+const phone = '(787) 587-2469';
+const whatsapp = 'https://wa.me/17875872469';
+const maps =
+  'https://www.google.com/maps/search/?api=1&query=Thnktank%20San%20Juan&query_place_id=ChIJp-KN6mNvA4wRVJXk1cpTmIc';
+
+/* The lobby directory: one line per thing ThnkTank offers, and where it leads. */
+const directory = [
+  { name: 'Virtual office', note: 'from $200 / mo', to: '#virtual' },
+  { name: 'Hot desks', note: '16 desks', to: '#hot-desks' },
+  { name: 'Dedicated desk', note: '$500 / mo', to: '#dedicated' },
+  { name: 'Private offices', note: 'from $950 / mo', to: '#offices' },
+  { name: 'Conference room', note: 'from $30 / hr', to: '#conference' },
+  { name: 'Resident agent', note: 'PR address', to: '#resident-agent' },
+];
+
+const perks = [
+  {
+    name: 'Front desk support',
+    text: 'An on-site receptionist welcomes guests, receives visitors and helps members throughout the day.',
+  },
+  { name: 'Parking', text: 'Members receive a parking access card.' },
+  { name: 'Reliable WiFi', text: 'Superfast internet connection and WiFi throughout the whole space.' },
+  { name: 'Kitchen', text: 'A fully equipped shared kitchen for a coffee, lunch or a quick break.' },
+  { name: 'Lounge', text: 'A comfortable space to step away from your desk, recharge or connect with other members.' },
+];
+---
+<Demo
+  business="ThnkTank"
+  description="Coworking, private offices, a virtual office and Resident Agent services in Santurce, San Juan, Puerto Rico."
+  lang="en"
+  brand="#284775"
+>
+  <div class="tt">
+    <header class="top">
+      <a class="top-logo" href="#top" aria-label="ThnkTank, top of page">
+        <img src={logo.src} width={logo.width} height={logo.height} alt="ThnkTank">
+      </a>
+      <a class="top-call" href={tel}>Call <span>{phone}</span></a>
+    </header>
+
+    <main id="top">
+      <section class="hero">
+        <div class="hero-words">
+          <p class="eyebrow">Santurce · San Juan, Puerto Rico</p>
+          <h1>Your business. Your space. <em>Your presence in Puerto Rico.</em></h1>
+          <p class="lede">
+            Flexible workspaces, professional business solutions, and the support you need, all in
+            the heart of San Juan.
+          </p>
+          <div class="actions">
+            <a class="btn btn-solid" href={whatsapp}>Message us on WhatsApp</a>
+            <a class="btn btn-line" href={maps}>Get directions</a>
+          </div>
+          <p class="hours-line" data-open>Monday to Friday, 9:00 am – 5:00 pm</p>
+        </div>
+
+        <nav class="board" aria-label="What ThnkTank offers">
+          <p class="board-head"><span>Directory</span><span>Suite 507</span></p>
+          <ul>
+            {directory.map((row) => (
+              <li>
+                <a href={row.to}>
+                  <span class="board-name">{row.name}</span>
+                  <span class="board-dots" aria-hidden="true"></span>
+                  <span class="board-note">{row.note}</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      </section>
+
+      <section class="spaces" aria-labelledby="spaces-title">
+        <p class="eyebrow">Spaces and rates</p>
+        <h2 id="spaces-title">Find the space that works for you.</h2>
+
+        <article class="plan" id="virtual">
+          <div class="plan-what">
+            <h3>Virtual office</h3>
+            <p>
+              Establish a professional business presence in Puerto Rico with mail reception and a
+              real business address.
+            </p>
+            <ul class="ticks">
+              <li>Mailing address and package handling</li>
+              <li>Scanning per request</li>
+            </ul>
+          </div>
+          <dl class="rates">
+            <div><dt>Month-to-month</dt><dd>$200</dd></div>
+            <div><dt>Yearly commitment</dt><dd>$2,250</dd></div>
+          </dl>
+        </article>
+
+        <article class="plan" id="hot-desks">
+          <div class="plan-what">
+            <h3>Hot desks</h3>
+            <p>
+              Drop in, plug in, and get to work. Choose from 16 desks throughout the open coworking
+              space, on your schedule, without committing to a permanent desk.
+            </p>
+          </div>
+          <p class="rates rates-ask"><a href={whatsapp}>Ask us for rates</a></p>
+        </article>
+
+        <article class="plan" id="dedicated">
+          <div class="plan-what">
+            <h3>Dedicated desk</h3>
+            <p>
+              A designated workstation you can return to each day: more private and structured,
+              without the need for a private office.
+            </p>
+            <ul class="ticks">
+              <li>Mailing address and package handling</li>
+              <li>Lounge access with WiFi</li>
+              <li>Workstation hoteling privileges</li>
+              <li>1 hour of conference room, plus 2 additional hours</li>
+              <li>Membership benefits for 1 person</li>
+            </ul>
+          </div>
+          <dl class="rates">
+            <div><dt>Month-to-month</dt><dd>$500</dd></div>
+            <div><dt>Annual plan</dt><dd>$5,400</dd></div>
+          </dl>
+        </article>
+
+        <article class="plan" id="offices">
+          <div class="plan-what">
+            <h3>Private offices</h3>
+            <p>Private offices for up to 2 users or up to 4 users, each with independent A/C controls.</p>
+            <ul class="ticks">
+              <li>Mailing address and package handling</li>
+              <li>Lounge access with WiFi</li>
+              <li>1 hour of conference room, plus 4 additional hours (office for 2) or 6 (office for 4)</li>
+              <li>Membership benefits for every user</li>
+            </ul>
+          </div>
+          <dl class="rates">
+            <div><dt>Medium office, monthly</dt><dd>$950</dd></div>
+            <div><dt>Large office, monthly</dt><dd>$1,250</dd></div>
+          </dl>
+        </article>
+
+        <article class="plan" id="conference">
+          <div class="plan-what">
+            <h3>Conference room</h3>
+            <p>
+              A professional, private setting for client meetings, team discussions and
+              presentations, with reliable WiFi.
+            </p>
+          </div>
+          <dl class="rates">
+            <div><dt>Members, per hour</dt><dd>$30</dd></div>
+            <div><dt>Visitors, per hour</dt><dd>$50</dd></div>
+          </dl>
+        </article>
+
+        <p class="fine">
+          Photocopy, print and scan are available at separate costs. A discounted membership is
+          available for college students.
+        </p>
+      </section>
+
+      <section class="agent" id="resident-agent" aria-labelledby="agent-title">
+        <div>
+          <p class="eyebrow">For your Puerto Rico business</p>
+          <h2 id="agent-title">Resident Agent services made simple.</h2>
+          <p class="lede">
+            Maintain a reliable point of contact for your Puerto Rico business with our Resident
+            Agent services.
+          </p>
+        </div>
+        <ol class="agent-list">
+          <li>Physical address in Puerto Rico.</li>
+          <li>Receive government and legal correspondence.</li>
+          <li>Forwarding and digital scan options.</li>
+          <li>Stay compliant and maintain good standing.</li>
+        </ol>
+      </section>
+
+      <section class="perks" aria-labelledby="perks-title">
+        <p class="eyebrow">Membership perks</p>
+        <h2 id="perks-title">Everything you need, all in one place.</h2>
+        <dl class="perk-list">
+          {perks.map((perk) => (
+            <div>
+              <dt>{perk.name}</dt>
+              <dd>{perk.text}</dd>
+            </div>
+          ))}
+        </dl>
+      </section>
+
+      <section class="visit" id="visit" aria-labelledby="visit-title">
+        <div class="plate">
+          <p class="plate-suite">Suite 507</p>
+          <h2 id="visit-title">Visit ThnkTank</h2>
+          <address>
+            1064 Ave. Ponce de León<br>
+            Suite 507<br>
+            Santurce, San Juan, PR 00907
+          </address>
+          <dl class="plate-hours">
+            <div><dt>Monday – Friday</dt><dd>9:00 am – 5:00 pm</dd></div>
+            <div><dt>Saturday, Sunday</dt><dd>Closed</dd></div>
+          </dl>
+        </div>
+        <div class="visit-actions">
+          <a class="btn btn-solid" href={whatsapp}>Message us on WhatsApp</a>
+          <a class="btn btn-line" href={tel}>Call {phone}</a>
+          <a class="btn btn-line" href={maps}>Get directions</a>
+        </div>
+      </section>
+    </main>
+  </div>
+</Demo>
+
+<script>
+  // "Open now" on the hours line, by the clock in Puerto Rico (Mon–Fri, 9 to 5).
+  const line = document.querySelector('[data-open]');
+  if (line) {
+    const parts = new Intl.DateTimeFormat('en-US', {
+      timeZone: 'America/Puerto_Rico',
+      weekday: 'short',
+      hour: 'numeric',
+      hour12: false,
+    }).formatToParts(new Date());
+    const day = parts.find((p) => p.type === 'weekday')?.value ?? '';
+    const hour = Number(parts.find((p) => p.type === 'hour')?.value) % 24;
+    const open = !['Sat', 'Sun'].includes(day) && hour >= 9 && hour < 17;
+    line.textContent = open
+      ? 'Open now, until 5:00 pm'
+      : 'Closed now. Open Monday to Friday, 9:00 am – 5:00 pm';
+    line.toggleAttribute('data-is-open', open);
+  }
+</script>
+
+<style is:global>
+  /* This Demo's look, and only this Demo's: a lobby directory in navy and brass. */
+  :root {
+    --ink: #0e1a33;
+    --navy: #284775;
+    --navy-soft: #1a2c50;
+    --brass: #d2b06c;
+    --brass-ink: #74561f;
+    --paper: #f6f1e7;
+    --paper-edge: #e2d8c3;
+    --text: #1a2338;
+    --muted: #4c556b;
+    --serif: 'Iowan Old Style', 'Palatino Linotype', Palatino, 'Book Antiqua', Georgia, serif;
+    --sans: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--ink);
+    color: var(--text);
+    font: 1.0625rem/1.6 var(--sans);
+  }
+  .tt :where(h1, h2, h3, p, ul, ol, dl, dd, address) { margin: 0; padding: 0; }
+  .tt :where(ul, ol) { list-style: none; }
+  .tt :where(address) { font-style: normal; }
+  .tt :where(a) { color: inherit; }
+  .tt :focus-visible { outline: 3px solid var(--brass); outline-offset: 3px; border-radius: 2px; }
+  .tt [id] { scroll-margin-top: 5rem; }
+
+  .tt .eyebrow {
+    font-size: 0.8125rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+  .tt :is(h1, h2, h3) { font-family: var(--serif); font-weight: 700; line-height: 1.1; text-wrap: balance; }
+  .tt h2 { font-size: clamp(1.75rem, 5.5vw, 2.5rem); margin-top: 0.6rem; }
+
+  /* Top bar */
+  .top {
+    position: sticky;
+    top: 0;
+    z-index: 5;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.75rem clamp(1.25rem, 5vw, 3rem);
+    background: color-mix(in srgb, var(--ink) 94%, transparent);
+    border-bottom: 1px solid rgb(255 255 255 / 0.1);
+    backdrop-filter: blur(8px);
+  }
+  .top-logo { display: block; flex: none; }
+  .top-logo img { display: block; height: 2rem; width: auto; }
+  .top-call {
+    color: #fff;
+    font-weight: 600;
+    font-size: 0.9375rem;
+    text-decoration: none;
+    padding: 0.5rem 0.9rem;
+    border: 1px solid var(--brass);
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+  .top-call span { display: none; }
+  @media (min-width: 30rem) { .top-call span { display: inline; } }
+
+  /* Hero */
+  .hero {
+    color: #fff;
+    display: grid;
+    gap: 2.5rem;
+    padding: clamp(2.5rem, 8vw, 5.5rem) clamp(1.25rem, 5vw, 3rem) clamp(3rem, 8vw, 5.5rem);
+    max-width: 72rem;
+    margin: 0 auto;
+  }
+  .hero .eyebrow { color: var(--brass); }
+  .hero h1 { font-size: clamp(2.25rem, 9.5vw, 4rem); margin-top: 1rem; letter-spacing: -0.01em; }
+  .hero h1 em { font-style: normal; color: var(--brass); display: block; }
+  .hero .lede { margin-top: 1.25rem; max-width: 34rem; color: #d5dbe8; font-size: 1.125rem; }
+  .actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1.75rem; }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 3rem;
+    padding: 0.7rem 1.4rem;
+    border-radius: 999px;
+    font-weight: 600;
+    text-decoration: none;
+    text-align: center;
+    border: 1.5px solid transparent;
+    transition: background-color 0.15s, color 0.15s, border-color 0.15s;
+  }
+  .tt .btn-solid { background: var(--brass); color: var(--ink); }
+  .tt .btn-solid:hover { background: #e3c688; }
+  .tt .btn-line { border-color: currentColor; }
+  .tt .btn-line:hover { background: rgb(255 255 255 / 0.1); }
+  .hours-line { margin-top: 1.25rem; font-size: 0.9375rem; color: #d5dbe8; }
+  .hours-line::before {
+    content: '';
+    display: inline-block;
+    width: 0.55rem;
+    height: 0.55rem;
+    margin-right: 0.55rem;
+    border-radius: 50%;
+    background: #8f99ad;
+  }
+  .hours-line[data-is-open]::before { background: #6fd49a; }
+
+  /* The lobby directory */
+  .board {
+    align-self: start;
+    background: #0a1326;
+    border: 1px solid var(--brass);
+    outline: 1px solid rgb(210 176 108 / 0.35);
+    outline-offset: 5px;
+    padding: 1.25rem 1.25rem 0.75rem;
+    margin: 6px;
+  }
+  .board-head {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-bottom: 0.9rem;
+    border-bottom: 1px solid rgb(210 176 108 / 0.5);
+    color: var(--brass);
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+  }
+  .board a {
+    display: flex;
+    align-items: baseline;
+    gap: 0.6rem;
+    padding: 0.8rem 0;
+    text-decoration: none;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    font-size: 0.8125rem;
+    font-weight: 600;
+  }
+  .board li + li a { border-top: 1px solid rgb(255 255 255 / 0.08); }
+  .board-dots { flex: 1; min-width: 1rem; border-bottom: 2px dotted rgb(255 255 255 / 0.3); transform: translateY(-0.25em); }
+  .board-note { color: var(--brass); white-space: nowrap; }
+  .board a:hover .board-name { color: var(--brass); }
+
+  /* Spaces and rates */
+  .spaces, .perks { background: var(--paper); }
+  .spaces, .perks, .agent, .visit { padding: clamp(3rem, 9vw, 5.5rem) clamp(1.25rem, 5vw, 3rem); }
+  .spaces > *, .perks > * { max-width: 60rem; margin-left: auto; margin-right: auto; }
+  .spaces .eyebrow, .perks .eyebrow { color: var(--brass-ink); }
+  .spaces h2 { margin-bottom: 1.5rem; }
+  .plan {
+    display: grid;
+    gap: 1.25rem;
+    padding: 1.75rem 0;
+    border-top: 1px solid var(--paper-edge);
+  }
+  .plan h3 { font-size: 1.5rem; color: var(--navy); }
+  .plan-what > p { margin-top: 0.5rem; max-width: 36rem; }
+  .ticks { margin-top: 0.9rem; display: grid; gap: 0.35rem; font-size: 0.9875rem; color: var(--muted); }
+  .ticks li { padding-left: 1.4rem; position: relative; }
+  .ticks li::before {
+    content: '';
+    position: absolute;
+    left: 0.15rem;
+    top: 0.5em;
+    width: 0.6rem;
+    height: 0.32rem;
+    border-left: 2px solid var(--brass-ink);
+    border-bottom: 2px solid var(--brass-ink);
+    transform: rotate(-45deg);
+  }
+  .rates { display: grid; gap: 0.5rem; align-content: start; }
+  .rates > div {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.7rem 1rem;
+    background: #fff;
+    border: 1px solid var(--paper-edge);
+  }
+  .rates dt { font-size: 0.875rem; color: var(--muted); }
+  .rates dd { font-family: var(--serif); font-weight: 700; font-size: 1.5rem; color: var(--ink); font-variant-numeric: tabular-nums; }
+  .rates-ask a { font-weight: 600; color: var(--navy); text-underline-offset: 0.2em; }
+  .fine { padding-top: 1.5rem; border-top: 1px solid var(--paper-edge); font-size: 0.9375rem; color: var(--muted); }
+
+  /* Resident Agent */
+  .agent { color: #fff; background: var(--navy-soft); }
+  .agent { display: grid; gap: 2rem; }
+  .agent > * { max-width: 60rem; width: 100%; margin: 0 auto; }
+  .agent .eyebrow { color: var(--brass); }
+  .agent .lede { margin-top: 1rem; max-width: 34rem; color: #d5dbe8; }
+  .agent-list { counter-reset: n; display: grid; gap: 0; }
+  .agent-list li {
+    counter-increment: n;
+    display: flex;
+    gap: 1rem;
+    align-items: baseline;
+    padding: 0.95rem 0;
+    border-top: 1px solid rgb(255 255 255 / 0.16);
+    font-size: 1.125rem;
+  }
+  .agent-list li::before {
+    content: counter(n, decimal-leading-zero);
+    color: var(--brass);
+    font-size: 0.8125rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+  }
+
+  /* Perks */
+  .perk-list { margin-top: 1.75rem; display: grid; gap: 0; }
+  .perk-list > div { padding: 1.1rem 0; border-top: 1px solid var(--paper-edge); }
+  .perk-list dt { font-family: var(--serif); font-weight: 700; font-size: 1.25rem; color: var(--navy); }
+  .perk-list dd { margin-top: 0.25rem; color: var(--muted); }
+
+  /* Visit */
+  .visit { color: #fff; display: grid; gap: 1.75rem; max-width: 66rem; margin: 0 auto; }
+  .plate {
+    border: 1px solid var(--brass);
+    outline: 1px solid rgb(210 176 108 / 0.35);
+    outline-offset: 5px;
+    margin: 6px;
+    padding: 1.75rem 1.5rem;
+    background: #0a1326;
+  }
+  .plate-suite { color: var(--brass); font-size: 0.75rem; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; }
+  .plate address { margin-top: 1rem; font-size: 1.125rem; }
+  .plate-hours { margin-top: 1.25rem; padding-top: 1rem; border-top: 1px solid rgb(210 176 108 / 0.5); display: grid; gap: 0.35rem; }
+  .plate-hours > div { display: flex; justify-content: space-between; gap: 1rem; }
+  .plate-hours dt { color: #d5dbe8; }
+  .plate-hours dd { white-space: nowrap; }
+  .plate-hours { font-size: 0.9375rem; }
+  .visit-actions { display: grid; gap: 0.75rem; align-content: center; }
+
+  /* The Demo note and the Credit */
+  .demo-footer {
+    padding: 2rem clamp(1.25rem, 5vw, 3rem) 2.5rem;
+    border-top: 1px solid rgb(255 255 255 / 0.12);
+    color: #c3cadb;
+    font-size: 0.875rem;
+    text-align: center;
+  }
+  .demo-footer p { margin: 0 auto; max-width: 40rem; }
+  .demo-footer p + p { margin-top: 0.75rem; }
+  .demo-footer a { color: inherit; }
+
+  @media (min-width: 48rem) {
+    .hero { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); align-items: center; gap: 3.5rem; }
+    .plan { grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 2.5rem; }
+    .agent { grid-template-columns: 1fr; }
+    .perk-list { grid-template-columns: 1fr 1fr; column-gap: 3rem; }
+    .visit { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 3rem; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .btn { transition: none; }
+  }
+</style>
