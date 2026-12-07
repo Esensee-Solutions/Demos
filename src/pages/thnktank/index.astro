@@ -9,11 +9,12 @@
    - Its Google Business Profile: street address (1064 PR-25, Ste 507; PR-25 is
      Ave. Ponce de León), hours (Mon to Fri, 9 to 5), phone.
    No photos: the pictures on thnktank.com are stock or look computer-made, so
-   this Demo uses none (CLAUDE.md, "Their photos, or none"). The look comes from
-   the lightbulb in their logo instead: a light you can switch on.
+   this Demo uses none (CLAUDE.md, "Their photos, or none"). Each space is shown
+   as a drawing made of type and shapes instead, and the hero is the lightbulb
+   from their logo, which works as a light switch.
 
-   The two typefaces are served from this site (no request leaves it). */
-import '@fontsource-variable/bricolage-grotesque';
+   The look: a product page. One idea per screen, a lot of air, very large type.
+   The typeface is served from this site (no request leaves it). */
 import '@fontsource-variable/geist';
 import Demo from '../../layouts/Demo.astro';
 import logo from './_assets/logo.png';
@@ -24,18 +25,46 @@ const whatsapp = 'https://wa.me/17875872469';
 const maps =
   'https://www.google.com/maps/search/?api=1&query=Thnktank%20San%20Juan&query_place_id=ChIJp-KN6mNvA4wRVJXk1cpTmIc';
 
-const facts = [
-  { big: '16', small: 'hot desks in the open coworking space' },
-  { big: '$200', small: 'a month for a virtual office' },
-  { big: '9–5', small: 'Monday to Friday' },
-  { big: '507', small: 'the suite, on Ave. Ponce de León' },
-];
-
 const agent = [
   'Physical address in Puerto Rico.',
   'Receive government and legal correspondence.',
   'Forwarding and digital scan options.',
   'Stay compliant and maintain good standing.',
+];
+
+/* "Which space is right for you?": what thnktank.com lists for each plan. */
+const compare = [
+  {
+    name: 'Virtual office',
+    price: '$200',
+    per: 'month-to-month, or $2,250 with a yearly commitment',
+    rows: ['Mailing address and package handling', 'Scanning per request'],
+  },
+  {
+    name: 'Dedicated desk',
+    price: '$500',
+    per: 'month-to-month, or $5,400 on the annual plan',
+    rows: [
+      'Mailing address and package handling',
+      'Lounge access with WiFi',
+      'Workstation hoteling privileges',
+      '1 hour of conference room, plus 2 additional hours',
+      'Membership benefits for 1 person',
+    ],
+  },
+  {
+    name: 'Private offices',
+    price: '$950',
+    per: 'monthly for a medium office, $1,250 for a large office',
+    rows: [
+      'Mailing address and package handling',
+      'Lounge access with WiFi',
+      'Private office for up to 2 or up to 4 users',
+      'Independent A/C controls',
+      '1 hour of conference room, plus 4 or 6 additional hours',
+      'Membership benefits for every user',
+    ],
+  },
 ];
 
 const perks = [
@@ -78,9 +107,12 @@ const times = ['9:00 am', '10:00 am', '11:00 am', '12:00 pm', '1:00 pm', '2:00 p
         <img src={logo.src} width={logo.width} height={logo.height} alt="ThnkTank">
       </a>
       <nav class="top-nav" aria-label="Sections">
-        <a href="#spaces">Spaces</a>
+        <a href="#virtual">Virtual office</a>
+        <a href="#hot-desks">Hot desks</a>
+        <a href="#dedicated">Dedicated desk</a>
+        <a href="#offices">Private offices</a>
+        <a href="#conference">Conference room</a>
         <a href="#resident-agent">Resident Agent</a>
-        <a href="#perks">Perks</a>
         <a href="#visit">Visit</a>
       </nav>
       <a class="top-call" href={tel}>Call<span> {phone}</span></a>
@@ -89,189 +121,193 @@ const times = ['9:00 am', '10:00 am', '11:00 am', '12:00 pm', '1:00 pm', '2:00 p
     <main id="top">
       <section class="hero" data-hero data-lit>
         <div class="hero-light" aria-hidden="true"></div>
-        <div class="wrap hero-grid">
-          <div class="hero-words">
-            <p class="pill" data-open><i></i><span>Monday to Friday, 9:00 am – 5:00 pm</span></p>
-            <h1>
-              <span class="line">Your business.</span>
-              <span class="line">Your space.</span>
-              <span class="line glow">Your presence in Puerto Rico.</span>
-            </h1>
-            <p class="lede">
-              Flexible workspaces, professional business solutions, and the support you need, all in
-              the heart of San Juan.
-            </p>
-            <div class="actions">
-              <a class="btn btn-light" href={whatsapp}>Message us on WhatsApp</a>
-              <a class="btn btn-ghost" href="#spaces">See spaces and rates</a>
-            </div>
+        <button class="bulb" type="button" data-bulb aria-pressed="true" aria-label="Light switch: turn the light off or on">
+          <svg viewBox="0 0 120 176" aria-hidden="true">
+            <path class="bulb-glass" d="M60 8C31 8 10 30 10 57c0 17 8 29 17 39 8 9 12 15 12 26h42c0-11 4-17 12-26 9-10 17-22 17-39C110 30 89 8 60 8z"/>
+            <path class="bulb-wire" d="M49 122V96c0-9-9-10-9-17 0-6 7-9 11-4 3 4 3 10 9 10s6-6 9-10c4-5 11-2 11 4 0 7-9 8-9 17v26"/>
+            <path class="bulb-base" d="M43 134h34M43 145h34M47 156h26M54 167h12"/>
+          </svg>
+        </button>
+        <div class="hero-words">
+          <p class="hero-kicker">Coworking in Santurce, San Juan</p>
+          <h1>
+            <span class="line">Your business.</span>
+            <span class="line">Your space.</span>
+            <span class="line glow">Your presence in Puerto Rico.</span>
+          </h1>
+          <p class="hero-sub">
+            Flexible workspaces, professional business solutions, and the support you need, all in
+            the heart of San Juan.
+          </p>
+          <div class="links">
+            <a class="btn btn-fill" href={whatsapp}>Message us on WhatsApp</a>
+            <a class="more" href="#virtual">See the spaces</a>
           </div>
-
-          <button class="bulb" type="button" data-bulb aria-pressed="true" aria-label="Light switch: turn the light off or on">
-            <svg viewBox="0 0 120 176" aria-hidden="true">
-              <path class="bulb-glass" d="M60 8C31 8 10 30 10 57c0 17 8 29 17 39 8 9 12 15 12 26h42c0-11 4-17 12-26 9-10 17-22 17-39C110 30 89 8 60 8z"/>
-              <path class="bulb-wire" d="M49 122V96c0-9-9-10-9-17 0-6 7-9 11-4 3 4 3 10 9 10s6-6 9-10c4-5 11-2 11 4 0 7-9 8-9 17v26"/>
-              <path class="bulb-base" d="M43 134h34M43 145h34M47 156h26M54 167h12"/>
-            </svg>
-            <span class="bulb-hint">Tap the light</span>
-          </button>
+          <p class="open" data-open><i></i><span>Monday to Friday, 9:00 am – 5:00 pm</span></p>
         </div>
+      </section>
 
-        <dl class="wrap facts">
-          {facts.map((fact) => (
-            <div>
-              <dt>{fact.big}</dt>
-              <dd>{fact.small}</dd>
-            </div>
-          ))}
+      <section class="statement">
+        <p data-fill>
+          Located in Santurce, ThnkTank gives professionals and businesses a flexible home base in
+          San Juan. Open areas, dedicated desks, private office suites, and a real business address
+          in Puerto Rico.
+        </p>
+      </section>
+
+      <section class="product" id="virtual" aria-labelledby="virtual-title">
+        <div class="product-words" data-reveal>
+          <p class="name">Virtual office</p>
+          <h2 id="virtual-title">A real address.<br>No office required.</h2>
+          <p class="sub">Establish a professional business presence in Puerto Rico with mail reception and a real business address.</p>
+          <p class="price">From $200 a month, or $2,250 with a yearly commitment.</p>
+          <p class="links"><a class="more" href={whatsapp}>Ask about a virtual office</a></p>
+        </div>
+        <div class="stage stage-mail" data-reveal aria-hidden="true">
+          <div class="envelope">
+            <span class="stamp"></span>
+            <p class="to">
+              <b>Your business</b>
+              1064 Ave. Ponce de León<br>
+              Suite 507<br>
+              San Juan, PR 00907
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section class="product product-tint" id="hot-desks" aria-labelledby="hot-title">
+        <div class="product-words" data-reveal>
+          <p class="name">Hot desks</p>
+          <h2 id="hot-title">Drop in. Plug in.<br>Get to work.</h2>
+          <p class="sub">Choose from 16 desks throughout the open coworking space, on your schedule, without committing to a permanent desk.</p>
+          <p class="links"><a class="more" href={whatsapp}>Ask us for rates</a></p>
+        </div>
+        <div class="stage stage-desks" data-reveal aria-hidden="true">
+          <div class="desks">
+            {Array.from({ length: 16 }, (_, i) => <span class={i === 5 ? 'on' : ''} style={`--i:${i}`}></span>)}
+          </div>
+          <p class="stage-caption">16 hot desks</p>
+        </div>
+      </section>
+
+      <section class="pair">
+        <article class="tile" id="dedicated" data-reveal>
+          <p class="name">Dedicated desk</p>
+          <h2>Same desk.<br>Every day.</h2>
+          <p class="sub">A designated workstation you can return to each day: more private and structured, without the need for a private office.</p>
+          <p class="price">$500 month-to-month, or $5,400 on the annual plan.</p>
+          <p class="links"><a class="more" href="#compare">See what's included</a></p>
+          <svg class="tile-art" viewBox="0 0 320 150" aria-hidden="true">
+            <rect x="118" y="18" width="84" height="56" rx="8"/>
+            <path d="M160 74v18M138 92h44M30 92h260M56 92v48M264 92v48M212 92v26h52"/>
+          </svg>
+        </article>
+
+        <article class="tile tile-dark" id="offices" data-reveal>
+          <p class="name">Private offices</p>
+          <h2>Your own door.<br>Your own A/C.</h2>
+          <p class="sub">Private offices for up to 2 users or up to 4 users, each with independent A/C controls.</p>
+          <p class="price">$950 monthly for a medium office. $1,250 for a large office.</p>
+          <p class="links"><a class="more" href="#compare">See what's included</a></p>
+          <div class="doors" aria-hidden="true">
+            <span><b>2</b>users</span>
+            <span><b>4</b>users</span>
+          </div>
+        </article>
+      </section>
+
+      <section class="product product-dark" id="conference" aria-labelledby="conference-title">
+        <div class="product-words" data-reveal>
+          <p class="name">Conference room</p>
+          <h2 id="conference-title">A private room for the meetings that matter.</h2>
+          <p class="sub">A professional, private setting for client meetings, team discussions and presentations, with reliable WiFi.</p>
+        </div>
+        <dl class="rates" data-reveal>
+          <div><dd>$30</dd><dt>per hour for members</dt></div>
+          <div><dd>$50</dd><dt>per hour for visitors</dt></div>
         </dl>
       </section>
 
-      <section class="spaces" id="spaces" aria-labelledby="spaces-title">
-        <div class="wrap">
-          <p class="eyebrow" data-reveal>Spaces and rates</p>
-          <h2 id="spaces-title" data-reveal>Find the space that works for you.</h2>
-
-          <div class="bento">
-            <article class="card card-dark card-wide" id="virtual" data-reveal>
-              <p class="card-tag">Virtual office</p>
-              <h3>A real business address in Puerto Rico.</h3>
-              <p>Establish a professional business presence in Puerto Rico with mail reception and a real business address.</p>
-              <ul class="ticks">
-                <li>Mailing address and package handling</li>
-                <li>Scanning per request</li>
+      <section class="compare" id="compare" aria-labelledby="compare-title">
+        <h2 id="compare-title" data-reveal>Which space is right for you?</h2>
+        <div class="columns">
+          {compare.map((plan, i) => (
+            <article data-reveal style={`--i:${i}`}>
+              <h3>{plan.name}</h3>
+              <p class="col-price">{plan.price}</p>
+              <p class="col-per">{plan.per}</p>
+              <ul>
+                {plan.rows.map((row) => <li>{row}</li>)}
               </ul>
-              <dl class="prices">
-                <div><dd>$200</dd><dt>month-to-month</dt></div>
-                <div><dd>$2,250</dd><dt>yearly commitment</dt></div>
-              </dl>
             </article>
-
-            <article class="card" id="hot-desks" data-reveal>
-              <p class="card-tag">Hot desks</p>
-              <h3>Drop in, plug in, get to work.</h3>
-              <p>Choose from 16 desks throughout the open coworking space, on your schedule, without committing to a permanent desk.</p>
-              <p class="card-ask"><a href={whatsapp}>Ask us for rates <span aria-hidden="true">→</span></a></p>
-            </article>
-
-            <article class="card" id="dedicated" data-reveal>
-              <p class="card-tag">Dedicated desk</p>
-              <h3>A workstation you can call your own.</h3>
-              <p>A designated desk you return to each day: more private and structured, without the need for a private office.</p>
-              <ul class="ticks">
-                <li>Mailing address and package handling</li>
-                <li>Lounge access with WiFi</li>
-                <li>Workstation hoteling privileges</li>
-                <li>1 hour of conference room, plus 2 additional hours</li>
-                <li>Membership benefits for 1 person</li>
-              </ul>
-              <dl class="prices">
-                <div><dd>$500</dd><dt>month-to-month</dt></div>
-                <div><dd>$5,400</dd><dt>annual plan</dt></div>
-              </dl>
-            </article>
-
-            <article class="card" id="offices" data-reveal>
-              <p class="card-tag">Private offices</p>
-              <h3>Your own door, your own A/C.</h3>
-              <p>Private offices for up to 2 users or up to 4 users, each with independent A/C controls.</p>
-              <ul class="ticks">
-                <li>Mailing address and package handling</li>
-                <li>Lounge access with WiFi</li>
-                <li>1 hour of conference room, plus 4 additional hours (office for 2) or 6 (office for 4)</li>
-                <li>Membership benefits for every user</li>
-              </ul>
-              <dl class="prices">
-                <div><dd>$950</dd><dt>medium office, monthly</dt></div>
-                <div><dd>$1,250</dd><dt>large office, monthly</dt></div>
-              </dl>
-            </article>
-
-            <article class="card card-warm card-wide" id="conference" data-reveal>
-              <p class="card-tag">Conference room</p>
-              <h3>A private room for the meetings that matter.</h3>
-              <p>A professional, private setting for client meetings, team discussions and presentations, with reliable WiFi.</p>
-              <dl class="prices">
-                <div><dd>$30</dd><dt>per hour, members</dt></div>
-                <div><dd>$50</dd><dt>per hour, visitors</dt></div>
-              </dl>
-            </article>
-          </div>
-
-          <p class="fine" data-reveal>
-            Photocopy, print and scan are available at separate costs. A discounted membership is
-            available for college students.
-          </p>
+          ))}
         </div>
+        <p class="fine" data-reveal>
+          Photocopy, print and scan are available at separate costs. A discounted membership is
+          available for college students.
+        </p>
       </section>
 
       <section class="agent" id="resident-agent" aria-labelledby="agent-title">
-        <div class="wrap">
-          <p class="eyebrow" data-reveal>For your Puerto Rico business</p>
-          <h2 id="agent-title" data-reveal>Resident Agent services made simple.</h2>
-          <p class="lede" data-reveal>
-            Maintain a reliable point of contact for your Puerto Rico business with our Resident
-            Agent services.
-          </p>
-          <ol class="steps">
-            {agent.map((line, i) => (
-              <li data-reveal style={`--i:${i}`}>
-                <span>0{i + 1}</span>
-                {line}
-              </li>
-            ))}
-          </ol>
+        <div class="product-words" data-reveal>
+          <p class="name">Resident Agent</p>
+          <h2 id="agent-title">Resident Agent services made simple.</h2>
+          <p class="sub">Maintain a reliable point of contact for your Puerto Rico business with our Resident Agent services.</p>
         </div>
+        <ol class="steps">
+          {agent.map((line, i) => (
+            <li data-reveal style={`--i:${i}`}><span>0{i + 1}</span>{line}</li>
+          ))}
+        </ol>
       </section>
 
       <section class="perks" id="perks" aria-labelledby="perks-title">
-        <div class="wrap">
-          <p class="eyebrow" data-reveal>Membership perks</p>
-          <h2 id="perks-title" data-reveal>Everything you need, all in one place.</h2>
-          <ul class="perk-grid">
-            {perks.map((perk, i) => (
-              <li data-reveal style={`--i:${i}`}>
-                <svg viewBox="0 0 24 24" aria-hidden="true"><path d={perk.icon} /></svg>
-                <h3>{perk.name}</h3>
-                <p>{perk.text}</p>
-              </li>
-            ))}
-          </ul>
+        <div class="product-words" data-reveal>
+          <p class="name">Membership perks</p>
+          <h2 id="perks-title">Everything you need, all in one place.</h2>
         </div>
+        <ul class="perk-grid">
+          {perks.map((perk, i) => (
+            <li data-reveal style={`--i:${i}`}>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d={perk.icon} /></svg>
+              <h3>{perk.name}</h3>
+              <p>{perk.text}</p>
+            </li>
+          ))}
+        </ul>
       </section>
 
       <section class="reception" id="reception" aria-labelledby="reception-title">
-        <div class="wrap reception-grid">
-          <div class="reception-words" data-reveal>
-            <p class="eyebrow eyebrow-dash">Preview · not live</p>
-            <h2 id="reception-title">Book the conference room online. Get a text back.</h2>
-            <p class="lede">
-              What online booking and text confirmations could look like on this site. Pick a day and
-              a time to see it. This is a preview only: nothing is booked and no text is sent.
-            </p>
-
-            <div class="booker" data-booker>
-              <fieldset>
-                <legend>Day</legend>
-                <div class="chips">
-                  {days.map((day, i) => (
-                    <label><input type="radio" name="tt-day" value={day} checked={i === 1}><span>{day.slice(0, 3)}</span></label>
-                  ))}
-                </div>
-              </fieldset>
-              <fieldset>
-                <legend>Start time</legend>
-                <div class="chips">
-                  {times.map((time, i) => (
-                    <label><input type="radio" name="tt-time" value={time} checked={i === 1}><span>{time}</span></label>
-                  ))}
-                </div>
-              </fieldset>
-              <p class="booker-note">$30 / hr members · $50 / hr visitors. Preview only: nothing is booked.</p>
-            </div>
+        <div class="product-words" data-reveal>
+          <p class="name name-dash">Preview · not live</p>
+          <h2 id="reception-title">Book the room online.<br>Get a text back.</h2>
+          <p class="sub">
+            What online booking and text confirmations could look like on this site. Pick a day and
+            a time to see it. This is a preview only: nothing is booked and no text is sent.
+          </p>
+        </div>
+        <div class="reception-grid" data-reveal>
+          <div class="booker" data-booker>
+            <fieldset>
+              <legend>Day</legend>
+              <div class="chips">
+                {days.map((day, i) => (
+                  <label><input type="radio" name="tt-day" value={day} checked={i === 1}><span>{day.slice(0, 3)}</span></label>
+                ))}
+              </div>
+            </fieldset>
+            <fieldset>
+              <legend>Start time</legend>
+              <div class="chips">
+                {times.map((time, i) => (
+                  <label><input type="radio" name="tt-time" value={time} checked={i === 1}><span>{time}</span></label>
+                ))}
+              </div>
+            </fieldset>
+            <p class="booker-note">$30 an hour for members, $50 for visitors. Preview only: nothing is booked.</p>
           </div>
-
-          <div class="phone" data-reveal aria-label="Sample text messages">
+          <div class="phone" aria-label="Sample text messages">
             <p class="phone-head">ThnkTank <span>Text message · sample</span></p>
             <p class="bubble" aria-live="polite">
               Your conference room is booked for <b data-slot>Tuesday at 10:00 am</b>.
@@ -283,24 +319,21 @@ const times = ['9:00 am', '10:00 am', '11:00 am', '12:00 pm', '1:00 pm', '2:00 p
       </section>
 
       <section class="visit" id="visit" aria-labelledby="visit-title">
-        <div class="wrap visit-grid">
-          <p class="visit-number" aria-hidden="true">507</p>
-          <div class="visit-words" data-reveal>
-            <p class="eyebrow">Visit</p>
-            <h2 id="visit-title">Come see ThnkTank.</h2>
-            <address>
-              1064 Ave. Ponce de León, Suite 507<br>
-              Santurce, San Juan, PR 00907
-            </address>
-            <dl class="hours">
-              <div><dt>Monday – Friday</dt><dd>9:00 am – 5:00 pm</dd></div>
-              <div><dt>Saturday, Sunday</dt><dd>Closed</dd></div>
-            </dl>
-            <div class="actions">
-              <a class="btn btn-light" href={whatsapp}>Message us on WhatsApp</a>
-              <a class="btn btn-ghost" href={tel}>Call {phone}</a>
-              <a class="btn btn-ghost" href={maps}>Get directions</a>
-            </div>
+        <div data-reveal>
+          <p class="name">Visit</p>
+          <h2 id="visit-title">Suite 507.<br>Come see it.</h2>
+          <address>
+            1064 Ave. Ponce de León, Suite 507<br>
+            Santurce, San Juan, PR 00907
+          </address>
+          <dl class="hours">
+            <div><dt>Monday – Friday</dt><dd>9:00 am – 5:00 pm</dd></div>
+            <div><dt>Saturday, Sunday</dt><dd>Closed</dd></div>
+          </dl>
+          <div class="links">
+            <a class="btn btn-fill" href={whatsapp}>Message us on WhatsApp</a>
+            <a class="more" href={tel}>Call {phone}</a>
+            <a class="more" href={maps}>Get directions</a>
           </div>
         </div>
       </section>
@@ -317,9 +350,9 @@ const times = ['9:00 am', '10:00 am', '11:00 am', '12:00 pm', '1:00 pm', '2:00 p
 <script>
   document.documentElement.classList.add('js');
 
-  // "Open now" on the hero pill, by the clock in Puerto Rico (Mon–Fri, 9 to 5).
-  const pill = document.querySelector('[data-open]');
-  if (pill) {
+  // "Open now" under the hero, by the clock in Puerto Rico (Mon–Fri, 9 to 5).
+  const open = document.querySelector('[data-open]');
+  if (open) {
     const parts = new Intl.DateTimeFormat('en-US', {
       timeZone: 'America/Puerto_Rico',
       weekday: 'short',
@@ -328,27 +361,20 @@ const times = ['9:00 am', '10:00 am', '11:00 am', '12:00 pm', '1:00 pm', '2:00 p
     }).formatToParts(new Date());
     const day = parts.find((p) => p.type === 'weekday')?.value ?? '';
     const hour = Number(parts.find((p) => p.type === 'hour')?.value) % 24;
-    const open = !['Sat', 'Sun'].includes(day) && hour >= 9 && hour < 17;
-    pill.querySelector('span')!.textContent = open
+    const isOpen = !['Sat', 'Sun'].includes(day) && hour >= 9 && hour < 17;
+    open.querySelector('span')!.textContent = isOpen
       ? 'Open now, until 5:00 pm'
-      : 'Closed now · Open Monday to Friday, 9:00 am – 5:00 pm';
-    pill.toggleAttribute('data-is-open', open);
+      : 'Closed now. Open Monday to Friday, 9:00 am – 5:00 pm';
+    open.toggleAttribute('data-is-open', isOpen);
   }
 
-  // The light: the bulb from their logo is a switch, and the hero's glow leans toward the pointer.
+  // The light: the bulb from their logo is a switch.
   const hero = document.querySelector<HTMLElement>('[data-hero]');
   const bulb = document.querySelector('[data-bulb]');
   bulb?.addEventListener('click', () => {
     const lit = hero!.toggleAttribute('data-lit');
     bulb.setAttribute('aria-pressed', String(lit));
   });
-  if (hero && matchMedia('(hover: hover) and (prefers-reduced-motion: no-preference)').matches) {
-    hero.addEventListener('pointermove', (event) => {
-      const box = hero.getBoundingClientRect();
-      hero.style.setProperty('--mx', `${((event.clientX - box.left) / box.width - 0.5) * 60}px`);
-      hero.style.setProperty('--my', `${((event.clientY - box.top) / box.height - 0.5) * 60}px`);
-    });
-  }
 
   // Sections rise into place the first time they scroll into view.
   const rising = document.querySelectorAll('[data-reveal]');
@@ -362,7 +388,7 @@ const times = ['9:00 am', '10:00 am', '11:00 am', '12:00 pm', '1:00 pm', '2:00 p
           }
         }
       },
-      { rootMargin: '0px 0px -8% 0px' },
+      { rootMargin: '0px 0px -10% 0px' },
     );
     rising.forEach((el) => seen.observe(el));
   } else {
@@ -380,29 +406,29 @@ const times = ['9:00 am', '10:00 am', '11:00 am', '12:00 pm', '1:00 pm', '2:00 p
 </script>
 
 <style is:global>
-  /* This Demo's look, and only this Demo's: the light from the bulb in their logo. */
+  /* This Demo's look, and only this Demo's: a product page for a place to work. */
   :root {
-    --night: #070b16;
-    --night-2: #0d1426;
-    --navy: #284775;
+    --black: #000;
+    --ink: #1d1d1f;
+    --gray: #6e6e73;
+    --gray-on-dark: #a1a1a6;
+    --tint: #f5f5f7;
+    --line: #d2d2d7;
+    --link: #2458b8;
     --light: #ffd88a;
     --light-2: #ffb347;
-    --mist: #f4f5f7;
-    --line: #e3e6ec;
-    --text: #0f1628;
-    --muted: #535c70;
-    --on-night: #c5ccdc;
-    --display: 'Bricolage Grotesque Variable', system-ui, sans-serif;
-    --sans: 'Geist Variable', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+    --sans: -apple-system, BlinkMacSystemFont, 'Geist Variable', 'Helvetica Neue', Helvetica, Arial, sans-serif;
     --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+    --pad: clamp(1.375rem, 5vw, 2.5rem);
   }
   *, *::before, *::after { box-sizing: border-box; }
   html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
   body {
     margin: 0;
-    background: var(--night);
-    color: var(--text);
-    font: 1.0625rem/1.6 var(--sans);
+    background: #fff;
+    color: var(--ink);
+    font: 1.0625rem/1.47 var(--sans);
+    letter-spacing: -0.01em;
     -webkit-font-smoothing: antialiased;
   }
   .tt :where(h1, h2, h3, p, ul, ol, dl, dd, address, fieldset) { margin: 0; padding: 0; }
@@ -410,33 +436,31 @@ const times = ['9:00 am', '10:00 am', '11:00 am', '12:00 pm', '1:00 pm', '2:00 p
   .tt :where(address) { font-style: normal; }
   .tt :where(a) { color: inherit; }
   .tt :where(fieldset) { border: 0; min-width: 0; }
-  .tt :focus-visible { outline: 3px solid var(--light-2); outline-offset: 3px; border-radius: 6px; }
-  .tt [id] { scroll-margin-top: 5.5rem; }
-  .wrap { width: 100%; max-width: 74rem; margin-inline: auto; padding-inline: clamp(1.25rem, 5vw, 2.5rem); }
+  .tt :focus-visible { outline: 3px solid var(--link); outline-offset: 3px; border-radius: 6px; }
+  .tt [id] { scroll-margin-top: 3.5rem; }
 
-  .tt :where(h1, h2, h3) { font-family: var(--display); font-weight: 700; line-height: 1.02; letter-spacing: -0.03em; text-wrap: balance; }
-  .tt h2 { font-size: clamp(2.1rem, 7vw, 4rem); margin-top: 0.9rem; max-width: 16ch; }
-  .eyebrow { font-size: 0.8125rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--navy); }
-  .lede { font-size: clamp(1.0625rem, 2.4vw, 1.25rem); max-width: 36rem; }
-
+  .tt :where(h1, h2, h3) { font-weight: 600; line-height: 1.05; letter-spacing: -0.035em; text-wrap: balance; }
+  .tt h2 { font-size: clamp(2.5rem, 9vw, 5rem); }
+  .name { font-size: clamp(1.0625rem, 2.5vw, 1.3125rem); font-weight: 600; letter-spacing: -0.015em; color: var(--gray); }
+  .sub { font-size: clamp(1.1875rem, 2.8vw, 1.5rem); line-height: 1.3; letter-spacing: -0.02em; color: var(--gray); max-width: 34rem; text-wrap: pretty; }
+  .price { font-size: 1.0625rem; color: var(--ink); max-width: 30rem; }
+  .links { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 0.9rem 1.75rem; }
+  .tt .more { color: var(--link); font-size: clamp(1.0625rem, 2.5vw, 1.25rem); text-decoration: none; }
+  .more::after { content: ' ›'; }
+  .more:hover { text-decoration: underline; text-underline-offset: 0.2em; }
   .btn {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    min-height: 3.25rem;
-    padding: 0.75rem 1.5rem;
+    min-height: 2.9rem;
+    padding: 0.65rem 1.4rem;
     border-radius: 999px;
-    font-weight: 600;
+    font-size: 1.0625rem;
     text-decoration: none;
-    text-align: center;
-    transition: transform 0.2s var(--ease), background-color 0.2s, box-shadow 0.2s;
+    transition: background-color 0.2s, transform 0.2s var(--ease);
   }
-  .btn:hover { transform: translateY(-2px); }
-  .btn-light { background: var(--light); color: var(--night); box-shadow: 0 8px 30px -8px rgb(255 190 90 / 0.6); }
-  .btn-light:hover { background: #ffe3a8; }
-  .btn-ghost { color: #fff; background: rgb(255 255 255 / 0.08); box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.28); }
-  .btn-ghost:hover { background: rgb(255 255 255 / 0.16); }
-  .actions { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+  .tt .btn-fill { background: var(--link); color: #fff; }
+  .btn-fill:hover { background: #2f68d2; }
 
   /* Top bar */
   .top {
@@ -446,274 +470,229 @@ const times = ['9:00 am', '10:00 am', '11:00 am', '12:00 pm', '1:00 pm', '2:00 p
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 1rem;
-    padding: 0.8rem clamp(1.25rem, 5vw, 2.5rem);
-    background: rgb(7 11 22 / 0.72);
-    backdrop-filter: blur(14px) saturate(1.4);
-    -webkit-backdrop-filter: blur(14px) saturate(1.4);
-    border-bottom: 1px solid rgb(255 255 255 / 0.08);
-    color: #fff;
+    gap: 1.5rem;
+    height: 3rem;
+    padding: 0 var(--pad);
+    background: rgb(22 22 23 / 0.8);
+    backdrop-filter: saturate(1.8) blur(20px);
+    -webkit-backdrop-filter: saturate(1.8) blur(20px);
+    color: #f5f5f7;
   }
-  .top-logo img { display: block; height: 1.9rem; width: auto; }
-  .top-nav { display: none; gap: 0.25rem; font-size: 0.9375rem; }
-  .top-nav a { padding: 0.5rem 0.9rem; border-radius: 999px; text-decoration: none; color: var(--on-night); transition: background-color 0.2s, color 0.2s; }
-  .top-nav a:hover { background: rgb(255 255 255 / 0.1); color: #fff; }
-  .top-call {
-    font-weight: 600;
-    font-size: 0.9375rem;
-    text-decoration: none;
-    padding: 0.55rem 1.1rem;
-    border-radius: 999px;
-    background: #fff;
-    color: var(--night);
-    white-space: nowrap;
-  }
+  .top-logo img { display: block; height: 1.45rem; width: auto; }
+  .top-nav { display: none; gap: clamp(0.9rem, 2vw, 1.9rem); font-size: 0.75rem; letter-spacing: 0; }
+  .top-nav a { text-decoration: none; color: #d6d6d8; white-space: nowrap; transition: color 0.2s; }
+  .top-nav a:hover { color: #fff; }
+  .tt .top-call { font-size: 0.75rem; text-decoration: none; padding: 0.3rem 0.8rem; border-radius: 999px; background: #f5f5f7; color: var(--ink); white-space: nowrap; }
   .top-call span { display: none; }
 
-  /* Hero */
+  /* Hero: the light */
   .hero {
     position: relative;
     overflow: hidden;
-    color: #fff;
-    padding: clamp(2.5rem, 7vw, 5rem) 0 0;
     isolation: isolate;
+    display: grid;
+    justify-items: center;
+    align-content: center;
+    gap: clamp(1.25rem, 3.5svh, 2.5rem);
+    min-height: calc(100svh - 3rem);
+    padding: 2.5rem var(--pad) 3.5rem;
+    background: var(--black);
+    color: #f5f5f7;
+    text-align: center;
   }
   .hero-light {
     position: absolute;
     z-index: -1;
-    inset: -20% -30% auto auto;
-    width: min(62rem, 190vw);
+    top: 0;
+    left: 50%;
+    width: min(70rem, 230vw);
     aspect-ratio: 1;
-    background:
-      radial-gradient(closest-side, rgb(255 205 120 / 0.5), rgb(255 170 70 / 0.16) 45%, transparent 70%),
-      radial-gradient(closest-side at 30% 70%, rgb(60 110 200 / 0.35), transparent 70%);
-    transform: translate(var(--mx, 0px), var(--my, 0px));
-    opacity: 0.12;
-    transition: opacity 0.9s var(--ease), transform 0.5s ease-out;
+    translate: -50% -38%;
+    background: radial-gradient(closest-side, rgb(255 200 110 / 0.42), rgb(255 160 60 / 0.12) 42%, transparent 68%);
+    opacity: 0;
+    transition: opacity 1s var(--ease);
     pointer-events: none;
   }
   .hero[data-lit] .hero-light { opacity: 1; }
-  .hero-grid { display: grid; gap: 1.5rem; position: relative; }
-  .pill {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.6rem;
-    padding: 0.45rem 0.95rem;
-    border-radius: 999px;
-    background: rgb(255 255 255 / 0.08);
-    box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.14);
-    font-size: 0.875rem;
-    color: #e7ebf3;
-    max-width: calc(100% - 6.5rem);
+  .bulb {
+    width: clamp(5.5rem, min(22vw, 17svh), 10.5rem);
+    padding: 0;
+    border: 0;
+    background: none;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
   }
-  .pill i { flex: none; width: 0.5rem; height: 0.5rem; border-radius: 50%; background: #8a93a8; }
-  .pill[data-is-open] i { background: #5fe08f; box-shadow: 0 0 0 4px rgb(95 224 143 / 0.2); }
-  .hero h1 { margin-top: 2.5rem; font-size: clamp(2.9rem, 13vw, 6.75rem); font-weight: 800; letter-spacing: -0.045em; line-height: 0.95; }
+  .bulb svg { display: block; width: 100%; overflow: visible; fill: none; stroke: #5c5c61; stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; transition: stroke 0.7s, filter 0.7s; }
+  .bulb-glass { fill: rgb(255 255 255 / 0.02); transition: fill 0.7s; }
+  .hero[data-lit] .bulb svg { stroke: #fff3d6; filter: drop-shadow(0 0 12px rgb(255 205 120 / 0.95)) drop-shadow(0 0 60px rgb(255 170 70 / 0.75)); }
+  .hero[data-lit] .bulb-glass { fill: rgb(255 214 130 / 0.38); }
+  .hero[data-lit] .bulb-wire { stroke: #fff; }
+  .hero-kicker { font-size: clamp(1.0625rem, 2.5vw, 1.3125rem); font-weight: 600; color: var(--light); transition: color 0.7s; }
+  .hero:not([data-lit]) .hero-kicker { color: var(--gray-on-dark); }
+  .hero h1 { margin-top: 0.6rem; font-size: clamp(2.75rem, min(11.5vw, 10.5svh), 6.5rem); line-height: 1.02; letter-spacing: -0.045em; }
   .hero h1 .line { display: block; }
   .hero h1 .glow {
-    padding-bottom: 0.12em;
-    background: linear-gradient(100deg, #fff3d6, var(--light) 35%, var(--light-2));
+    padding-bottom: 0.1em;
+    background: linear-gradient(95deg, #fff6e0, var(--light) 45%, var(--light-2));
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;
     transition: filter 0.9s var(--ease), opacity 0.9s var(--ease);
   }
-  .hero:not([data-lit]) h1 .glow { filter: saturate(0); opacity: 0.55; }
-  .hero .lede { margin-top: 1.5rem; color: var(--on-night); }
-  .hero .actions { margin-top: 2rem; }
+  .hero:not([data-lit]) h1 .glow { filter: saturate(0); opacity: 0.5; }
+  .hero-sub { margin: 1.25rem auto 0; max-width: 33rem; font-size: clamp(1.125rem, 2.8vw, 1.4rem); line-height: 1.35; color: var(--gray-on-dark); text-wrap: pretty; }
+  .hero .links { margin-top: 1.75rem; }
+  .tt .hero .more, .tt .product-dark .more, .tt .visit .more, .tt .tile-dark .more { color: #6ba3ff; }
+  .open { display: inline-flex; align-items: center; gap: 0.55rem; margin-top: 1.75rem; font-size: 0.875rem; color: var(--gray-on-dark); }
+  .open i { flex: none; width: 0.5rem; height: 0.5rem; border-radius: 50%; background: #6e6e73; }
+  .open[data-is-open] i { background: #30d158; }
 
-  .bulb {
-    position: absolute;
-    top: -1.5rem;
-    right: clamp(1.25rem, 5vw, 2.5rem);
-    width: 3.5rem;
-    padding: 0;
-    border: 0;
-    background: none;
-    color: inherit;
-    cursor: pointer;
-    font: inherit;
-    -webkit-tap-highlight-color: transparent;
-  }
-  .bulb svg { display: block; width: 100%; overflow: visible; fill: none; stroke: #8f99b0; stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; transition: stroke 0.6s, filter 0.6s; }
-  .bulb-glass { fill: rgb(255 255 255 / 0.03); transition: fill 0.6s; }
-  .hero[data-lit] .bulb svg { stroke: #fff1cf; filter: drop-shadow(0 0 14px rgb(255 200 110 / 0.9)) drop-shadow(0 0 50px rgb(255 170 70 / 0.7)); }
-  .hero[data-lit] .bulb-glass { fill: rgb(255 214 130 / 0.4); }
-  .hero[data-lit] .bulb-wire { stroke: #fff; }
-  .bulb-hint { display: none; margin-top: 1rem; font-size: 0.8125rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--on-night); }
-
-  .facts {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    margin-top: clamp(3rem, 8vw, 5.5rem);
-    border-top: 1px solid rgb(255 255 255 / 0.12);
-  }
-  .facts > div { padding: 1.4rem 0 1.6rem; }
-  .facts > div:nth-child(odd) { padding-right: 1rem; border-right: 1px solid rgb(255 255 255 / 0.12); }
-  .facts > div:nth-child(even) { padding-left: 1.25rem; }
-  .facts > div:nth-child(n + 3) { border-top: 1px solid rgb(255 255 255 / 0.12); }
-  .facts dt { font-family: var(--display); font-weight: 700; font-size: clamp(2.25rem, 9vw, 3.5rem); letter-spacing: -0.04em; line-height: 1; }
-  .facts dd { margin-top: 0.4rem; font-size: 0.9375rem; color: var(--on-night); max-width: 14rem; }
-
-  /* Spaces and rates */
-  .spaces, .perks, .reception { background: var(--mist); }
-  .spaces { padding: clamp(4rem, 10vw, 7.5rem) 0; border-radius: 2rem 2rem 0 0; }
-  .bento { display: grid; gap: 1rem; margin-top: clamp(2rem, 5vw, 3.5rem); }
-  .card {
-    display: flex;
-    flex-direction: column;
-    gap: 0.9rem;
-    padding: clamp(1.5rem, 4vw, 2.25rem);
-    border-radius: 1.75rem;
-    background: #fff;
-    box-shadow: 0 1px 0 var(--line), 0 20px 40px -30px rgb(15 22 40 / 0.25);
-    transition: transform 0.35s var(--ease), box-shadow 0.35s var(--ease);
-  }
-  .card:hover { transform: translateY(-4px); box-shadow: 0 1px 0 var(--line), 0 30px 60px -30px rgb(15 22 40 / 0.4); }
-  .card-tag {
-    align-self: start;
-    padding: 0.3rem 0.8rem;
-    border-radius: 999px;
-    background: var(--mist);
-    font-size: 0.8125rem;
+  /* The statement that fills in as you scroll */
+  .statement { padding: clamp(5rem, 16vw, 11rem) var(--pad); }
+  .statement p {
+    max-width: 58rem;
+    margin: 0 auto;
+    font-size: clamp(1.75rem, 6vw, 3.5rem);
     font-weight: 600;
-    color: var(--navy);
+    line-height: 1.12;
+    letter-spacing: -0.035em;
+    color: var(--ink);
   }
-  .card h3 { font-size: clamp(1.6rem, 4.5vw, 2.1rem); max-width: 16ch; }
-  .card > p:not(.card-tag) { color: var(--muted); max-width: 34rem; }
-  .ticks { display: grid; gap: 0.4rem; font-size: 0.9688rem; color: var(--muted); }
-  .ticks li { position: relative; padding-left: 1.6rem; }
-  .ticks li::before {
-    content: '';
-    position: absolute;
-    left: 0.15rem;
-    top: 0.48em;
-    width: 0.62rem;
-    height: 0.34rem;
-    border-left: 2px solid var(--navy);
-    border-bottom: 2px solid var(--navy);
-    transform: rotate(-45deg);
-  }
-  .prices { display: flex; flex-wrap: wrap; gap: 1.25rem 2.5rem; margin-top: auto; padding-top: 1.25rem; border-top: 1px solid var(--line); }
-  .prices dd { font-family: var(--display); font-weight: 700; font-size: clamp(2.1rem, 7vw, 2.75rem); letter-spacing: -0.04em; line-height: 1; color: var(--text); }
-  .prices dt { margin-top: 0.3rem; font-size: 0.875rem; color: var(--muted); }
-  .card-ask { margin-top: auto; padding-top: 1.25rem; border-top: 1px solid var(--line); }
-  .tt .card-ask a { font-weight: 600; color: var(--navy); text-decoration: none; }
-  .card-ask a:hover { text-decoration: underline; text-underline-offset: 0.25em; }
 
-  .card-dark { background: radial-gradient(120% 120% at 100% 0%, #24406e, var(--night-2) 60%); color: #fff; box-shadow: none; }
-  .card-dark .card-tag { background: rgb(255 255 255 / 0.12); color: #fff; }
-  .card-dark > p:not(.card-tag), .card-dark .ticks, .card-dark .prices dt { color: var(--on-night); }
-  .card-dark .ticks li::before { border-color: var(--light); }
-  .card-dark .prices { border-color: rgb(255 255 255 / 0.16); }
-  .card-dark .prices dd { color: var(--light); }
-  .card-warm { background: linear-gradient(135deg, #fff1cf, var(--light) 70%, #ffc670); box-shadow: none; }
-  .card-warm .card-tag { background: rgb(255 255 255 / 0.6); color: var(--text); }
-  .card-warm > p:not(.card-tag), .card-warm .prices dt { color: #4a3a12; }
-  .card-warm .prices { border-color: rgb(15 22 40 / 0.18); }
-  .fine { margin-top: 1.75rem; font-size: 0.9375rem; color: var(--muted); max-width: 44rem; }
+  /* One space per screen */
+  .product { display: grid; justify-items: center; gap: clamp(2.5rem, 6vw, 4rem); padding: clamp(4.5rem, 12vw, 8rem) var(--pad) 0; text-align: center; overflow: hidden; }
+  .product-tint { background: var(--tint); }
+  .product-dark { background: var(--black); color: #f5f5f7; padding-bottom: clamp(4.5rem, 12vw, 8rem); }
+  .product-words { display: grid; justify-items: center; gap: 1rem; }
+  .product-words h2 { margin-top: -0.25rem; max-width: 14ch; }
+  .product-dark .name, .product-dark .sub { color: var(--gray-on-dark); }
+  .product-dark h2 { max-width: 16ch; }
+  .agent .product-words h2, .perks .product-words h2, .reception .product-words h2 { max-width: 20ch; }
+
+  .stage { width: min(100%, 60rem); display: grid; place-items: center; }
+  .stage-mail { padding: clamp(2.5rem, 8vw, 5rem) 1rem clamp(4rem, 10vw, 7rem); border-radius: 2rem 2rem 0 0; background: linear-gradient(180deg, var(--tint), #e8e8ed); }
+  .envelope {
+    position: relative;
+    width: min(100%, 27rem);
+    aspect-ratio: 1.62;
+    padding: clamp(1.1rem, 4vw, 1.75rem);
+    display: grid;
+    align-content: end;
+    border-radius: 0.6rem;
+    background: #fff;
+    box-shadow: 0 1px 1px rgb(0 0 0 / 0.06), 0 30px 60px -20px rgb(0 0 0 / 0.28);
+    rotate: -3deg;
+    text-align: left;
+  }
+  .stamp { position: absolute; top: 1.1rem; right: 1.1rem; width: 2.6rem; aspect-ratio: 0.82; border-radius: 0.2rem; background: linear-gradient(140deg, var(--light), var(--light-2)); outline: 2px dashed #fff; outline-offset: -5px; }
+  .to { font-size: clamp(0.95rem, 3.6vw, 1.25rem); line-height: 1.35; letter-spacing: -0.015em; color: var(--ink); }
+  .to b { display: block; font-weight: 600; }
+
+  .stage-desks { padding-bottom: clamp(4rem, 10vw, 7rem); gap: 1.5rem; }
+  .desks { display: grid; grid-template-columns: repeat(4, 1fr); gap: clamp(0.6rem, 2.4vw, 1.1rem); width: min(100%, 24rem); }
+  .desks span { aspect-ratio: 1.25; border-radius: clamp(0.6rem, 2vw, 1rem); background: #fff; box-shadow: 0 1px 2px rgb(0 0 0 / 0.08); }
+  .desks .on { background: linear-gradient(140deg, var(--light), var(--light-2)); box-shadow: 0 0 40px rgb(255 180 80 / 0.7); }
+  .stage-caption { font-size: 0.875rem; color: var(--gray); }
+
+  /* Two tiles side by side */
+  .pair { display: grid; gap: 0.75rem; padding: 0.75rem; background: #fff; }
+  .tile {
+    display: grid;
+    justify-items: center;
+    align-content: start;
+    gap: 1rem;
+    padding: clamp(3.5rem, 9vw, 5rem) var(--pad) 0;
+    border-radius: 1.75rem;
+    background: var(--tint);
+    text-align: center;
+    overflow: hidden;
+  }
+  .tile h2 { font-size: clamp(2.25rem, 7.5vw, 3.5rem); margin-top: -0.25rem; }
+  .tile .sub { font-size: clamp(1.0625rem, 2.4vw, 1.25rem); max-width: 26rem; }
+  .tile .price { max-width: 22rem; }
+  .tile-dark { background: var(--black); color: #f5f5f7; }
+  .tile-dark .name, .tile-dark .sub { color: var(--gray-on-dark); }
+  .tile-dark .price { color: #f5f5f7; }
+  .tile-art { width: min(100%, 22rem); margin-top: 1.5rem; fill: #fff; stroke: var(--ink); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+  .tile-art path { fill: none; }
+  .doors { display: flex; align-items: end; gap: 1rem; margin-top: 2rem; }
+  .doors span {
+    display: grid;
+    justify-items: center;
+    align-content: center;
+    width: clamp(6.5rem, 26vw, 8.5rem);
+    padding: 1.5rem 0 2.25rem;
+    border-radius: 1rem 1rem 0 0;
+    background: linear-gradient(180deg, #2a2a2d, #151516);
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.14);
+    font-size: 0.875rem;
+    color: var(--gray-on-dark);
+  }
+  .doors span + span { padding-top: 2.5rem; padding-bottom: 3rem; }
+  .doors b { font-size: clamp(3rem, 12vw, 4.5rem); font-weight: 600; line-height: 1; letter-spacing: -0.04em; color: var(--light); }
+
+  /* Conference room rates */
+  .rates { display: flex; flex-wrap: wrap; justify-content: center; gap: 2rem clamp(2.5rem, 10vw, 7rem); }
+  .rates dd { font-size: clamp(4.5rem, 20vw, 9rem); font-weight: 600; line-height: 1; letter-spacing: -0.05em; background: linear-gradient(180deg, #fff, #8e8e93); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .rates dt { margin-top: 0.5rem; font-size: 1.0625rem; color: var(--gray-on-dark); }
+
+  /* Which space is right for you? */
+  .compare { padding: clamp(4.5rem, 12vw, 8rem) var(--pad); text-align: center; }
+  .compare h2 { font-size: clamp(2.25rem, 7.5vw, 3.5rem); }
+  .columns { display: grid; gap: 3rem; max-width: 62rem; margin: clamp(2.5rem, 7vw, 4.5rem) auto 0; }
+  .columns article { display: grid; justify-items: center; align-content: start; gap: 0.5rem; }
+  .columns h3 { font-size: 1.5rem; letter-spacing: -0.02em; }
+  .col-price { margin-top: 0.75rem; font-size: clamp(3rem, 10vw, 3.75rem); font-weight: 600; line-height: 1; letter-spacing: -0.045em; }
+  .col-per { font-size: 0.875rem; color: var(--gray); max-width: 15rem; }
+  .columns ul { width: 100%; max-width: 20rem; margin-top: 1.5rem; }
+  .columns li { padding: 0.9rem 0; border-top: 1px solid var(--line); font-size: 0.9375rem; }
+  .fine { max-width: 40rem; margin: clamp(2.5rem, 6vw, 4rem) auto 0; font-size: 0.875rem; color: var(--gray); }
 
   /* Resident Agent */
-  .agent { color: #fff; padding: clamp(4rem, 10vw, 7.5rem) 0; background: radial-gradient(80% 60% at 0% 0%, rgb(40 71 117 / 0.55), transparent 70%), var(--night); }
-  .agent .eyebrow { color: var(--light); }
-  .agent .lede { margin-top: 1.25rem; color: var(--on-night); }
-  .steps { display: grid; gap: 0.75rem; margin-top: clamp(2rem, 5vw, 3.5rem); }
-  .steps li {
-    display: flex;
-    flex-direction: column;
-    gap: 1.25rem;
-    padding: 1.4rem;
-    border-radius: 1.5rem;
-    background: rgb(255 255 255 / 0.05);
-    box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.1);
-    font-family: var(--display);
-    font-weight: 600;
-    font-size: 1.25rem;
-    line-height: 1.2;
-    letter-spacing: -0.01em;
-  }
-  .steps span { font-family: var(--sans); font-size: 0.8125rem; font-weight: 600; letter-spacing: 0.12em; color: var(--light); }
+  .agent { display: grid; justify-items: center; gap: clamp(2.5rem, 6vw, 4rem); padding: clamp(4.5rem, 12vw, 8rem) var(--pad); background: var(--tint); text-align: center; }
+  .steps { display: grid; gap: 0.75rem; width: min(100%, 64rem); text-align: left; }
+  .steps li { display: grid; gap: 2rem; align-content: space-between; padding: 1.5rem; border-radius: 1.5rem; background: #fff; font-size: 1.3125rem; font-weight: 600; line-height: 1.15; letter-spacing: -0.025em; }
+  .steps span { font-size: 0.875rem; font-weight: 600; color: var(--gray); letter-spacing: 0; }
 
   /* Perks */
-  .perks { padding: clamp(4rem, 10vw, 7.5rem) 0 clamp(2rem, 5vw, 3.5rem); border-radius: 2rem 2rem 0 0; }
-  .perk-grid { display: grid; gap: 1.75rem 2rem; margin-top: clamp(2rem, 5vw, 3.5rem); }
-  .perk-grid svg { width: 2.75rem; height: 2.75rem; padding: 0.6rem; border-radius: 0.9rem; background: #fff; box-shadow: 0 1px 0 var(--line); fill: none; stroke: var(--navy); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
-  .perk-grid h3 { margin-top: 0.9rem; font-size: 1.35rem; letter-spacing: -0.02em; }
-  .perk-grid p { margin-top: 0.35rem; color: var(--muted); font-size: 0.9688rem; }
+  .perks { display: grid; justify-items: center; gap: clamp(2.5rem, 6vw, 4rem); padding: clamp(4.5rem, 12vw, 8rem) var(--pad); text-align: center; }
+  .perk-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2.5rem 1.5rem; width: min(100%, 64rem); text-align: left; }
+  .perk-grid li:first-child { grid-column: 1 / -1; }
+  .perk-grid svg { width: 2.4rem; height: 2.4rem; fill: none; stroke: var(--ink); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+  .perk-grid h3 { margin-top: 0.75rem; font-size: 1.3125rem; letter-spacing: -0.025em; }
+  .perk-grid p { margin-top: 0.3rem; font-size: 0.9375rem; color: var(--gray); }
 
   /* Reception preview: online booking and texts. Marked as not live. */
-  .reception { padding: clamp(2rem, 5vw, 3.5rem) 0 clamp(4rem, 10vw, 7.5rem); }
-  .reception-grid {
-    display: grid;
-    gap: 2rem;
-  }
-  .reception-grid::before { content: ''; grid-column: 1 / -1; border-top: 1px solid var(--line); }
-  .reception h2 { font-size: clamp(1.9rem, 5.5vw, 3rem); max-width: 18ch; }
-  .reception .lede { margin-top: 1rem; color: var(--muted); font-size: 1.0625rem; }
-  .eyebrow-dash { display: inline-block; padding: 0.35rem 0.8rem; border: 1.5px dashed var(--navy); border-radius: 999px; }
-  .booker { margin-top: 1.75rem; display: grid; gap: 1.25rem; }
-  .booker legend { padding: 0; font-size: 0.8125rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
+  .reception { display: grid; justify-items: center; gap: clamp(2.5rem, 6vw, 4rem); padding: clamp(4.5rem, 12vw, 8rem) var(--pad); background: var(--tint); text-align: center; }
+  .reception h2 { font-size: clamp(2.25rem, 7.5vw, 3.5rem); }
+  .reception .sub { font-size: clamp(1.0625rem, 2.4vw, 1.25rem); }
+  .name-dash { padding: 0.3rem 0.9rem; border: 1.5px dashed var(--gray); border-radius: 999px; font-size: 0.875rem; }
+  .reception-grid { display: grid; gap: 2.5rem; justify-items: center; width: min(100%, 58rem); }
+  .booker { display: grid; gap: 1.5rem; text-align: left; }
+  .booker legend { padding: 0; font-size: 0.875rem; font-weight: 600; color: var(--gray); }
   .chips { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.6rem; }
   .chips label { position: relative; }
   .chips input { position: absolute; inset: 0; opacity: 0; margin: 0; cursor: pointer; }
-  .chips span {
-    display: inline-flex;
-    align-items: center;
-    min-height: 2.75rem;
-    padding: 0.4rem 1rem;
-    background: #fff;
-    box-shadow: inset 0 0 0 1px var(--line);
-    border-radius: 999px;
-    font-size: 0.9375rem;
-    font-weight: 600;
-    transition: background-color 0.2s, color 0.2s;
-  }
-  .chips input:checked + span { background: var(--night); color: #fff; box-shadow: none; }
-  .chips input:focus-visible + span { outline: 3px solid var(--navy); outline-offset: 2px; }
-  .booker-note { font-size: 0.875rem; color: var(--muted); }
-  .phone {
-    align-self: center;
-    justify-self: center;
-    width: 100%;
-    max-width: 21rem;
-    display: grid;
-    gap: 0.6rem;
-    justify-items: start;
-    padding: 1.25rem 1.1rem 2.25rem;
-    border-radius: 2.5rem;
-    background: #fff;
-    box-shadow: 0 0 0 0.5rem var(--night), 0 40px 80px -30px rgb(15 22 40 / 0.5);
-    margin: 0.5rem;
-  }
+  .chips span { display: inline-flex; align-items: center; min-height: 2.75rem; padding: 0.4rem 1.05rem; border-radius: 999px; background: #fff; font-size: 0.9375rem; transition: background-color 0.2s, color 0.2s; }
+  .chips input:checked + span { background: var(--ink); color: #fff; }
+  .chips input:focus-visible + span { outline: 3px solid var(--link); outline-offset: 2px; }
+  .booker-note { font-size: 0.875rem; color: var(--gray); }
+  .phone { width: 100%; max-width: 20rem; display: grid; gap: 0.6rem; justify-items: start; padding: 1.25rem 1.1rem 2.5rem; margin: 0.5rem; border-radius: 2.75rem; background: #fff; box-shadow: 0 0 0 0.5rem var(--ink), 0 40px 70px -30px rgb(0 0 0 / 0.45); text-align: left; }
   .phone-head { justify-self: stretch; padding-bottom: 0.9rem; margin-bottom: 0.4rem; border-bottom: 1px solid var(--line); text-align: center; font-weight: 600; }
-  .phone-head span { display: block; font-size: 0.75rem; font-weight: 500; color: var(--muted); }
-  .bubble { padding: 0.7rem 0.95rem; background: #e9ecf2; border-radius: 1.2rem 1.2rem 1.2rem 0.35rem; font-size: 0.9375rem; line-height: 1.45; }
+  .phone-head span { display: block; font-size: 0.75rem; font-weight: 400; color: var(--gray); }
+  .bubble { padding: 0.65rem 0.95rem; background: #e9e9eb; border-radius: 1.2rem 1.2rem 1.2rem 0.35rem; font-size: 0.9375rem; line-height: 1.35; }
 
   /* Visit */
-  .visit { position: relative; overflow: hidden; color: #fff; padding: clamp(4rem, 10vw, 7.5rem) 0; background: radial-gradient(70% 70% at 100% 100%, rgb(255 180 80 / 0.22), transparent 70%), var(--night); }
-  .visit-grid { position: relative; }
-  .visit-number {
-    position: absolute;
-    right: -0.04em;
-    bottom: -0.32em;
-    font-family: var(--display);
-    font-weight: 800;
-    font-size: clamp(11rem, 42vw, 30rem);
-    line-height: 0.8;
-    letter-spacing: -0.06em;
-    color: transparent;
-    -webkit-text-stroke: 1.5px rgb(255 216 138 / 0.16);
-    pointer-events: none;
-    user-select: none;
-  }
-  .visit-words { position: relative; }
-  .visit .eyebrow { color: var(--light); }
-  .visit address { margin-top: 1.5rem; font-size: clamp(1.125rem, 3vw, 1.4rem); line-height: 1.45; }
-  .hours { margin-top: 1.5rem; display: grid; gap: 0.4rem; max-width: 24rem; padding: 1rem 0; border-block: 1px solid rgb(255 255 255 / 0.16); }
-  .hours > div { display: flex; justify-content: space-between; gap: 1rem; }
-  .hours dt { color: var(--on-night); }
+  .visit { padding: clamp(5rem, 14vw, 9rem) var(--pad); background: var(--black); color: #f5f5f7; text-align: center; }
+  .visit > div { display: grid; justify-items: center; gap: 1.25rem; }
+  .visit .name { color: var(--light); }
+  .visit h2 { margin-top: -0.4rem; }
+  .visit address { font-size: clamp(1.1875rem, 2.8vw, 1.5rem); line-height: 1.3; color: var(--gray-on-dark); }
+  .hours { width: min(100%, 23rem); display: grid; padding: 0.4rem 0; border-block: 1px solid #333336; }
+  .hours > div { display: flex; justify-content: space-between; gap: 1rem; padding: 0.55rem 0; }
+  .hours dt { color: var(--gray-on-dark); }
   .hours dd { white-space: nowrap; }
-  .visit .actions { margin-top: 2rem; }
+  .visit .links { margin-top: 1rem; }
 
   /* Phone dock: the three things a Customer does, always within thumb reach. */
   .dock {
@@ -724,77 +703,81 @@ const times = ['9:00 am', '10:00 am', '11:00 am', '12:00 pm', '1:00 pm', '2:00 p
     bottom: calc(0.75rem + env(safe-area-inset-bottom));
     display: grid;
     grid-template-columns: 1.2fr 1fr 1fr;
-    gap: 0.3rem;
-    padding: 0.3rem;
+    gap: 0.25rem;
+    padding: 0.25rem;
     border-radius: 999px;
-    background: rgb(7 11 22 / 0.82);
-    backdrop-filter: blur(14px);
-    -webkit-backdrop-filter: blur(14px);
-    box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.14), 0 16px 40px -12px rgb(0 0 0 / 0.6);
+    background: rgb(40 40 42 / 0.78);
+    backdrop-filter: saturate(1.8) blur(20px);
+    -webkit-backdrop-filter: saturate(1.8) blur(20px);
+    box-shadow: 0 12px 30px -10px rgb(0 0 0 / 0.5);
   }
-  .tt .dock a { display: grid; place-items: center; min-height: 2.75rem; border-radius: 999px; color: #fff; font-size: 0.9375rem; font-weight: 600; text-decoration: none; }
-  .tt .dock a:first-child { background: var(--light); color: var(--night); }
+  .tt .dock a { display: grid; place-items: center; min-height: 2.75rem; border-radius: 999px; color: #fff; font-size: 0.9375rem; text-decoration: none; }
+  .tt .dock a:first-child { background: var(--link); }
 
   /* The Demo note and the Credit */
-  .demo-footer {
-    padding: 2rem clamp(1.25rem, 5vw, 2.5rem) 6.5rem;
-    border-top: 1px solid rgb(255 255 255 / 0.1);
-    color: var(--on-night);
-    font-size: 0.875rem;
-    text-align: center;
-  }
+  .demo-footer { padding: 1.75rem var(--pad) 6rem; background: var(--tint); color: var(--gray); font-size: 0.75rem; text-align: center; }
   .demo-footer p { margin: 0 auto; max-width: 40rem; }
   .demo-footer p + p { margin-top: 0.75rem; }
   .demo-footer a { color: inherit; }
 
   @media (min-width: 30rem) { .top-call span { display: inline; } }
   @media (min-width: 48rem) {
-    .top-nav { display: flex; }
     .dock { display: none; }
-    .demo-footer { padding-bottom: 2.5rem; }
-    .pill { max-width: none; }
-    .hero h1 { margin-top: 1.5rem; }
-    .hero-grid { grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 3rem; }
-    .bulb { position: static; width: clamp(9rem, 17vw, 14rem); margin-right: clamp(0rem, 4vw, 4rem); text-align: center; }
-    .bulb-hint { display: block; }
-    .facts { grid-template-columns: repeat(4, 1fr); }
-    .facts > div, .facts > div:nth-child(n) { padding: 1.75rem 1.5rem 2.25rem; border-top: 0; border-right: 1px solid rgb(255 255 255 / 0.12); }
-    .facts > div:first-child { padding-left: 0; }
-    .facts > div:last-child { border-right: 0; }
-    .bento { grid-template-columns: repeat(3, 1fr); gap: 1.25rem; }
-    .card-wide { grid-column: span 3; }
-    .card-wide { display: grid; grid-template-columns: 1.4fr 1fr; column-gap: 3rem; align-items: end; }
-    .card-wide > * { grid-column: 1; }
-    .card-wide .card-tag { justify-self: start; }
-    .card-wide .prices { grid-column: 2; grid-row: 1 / span 5; align-self: end; border-top: 0; padding-top: 0; justify-content: flex-end; }
+    .demo-footer { padding-bottom: 2rem; }
+    .pair { grid-template-columns: 1fr 1fr; }
+    .tile { grid-template-rows: auto auto auto auto auto 1fr; }
+    .tile-art, .doors { align-self: end; }
+    .columns { grid-template-columns: repeat(3, 1fr); gap: 2rem; }
     .steps { grid-template-columns: repeat(4, 1fr); }
-    .steps li { min-height: 11rem; justify-content: space-between; }
-    .perk-grid { grid-template-columns: repeat(3, 1fr); }
-    .reception-grid { grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); column-gap: 3rem; }
-  }
-  @media (min-width: 64rem) {
+    .steps li { min-height: 12rem; }
     .perk-grid { grid-template-columns: repeat(5, 1fr); }
+    .perk-grid li:first-child { grid-column: auto; }
+    .reception-grid { grid-template-columns: 1.4fr 1fr; align-items: center; }
   }
+  @media (min-width: 64rem) { .top-nav { display: flex; } }
 
-  /* Motion: the light comes on, the headline rises, sections rise as they arrive. */
+  /* Motion: the light comes on, the headline rises, each space rises as it arrives. */
   @media (prefers-reduced-motion: no-preference) {
-    .js .hero h1 .line { opacity: 0; transform: translateY(0.5em); animation: tt-rise 0.9s var(--ease) forwards; }
-    .js .hero h1 .line:nth-child(2) { animation-delay: 0.12s; }
-    .js .hero h1 .line:nth-child(3) { animation-delay: 0.24s; }
-    .js .hero-light { animation: tt-on 1.6s 0.2s var(--ease) backwards; }
-    .js .bulb svg { animation: tt-flicker 1.4s 0.2s linear backwards; }
-    .js [data-reveal] { opacity: 0; transform: translateY(1.75rem); transition: opacity 0.8s var(--ease), transform 0.8s var(--ease); transition-delay: calc(var(--i, 0) * 70ms); }
+    .js .hero-words > *, .js .hero h1 .line { opacity: 0; transform: translateY(1.25rem); animation: tt-rise 1s var(--ease) forwards; }
+    .js .hero-words > h1 { opacity: 1; transform: none; animation: none; }
+    .js .hero-kicker { animation-delay: 0.9s; }
+    .js .hero h1 .line:nth-child(1) { animation-delay: 1.05s; }
+    .js .hero h1 .line:nth-child(2) { animation-delay: 1.2s; }
+    .js .hero h1 .line:nth-child(3) { animation-delay: 1.35s; }
+    .js .hero-sub { animation-delay: 1.6s; }
+    .js .hero .links { animation-delay: 1.75s; }
+    .js .open { animation-delay: 1.9s; }
+    .js .hero-light { animation: tt-on 1.8s 0.5s var(--ease) backwards; }
+    .js .bulb svg { animation: tt-flicker 1.5s 0.15s linear backwards; }
+    .js [data-reveal] { opacity: 0; transform: translateY(2.5rem) scale(0.98); transition: opacity 1s var(--ease), transform 1s var(--ease); transition-delay: calc(var(--i, 0) * 80ms); }
     .js [data-reveal].is-in { opacity: 1; transform: none; }
-    .js .card[data-reveal].is-in { transition: transform 0.35s var(--ease), box-shadow 0.35s var(--ease), opacity 0.8s var(--ease); }
+    .js .desks span { opacity: 0; scale: 0.6; transition: opacity 0.5s var(--ease), scale 0.5s var(--ease); transition-delay: calc(0.2s + var(--i) * 45ms); }
+    .js .is-in .desks span { opacity: 1; scale: 1; }
+
+    /* Where the browser can tie motion to scrolling: the bulb recedes, the statement fills in. */
+    @supports (animation-timeline: view()) {
+      .bulb { animation: tt-recede linear both; animation-timeline: scroll(root); animation-range: 0 90vh; }
+      .statement p {
+        background: linear-gradient(90deg, var(--ink) 50%, #c7c7cc 50%) 100% 0 / 200% 100%;
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+        animation: tt-fill linear both;
+        animation-timeline: view();
+        animation-range: entry 30% cover 55%;
+      }
+    }
   }
   @keyframes tt-rise { to { opacity: 1; transform: none; } }
   @keyframes tt-on { from { opacity: 0; } }
   @keyframes tt-flicker {
-    0%, 18% { opacity: 0.35; filter: none; }
-    20%, 24% { opacity: 1; }
-    26%, 44% { opacity: 0.4; filter: none; }
-    48%, 100% { opacity: 1; }
+    0%, 20% { opacity: 0.3; filter: none; }
+    22%, 26% { opacity: 1; }
+    28%, 46% { opacity: 0.35; filter: none; }
+    50%, 100% { opacity: 1; }
   }
+  @keyframes tt-recede { to { scale: 0.7; opacity: 0.4; translate: 0 6vh; } }
+  @keyframes tt-fill { to { background-position: 0 0; } }
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
     .tt *, .tt *::before { transition: none !important; animation: none !important; }
