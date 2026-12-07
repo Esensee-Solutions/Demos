@@ -5,8 +5,8 @@
 interface Props { lang: 'es' | 'en'; business: string }
 const { lang, business } = Astro.props;
 const text = {
-  es: `Esta página es una muestra que Esensee Solutions preparó para ${business}. No es la página oficial del negocio.`,
-  en: `This page is a demo Esensee Solutions made for ${business}. It is not the business's official website.`,
+  es: `Esta página es una muestra que Estable Studio preparó para ${business}. No es la página oficial del negocio.`,
+  en: `This page is a demo Estable Studio made for ${business}. It is not the business's official website.`,
 };
 ---
 <p class="demo-note" data-demo-note>{text[lang]}</p>
