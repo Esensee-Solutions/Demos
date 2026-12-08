@@ -284,7 +284,7 @@ const bulb =
 
       <section class="sheet" id="spaces" aria-labelledby="spaces-title">
         <div class="wrap">
-          <h2 class="mono label" id="spaces-title">The spaces · tap a stamp</h2>
+          <h2 class="mono label" id="spaces-title">The spaces · tap a stamp to open it</h2>
           <ul class="stamps">
             {sheet.map((item, i) => (
               <li data-reveal style={`--i:${i}`}>
@@ -305,7 +305,13 @@ const bulb =
       </section>
 
       {spaces.map((space, i) => (
-        <section class={`band tone-${space.tone}`} id={space.id} aria-labelledby={`${space.id}-title`}>
+        <section class={`band tone-${space.tone}`} id={space.id} aria-labelledby={`${space.id}-title`} data-panel data-name={space.name}>
+          <div class="wrap">
+            <div class="panel-bar">
+              <button class="btn btn-line" type="button" data-close>← All stamps</button>
+              <button class="btn btn-line" type="button" data-next>Next →</button>
+            </div>
+          </div>
           <div class="wrap band-in">
             <div class="band-words" data-reveal>
               <p class="mono label"><span>No. {i + 1}</span>{space.name}</p>
@@ -342,8 +348,12 @@ const bulb =
         </section>
       ))}
 
-      <section class="agent" id="resident-agent" aria-labelledby="agent-title">
+      <section class="agent" id="resident-agent" aria-labelledby="agent-title" data-panel data-name="Resident Agent">
         <div class="wrap">
+          <div class="panel-bar">
+            <button class="btn btn-line" type="button" data-close>← All stamps</button>
+            <button class="btn btn-line" type="button" data-next>Next →</button>
+          </div>
           <div class="airmail" data-reveal>
             <p class="mono label"><span>No. 6</span>Resident Agent</p>
             <h2 id="agent-title"><span>Resident Agent services</span> <span>made simple.</span></h2>
@@ -523,6 +533,95 @@ const bulb =
     landing.forEach((el) => el.classList.add('is-in'));
   }
 
+  // The stamps: tapping one opens its space over the page; "All stamps" goes back to the sheet,
+  // and "Next" turns to the following one. Without this script the spaces simply sit in the page.
+  const panels = [...document.querySelectorAll<HTMLElement>('[data-panel]')];
+  const outside = [...document.querySelectorAll<HTMLElement>('.top, .dock, main > :not([data-panel])')];
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let from: HTMLElement | null = null;
+  const current = () => panels.find((panel) => panel.classList.contains('is-open'));
+  const sheetStamp = (id: string) => document.querySelector<HTMLElement>(`.stamps a[href="#${id}"]`);
+
+  function show(panel: HTMLElement | undefined) {
+    panels.forEach((other) => {
+      const open = other === panel;
+      other.classList.toggle('is-open', open);
+      other.toggleAttribute('inert', !open && Boolean(panel));
+      if (open) {
+        other.setAttribute('role', 'dialog');
+        other.setAttribute('aria-modal', 'true');
+        other.scrollTop = 0;
+      } else {
+        other.removeAttribute('role');
+        other.removeAttribute('aria-modal');
+      }
+    });
+    outside.forEach((el) => el.toggleAttribute('inert', Boolean(panel)));
+    document.documentElement.classList.toggle('tt-lock', Boolean(panel));
+    if (panel) panel.querySelector<HTMLElement>('[data-close]')?.focus({ preventScroll: true });
+    else from?.focus({ preventScroll: true });
+  }
+
+  // The small stamp grows into the big one, and shrinks back, where the browser can do it.
+  function turn(panel: HTMLElement | undefined) {
+    const before = current();
+    if (before === panel) return;
+    const small = sheetStamp((panel ?? before)!.id);
+    const big = (panel ?? before)!.querySelector<HTMLElement>('.stamp-big');
+    if (calm || !document.startViewTransition || !small || !big || (before && panel)) return show(panel);
+    (panel ? small : big).style.viewTransitionName = 'tt-stamp';
+    const move = document.startViewTransition(() => {
+      (panel ? small : big).style.viewTransitionName = '';
+      show(panel);
+      (panel ? big : small).style.viewTransitionName = 'tt-stamp';
+    });
+    move.finished.finally(() => {
+      small.style.viewTransitionName = '';
+      big.style.viewTransitionName = '';
+    });
+  }
+
+  const byHash = () => panels.find((panel) => `#${panel.id}` === location.hash);
+  panels.forEach((panel, i) => {
+    const next = panels[(i + 1) % panels.length];
+    const nextButton = panel.querySelector<HTMLElement>('[data-next]');
+    if (nextButton) nextButton.textContent = `Next: ${next.dataset.name} →`;
+    nextButton?.addEventListener('click', () => {
+      history.replaceState({ stamp: true }, '', `#${next.id}`);
+      from = sheetStamp(next.id);
+      turn(next);
+    });
+    panel.querySelector('[data-close]')?.addEventListener('click', () => {
+      if (history.state?.stamp) history.back();
+      else {
+        history.replaceState(null, '', '#spaces');
+        turn(undefined);
+      }
+    });
+  });
+  document.addEventListener('click', (event) => {
+    const link = (event.target as Element).closest<HTMLAnchorElement>('a[href^="#"]');
+    if (!link) return;
+    const panel = panels.find((item) => `#${item.id}` === link.hash);
+    if (panel) {
+      event.preventDefault();
+      from = sheetStamp(panel.id) ?? link;
+      history.pushState({ stamp: true }, '', link.hash);
+      turn(panel);
+    } else if (current()) {
+      // A link out of an open space ("See what's included"): close it, then go there.
+      event.preventDefault();
+      history.replaceState(null, '', link.hash);
+      show(undefined);
+      document.querySelector(link.hash)?.scrollIntoView();
+    }
+  });
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && current()) current()!.querySelector<HTMLElement>('[data-close]')?.click();
+  });
+  addEventListener('popstate', () => turn(byHash()));
+  if (byHash()) show(byHash());
+
   // The booking preview: picking a day and time only rewrites the sample text. Nothing is sent.
   const booker = document.querySelector('[data-booker]');
   const slot = document.querySelector('[data-slot]');
@@ -693,6 +792,16 @@ const bulb =
   .stamp-big .stamp-val small { font-size: 0.75rem; }
   .cancel { position: absolute; right: -14%; top: -10%; width: 46%; overflow: visible; fill: none; stroke: currentColor; stroke-width: 2; color: var(--ink); rotate: 14deg; opacity: 0.85; }
   .tone-navy .cancel, .tone-red .cancel { color: var(--paper); }
+
+  /* A space opens over the page when its stamp is tapped (only with the script running). */
+  .panel-bar { display: none; }
+  .js .panel-bar { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.75rem; margin-bottom: 2.5rem; }
+  .tt .panel-bar .btn { min-height: 2.75rem; padding: 0 1.1rem; background: none; cursor: pointer; font-size: 0.9375rem; }
+  .js [data-panel] { display: none; }
+  .js [data-panel].is-open { display: block; position: fixed; inset: 0; z-index: 20; overflow-y: auto; overscroll-behavior: contain; padding-top: 1.25rem; }
+  .js .agent.is-open { background: var(--paper); }
+  .tt-lock { overflow: hidden; }
+  ::view-transition-group(tt-stamp) { animation-duration: 0.5s; animation-timing-function: var(--ease); }
 
   /* Resident Agent: an airmail letter */
   .agent { padding: var(--sec) var(--pad); }
