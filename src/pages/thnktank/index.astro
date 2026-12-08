@@ -13,9 +13,12 @@
    as a drawing made of type and shapes instead, and the hero is the lightbulb
    from their logo, which works as a light switch.
 
-   The look: a product page. One idea per screen, a lot of air, very large type.
-   The typeface is served from this site (no request leaves it). */
+   The look: a product page set like a magazine. One idea per screen, a ruled
+   label and a number over each, very large type in two voices: a plain sans,
+   and an italic serif (a nod to the serif of their wordmark) for the words that
+   carry the point. Both typefaces are served from this site. */
 import '@fontsource-variable/geist';
+import '@fontsource/instrument-serif/400-italic.css';
 import Demo from '../../layouts/Demo.astro';
 import logo from './_assets/logo.png';
 
@@ -134,7 +137,7 @@ const times = ['9:00 am', '10:00 am', '11:00 am', '12:00 pm', '1:00 pm', '2:00 p
           <h1>
             <span class="line"><span>Your business.</span></span>
             <span class="line"><span>Your space.</span></span>
-            <span class="line"><span class="glow">Your presence in Puerto Rico.</span></span>
+            <span class="line"><span class="glow">Your <em>presence</em> in Puerto Rico.</span></span>
           </h1>
           <p class="hero-sub">
             Flexible workspaces, professional business solutions, and the support you need, all in
@@ -150,9 +153,9 @@ const times = ['9:00 am', '10:00 am', '11:00 am', '12:00 pm', '1:00 pm', '2:00 p
 
       <section class="statement">
         <p data-fill>
-          Located in Santurce, ThnkTank gives professionals and businesses a flexible home base in
-          San Juan. Open areas, dedicated desks, private office suites, and a real business address
-          in Puerto Rico.
+          Located in Santurce, ThnkTank gives professionals and businesses a <em>flexible home base</em> in
+          San Juan. Open areas, dedicated desks, private office suites, and a
+          <em>real business address</em> in Puerto Rico.
         </p>
       </section>
 
@@ -164,7 +167,7 @@ const times = ['9:00 am', '10:00 am', '11:00 am', '12:00 pm', '1:00 pm', '2:00 p
       <section class="product" id="virtual" aria-labelledby="virtual-title">
         <div class="product-words" data-reveal>
           <p class="name">Virtual office</p>
-          <h2 id="virtual-title">A real address.<br>No office required.</h2>
+          <h2 id="virtual-title">A real address.<br><em>No office</em> required.</h2>
           <p class="sub">Establish a professional business presence in Puerto Rico with mail reception and a real business address.</p>
           <p class="price">From $200 a month, or $2,250 with a yearly commitment.</p>
           <p class="links"><a class="more" href={whatsapp}>Ask about a virtual office</a></p>
@@ -185,7 +188,7 @@ const times = ['9:00 am', '10:00 am', '11:00 am', '12:00 pm', '1:00 pm', '2:00 p
       <section class="product product-tint" id="hot-desks" aria-labelledby="hot-title">
         <div class="product-words" data-reveal>
           <p class="name">Hot desks</p>
-          <h2 id="hot-title">Drop in. Plug in.<br>Get to work.</h2>
+          <h2 id="hot-title">Drop in. Plug in.<br><em>Get to work.</em></h2>
           <p class="sub">Choose from 16 desks throughout the open coworking space, on your schedule, without committing to a permanent desk.</p>
           <p class="links"><a class="more" href={whatsapp}>Ask us for rates</a></p>
         </div>
@@ -200,7 +203,7 @@ const times = ['9:00 am', '10:00 am', '11:00 am', '12:00 pm', '1:00 pm', '2:00 p
       <section class="pair">
         <article class="tile" id="dedicated" data-reveal>
           <p class="name">Dedicated desk</p>
-          <h2>Same desk.<br>Every day.</h2>
+          <h2>Same desk.<br><em>Every day.</em></h2>
           <p class="sub">A designated workstation you can return to each day: more private and structured, without the need for a private office.</p>
           <p class="price">$500 month-to-month, or $5,400 on the annual plan.</p>
           <p class="links"><a class="more" href="#compare">See what's included</a></p>
@@ -212,7 +215,7 @@ const times = ['9:00 am', '10:00 am', '11:00 am', '12:00 pm', '1:00 pm', '2:00 p
 
         <article class="tile tile-dark" id="offices" data-reveal>
           <p class="name">Private offices</p>
-          <h2>Your own door.<br>Your own A/C.</h2>
+          <h2>Your own door.<br><em>Your own A/C.</em></h2>
           <p class="sub">Private offices for up to 2 users or up to 4 users, each with independent A/C controls.</p>
           <p class="price">$950 monthly for a medium office. $1,250 for a large office.</p>
           <p class="links"><a class="more" href="#compare">See what's included</a></p>
@@ -226,7 +229,7 @@ const times = ['9:00 am', '10:00 am', '11:00 am', '12:00 pm', '1:00 pm', '2:00 p
       <section class="product product-dark" id="conference" aria-labelledby="conference-title">
         <div class="product-words" data-reveal>
           <p class="name">Conference room</p>
-          <h2 id="conference-title">A private room for the meetings that matter.</h2>
+          <h2 id="conference-title">A private room for the meetings <em>that matter.</em></h2>
           <p class="sub">A professional, private setting for client meetings, team discussions and presentations, with reliable WiFi.</p>
         </div>
         <dl class="rates" data-reveal>
@@ -236,7 +239,8 @@ const times = ['9:00 am', '10:00 am', '11:00 am', '12:00 pm', '1:00 pm', '2:00 p
       </section>
 
       <section class="compare" id="compare" aria-labelledby="compare-title">
-        <h2 id="compare-title" data-reveal>Which space is right for you?</h2>
+        <p class="name" data-reveal>Plans</p>
+        <h2 id="compare-title" data-reveal>Which space is <em>right for you?</em></h2>
         <div class="columns">
           {compare.map((plan, i) => (
             <article data-reveal style={`--i:${i}`}>
@@ -258,7 +262,7 @@ const times = ['9:00 am', '10:00 am', '11:00 am', '12:00 pm', '1:00 pm', '2:00 p
       <section class="agent" id="resident-agent" aria-labelledby="agent-title">
         <div class="product-words" data-reveal>
           <p class="name">Resident Agent</p>
-          <h2 id="agent-title">Resident Agent services made simple.</h2>
+          <h2 id="agent-title">Resident Agent services <em>made simple.</em></h2>
           <p class="sub">Maintain a reliable point of contact for your Puerto Rico business with our Resident Agent services.</p>
         </div>
         <ol class="steps">
@@ -271,7 +275,7 @@ const times = ['9:00 am', '10:00 am', '11:00 am', '12:00 pm', '1:00 pm', '2:00 p
       <section class="perks" id="perks" aria-labelledby="perks-title">
         <div class="product-words" data-reveal>
           <p class="name">Membership perks</p>
-          <h2 id="perks-title">Everything you need, all in one place.</h2>
+          <h2 id="perks-title">Everything you need, <em>all in one place.</em></h2>
         </div>
         <ul class="perk-grid">
           {perks.map((perk, i) => (
@@ -286,8 +290,8 @@ const times = ['9:00 am', '10:00 am', '11:00 am', '12:00 pm', '1:00 pm', '2:00 p
 
       <section class="reception" id="reception" aria-labelledby="reception-title">
         <div class="product-words" data-reveal>
-          <p class="name name-dash">Preview · not live</p>
-          <h2 id="reception-title">Book the room online.<br>Get a text back.</h2>
+          <p class="name">Online booking <span class="tag">Preview · not live</span></p>
+          <h2 id="reception-title">Book the room online.<br><em>Get a text back.</em></h2>
           <p class="sub">
             What online booking and text confirmations could look like on this site. Pick a day and
             a time to see it. This is a preview only: nothing is booked and no text is sent.
@@ -325,9 +329,9 @@ const times = ['9:00 am', '10:00 am', '11:00 am', '12:00 pm', '1:00 pm', '2:00 p
       </section>
 
       <section class="visit" id="visit" aria-labelledby="visit-title">
-        <div data-reveal>
+        <div class="product-words" data-reveal>
           <p class="name">Visit</p>
-          <h2 id="visit-title">Suite 507.<br>Come see it.</h2>
+          <h2 id="visit-title">Suite 507.<br><em>Come see it.</em></h2>
           <address>
             1064 Ave. Ponce de León, Suite 507<br>
             Santurce, San Juan, PR 00907
@@ -460,6 +464,8 @@ const times = ['9:00 am', '10:00 am', '11:00 am', '12:00 pm', '1:00 pm', '2:00 p
     --light: #ffd88a;
     --light-2: #ffb347;
     --sans: -apple-system, BlinkMacSystemFont, 'Geist Variable', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    --serif: 'Instrument Serif', 'Iowan Old Style', 'Palatino Linotype', Georgia, serif;
+    --wrap: 78rem;
     --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
     --pad: clamp(1.375rem, 5vw, 2.5rem);
   }
@@ -497,13 +503,23 @@ const times = ['9:00 am', '10:00 am', '11:00 am', '12:00 pm', '1:00 pm', '2:00 p
   .tt [id] { scroll-margin-top: 3.5rem; }
 
   .tt :where(h1, h2, h3) { font-weight: 600; line-height: 1.05; letter-spacing: -0.035em; text-wrap: balance; }
-  .tt h2 { font-size: clamp(2.5rem, 9vw, 5rem); }
-  .name { font-size: clamp(1.0625rem, 2.5vw, 1.3125rem); font-weight: 600; letter-spacing: -0.015em; color: var(--gray); }
+  .tt h2 { font-size: clamp(2.625rem, 7.4vw, 5.5rem); line-height: 1; letter-spacing: -0.045em; }
+  /* The second voice: an italic serif for the words that carry the point. */
+  .tt em { font: italic 400 1.1em/0.9 var(--serif); letter-spacing: -0.025em; }
+  .product-dark em, .tile-dark em, .visit em { color: var(--light); }
+  .tt main { counter-reset: sec; }
+  /* The ruled label over each section: its name on the left, its number on the right. */
+  .name { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; width: 100%; padding-top: 0.9rem; border-top: 1px solid var(--line); font-size: 0.8125rem; font-weight: 500; letter-spacing: 0.07em; text-transform: uppercase; color: var(--gray); }
+  .name::after { counter-increment: sec; content: counter(sec, decimal-leading-zero); font-variant-numeric: tabular-nums; }
+  .product-dark .name, .tile-dark .name, .visit .name { border-color: #333336; }
+  .tag { padding: 0.25rem 0.7rem; border: 1px dashed var(--gray); border-radius: 999px; letter-spacing: 0.03em; text-transform: none; }
   .sub { font-size: clamp(1.1875rem, 2.8vw, 1.5rem); line-height: 1.3; letter-spacing: -0.02em; color: var(--gray); max-width: 34rem; text-wrap: pretty; }
   .price { font-size: 1.0625rem; color: var(--ink); max-width: 30rem; }
-  .links { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 0.9rem 1.75rem; }
+  .links { display: flex; flex-wrap: wrap; align-items: center; gap: 0.9rem 1.75rem; }
+  .hero .links { justify-content: center; }
   .tt .more { color: var(--link); font-size: clamp(1.0625rem, 2.5vw, 1.25rem); text-decoration: none; }
-  .more::after { content: ' ›'; }
+  .more::after { content: '›'; display: inline-block; margin-left: 0.3em; transition: translate 0.35s var(--ease); }
+  .more:hover::after { translate: 0.3em 0; }
   .more:hover { text-decoration: underline; text-underline-offset: 0.2em; }
   .btn {
     display: inline-flex;
@@ -518,6 +534,7 @@ const times = ['9:00 am', '10:00 am', '11:00 am', '12:00 pm', '1:00 pm', '2:00 p
   }
   .tt .btn-fill { background: var(--btn); color: #fff; }
   .btn-fill:hover { background: #2f68d2; }
+  .btn:active { transform: scale(0.97); }
 
   /* Top bar */
   .top {
@@ -572,6 +589,16 @@ const times = ['9:00 am', '10:00 am', '11:00 am', '12:00 pm', '1:00 pm', '2:00 p
     pointer-events: none;
   }
   .hero[data-lit] .hero-light { opacity: 1; }
+  .hero::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    opacity: 0.16;
+    mix-blend-mode: overlay;
+    pointer-events: none;
+  }
   .bulb {
     width: clamp(5.5rem, min(22vw, 17svh), 10.5rem);
     padding: 0;
@@ -586,9 +613,9 @@ const times = ['9:00 am', '10:00 am', '11:00 am', '12:00 pm', '1:00 pm', '2:00 p
   .hero[data-lit] .bulb svg { stroke: #fff3d6; filter: drop-shadow(0 0 12px rgb(255 205 120 / 0.95)) drop-shadow(0 0 60px rgb(255 170 70 / 0.75)); }
   .hero[data-lit] .bulb-glass { fill: rgb(255 214 130 / 0.38); }
   .hero[data-lit] .bulb-wire { stroke: #fff; }
-  .hero-kicker { font-size: clamp(1.0625rem, 2.5vw, 1.3125rem); font-weight: 600; color: var(--light); transition: color 0.7s; }
+  .hero-kicker { font-size: 0.8125rem; font-weight: 500; letter-spacing: 0.07em; text-transform: uppercase; color: var(--light); transition: color 0.7s; }
   .hero:not([data-lit]) .hero-kicker { color: var(--gray-on-dark); }
-  .hero h1 { margin-top: 0.6rem; font-size: clamp(2.75rem, min(11.5vw, 10.5svh), 6.5rem); line-height: 1.02; letter-spacing: -0.045em; }
+  .hero h1 { margin-top: 0.9rem; font-size: clamp(2.75rem, min(11.5vw, 10.5svh), 6.5rem); line-height: 1.02; letter-spacing: -0.045em; }
   .hero h1 .line { display: block; overflow: hidden; padding-bottom: 0.12em; margin-bottom: -0.12em; }
   .hero h1 .line > span { display: block; }
   .hero h1 .glow {
@@ -609,11 +636,11 @@ const times = ['9:00 am', '10:00 am', '11:00 am', '12:00 pm', '1:00 pm', '2:00 p
   /* The statement that fills in as you scroll */
   .statement { padding: clamp(5rem, 16vw, 11rem) var(--pad); }
   .statement p {
-    max-width: 58rem;
+    max-width: 66rem;
     margin: 0 auto;
-    font-size: clamp(1.75rem, 6vw, 3.5rem);
+    font-size: clamp(1.875rem, 6.2vw, 4rem);
     font-weight: 600;
-    line-height: 1.12;
+    line-height: 1.08;
     letter-spacing: -0.035em;
     color: var(--ink);
   }
@@ -621,20 +648,19 @@ const times = ['9:00 am', '10:00 am', '11:00 am', '12:00 pm', '1:00 pm', '2:00 p
   /* The six things ThnkTank offers, running across the page as it scrolls */
   .ticker { display: grid; gap: 0.2em; padding-bottom: clamp(3rem, 9vw, 6rem); overflow: hidden; font-size: clamp(3rem, 13vw, 8.5rem); font-weight: 600; line-height: 1; letter-spacing: -0.05em; white-space: nowrap; }
   .ticker p { display: flex; width: max-content; color: var(--ink); }
-  .ticker-line { -webkit-text-stroke: 1.5px var(--ink); }
-  .tt .ticker-line { color: transparent; }
+  .tt .ticker-line { font: italic 400 1.08em/1 var(--serif); letter-spacing: -0.03em; color: var(--gray); }
 
   /* One space per screen */
-  .product { display: grid; justify-items: center; gap: clamp(2.5rem, 6vw, 4rem); padding: clamp(4.5rem, 12vw, 8rem) var(--pad) 0; text-align: center; overflow: hidden; }
+  .product, .agent, .perks, .reception, .compare { display: grid; grid-template-columns: minmax(0, var(--wrap)); justify-content: center; gap: clamp(2.5rem, 6vw, 4.5rem); padding: clamp(4.5rem, 11vw, 8rem) var(--pad); }
+  .product { padding-bottom: 0; overflow: hidden; }
   .product-tint { background: var(--tint); }
-  .product-dark { background: var(--black); color: #f5f5f7; padding-bottom: clamp(4.5rem, 12vw, 8rem); }
-  .product-words { display: grid; justify-items: center; gap: 1rem; }
-  .product-words h2 { margin-top: -0.25rem; max-width: 14ch; }
+  .product-dark { background: var(--black); color: #f5f5f7; padding-bottom: clamp(4.5rem, 11vw, 8rem); }
+  .product-words { display: grid; justify-items: start; gap: 1rem; }
+  .product-words h2 { margin: 0.75rem 0 0.5rem; max-width: 13ch; }
   .product-dark .name, .product-dark .sub { color: var(--gray-on-dark); }
-  .product-dark h2 { max-width: 16ch; }
-  .agent .product-words h2, .perks .product-words h2, .reception .product-words h2 { max-width: 20ch; }
+  .product-dark .product-words h2, .agent .product-words h2, .perks .product-words h2, .reception .product-words h2 { max-width: 16ch; }
 
-  .stage { width: min(100%, 60rem); display: grid; place-items: center; }
+  .stage { display: grid; place-items: center; }
   .stage-mail { padding: clamp(2.5rem, 8vw, 5rem) 1rem clamp(4rem, 10vw, 7rem); border-radius: 2rem 2rem 0 0; background: linear-gradient(180deg, var(--tint), var(--tint-2)); }
   .envelope {
     position: relative;
@@ -655,6 +681,7 @@ const times = ['9:00 am', '10:00 am', '11:00 am', '12:00 pm', '1:00 pm', '2:00 p
 
   .stage-desks { padding-bottom: clamp(4rem, 10vw, 7rem); gap: 1.5rem; }
   .desks { display: grid; grid-template-columns: repeat(4, 1fr); gap: clamp(0.6rem, 2.4vw, 1.1rem); width: min(100%, 24rem); }
+  @media (min-width: 60rem) { .desks { grid-template-columns: repeat(8, 1fr); width: 100%; } }
   .desks span { aspect-ratio: 1.25; border-radius: clamp(0.6rem, 2vw, 1rem); background: var(--card); cursor: pointer; transition: background-color 0.3s, box-shadow 0.3s; box-shadow: 0 1px 2px rgb(0 0 0 / 0.08); }
   .desks .on { background: linear-gradient(140deg, var(--light), var(--light-2)); box-shadow: 0 0 40px rgb(255 180 80 / 0.7); }
   .stage-caption { font-size: 0.875rem; color: var(--gray); }
@@ -663,24 +690,23 @@ const times = ['9:00 am', '10:00 am', '11:00 am', '12:00 pm', '1:00 pm', '2:00 p
   .pair { display: grid; gap: 0.75rem; padding: 0.75rem; }
   .tile {
     display: grid;
-    justify-items: center;
+    justify-items: start;
     align-content: start;
     gap: 1rem;
-    padding: clamp(3.5rem, 9vw, 5rem) var(--pad) 0;
+    padding: clamp(1.5rem, 4vw, 2.5rem) clamp(1.375rem, 4vw, 2.5rem) 0;
     border-radius: 1.75rem;
     background: var(--tint);
-    text-align: center;
     overflow: hidden;
   }
-  .tile h2 { font-size: clamp(2.25rem, 7.5vw, 3.5rem); margin-top: -0.25rem; }
+  .tile h2 { font-size: clamp(2.5rem, 6vw, 4.25rem); margin: 0.75rem 0 0.5rem; }
   .tile .sub { font-size: clamp(1.0625rem, 2.4vw, 1.25rem); max-width: 26rem; }
   .tile .price { max-width: 22rem; }
   .tile-dark { background: var(--black); color: #f5f5f7; }
   .tile-dark .name, .tile-dark .sub { color: var(--gray-on-dark); }
   .tile-dark .price { color: #f5f5f7; }
-  .tile-art { width: min(100%, 22rem); margin-top: 1.5rem; fill: var(--card); stroke: var(--ink); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+  .tile-art { width: min(100%, 22rem); margin-top: 1.5rem; justify-self: center; fill: var(--card); stroke: var(--ink); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
   .tile-art path { fill: none; }
-  .doors { display: flex; align-items: end; gap: 1rem; margin-top: 2rem; }
+  .doors { display: flex; align-items: end; gap: 1rem; margin-top: 2rem; justify-self: center; }
   .doors span {
     display: grid;
     justify-items: center;
@@ -697,43 +723,39 @@ const times = ['9:00 am', '10:00 am', '11:00 am', '12:00 pm', '1:00 pm', '2:00 p
   .doors b { font-size: clamp(3rem, 12vw, 4.5rem); font-weight: 600; line-height: 1; letter-spacing: -0.04em; color: var(--light); }
 
   /* Conference room rates */
-  .rates { display: flex; flex-wrap: wrap; justify-content: center; gap: 2rem clamp(2.5rem, 10vw, 7rem); }
-  .rates dd { font-size: clamp(4.5rem, 20vw, 9rem); font-weight: 600; line-height: 1; letter-spacing: -0.05em; background: linear-gradient(180deg, #fff, #8e8e93); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .rates { display: flex; flex-wrap: wrap; gap: 2rem clamp(2.5rem, 10vw, 8rem); }
+  .rates dd { font-size: clamp(5rem, 22vw, 13rem); font-weight: 600; line-height: 1; letter-spacing: -0.05em; background: linear-gradient(180deg, #fff, #8e8e93); -webkit-background-clip: text; background-clip: text; color: transparent; }
   .rates dt { margin-top: 0.5rem; font-size: 1.0625rem; color: var(--gray-on-dark); }
 
   /* Which space is right for you? */
-  .compare { padding: clamp(4.5rem, 12vw, 8rem) var(--pad); text-align: center; }
-  .compare h2 { font-size: clamp(2.25rem, 7.5vw, 3.5rem); }
-  .columns { display: grid; gap: 3rem; max-width: 62rem; margin: clamp(2.5rem, 7vw, 4.5rem) auto 0; }
-  .columns article { display: grid; justify-items: center; align-content: start; gap: 0.5rem; }
+  .compare { gap: 1rem; }
+  .compare h2 { margin: 0.75rem 0 0; max-width: 13ch; }
+  .columns { display: grid; gap: 3rem; margin-top: clamp(2rem, 6vw, 4rem); }
+  .columns article { display: grid; justify-items: start; align-content: start; gap: 0.5rem; }
   .columns h3 { font-size: 1.5rem; letter-spacing: -0.02em; }
-  .col-price { margin-top: 0.75rem; font-size: clamp(3rem, 10vw, 3.75rem); font-weight: 600; line-height: 1; letter-spacing: -0.045em; }
-  .col-per { font-size: 0.875rem; color: var(--gray); max-width: 15rem; }
-  .columns ul { width: 100%; max-width: 20rem; margin-top: 1.5rem; }
+  .col-price { margin-top: 0.75rem; font-size: clamp(3.5rem, 11vw, 5rem); font-weight: 600; line-height: 1; letter-spacing: -0.045em; }
+  .col-per { font-size: 0.875rem; color: var(--gray); max-width: 17rem; }
+  .columns ul { width: 100%; margin-top: 1.5rem; }
   .columns li { padding: 0.9rem 0; border-top: 1px solid var(--line); font-size: 0.9375rem; }
-  .fine { max-width: 40rem; margin: clamp(2.5rem, 6vw, 4rem) auto 0; font-size: 0.875rem; color: var(--gray); }
+  .fine { max-width: 40rem; margin-top: clamp(1.5rem, 4vw, 3rem); font-size: 0.875rem; color: var(--gray); }
 
   /* Resident Agent */
-  .agent { display: grid; justify-items: center; gap: clamp(2.5rem, 6vw, 4rem); padding: clamp(4.5rem, 12vw, 8rem) var(--pad); background: var(--tint); text-align: center; }
-  .steps { display: grid; gap: 0.75rem; width: min(100%, 64rem); text-align: left; }
+  .agent { background: var(--tint); }
+  .steps { display: grid; gap: 0.75rem; }
   .steps li { display: grid; gap: 2rem; align-content: space-between; padding: 1.5rem; border-radius: 1.5rem; background: var(--card); font-size: 1.3125rem; font-weight: 600; line-height: 1.15; letter-spacing: -0.025em; }
   .steps span { font-size: 0.875rem; font-weight: 600; color: var(--gray); letter-spacing: 0; }
 
   /* Perks */
-  .perks { display: grid; justify-items: center; gap: clamp(2.5rem, 6vw, 4rem); padding: clamp(4.5rem, 12vw, 8rem) var(--pad); text-align: center; }
-  .perk-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2.5rem 1.5rem; width: min(100%, 64rem); text-align: left; }
-  .perk-grid li:first-child { grid-column: 1 / -1; }
-  .perk-grid svg { width: 2.4rem; height: 2.4rem; fill: none; stroke: var(--ink); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
-  .perk-grid h3 { margin-top: 0.75rem; font-size: 1.3125rem; letter-spacing: -0.025em; }
-  .perk-grid p { margin-top: 0.3rem; font-size: 0.9375rem; color: var(--gray); }
+  .perk-grid li { display: grid; grid-template-columns: 2.75rem 1fr; gap: 0.2rem 0.75rem; align-items: start; padding: 1.4rem 0; border-top: 1px solid var(--line); }
+  .perk-grid li:last-child { border-bottom: 1px solid var(--line); }
+  .perk-grid svg { grid-row: span 2; width: 1.9rem; height: 1.9rem; margin-top: 0.15rem; fill: none; stroke: var(--ink); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+  .perk-grid h3 { font-size: clamp(1.5rem, 3.4vw, 2.25rem); letter-spacing: -0.035em; }
+  .perk-grid p { grid-column: 2; font-size: 1.0625rem; color: var(--gray); max-width: 34rem; }
 
   /* Reception preview: online booking and texts. Marked as not live. */
-  .reception { display: grid; justify-items: center; gap: clamp(2.5rem, 6vw, 4rem); padding: clamp(4.5rem, 12vw, 8rem) var(--pad); background: var(--tint); text-align: center; }
-  .reception h2 { font-size: clamp(2.25rem, 7.5vw, 3.5rem); }
-  .reception .sub { font-size: clamp(1.0625rem, 2.4vw, 1.25rem); }
-  .name-dash { padding: 0.3rem 0.9rem; border: 1.5px dashed var(--gray); border-radius: 999px; font-size: 0.875rem; }
-  .reception-grid { display: grid; gap: 2.5rem; justify-items: center; width: min(100%, 58rem); }
-  .booker { display: grid; gap: 1.5rem; text-align: left; }
+  .reception { background: var(--tint); }
+  .reception-grid { display: grid; gap: 2.5rem; justify-items: center; }
+  .booker { display: grid; gap: 1.5rem; justify-self: start; }
   .booker legend { padding: 0; font-size: 0.875rem; font-weight: 600; color: var(--gray); }
   .chips { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.6rem; }
   .chips label { position: relative; }
@@ -748,16 +770,15 @@ const times = ['9:00 am', '10:00 am', '11:00 am', '12:00 pm', '1:00 pm', '2:00 p
   .bubble { padding: 0.65rem 0.95rem; background: var(--bubble); border-radius: 1.2rem 1.2rem 1.2rem 0.35rem; font-size: 0.9375rem; line-height: 1.35; }
 
   /* Visit */
-  .visit { padding: clamp(5rem, 14vw, 9rem) var(--pad); background: var(--black); color: #f5f5f7; text-align: center; }
-  .visit > div { display: grid; justify-items: center; gap: 1.25rem; }
+  .visit { padding: clamp(4.5rem, 11vw, 8rem) var(--pad); background: var(--black); color: #f5f5f7; }
+  .visit > div { max-width: var(--wrap); margin: 0 auto; gap: 1.25rem; }
   .visit .name { color: var(--light); }
-  .visit h2 { margin-top: -0.4rem; }
   .visit address { font-size: clamp(1.1875rem, 2.8vw, 1.5rem); line-height: 1.3; color: var(--gray-on-dark); }
   .hours { width: min(100%, 23rem); display: grid; padding: 0.4rem 0; border-block: 1px solid #333336; }
   .hours > div { display: flex; justify-content: space-between; gap: 1rem; padding: 0.55rem 0; }
   .hours dt { color: var(--gray-on-dark); }
   .hours dd { white-space: nowrap; }
-  .visit .links { margin-top: 1rem; }
+  .visit .links { margin-top: 0.75rem; }
 
   .visit { overflow: hidden; padding-bottom: 0; }
   .visit-mark { display: block; width: min(100%, 72rem); height: auto; margin: clamp(4rem, 12vw, 8rem) auto -1.5%; opacity: 0.92; }
@@ -798,9 +819,18 @@ const times = ['9:00 am', '10:00 am', '11:00 am', '12:00 pm', '1:00 pm', '2:00 p
     .columns { grid-template-columns: repeat(3, 1fr); gap: 2rem; }
     .steps { grid-template-columns: repeat(4, 1fr); }
     .steps li { min-height: 12rem; }
-    .perk-grid { grid-template-columns: repeat(5, 1fr); }
-    .perk-grid li:first-child { grid-column: auto; }
+    .perk-grid li { grid-template-columns: 2.75rem minmax(0, 1fr) minmax(0, 1.2fr); align-items: baseline; }
+    .perk-grid svg { grid-row: auto; align-self: center; }
+    .perk-grid p { grid-column: 3; }
     .reception-grid { grid-template-columns: 1.4fr 1fr; align-items: center; }
+  }
+  @media (min-width: 60rem) {
+    /* Label across the top, the headline on the left, the detail on the right. */
+    .product-words { grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr); grid-template-rows: auto repeat(3, auto) 1fr; column-gap: clamp(2rem, 6vw, 6rem); }
+    .product-words .name { grid-column: 1 / -1; }
+    .product-words h2 { grid-column: 1; grid-row: 2 / 6; }
+    .product-words > :not(.name, h2) { grid-column: 2; }
+    .product-words > .name + h2 + * { margin-top: 1.1rem; }
   }
   @media (min-width: 64rem) { .top-nav { display: flex; } }
 
