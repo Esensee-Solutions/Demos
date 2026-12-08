@@ -127,13 +127,14 @@ const times = ['9:00 am', '10:00 am', '11:00 am', '12:00 pm', '1:00 pm', '2:00 p
             <path class="bulb-wire" d="M49 122V96c0-9-9-10-9-17 0-6 7-9 11-4 3 4 3 10 9 10s6-6 9-10c4-5 11-2 11 4 0 7-9 8-9 17v26"/>
             <path class="bulb-base" d="M43 134h34M43 145h34M47 156h26M54 167h12"/>
           </svg>
+          <span class="bulb-hint">Tap the light</span>
         </button>
         <div class="hero-words">
           <p class="hero-kicker">Coworking in Santurce, San Juan</p>
           <h1>
-            <span class="line">Your business.</span>
-            <span class="line">Your space.</span>
-            <span class="line glow">Your presence in Puerto Rico.</span>
+            <span class="line"><span>Your business.</span></span>
+            <span class="line"><span>Your space.</span></span>
+            <span class="line"><span class="glow">Your presence in Puerto Rico.</span></span>
           </h1>
           <p class="hero-sub">
             Flexible workspaces, professional business solutions, and the support you need, all in
@@ -154,6 +155,11 @@ const times = ['9:00 am', '10:00 am', '11:00 am', '12:00 pm', '1:00 pm', '2:00 p
           in Puerto Rico.
         </p>
       </section>
+
+      <div class="ticker" aria-hidden="true">
+        <p><span>Virtual office · Hot desks · Dedicated desk · </span><span>Virtual office · Hot desks · Dedicated desk · </span></p>
+        <p class="ticker-line"><span>Private offices · Conference room · Resident Agent · </span><span>Private offices · Conference room · Resident Agent · </span></p>
+      </div>
 
       <section class="product" id="virtual" aria-labelledby="virtual-title">
         <div class="product-words" data-reveal>
@@ -336,6 +342,7 @@ const times = ['9:00 am', '10:00 am', '11:00 am', '12:00 pm', '1:00 pm', '2:00 p
             <a class="more" href={maps}>Get directions</a>
           </div>
         </div>
+        <img class="visit-mark" src={logo.src} width={logo.width} height={logo.height} alt="" loading="lazy">
       </section>
     </main>
 
@@ -371,11 +378,40 @@ const times = ['9:00 am', '10:00 am', '11:00 am', '12:00 pm', '1:00 pm', '2:00 p
   // The light: the bulb from their logo is a switch.
   const hero = document.querySelector<HTMLElement>('[data-hero]');
   const bulb = document.querySelector('[data-bulb]');
-  bulb?.addEventListener('click', () => {
+  // Switching it off turns the lights off on the whole page, spreading out from the bulb.
+  const root = document.documentElement;
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const flip = () => {
     const lit = hero!.toggleAttribute('data-lit');
-    bulb.setAttribute('aria-pressed', String(lit));
+    root.toggleAttribute('data-off', !lit);
+    bulb!.setAttribute('aria-pressed', String(lit));
+  };
+  bulb?.addEventListener('click', () => {
+    const box = bulb.getBoundingClientRect();
+    root.style.setProperty('--bx', `${box.left + box.width / 2}px`);
+    root.style.setProperty('--by', `${box.top + box.height * 0.35}px`);
+    if (calm || !('startViewTransition' in document)) flip();
+    else (document as any).startViewTransition(flip);
   });
 
+  // With a mouse, the light in the hero leans toward the pointer.
+  hero?.addEventListener('pointermove', (event) => {
+    if (calm || event.pointerType !== 'mouse') return;
+    const box = hero.getBoundingClientRect();
+    hero.style.setProperty('--mx', `${(((event.clientX - box.left) / box.width - 0.5) * 18).toFixed(2)}%`);
+    hero.style.setProperty('--my', `${(((event.clientY - box.top) / box.height) * 14).toFixed(2)}%`);
+  });
+
+  // The hot desks: point at one, or tap it, and it lights up.
+  const desks = document.querySelector('.desks');
+  const pick = (event: Event) => {
+    const desk = (event.target as HTMLElement).closest('.desks span');
+    if (!desk) return;
+    desks!.querySelector('.on')?.classList.remove('on');
+    desk.classList.add('on');
+  };
+  desks?.addEventListener('pointerover', pick);
+  desks?.addEventListener('click', pick);
   // Sections rise into place the first time they scroll into view.
   const rising = document.querySelectorAll('[data-reveal]');
   if ('IntersectionObserver' in window) {
@@ -415,17 +451,38 @@ const times = ['9:00 am', '10:00 am', '11:00 am', '12:00 pm', '1:00 pm', '2:00 p
     --tint: #f5f5f7;
     --line: #d2d2d7;
     --link: #2458b8;
+    --paper: #fff;
+    --card: #fff;
+    --tint-2: #e8e8ed;
+    --faint: #c7c7cc;
+    --bubble: #e9e9eb;
+    --btn: #2458b8;
     --light: #ffd88a;
     --light-2: #ffb347;
     --sans: -apple-system, BlinkMacSystemFont, 'Geist Variable', 'Helvetica Neue', Helvetica, Arial, sans-serif;
     --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
     --pad: clamp(1.375rem, 5vw, 2.5rem);
   }
+  /* Lights off: the bulb in the hero is the switch. */
+  .tile-dark, .product-dark, .visit { --link: #6ba3ff; }
+  :root[data-off] {
+    --ink: #f5f5f7;
+    --gray: #a1a1a6;
+    --tint: #161617;
+    --tint-2: #222224;
+    --line: #333336;
+    --link: #6ba3ff;
+    --paper: #0a0a0b;
+    --card: #232325;
+    --faint: #48484a;
+    --bubble: #333336;
+    color-scheme: dark;
+  }
   *, *::before, *::after { box-sizing: border-box; }
   html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
   body {
     margin: 0;
-    background: #fff;
+    background: var(--paper);
     color: var(--ink);
     font: 1.0625rem/1.47 var(--sans);
     letter-spacing: -0.01em;
@@ -459,7 +516,7 @@ const times = ['9:00 am', '10:00 am', '11:00 am', '12:00 pm', '1:00 pm', '2:00 p
     text-decoration: none;
     transition: background-color 0.2s, transform 0.2s var(--ease);
   }
-  .tt .btn-fill { background: var(--link); color: #fff; }
+  .tt .btn-fill { background: var(--btn); color: #fff; }
   .btn-fill:hover { background: #2f68d2; }
 
   /* Top bar */
@@ -478,11 +535,12 @@ const times = ['9:00 am', '10:00 am', '11:00 am', '12:00 pm', '1:00 pm', '2:00 p
     -webkit-backdrop-filter: saturate(1.8) blur(20px);
     color: #f5f5f7;
   }
+  .top::after { content: ''; position: absolute; left: 0; right: 0; bottom: -2px; height: 2px; background: linear-gradient(90deg, var(--light), var(--light-2)); transform-origin: 0 50%; transform: scaleX(0); }
   .top-logo img { display: block; height: 1.45rem; width: auto; }
   .top-nav { display: none; gap: clamp(0.9rem, 2vw, 1.9rem); font-size: 0.75rem; letter-spacing: 0; }
   .top-nav a { text-decoration: none; color: #d6d6d8; white-space: nowrap; transition: color 0.2s; }
   .top-nav a:hover { color: #fff; }
-  .tt .top-call { font-size: 0.75rem; text-decoration: none; padding: 0.3rem 0.8rem; border-radius: 999px; background: #f5f5f7; color: var(--ink); white-space: nowrap; }
+  .tt .top-call { font-size: 0.75rem; text-decoration: none; padding: 0.3rem 0.8rem; border-radius: 999px; background: #f5f5f7; color: #1d1d1f; white-space: nowrap; }
   .top-call span { display: none; }
 
   /* Hero: the light */
@@ -507,7 +565,7 @@ const times = ['9:00 am', '10:00 am', '11:00 am', '12:00 pm', '1:00 pm', '2:00 p
     left: 50%;
     width: min(70rem, 230vw);
     aspect-ratio: 1;
-    translate: -50% -38%;
+    translate: calc(-50% + var(--mx, 0%)) calc(-38% + var(--my, 0%));
     background: radial-gradient(closest-side, rgb(255 200 110 / 0.42), rgb(255 160 60 / 0.12) 42%, transparent 68%);
     opacity: 0;
     transition: opacity 1s var(--ease);
@@ -522,6 +580,7 @@ const times = ['9:00 am', '10:00 am', '11:00 am', '12:00 pm', '1:00 pm', '2:00 p
     cursor: pointer;
     -webkit-tap-highlight-color: transparent;
   }
+  .bulb-hint { display: block; margin-top: 0.6rem; font: 500 0.75rem/1 var(--sans); letter-spacing: 0.02em; white-space: nowrap; color: var(--gray-on-dark); }
   .bulb svg { display: block; width: 100%; overflow: visible; fill: none; stroke: #5c5c61; stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; transition: stroke 0.7s, filter 0.7s; }
   .bulb-glass { fill: rgb(255 255 255 / 0.02); transition: fill 0.7s; }
   .hero[data-lit] .bulb svg { stroke: #fff3d6; filter: drop-shadow(0 0 12px rgb(255 205 120 / 0.95)) drop-shadow(0 0 60px rgb(255 170 70 / 0.75)); }
@@ -530,9 +589,9 @@ const times = ['9:00 am', '10:00 am', '11:00 am', '12:00 pm', '1:00 pm', '2:00 p
   .hero-kicker { font-size: clamp(1.0625rem, 2.5vw, 1.3125rem); font-weight: 600; color: var(--light); transition: color 0.7s; }
   .hero:not([data-lit]) .hero-kicker { color: var(--gray-on-dark); }
   .hero h1 { margin-top: 0.6rem; font-size: clamp(2.75rem, min(11.5vw, 10.5svh), 6.5rem); line-height: 1.02; letter-spacing: -0.045em; }
-  .hero h1 .line { display: block; }
+  .hero h1 .line { display: block; overflow: hidden; padding-bottom: 0.12em; margin-bottom: -0.12em; }
+  .hero h1 .line > span { display: block; }
   .hero h1 .glow {
-    padding-bottom: 0.1em;
     background: linear-gradient(95deg, #fff6e0, var(--light) 45%, var(--light-2));
     -webkit-background-clip: text;
     background-clip: text;
@@ -559,6 +618,12 @@ const times = ['9:00 am', '10:00 am', '11:00 am', '12:00 pm', '1:00 pm', '2:00 p
     color: var(--ink);
   }
 
+  /* The six things ThnkTank offers, running across the page as it scrolls */
+  .ticker { display: grid; gap: 0.2em; padding-bottom: clamp(3rem, 9vw, 6rem); overflow: hidden; font-size: clamp(3rem, 13vw, 8.5rem); font-weight: 600; line-height: 1; letter-spacing: -0.05em; white-space: nowrap; }
+  .ticker p { display: flex; width: max-content; color: var(--ink); }
+  .ticker-line { -webkit-text-stroke: 1.5px var(--ink); }
+  .tt .ticker-line { color: transparent; }
+
   /* One space per screen */
   .product { display: grid; justify-items: center; gap: clamp(2.5rem, 6vw, 4rem); padding: clamp(4.5rem, 12vw, 8rem) var(--pad) 0; text-align: center; overflow: hidden; }
   .product-tint { background: var(--tint); }
@@ -570,7 +635,7 @@ const times = ['9:00 am', '10:00 am', '11:00 am', '12:00 pm', '1:00 pm', '2:00 p
   .agent .product-words h2, .perks .product-words h2, .reception .product-words h2 { max-width: 20ch; }
 
   .stage { width: min(100%, 60rem); display: grid; place-items: center; }
-  .stage-mail { padding: clamp(2.5rem, 8vw, 5rem) 1rem clamp(4rem, 10vw, 7rem); border-radius: 2rem 2rem 0 0; background: linear-gradient(180deg, var(--tint), #e8e8ed); }
+  .stage-mail { padding: clamp(2.5rem, 8vw, 5rem) 1rem clamp(4rem, 10vw, 7rem); border-radius: 2rem 2rem 0 0; background: linear-gradient(180deg, var(--tint), var(--tint-2)); }
   .envelope {
     position: relative;
     width: min(100%, 27rem);
@@ -579,7 +644,7 @@ const times = ['9:00 am', '10:00 am', '11:00 am', '12:00 pm', '1:00 pm', '2:00 p
     display: grid;
     align-content: end;
     border-radius: 0.6rem;
-    background: #fff;
+    background: var(--card);
     box-shadow: 0 1px 1px rgb(0 0 0 / 0.06), 0 30px 60px -20px rgb(0 0 0 / 0.28);
     rotate: -3deg;
     text-align: left;
@@ -590,12 +655,12 @@ const times = ['9:00 am', '10:00 am', '11:00 am', '12:00 pm', '1:00 pm', '2:00 p
 
   .stage-desks { padding-bottom: clamp(4rem, 10vw, 7rem); gap: 1.5rem; }
   .desks { display: grid; grid-template-columns: repeat(4, 1fr); gap: clamp(0.6rem, 2.4vw, 1.1rem); width: min(100%, 24rem); }
-  .desks span { aspect-ratio: 1.25; border-radius: clamp(0.6rem, 2vw, 1rem); background: #fff; box-shadow: 0 1px 2px rgb(0 0 0 / 0.08); }
+  .desks span { aspect-ratio: 1.25; border-radius: clamp(0.6rem, 2vw, 1rem); background: var(--card); cursor: pointer; transition: background-color 0.3s, box-shadow 0.3s; box-shadow: 0 1px 2px rgb(0 0 0 / 0.08); }
   .desks .on { background: linear-gradient(140deg, var(--light), var(--light-2)); box-shadow: 0 0 40px rgb(255 180 80 / 0.7); }
   .stage-caption { font-size: 0.875rem; color: var(--gray); }
 
   /* Two tiles side by side */
-  .pair { display: grid; gap: 0.75rem; padding: 0.75rem; background: #fff; }
+  .pair { display: grid; gap: 0.75rem; padding: 0.75rem; }
   .tile {
     display: grid;
     justify-items: center;
@@ -613,7 +678,7 @@ const times = ['9:00 am', '10:00 am', '11:00 am', '12:00 pm', '1:00 pm', '2:00 p
   .tile-dark { background: var(--black); color: #f5f5f7; }
   .tile-dark .name, .tile-dark .sub { color: var(--gray-on-dark); }
   .tile-dark .price { color: #f5f5f7; }
-  .tile-art { width: min(100%, 22rem); margin-top: 1.5rem; fill: #fff; stroke: var(--ink); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+  .tile-art { width: min(100%, 22rem); margin-top: 1.5rem; fill: var(--card); stroke: var(--ink); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
   .tile-art path { fill: none; }
   .doors { display: flex; align-items: end; gap: 1rem; margin-top: 2rem; }
   .doors span {
@@ -651,7 +716,7 @@ const times = ['9:00 am', '10:00 am', '11:00 am', '12:00 pm', '1:00 pm', '2:00 p
   /* Resident Agent */
   .agent { display: grid; justify-items: center; gap: clamp(2.5rem, 6vw, 4rem); padding: clamp(4.5rem, 12vw, 8rem) var(--pad); background: var(--tint); text-align: center; }
   .steps { display: grid; gap: 0.75rem; width: min(100%, 64rem); text-align: left; }
-  .steps li { display: grid; gap: 2rem; align-content: space-between; padding: 1.5rem; border-radius: 1.5rem; background: #fff; font-size: 1.3125rem; font-weight: 600; line-height: 1.15; letter-spacing: -0.025em; }
+  .steps li { display: grid; gap: 2rem; align-content: space-between; padding: 1.5rem; border-radius: 1.5rem; background: var(--card); font-size: 1.3125rem; font-weight: 600; line-height: 1.15; letter-spacing: -0.025em; }
   .steps span { font-size: 0.875rem; font-weight: 600; color: var(--gray); letter-spacing: 0; }
 
   /* Perks */
@@ -673,14 +738,14 @@ const times = ['9:00 am', '10:00 am', '11:00 am', '12:00 pm', '1:00 pm', '2:00 p
   .chips { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.6rem; }
   .chips label { position: relative; }
   .chips input { position: absolute; inset: 0; opacity: 0; margin: 0; cursor: pointer; }
-  .chips span { display: inline-flex; align-items: center; min-height: 2.75rem; padding: 0.4rem 1.05rem; border-radius: 999px; background: #fff; font-size: 0.9375rem; transition: background-color 0.2s, color 0.2s; }
-  .chips input:checked + span { background: var(--ink); color: #fff; }
+  .chips span { display: inline-flex; align-items: center; min-height: 2.75rem; padding: 0.4rem 1.05rem; border-radius: 999px; background: var(--card); font-size: 0.9375rem; transition: background-color 0.2s, color 0.2s; }
+  .chips input:checked + span { background: var(--ink); color: var(--paper); }
   .chips input:focus-visible + span { outline: 3px solid var(--link); outline-offset: 2px; }
   .booker-note { font-size: 0.875rem; color: var(--gray); }
-  .phone { width: 100%; max-width: 20rem; display: grid; gap: 0.6rem; justify-items: start; padding: 1.25rem 1.1rem 2.5rem; margin: 0.5rem; border-radius: 2.75rem; background: #fff; box-shadow: 0 0 0 0.5rem var(--ink), 0 40px 70px -30px rgb(0 0 0 / 0.45); text-align: left; }
+  .phone { width: 100%; max-width: 20rem; display: grid; gap: 0.6rem; justify-items: start; padding: 1.25rem 1.1rem 2.5rem; margin: 0.5rem; border-radius: 2.75rem; background: var(--card); box-shadow: 0 0 0 0.5rem var(--ink), 0 40px 70px -30px rgb(0 0 0 / 0.45); text-align: left; }
   .phone-head { justify-self: stretch; padding-bottom: 0.9rem; margin-bottom: 0.4rem; border-bottom: 1px solid var(--line); text-align: center; font-weight: 600; }
   .phone-head span { display: block; font-size: 0.75rem; font-weight: 400; color: var(--gray); }
-  .bubble { padding: 0.65rem 0.95rem; background: #e9e9eb; border-radius: 1.2rem 1.2rem 1.2rem 0.35rem; font-size: 0.9375rem; line-height: 1.35; }
+  .bubble { padding: 0.65rem 0.95rem; background: var(--bubble); border-radius: 1.2rem 1.2rem 1.2rem 0.35rem; font-size: 0.9375rem; line-height: 1.35; }
 
   /* Visit */
   .visit { padding: clamp(5rem, 14vw, 9rem) var(--pad); background: var(--black); color: #f5f5f7; text-align: center; }
@@ -693,6 +758,9 @@ const times = ['9:00 am', '10:00 am', '11:00 am', '12:00 pm', '1:00 pm', '2:00 p
   .hours dt { color: var(--gray-on-dark); }
   .hours dd { white-space: nowrap; }
   .visit .links { margin-top: 1rem; }
+
+  .visit { overflow: hidden; padding-bottom: 0; }
+  .visit-mark { display: block; width: min(100%, 72rem); height: auto; margin: clamp(4rem, 12vw, 8rem) auto -1.5%; opacity: 0.92; }
 
   /* Phone dock: the three things a Customer does, always within thumb reach. */
   .dock {
@@ -712,7 +780,7 @@ const times = ['9:00 am', '10:00 am', '11:00 am', '12:00 pm', '1:00 pm', '2:00 p
     box-shadow: 0 12px 30px -10px rgb(0 0 0 / 0.5);
   }
   .tt .dock a { display: grid; place-items: center; min-height: 2.75rem; border-radius: 999px; color: #fff; font-size: 0.9375rem; text-decoration: none; }
-  .tt .dock a:first-child { background: var(--link); }
+  .tt .dock a:first-child { background: var(--btn); }
 
   /* The Demo note and the Credit */
   .demo-footer { padding: 1.75rem var(--pad) 6rem; background: var(--tint); color: var(--gray); font-size: 0.75rem; text-align: center; }
@@ -738,12 +806,13 @@ const times = ['9:00 am', '10:00 am', '11:00 am', '12:00 pm', '1:00 pm', '2:00 p
 
   /* Motion: the light comes on, the headline rises, each space rises as it arrives. */
   @media (prefers-reduced-motion: no-preference) {
-    .js .hero-words > *, .js .hero h1 .line { opacity: 0; transform: translateY(1.25rem); animation: tt-rise 1s var(--ease) forwards; }
+    .js .hero-words > * { opacity: 0; transform: translateY(1.25rem); animation: tt-rise 1s var(--ease) forwards; }
     .js .hero-words > h1 { opacity: 1; transform: none; animation: none; }
+    .js .hero h1 .line > span { transform: translateY(115%) rotate(4deg); transform-origin: 0 100%; animation: tt-rise 1.15s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
     .js .hero-kicker { animation-delay: 0.9s; }
-    .js .hero h1 .line:nth-child(1) { animation-delay: 1.05s; }
-    .js .hero h1 .line:nth-child(2) { animation-delay: 1.2s; }
-    .js .hero h1 .line:nth-child(3) { animation-delay: 1.35s; }
+    .js .hero h1 .line:nth-child(1) > span { animation-delay: 1.05s; }
+    .js .hero h1 .line:nth-child(2) > span { animation-delay: 1.2s; }
+    .js .hero h1 .line:nth-child(3) > span { animation-delay: 1.35s; }
     .js .hero-sub { animation-delay: 1.6s; }
     .js .hero .links { animation-delay: 1.75s; }
     .js .open { animation-delay: 1.9s; }
@@ -757,8 +826,14 @@ const times = ['9:00 am', '10:00 am', '11:00 am', '12:00 pm', '1:00 pm', '2:00 p
     /* Where the browser can tie motion to scrolling: the bulb recedes, the statement fills in. */
     @supports (animation-timeline: view()) {
       .bulb { animation: tt-recede linear both; animation-timeline: scroll(root); animation-range: 0 90vh; }
+      .top::after { animation: tt-progress linear both; animation-timeline: scroll(root); }
+      .ticker p { animation: tt-slide linear both; animation-timeline: view(); }
+      .ticker-line { animation-direction: reverse; }
+      .product-dark, .visit { animation: tt-open linear both; animation-timeline: view(); animation-range: entry 0% entry 70%; }
+      .stage-mail .envelope { animation: tt-post linear both; animation-timeline: view(); animation-range: entry 10% cover 45%; }
+      .visit-mark { animation: tt-mark linear both; animation-timeline: view(); animation-range: entry 0% entry 100%; }
       .statement p {
-        background: linear-gradient(90deg, var(--ink) 50%, #c7c7cc 50%) 100% 0 / 200% 100%;
+        background: linear-gradient(90deg, var(--ink) 50%, var(--faint) 50%) 100% 0 / 200% 100%;
         -webkit-background-clip: text;
         background-clip: text;
         color: transparent;
@@ -778,6 +853,14 @@ const times = ['9:00 am', '10:00 am', '11:00 am', '12:00 pm', '1:00 pm', '2:00 p
   }
   @keyframes tt-recede { to { scale: 0.7; opacity: 0.4; translate: 0 6vh; } }
   @keyframes tt-fill { to { background-position: 0 0; } }
+  @keyframes tt-progress { to { transform: scaleX(1); } }
+  @keyframes tt-slide { from { transform: translateX(0); } to { transform: translateX(-38%); } }
+  @keyframes tt-open { from { clip-path: inset(0 7% round 2.5rem); } to { clip-path: inset(0 0 round 0); } }
+  @keyframes tt-post { from { rotate: -14deg; translate: -18% 30%; } to { rotate: -3deg; translate: 0 0; } }
+  @keyframes tt-mark { from { opacity: 0; translate: 0 35%; } to { opacity: 0.92; translate: 0 0; } }
+  @keyframes tt-iris { from { clip-path: circle(0 at var(--bx, 50%) var(--by, 20%)); } to { clip-path: circle(150vmax at var(--bx, 50%) var(--by, 20%)); } }
+  ::view-transition-old(root) { animation: none; }
+  ::view-transition-new(root) { animation: tt-iris 0.95s cubic-bezier(0.3, 0, 0.2, 1); }
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
     .tt *, .tt *::before { transition: none !important; animation: none !important; }
