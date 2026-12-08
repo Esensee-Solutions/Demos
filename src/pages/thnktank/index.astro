@@ -309,7 +309,6 @@ const bulb =
           <div class="wrap">
             <div class="panel-bar">
               <button class="btn btn-line" type="button" data-close>← All stamps</button>
-              <button class="btn btn-line" type="button" data-next>Next →</button>
             </div>
           </div>
           <div class="wrap band-in">
@@ -352,7 +351,6 @@ const bulb =
         <div class="wrap">
           <div class="panel-bar">
             <button class="btn btn-line" type="button" data-close>← All stamps</button>
-            <button class="btn btn-line" type="button" data-next>Next →</button>
           </div>
           <div class="airmail" data-reveal>
             <p class="mono label"><span>No. 6</span>Resident Agent</p>
@@ -483,6 +481,18 @@ const bulb =
       <a href={tel}>Call</a>
       <a href={maps}>Directions</a>
     </nav>
+
+    <nav class="strip" aria-label="The spaces">
+      {sheet.map((item) => (
+        <a class={`stamp tone-${item.tone}`} href={`#${item.id}`} aria-label={item.name}>
+          <span class="stamp-paper">
+            <span class="stamp-face">
+              <svg viewBox="0 0 100 80" aria-hidden="true" set:html={art[item.id]} />
+            </span>
+          </span>
+        </a>
+      ))}
+    </nav>
   </div>
 </Demo>
 
@@ -534,7 +544,7 @@ const bulb =
   }
 
   // The stamps: tapping one opens its space over the page; "All stamps" goes back to the sheet,
-  // and "Next" turns to the following one. Without this script the spaces simply sit in the page.
+  // and the strip of stamps along the bottom opens any other one. Without this script the spaces simply sit in the page.
   const panels = [...document.querySelectorAll<HTMLElement>('[data-panel]')];
   const outside = [...document.querySelectorAll<HTMLElement>('.top, .dock, main > :not([data-panel])')];
   const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -558,6 +568,10 @@ const bulb =
     });
     outside.forEach((el) => el.toggleAttribute('inert', Boolean(panel)));
     document.documentElement.classList.toggle('tt-lock', Boolean(panel));
+    document.querySelectorAll('.strip a').forEach((a) => {
+      if (panel && a.getAttribute('href') === `#${panel.id}`) a.setAttribute('aria-current', 'true');
+      else a.removeAttribute('aria-current');
+    });
     if (panel) panel.querySelector<HTMLElement>('[data-close]')?.focus({ preventScroll: true });
     else from?.focus({ preventScroll: true });
   }
@@ -582,15 +596,7 @@ const bulb =
   }
 
   const byHash = () => panels.find((panel) => `#${panel.id}` === location.hash);
-  panels.forEach((panel, i) => {
-    const next = panels[(i + 1) % panels.length];
-    const nextButton = panel.querySelector<HTMLElement>('[data-next]');
-    if (nextButton) nextButton.textContent = `Next: ${next.dataset.name} →`;
-    nextButton?.addEventListener('click', () => {
-      history.replaceState({ stamp: true }, '', `#${next.id}`);
-      from = sheetStamp(next.id);
-      turn(next);
-    });
+  panels.forEach((panel) => {
     panel.querySelector('[data-close]')?.addEventListener('click', () => {
       if (history.state?.stamp) history.back();
       else {
@@ -606,7 +612,9 @@ const bulb =
     if (panel) {
       event.preventDefault();
       from = sheetStamp(panel.id) ?? link;
-      history.pushState({ stamp: true }, '', link.hash);
+      // From one open space to another, the browser's back still returns to the sheet.
+      if (current()) history.replaceState({ stamp: true }, '', link.hash);
+      else history.pushState({ stamp: true }, '', link.hash);
       turn(panel);
     } else if (current()) {
       // A link out of an open space ("See what's included"): close it, then go there.
@@ -798,7 +806,17 @@ const bulb =
   .js .panel-bar { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.75rem; margin-bottom: 2.5rem; }
   .tt .panel-bar .btn { min-height: 2.75rem; padding: 0 1.1rem; background: none; cursor: pointer; font-size: 0.9375rem; }
   .js [data-panel] { display: none; }
-  .js [data-panel].is-open { display: block; position: fixed; inset: 0; z-index: 20; overflow-y: auto; overscroll-behavior: contain; padding-top: 1.25rem; }
+  .js [data-panel].is-open { display: block; position: fixed; inset: 0; z-index: 20; overflow-y: auto; overscroll-behavior: contain; padding-top: 1.25rem; padding-bottom: 8rem; }
+  .strip { display: none; }
+  .tt-lock .strip { position: fixed; z-index: 21; inset: auto 0 0; display: flex; justify-content: center; gap: 0.5rem; padding: 0.6rem 0.75rem calc(0.6rem + env(safe-area-inset-bottom)); background: var(--ink); border-top: 2px solid var(--paper); }
+  .strip .stamp { --r: 0.2rem; flex: 0 1 3.75rem; min-width: 0; filter: none; }
+  .strip .stamp-paper { padding: calc(var(--r) + 0.15rem); }
+  .strip .stamp-face { display: grid; place-items: center; aspect-ratio: 0.9; padding: 0.3rem; gap: 0; outline-width: 1px; outline-offset: -0.15rem; }
+  .strip .stamp svg { padding: 0; stroke-width: 4; }
+  .strip .stamp:hover, .strip .stamp[aria-current] { translate: 0 -0.5rem; rotate: -3deg; }
+  .strip .stamp:not([aria-current]) { opacity: 0.75; }
+  .strip .stamp:hover { opacity: 1; }
+  .tt .strip :focus-visible { outline-color: var(--sun); }
   .js .agent.is-open { background: var(--paper); }
   .tt-lock { overflow: hidden; }
   ::view-transition-group(tt-stamp) { animation-duration: 0.5s; animation-timing-function: var(--ease); }
