@@ -1,0 +1,400 @@
+---
+/* The Demo for Impact Posture and Performance: https://demo.esensee.app/impact-posture/
+
+   Everything this Demo needs lives in this folder: its page, its styles (the
+   <style> below) and its logo in _assets/. Deleting the folder takes the Demo down.
+
+   Where each fact comes from (all public):
+   - book.impactposture.com, the business's own booking page: its name, its
+     lines, who it is for, the Impact Method, how the remote assessment works,
+     what the Movement Strategy Call covers, and the five questions. The words
+     are the business's, shortened in places and never added to.
+   - The logo is the icon that page carries.
+   No phone, address or hours: the business publishes none (it works remotely),
+   so there is no such section. The one way in it publishes is that booking
+   page, so the buttons here open it.
+   No photos: the pictures on its page are stock, computer-made or another
+   company's marketing image, so this Demo uses none (CLAUDE.md, "Their photos,
+   or none").
+
+   The look: a plumb line. Posture is read against a vertical, so the page hangs
+   everything from one: three bars that settle level in the hero, and the six
+   letters of the method strung down it. The typeface is served from this site. */
+import '@fontsource-variable/archivo/wdth.css';
+import Demo from '../../layouts/Demo.astro';
+import logo from './_assets/logo.png';
+
+const book = 'https://book.impactposture.com/';
+const cta = 'Book your complimentary Movement Strategy Call';
+
+const who = [
+  'Athletes seeking improved movement efficiency and performance.',
+  'Active adults wanting to improve mobility and movement quality.',
+  'Individuals experiencing movement limitations or recurring muscle tension.',
+  'Adults interested in maintaining strength, mobility, and longevity.',
+];
+
+const method = [
+  { letter: 'I', word: 'Identify', rest: 'movement priorities' },
+  { letter: 'M', word: 'Measure', rest: 'posture and alignment' },
+  { letter: 'P', word: 'Personalize', rest: 'corrective strategies' },
+  { letter: 'A', word: 'Activate', rest: 'better movement patterns' },
+  { letter: 'C', word: 'Coordinate', rest: 'balance and motor control' },
+  { letter: 'T', word: 'Track', rest: 'progress and reassess' },
+];
+
+/* How it works, in the business's own answers to its five questions. */
+const remote = [
+  {
+    name: 'Send your photographs',
+    text: 'Your initial assessment and coaching process can be completed remotely using submitted photographs and online consultations.',
+  },
+  {
+    name: 'Get measured',
+    text: 'The 21-Point AlignSmart Posture Assessment uses anatomical measurements to provide objective information about postural alignment and structural relationships.',
+  },
+  {
+    name: 'Follow your program',
+    text: 'Your corrective exercise program is developed around your individual assessment findings and goals.',
+  },
+];
+
+const call = [
+  {
+    name: 'Your athletic goals and training',
+    text: 'Your sport, training history, performance goals, and areas where you want to improve.',
+  },
+  {
+    name: 'Understanding your movement challenges',
+    text: 'Muscular imbalances, asymmetries, restricted mobility, recurring tension, and movement limitations that may be affecting your training.',
+  },
+  {
+    name: 'The 21-Point AlignSmart Posture Assessment',
+    text: 'An objective approach to evaluating postural alignment and identifying potential areas of concern.',
+  },
+  {
+    name: 'The Impact Movement approach',
+    text: 'How posture assessment, myofascial techniques, corrective exercise, and movement optimization can work together.',
+  },
+  {
+    name: 'Your personalized strategy',
+    text: 'The most appropriate next steps, and which Impact services may help you move toward your performance goals.',
+  },
+];
+
+const takeaway = [
+  'A better understanding of the relationship between posture, movement, and athletic performance.',
+  'An introduction to the 21-Point AlignSmart Posture Assessment.',
+  'Insight into how individualized corrective exercise may complement your current training.',
+  'A recommended direction for improving movement and supporting your athletic goals.',
+];
+
+const faq = [
+  {
+    q: 'What is an online posture assessment?',
+    a: 'An online posture assessment uses photos and objective measurements to evaluate postural alignment and identify potential movement compensations. Your findings help guide an individualized corrective exercise program.',
+  },
+  {
+    q: 'Can corrective exercises improve posture?',
+    a: 'Corrective exercise can help improve strength, mobility, movement control, and postural awareness. Your program is developed around your individual assessment findings and goals.',
+  },
+  {
+    q: 'What is AlignSmart technology?',
+    a: 'AlignSmart uses anatomical measurements to provide objective information about postural alignment and structural relationships.',
+  },
+  {
+    q: 'Who benefits from a posture assessment?',
+    a: 'Athletes, fitness enthusiasts, and active adults can benefit from understanding their posture, movement patterns, and opportunities to improve movement efficiency.',
+  },
+  {
+    q: 'Do I need to visit a clinic?',
+    a: 'No. Your initial assessment and coaching process can be completed remotely using submitted photographs and online consultations.',
+  },
+];
+---
+<Demo
+  business="Impact Posture and Performance"
+  description="Online posture assessment and corrective exercise coaching for better alignment, mobility and performance, delivered remotely."
+  lang="en"
+  brand="#1B73AF"
+>
+  <div class="ip">
+    <header class="top">
+      <a class="top-brand" href="#top">
+        <img src={logo.src} width={logo.width} height={logo.height} alt="">
+        <span>Impact <i>Posture and Performance</i></span>
+      </a>
+      <a class="top-book" href={book}>Book a call</a>
+    </header>
+
+    <main id="top">
+      <section class="hero">
+        <svg class="plumb" viewBox="0 0 200 420" aria-hidden="true">
+          <line class="plumb-line" x1="100" y1="0" x2="100" y2="372" />
+          <path class="plumb-bob" d="M100 414l-11-26a11 11 0 1 1 22 0z" />
+          <g class="bar bar-1"><line x1="34" y1="96" x2="166" y2="96" /><circle cx="34" cy="96" r="5" /><circle cx="166" cy="96" r="5" /></g>
+          <g class="bar bar-2"><line x1="50" y1="206" x2="150" y2="206" /><circle cx="50" cy="206" r="5" /><circle cx="150" cy="206" r="5" /></g>
+          <g class="bar bar-3"><line x1="62" y1="306" x2="138" y2="306" /><circle cx="62" cy="306" r="5" /><circle cx="138" cy="306" r="5" /></g>
+        </svg>
+        <div class="hero-words">
+          <p class="kicker">Online posture assessment and corrective exercise</p>
+          <h1>Posture built for performance.</h1>
+          <p class="hero-sub">Move better. Stay active. Keep doing what you love.</p>
+          <p class="hero-text">
+            A personalized approach to movement assessment, exercise, and ongoing progress
+            tracking, all delivered remotely.
+          </p>
+          <a class="btn" href={book}>{cta}</a>
+          <p class="four" aria-label="Measure. Understand. Improve. Perform.">
+            <span>Measure.</span> <span>Understand.</span> <span>Improve.</span> <span>Perform.</span>
+          </p>
+        </div>
+      </section>
+
+      <section class="who" aria-labelledby="who-h">
+        <div class="who-head">
+          <h2 id="who-h">Movement matters at every stage of life.</h2>
+          <p>
+            If stiffness, discomfort, or restricted movement is making your favorite activities
+            more challenging, it may be time to take a closer look at how you move.
+          </p>
+        </div>
+        <ul class="who-list">
+          {who.map((line) => <li>{line}</li>)}
+        </ul>
+      </section>
+
+      <section class="method" aria-labelledby="method-h">
+        <h2 id="method-h">The Impact Method</h2>
+        <ol class="method-list">
+          {method.map((step) => (
+            <li>
+              <span class="letter" aria-hidden="true">{step.letter}</span>
+              <p><b>{step.word}</b> {step.rest}</p>
+            </li>
+          ))}
+        </ol>
+      </section>
+
+      <section class="remote" aria-labelledby="remote-h">
+        <h2 id="remote-h">No clinic visit. It all happens from where you are.</h2>
+        <ol class="remote-list">
+          {remote.map((step) => (
+            <li>
+              <h3>{step.name}</h3>
+              <p>{step.text}</p>
+            </li>
+          ))}
+        </ol>
+      </section>
+
+      <section class="call" aria-labelledby="call-h">
+        <div class="call-head">
+          <p class="kicker">Your Movement Strategy Call · Complimentary</p>
+          <h2 id="call-h">Better movement starts with a better strategy.</h2>
+          <p>
+            Strength and conditioning are important. But understanding how your body is aligned
+            and moves can provide another valuable piece of the performance equation.
+          </p>
+        </div>
+        <div class="call-cols">
+          <div>
+            <h3>What we'll cover</h3>
+            <ol class="cover">
+              {call.map((item) => (
+                <li>
+                  <b>{item.name}</b>
+                  <span>{item.text}</span>
+                </li>
+              ))}
+            </ol>
+          </div>
+          <div class="away">
+            <h3>What you'll walk away with</h3>
+            <ul>
+              {takeaway.map((line) => <li>{line}</li>)}
+            </ul>
+            <a class="btn" href={book}>{cta}</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="faq" aria-labelledby="faq-h">
+        <h2 id="faq-h">Questions</h2>
+        <div class="faq-list">
+          {faq.map((item) => (
+            <details>
+              <summary>{item.q}</summary>
+              <p>{item.a}</p>
+            </details>
+          ))}
+        </div>
+      </section>
+
+      <section class="end">
+        <h2>Move better. Train smarter. Perform stronger.</h2>
+        <a class="btn btn-light" href={book}>{cta}</a>
+      </section>
+    </main>
+  </div>
+</Demo>
+
+<style is:global>
+  /* This Demo's look, and only this Demo's. */
+  :root {
+    --ink: #0b2433;
+    --blue: #1b73af;
+    --teal: #4ab0bc;
+    --paper: #f3f7f8;
+    --line: #cfdde3;
+    --soft: #46606e;
+    --pad: clamp(1.25rem, 5vw, 4rem);
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font: 400 1.0625rem/1.55 'Archivo Variable', system-ui, sans-serif;
+  }
+  .ip h1, .ip h2, .ip h3, .ip p, .ip ul, .ip ol { margin: 0; }
+  .ip ul, .ip ol { padding: 0; list-style: none; }
+  .ip h1, .ip h2 { font-stretch: 118%; font-weight: 800; line-height: 1.02; letter-spacing: -0.02em; text-wrap: balance; }
+  .ip h2 { font-size: clamp(1.9rem, 6.2vw, 3.4rem); }
+  .ip h3 { font-size: 1.125rem; font-weight: 700; line-height: 1.25; }
+  .ip a { color: inherit; }
+  .ip :focus-visible, .demo-footer :focus-visible { outline: 3px solid var(--teal); outline-offset: 3px; }
+  .ip section { padding: clamp(3.5rem, 10vw, 7rem) var(--pad); scroll-margin-top: 4rem; }
+
+  .kicker { font-size: 0.8125rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--blue); }
+
+  .btn {
+    display: inline-block;
+    padding: 0.95rem 1.4rem;
+    background: var(--blue);
+    color: #fff !important;
+    font-weight: 700;
+    line-height: 1.25;
+    text-decoration: none;
+    border-radius: 0.375rem;
+    transition: background 0.15s;
+  }
+  .btn:hover { background: #155c8d; }
+  .btn-light { background: #fff; color: var(--ink) !important; }
+  .btn-light:hover { background: #d9eef1; }
+
+  /* Top */
+  .top {
+    position: sticky; top: 0; z-index: 5;
+    display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+    padding: 0.6rem var(--pad);
+    background: rgb(243 247 248 / 0.92);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--line);
+  }
+  .top-brand { display: flex; align-items: center; gap: 0.6rem; min-width: 0; text-decoration: none; font-weight: 800; font-stretch: 112%; line-height: 1.1; }
+  .top-brand img { width: 2.25rem; height: auto; flex: none; }
+  .top-brand i { display: block; font-style: normal; font-weight: 500; font-stretch: 100%; font-size: 0.75rem; color: var(--soft); }
+  .top-book { flex: none; padding: 0.5rem 0.9rem; border: 1.5px solid var(--ink); border-radius: 0.375rem; font-size: 0.9375rem; font-weight: 700; text-decoration: none; }
+  .top-book:hover { background: var(--ink); color: #fff; }
+
+  /* Hero: the plumb line, and three bars that settle level. */
+  .hero { position: relative; display: grid; gap: 2rem; overflow: hidden; }
+  .plumb { order: 2; width: 9rem; height: auto; justify-self: center; overflow: visible; }
+  .plumb-line { stroke: var(--ink); stroke-width: 1.5; stroke-dasharray: 2 6; }
+  .plumb-bob { fill: var(--ink); }
+  .bar line { stroke: var(--blue); stroke-width: 5; stroke-linecap: round; }
+  .bar circle { fill: var(--paper); stroke: var(--blue); stroke-width: 3; }
+  .bar-2 line, .bar-2 circle { stroke: var(--teal); }
+  .bar { transform-box: fill-box; transform-origin: center; animation: settle 1.6s cubic-bezier(0.3, 1.4, 0.5, 1) both; }
+  .bar-1 { --tilt: -9deg; }
+  .bar-2 { --tilt: 7deg; animation-delay: 0.15s; }
+  .bar-3 { --tilt: -5deg; animation-delay: 0.3s; }
+  @keyframes settle { from { transform: rotate(var(--tilt)); } to { transform: rotate(0); } }
+
+  .hero-words { display: grid; gap: 1.1rem; justify-items: start; }
+  .ip h1 { font-size: clamp(2.6rem, 11.5vw, 6rem); }
+  .hero-sub { font-size: clamp(1.2rem, 4.6vw, 1.6rem); font-weight: 600; line-height: 1.25; }
+  .hero-text { max-width: 34rem; color: var(--soft); }
+  .four { display: flex; flex-wrap: wrap; gap: 0.2rem 0.9rem; margin-top: 0.5rem !important; font-stretch: 118%; font-weight: 800; font-size: 0.9375rem; text-transform: uppercase; letter-spacing: 0.04em; }
+  .four span:nth-child(even) { color: var(--blue); }
+
+  /* Who it's for */
+  .who { display: grid; gap: 2rem; background: #fff; border-block: 1px solid var(--line); }
+  .who-head { display: grid; gap: 1rem; max-width: 36rem; }
+  .who-head p { color: var(--soft); }
+  .who-list { display: grid; gap: 0; }
+  .who-list li { padding: 1rem 0 1rem 1.5rem; border-top: 1px solid var(--line); position: relative; font-weight: 500; }
+  .who-list li::before { content: ''; position: absolute; left: 0; top: 1.55rem; width: 0.75rem; height: 3px; background: var(--teal); border-radius: 2px; }
+
+  /* The Impact Method: six letters strung down the plumb line. */
+  .method { background: var(--ink); color: #fff; }
+  .method h2 { margin-bottom: 2.5rem; }
+  .method-list { position: relative; display: grid; gap: 0.9rem; max-width: 44rem; }
+  .method-list::before { content: ''; position: absolute; left: 2rem; top: 0; bottom: 0; border-left: 1.5px dashed rgb(255 255 255 / 0.3); }
+  .method-list li { display: grid; grid-template-columns: 4rem 1fr; align-items: center; gap: 1rem; }
+  .letter { position: relative; text-align: center; font-size: 3.6rem; font-weight: 900; font-stretch: 125%; line-height: 1.15; color: var(--teal); background: var(--ink); }
+  .method-list p { font-size: clamp(1.05rem, 4.4vw, 1.4rem); line-height: 1.25; color: #c9d8df; }
+  .method-list b { display: block; color: #fff; font-weight: 800; font-stretch: 112%; }
+
+  /* Remote */
+  .remote h2 { max-width: 40rem; margin-bottom: 2.5rem; }
+  .remote-list { display: grid; gap: 1.5rem; counter-reset: step; }
+  .remote-list li { counter-increment: step; padding-top: 1.25rem; border-top: 3px solid var(--ink); display: grid; gap: 0.5rem; }
+  .remote-list li::before { content: counter(step); font-weight: 800; font-stretch: 125%; color: var(--blue); }
+  .remote-list p { color: var(--soft); }
+
+  /* The call */
+  .call { background: #fff; border-block: 1px solid var(--line); display: grid; gap: 2.5rem; }
+  .call-head { display: grid; gap: 1rem; max-width: 40rem; }
+  .call-head > p:last-child { color: var(--soft); }
+  .call-cols { display: grid; gap: 2.5rem; }
+  .call h3 { margin-bottom: 1rem; font-size: 0.8125rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--soft); }
+  .cover { counter-reset: c; display: grid; }
+  .cover li { counter-increment: c; display: grid; grid-template-columns: 2rem 1fr; padding: 1rem 0; border-top: 1px solid var(--line); }
+  .cover li::before { content: counter(c); grid-row: span 2; font-weight: 800; font-stretch: 125%; color: var(--blue); }
+  .cover span { color: var(--soft); font-size: 0.975rem; }
+  .away { align-self: start; padding: 1.5rem; background: var(--paper); border: 1px solid var(--line); border-radius: 0.5rem; }
+  .away ul { display: grid; gap: 0.85rem; margin-bottom: 1.5rem; }
+  .away li { padding-left: 1.5rem; position: relative; }
+  .away li::before { content: ''; position: absolute; left: 0; top: 0.55rem; width: 0.75rem; height: 3px; background: var(--teal); border-radius: 2px; }
+  .away .btn { display: block; text-align: center; }
+
+  /* Questions */
+  .faq { display: grid; gap: 1.5rem; }
+  .faq-list { max-width: 46rem; border-bottom: 1px solid var(--line); }
+  .faq details { border-top: 1px solid var(--line); }
+  .faq summary { display: flex; justify-content: space-between; gap: 1rem; padding: 1.1rem 0; font-weight: 700; cursor: pointer; list-style: none; }
+  .faq summary::-webkit-details-marker { display: none; }
+  .faq summary::after { content: '+'; flex: none; font-weight: 500; font-size: 1.4rem; line-height: 1; color: var(--blue); }
+  .faq details[open] summary::after { content: '–'; }
+  .faq details p { padding-bottom: 1.25rem; color: var(--soft); max-width: 40rem; }
+
+  /* End */
+  .end { background: var(--blue); color: #fff; display: grid; gap: 1.75rem; justify-items: start; }
+  .end h2 { max-width: 40rem; }
+
+  .demo-footer { padding: 1.75rem var(--pad) 2.5rem; background: var(--ink); color: #c9d8df; font-size: 0.8125rem; text-align: center; }
+  .demo-footer p { margin: 0 auto; max-width: 40rem; }
+  .demo-footer p + p { margin-top: 0.75rem; }
+  .demo-footer a { color: inherit; }
+
+  @media (min-width: 56rem) {
+    .hero { grid-template-columns: 1fr auto; align-items: center; min-height: min(86vh, 48rem); }
+    .plumb { width: 17rem; margin-right: clamp(0rem, 6vw, 6rem); }
+    .who { grid-template-columns: 1fr 1fr; gap: 4rem; align-items: start; }
+    .method-list::before { left: 3.75rem; }
+    .method-list li { grid-template-columns: 7.5rem 1fr; gap: 1.5rem; }
+    .letter { font-size: 5.5rem; }
+    .remote-list { grid-template-columns: repeat(3, 1fr); gap: 2.5rem; }
+    .call-cols { grid-template-columns: 1.2fr 1fr; gap: 4rem; }
+    .away { position: sticky; top: 5rem; padding: 2rem; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .bar { animation: none; }
+    .btn { transition: none; }
+  }
+</style>

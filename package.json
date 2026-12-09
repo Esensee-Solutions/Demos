@@ -11,6 +11,7 @@
     "deploy": "wrangler deploy"
   },
   "dependencies": {
+    "@fontsource-variable/archivo": "^5.3.1",
     "@fontsource-variable/geist": "^5.3.1",
     "astro": "^7.3.5"
   },
