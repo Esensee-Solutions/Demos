@@ -1,0 +1,476 @@
+---
+/* The Demo for Glezper 360°: https://demo.esensee.app/glezper-360/
+
+   Everything this Demo needs lives in this folder: its page, its styles (the
+   <style> below) and its logo and campaign piece in _assets/. Deleting the
+   folder takes the Demo down.
+
+   Where each fact comes from (all public):
+   - glezper.com/es/ (its own site): the headline, what it does, the four
+     services, what it offers businesses and agencies, the work with Concepta,
+     the founder's background, the email (info@glezper.com), "Atendemos en
+     español e inglés".
+   - _assets/logo.png and _assets/en-el-feed.webp are from glezper.com: its
+     wordmark and the campaign piece it shows on its front page.
+   No portrait: the one on glezper.com is computer-made, so this Demo shows
+   none (CLAUDE.md, "Their photos, or none"). No phone and no address: the
+   business publishes neither, only Ponce and its email.
+
+   The look: a media plan printed like a poster. The italic serif of its
+   wordmark set very large, its gold on its ink, and the "360°" of its name as
+   a ring of the four places an ad can run. Typefaces are served from this
+   site (no request leaves it). */
+import '@fontsource-variable/playfair-display/wght.css';
+import '@fontsource-variable/playfair-display/wght-italic.css';
+import '@fontsource-variable/hanken-grotesk';
+import { Image } from 'astro:assets';
+import Demo from '../../layouts/Demo.astro';
+import logo from './_assets/logo.png';
+import campaign from './_assets/en-el-feed.webp';
+
+const email = 'info@glezper.com';
+const mail = `mailto:${email}?subject=Glezper%20360`;
+const portfolio = 'https://christian.glezper.com/';
+
+const services = [
+  {
+    name: 'Comunicaciones estratégicas',
+    text: 'Define qué necesita saber cada público y dale a tu equipo una guía común para comunicarlo.',
+  },
+  {
+    name: 'Redacción publicitaria y contenido',
+    text: 'Dale forma a tu mensaje según quién lo recibe, dónde lo verá y qué decisión quieres facilitar.',
+  },
+  {
+    name: 'Planificación y compra de medios',
+    text: 'Decide cómo distribuir tu inversión publicitaria con Media Budget Allocation (MBA).',
+  },
+  {
+    name: 'Publicidad y soluciones de medios',
+    text: 'Compara opciones en pantalla, en la calle, en radio o en prensa antes de solicitar disponibilidad.',
+  },
+];
+
+/* "¿Qué te trae por aquí?": what glezper.com says to each of its two publics. */
+const publics = [
+  {
+    id: 'negocios',
+    tab: 'Tengo un negocio',
+    lead: 'Quiero que más gente conozca mi negocio.',
+    intro:
+      'Planifica un lanzamiento, atrae clientela a un local o comunica mejor una oferta con un plan ajustado a tu mercado y presupuesto.',
+    points: [
+      {
+        name: 'Cuéntanos qué necesitas resolver',
+        text: 'Dinos qué ofreces, dónde está tu clientela, cuándo quieres llegarle y cuánto puedes invertir. Un estimado basta para empezar; no necesitas un documento de campaña.',
+      },
+      {
+        name: 'Compara opciones concretas',
+        text: 'Trabajamos visibilidad, mensajes, lanzamientos, estrategia publicitaria y espacios específicos en medios tradicionales y digitales. Te explicamos para qué sirve cada alternativa y qué queda fuera.',
+      },
+    ],
+    cta: 'Hablemos de tu negocio',
+  },
+  {
+    id: 'agencias',
+    tab: 'Planifico para un cliente',
+    lead: 'La relación con tu cliente la manejas tú.',
+    intro:
+      'Tráenos lo que falta en el plan, no la cuenta completa. Podemos consultar inventario, reunir kits de medios, cotizar espacios, comparar paquetes especiales y coordinar detalles con los proveedores.',
+    points: [
+      {
+        name: 'Una campaña regional es más que un punto en el mapa',
+        text: 'Para Ponce y el sur de Puerto Rico, dinos qué municipios, rutas, puntos de venta y fechas importan. Podemos identificar opciones en prensa regional, publicidad exterior o pantallas interiores para complementar tu compra a nivel isla.',
+      },
+      {
+        name: 'Qué puedes solicitar',
+        text: 'Inventario complementario, disponibilidad, patrocinios, contenido de marca, fechas de entrega y requisitos de producción.',
+      },
+    ],
+    cta: 'Solicita información de medios',
+  },
+];
+
+/* The same budget, three ways: the comparison glezper.com gives for its work with Concepta. */
+const placements = [
+  { where: 'En la calle', what: 'Una parada de guaguas en la ruta de sus clientes' },
+  { where: 'En pantalla', what: 'Una integración en televisión' },
+  { where: 'En prensa', what: 'Un paquete de prensa y digital' },
+];
+---
+<Demo
+  business="Glezper 360°"
+  description="Comunicaciones integradas, estrategia de medios y publicidad para negocios y agencias en Puerto Rico, desde Ponce."
+  lang="es"
+  brand="#e39400"
+>
+  <div class="gz">
+    <header class="top">
+      <a class="top-logo" href="#inicio" aria-label="Glezper 360°, inicio">
+        <img src={logo.src} width={logo.width} height={logo.height} alt="glezper"><span>360°</span>
+      </a>
+      <nav class="top-nav" aria-label="Secciones">
+        <a href="#servicios">Servicios</a>
+        <a href="#para-ti">Para ti</a>
+        <a href="#medios">Medios</a>
+        <a href="#fundador">Fundador</a>
+      </nav>
+      <a class="top-cta" href={mail}>Hablemos</a>
+    </header>
+
+    <main id="inicio">
+      <section class="hero">
+        <div class="hero-words">
+          <p class="kicker">Glezper 360° · Ponce, Puerto Rico</p>
+          <h1>Mi negocio es <em>ayudar</em> a otros negocios.</h1>
+          <p class="hero-sub">
+            Comunicaciones integradas, estrategia de medios y publicidad para negocios y agencias
+            en Puerto Rico. Desde Ponce, te ayudamos a aclarar tu mensaje, escoger dónde pautar y
+            decidir cuánto invertir.
+          </p>
+          <div class="links">
+            <a class="btn btn-fill" href="#negocios" data-go="negocios">Para mi negocio</a>
+            <a class="btn" href="#agencias" data-go="agencias">Para mi agencia</a>
+          </div>
+        </div>
+        <div class="dial" aria-hidden="true">
+          <svg class="dial-ring" viewBox="0 0 400 400">
+            <defs><path id="gz-ring" d="M200 200m-168 0a168 168 0 1 1 336 0a168 168 0 1 1-336 0"/></defs>
+            <circle cx="200" cy="200" r="196" class="dial-edge"/>
+            <circle cx="200" cy="200" r="140" class="dial-edge"/>
+            <text><textPath href="#gz-ring" textLength="1040">EN PANTALLA&#160;&#160;·&#160;&#160;EN LA CALLE&#160;&#160;·&#160;&#160;EN RADIO&#160;&#160;·&#160;&#160;EN PRENSA&#160;&#160;·&#160;&#160;</textPath></text>
+          </svg>
+          <p class="dial-mid">360°</p>
+        </div>
+      </section>
+
+      <section class="ask">
+        <h2>Primero, ¿qué quieres <em>lograr?</em></h2>
+        <div class="ask-text">
+          <p>
+            Para inaugurar un local en Ponce, quizás convenga combinar publicidad exterior en las
+            rutas de la clientela con anuncios digitales que indiquen cómo llegar. Si una agencia ya
+            tiene un plan, podemos cotizar inventario en el sur sin rehacer la campaña.
+          </p>
+          <p class="ask-line">Distintos medios cumplen distintas funciones.</p>
+        </div>
+      </section>
+
+      <section class="services" id="servicios">
+        <p class="kicker">Cómo podemos ayudarte</p>
+        <h2>Del mensaje a la compra de medios.</h2>
+        <ol class="service-list">
+          {services.map((s, i) => (
+            <li>
+              <span class="num" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+              <h3>{s.name}</h3>
+              <p>{s.text}</p>
+            </li>
+          ))}
+        </ol>
+      </section>
+
+      <section class="for" id="para-ti">
+        <p class="kicker">¿Qué te trae por aquí?</p>
+        <div class="tabs" role="tablist" aria-label="¿Qué te trae por aquí?" hidden>
+          {publics.map((p, i) => (
+            <button type="button" role="tab" id={`tab-${p.id}`} aria-controls={p.id} aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1}>
+              {p.tab}
+            </button>
+          ))}
+        </div>
+        {publics.map((p) => (
+          <div class="panel" id={p.id} data-panel aria-labelledby={`tab-${p.id}`}>
+            <h2>{p.lead}</h2>
+            <p class="panel-intro">{p.intro}</p>
+            <div class="points">
+              {p.points.map((pt) => (
+                <div>
+                  <h3>{pt.name}</h3>
+                  <p>{pt.text}</p>
+                </div>
+              ))}
+            </div>
+            <a class="btn btn-fill" href={mail}>{p.cta}</a>
+          </div>
+        ))}
+      </section>
+
+      <section class="media" id="medios">
+        <div class="media-words">
+          <p class="kicker">Glezper × Concepta Ad Group</p>
+          <h2>Los medios de Puerto Rico, más cerca de las <em>PYMES.</em></h2>
+          <p>
+            Un comercio de barrio no tiene que pautar en toda la isla para darse a conocer. Con
+            Concepta podemos comparar tres opciones con un mismo presupuesto:
+          </p>
+          <ul class="placements">
+            {placements.map((pl) => (
+              <li><span>{pl.where}</span>{pl.what}</li>
+            ))}
+          </ul>
+        </div>
+        <figure class="poster">
+          <Image
+            src={campaign}
+            widths={[360, 640, 1024]}
+            sizes="(min-width: 60rem) 24rem, 82vw"
+            alt="Campaña de Glezper: «¿Tu marca se pierde en el feed? Aquí, tu marca se encuentra».  Publicidad que te pone en el mapa."
+            loading="lazy"
+          />
+          <figcaption>Una campaña de Glezper</figcaption>
+        </figure>
+      </section>
+
+      <section class="founder" id="fundador">
+        <p class="kicker">Quién está detrás</p>
+        <blockquote>
+          <p>“My business is to help businesses.”</p>
+        </blockquote>
+        <div class="founder-body">
+          <h2>Christian González Pérez, fundador</h2>
+          <p>
+            Christian es consultor independiente de medios y profesional de las comunicaciones
+            integradas. En Nielsen IBOPE adquirió experiencia en medición de audiencias, y la aplica
+            a la pregunta que determina cómo pautar: ¿a quién necesitas llegar de verdad?
+          </p>
+          <ul class="creds">
+            <li>Maestría en Relaciones Públicas y Comunicaciones Integradas</li>
+            <li>Estudios internacionales de neuromarketing en la Universidad Complutense de Madrid</li>
+            <li>Medición de audiencias en Nielsen IBOPE</li>
+          </ul>
+          <a class="more" href={portfolio} rel="noopener">Ver el portafolio de Christian</a>
+        </div>
+        <aside class="specialist">
+          <h3>Cuando el proyecto requiere un especialista</h3>
+          <p>
+            Podemos coordinar una página de aterrizaje, contenido para redes o un sistema de
+            seguimiento con proveedores especializados. Antes de comenzar, sabrás quién se encarga
+            de cada parte.
+          </p>
+        </aside>
+      </section>
+
+      <section class="close" id="contacto">
+        <h2>¿Qué debe lograr tu <em>próxima campaña?</em></h2>
+        <p>
+          Cuéntanos a qué público quieres llegar, en qué mercado y con qué objetivo. Por ahí
+          empezamos. Atendemos en español e inglés.
+        </p>
+        <a class="btn btn-fill btn-big" href={mail}>{email}</a>
+      </section>
+    </main>
+  </div>
+</Demo>
+
+<script>
+  /* "¿Qué te trae por aquí?" becomes two tabs. Without this script both
+     publics simply show one after the other. */
+  const tabs = document.querySelector<HTMLElement>('.gz .tabs');
+  const buttons = [...document.querySelectorAll<HTMLButtonElement>('.gz .tabs [role="tab"]')];
+  const panels = [...document.querySelectorAll<HTMLElement>('.gz [data-panel]')];
+
+  function show(id: string, focus = false) {
+    for (const b of buttons) {
+      const on = b.getAttribute('aria-controls') === id;
+      b.setAttribute('aria-selected', String(on));
+      b.tabIndex = on ? 0 : -1;
+      if (on && focus) b.focus();
+    }
+    for (const p of panels) p.hidden = p.id !== id;
+  }
+
+  if (tabs && buttons.length) {
+    tabs.hidden = false;
+    for (const p of panels) p.setAttribute('role', 'tabpanel');
+    show(location.hash === '#agencias' ? 'agencias' : 'negocios');
+    buttons.forEach((b, i) => {
+      b.addEventListener('click', () => show(b.getAttribute('aria-controls')!));
+      b.addEventListener('keydown', (e) => {
+        if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+        e.preventDefault();
+        const next = buttons[(i + (e.key === 'ArrowRight' ? 1 : buttons.length - 1)) % buttons.length];
+        show(next.getAttribute('aria-controls')!, true);
+      });
+    });
+    /* The hero's two buttons open the matching tab. */
+    for (const a of document.querySelectorAll<HTMLAnchorElement>('.gz [data-go]')) {
+      a.addEventListener('click', (e) => {
+        e.preventDefault();
+        show(a.dataset.go!);
+        document.getElementById('para-ti')?.scrollIntoView();
+      });
+    }
+  }
+</script>
+
+<style is:global>
+  /* This Demo's look, and only this Demo's. */
+  :root {
+    --ink: #272820;
+    --ink-2: #33342a;
+    --gold: #e39400;
+    --gold-soft: #e1b55c;
+    --gold-deep: #7a5514;
+    --paper: #faf8f3;
+    --paper-2: #f0ebdf;
+    --line: #d9d2c0;
+    --pad: clamp(1.25rem, 5vw, 4rem);
+    --serif: 'Playfair Display Variable', Georgia, serif;
+    --sans: 'Hanken Grotesk Variable', system-ui, sans-serif;
+  }
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+  body { margin: 0; background: var(--ink); }
+  .gz { font-family: var(--sans); font-size: 1.0625rem; line-height: 1.6; color: var(--ink); background: var(--paper); overflow-x: clip; }
+  .gz *, .gz *::before, .gz *::after { box-sizing: border-box; }
+  .gz h1, .gz h2, .gz h3, .gz p, .gz ul, .gz ol, .gz figure, .gz blockquote { margin: 0; padding: 0; }
+  .gz ul, .gz ol { list-style: none; }
+  .gz img { display: block; max-width: 100%; height: auto; }
+  :where(.gz) a { color: inherit; }
+  .gz :focus-visible, .demo-footer :focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+  .gz section { padding: clamp(4rem, 11vw, 8rem) var(--pad); scroll-margin-top: 4.5rem; }
+  .gz h1, .gz h2 { font-family: var(--serif); font-weight: 500; letter-spacing: -0.02em; line-height: 1.02; text-wrap: balance; }
+  .gz h2 { font-size: clamp(2.25rem, 7.5vw, 4.5rem); }
+  .gz h1 em, .gz h2 em { font-style: italic; color: var(--gold-deep); }
+  .gz h3 { font-size: 1.125rem; line-height: 1.3; font-weight: 700; }
+
+  .kicker { font-size: 0.75rem; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: var(--gold-deep); margin-bottom: 1.25rem !important; }
+
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; min-height: 3rem; padding: 0.75rem 1.5rem;
+    border: 1.5px solid currentColor; border-radius: 99px; font-weight: 700; text-decoration: none; text-align: center;
+    transition: background-color 0.2s, color 0.2s;
+  }
+  .btn:hover { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+  .btn-fill { background: var(--gold); border-color: var(--gold); color: var(--ink); }
+  .btn-fill:hover { background: var(--gold-soft); border-color: var(--gold-soft); color: var(--ink); }
+  .more { font-weight: 700; text-underline-offset: 0.3em; text-decoration-color: var(--gold); text-decoration-thickness: 2px; }
+  .more::after { content: ' →'; }
+
+  /* Top */
+  .top {
+    position: sticky; top: 0; z-index: 10; display: flex; align-items: center; gap: 1.5rem;
+    padding: 0.75rem var(--pad); background: var(--ink); color: var(--paper);
+  }
+  .top-logo { display: flex; align-items: flex-end; gap: 0.4rem; text-decoration: none; margin-right: auto; }
+  .top-logo img { width: auto; height: 1.9rem; }
+  .top-logo span { font-size: 0.8125rem; font-weight: 700; line-height: 1.6; color: var(--paper); }
+  .top-nav { display: none; gap: 1.75rem; font-size: 0.9375rem; }
+  .top-nav a { text-decoration: none; padding: 0.5rem 0; }
+  .top-nav a:hover { color: var(--gold-soft); }
+  .top-cta {
+    display: inline-flex; align-items: center; min-height: 2.75rem; padding: 0 1.15rem; border-radius: 99px;
+    background: var(--gold); color: var(--ink) !important; font-weight: 700; font-size: 0.9375rem; text-decoration: none;
+  }
+
+  /* Hero: gold on ink, the wordmark's italic at poster size. */
+  .gz .hero {
+    position: relative; display: grid; gap: 3rem; background: var(--ink); color: var(--paper);
+    padding-top: clamp(3rem, 9vw, 6rem); padding-bottom: clamp(3.5rem, 9vw, 7rem); overflow: hidden;
+  }
+  .hero .kicker { color: var(--gold-soft); }
+  .hero h1 { font-size: clamp(3rem, 13.5vw, 7.5rem); line-height: 0.96; }
+  .hero h1 em { color: var(--gold); }
+  .hero-sub { margin-top: 1.75rem !important; max-width: 34rem; font-size: 1.125rem; color: #d8d4c6; }
+  .links { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 2rem; }
+  .hero .btn:not(.btn-fill):hover { background: var(--paper); color: var(--ink); border-color: var(--paper); }
+
+  .dial { position: relative; width: min(74vw, 21rem); aspect-ratio: 1; justify-self: center; }
+  .dial-ring { display: block; width: 100%; height: 100%; animation: gz-turn 48s linear infinite; }
+  .dial-edge { fill: none; stroke: var(--gold); stroke-opacity: 0.35; stroke-width: 1; }
+  .dial-ring text { font-family: var(--sans); font-size: 19px; font-weight: 700; letter-spacing: 0.2em; fill: var(--gold-soft); }
+  .dial-mid {
+    position: absolute; inset: 0; display: grid; place-items: center;
+    font-family: var(--serif); font-style: italic; font-size: clamp(3.5rem, 17vw, 5.5rem); color: var(--gold); line-height: 1;
+  }
+  @keyframes gz-turn { to { transform: rotate(360deg); } }
+
+  /* The question */
+  .gz .ask { display: grid; gap: 2rem; }
+  .ask-text { max-width: 36rem; }
+  .ask-text p { font-size: 1.125rem; }
+  .ask-line { margin-top: 1.5rem !important; padding-top: 1.5rem; border-top: 2px solid var(--gold); font-family: var(--serif); font-style: italic; font-size: 1.5rem !important; line-height: 1.25; }
+
+  /* Services */
+  .gz .services { background: var(--paper-2); }
+  .service-list { margin-top: clamp(2rem, 6vw, 4rem) !important; border-top: 1px solid var(--line); }
+  .service-list li { display: grid; grid-template-columns: 3rem 1fr; gap: 0.35rem 1rem; padding: 1.75rem 0; border-bottom: 1px solid var(--line); }
+  .service-list .num { grid-row: span 2; font-family: var(--serif); font-style: italic; font-size: 1.5rem; line-height: 1.1; color: var(--gold-deep); }
+  .service-list h3 { font-family: var(--serif); font-weight: 500; font-size: clamp(1.5rem, 5vw, 2.25rem); line-height: 1.1; letter-spacing: -0.01em; }
+  .service-list p { grid-column: 2; max-width: 34rem; color: #4a4b40; }
+
+  /* Two publics */
+  .tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 0.25rem; padding: 0.25rem; margin-bottom: 2.5rem; border-radius: 99px; background: var(--paper-2); max-width: 32rem; }
+  .tabs[hidden] { display: none; }
+  .tabs button {
+    min-height: 3rem; padding: 0.5rem 0.75rem; border: 0; border-radius: 99px; background: none; color: var(--ink);
+    font: inherit; font-size: 0.9375rem; font-weight: 700; line-height: 1.2; cursor: pointer;
+  }
+  .tabs button[aria-selected='true'] { background: var(--ink); color: var(--paper); }
+  .panel + .panel { margin-top: 4rem; }
+  .panel[hidden] { display: none; }
+  .panel h2 { max-width: 18ch; }
+  .panel-intro { margin-top: 1.5rem !important; max-width: 38rem; font-size: 1.125rem; }
+  .points { display: grid; gap: 1.75rem; margin: 2.5rem 0; }
+  .points > div { padding-top: 1.25rem; border-top: 2px solid var(--ink); }
+  .points p { margin-top: 0.5rem; color: #4a4b40; }
+
+  /* Media: the poster is the proof */
+  .gz .media { display: grid; gap: 3rem; background: var(--ink); color: var(--paper); }
+  .media .kicker { color: var(--gold-soft); }
+  .media h2 em { color: var(--gold); }
+  .media-words > p:not(.kicker) { margin-top: 1.5rem; max-width: 34rem; font-size: 1.125rem; color: #d8d4c6; }
+  .placements { margin-top: 2rem !important; border-top: 1px solid #55564a; }
+  .placements li { display: grid; gap: 0.15rem; padding: 1rem 0; border-bottom: 1px solid #55564a; font-family: var(--serif); font-size: 1.375rem; line-height: 1.25; }
+  .placements span { font-family: var(--sans); font-size: 0.75rem; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: var(--gold-soft); }
+  .poster { width: min(82vw, 24rem); justify-self: center; transform: rotate(1.5deg); }
+  .poster img { border-radius: 4px; box-shadow: 0 1.5rem 3rem rgb(0 0 0 / 0.45); }
+  .poster figcaption { margin-top: 1rem; font-size: 0.75rem; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: var(--gold-soft); }
+
+  /* Founder */
+  .gz .founder { display: grid; gap: 2.5rem; }
+  .founder .kicker { margin-bottom: 0 !important; }
+  .founder blockquote p { font-family: var(--serif); font-style: italic; font-size: clamp(2.25rem, 8.5vw, 5rem); line-height: 1.04; letter-spacing: -0.02em; color: var(--gold-deep); text-wrap: balance; }
+  .founder h2 { font-family: var(--sans); font-size: 1.25rem; font-weight: 700; letter-spacing: 0; line-height: 1.3; }
+  .founder-body > p { margin-top: 0.75rem; max-width: 38rem; }
+  .creds { margin: 1.5rem 0 1.75rem !important; max-width: 38rem; }
+  .creds li { position: relative; padding: 0.75rem 0 0.75rem 1.5rem; border-top: 1px solid var(--line); }
+  .creds li::before { content: ''; position: absolute; left: 0; top: 1.3rem; width: 0.5rem; height: 0.5rem; border-radius: 50%; background: var(--gold); }
+  .specialist { padding: 1.5rem; border-radius: 6px; background: var(--paper-2); max-width: 38rem; }
+  .specialist p { margin-top: 0.5rem; color: #4a4b40; }
+
+  /* Close */
+  .gz .close { background: var(--gold); text-align: center; }
+  .close h2 { max-width: 14ch; margin-inline: auto; }
+  .close h2 em { color: var(--ink); }
+  .close p { max-width: 32rem; margin: 1.5rem auto 2rem; font-size: 1.125rem; }
+  .btn-big { background: var(--ink); border-color: var(--ink); color: var(--paper); font-size: 1.125rem; padding-inline: 2rem; overflow-wrap: anywhere; }
+  .btn-big:hover { background: var(--ink-2); border-color: var(--ink-2); color: var(--paper); }
+
+  /* The Demo note and the Credit take this Demo's footer look. */
+  .demo-footer { padding: 2rem var(--pad) 2.5rem; background: var(--ink); color: #d8d4c6; font-family: var(--sans); font-size: 0.8125rem; line-height: 1.6; text-align: center; }
+  .demo-footer p { margin: 0 auto; max-width: 40rem; }
+  .demo-footer p + p { margin-top: 0.75rem; }
+  .demo-footer a { color: inherit; }
+
+  @media (min-width: 60rem) {
+    .top-nav { display: flex; }
+    .gz .hero { grid-template-columns: 1fr auto; align-items: center; min-height: min(88vh, 50rem); }
+    .dial { width: clamp(18rem, 28vw, 26rem); }
+    .gz .ask { grid-template-columns: 1.1fr 1fr; gap: 4rem; align-items: end; }
+    .service-list li { grid-template-columns: 5rem 1fr 1fr; align-items: baseline; }
+    .service-list .num { grid-row: auto; }
+    .service-list p { grid-column: 3; }
+    .points { grid-template-columns: 1fr 1fr; gap: 3rem; }
+    .gz .media { grid-template-columns: 1fr auto; gap: 5rem; align-items: center; }
+    .gz .founder { grid-template-columns: 1.2fr 1fr; column-gap: 5rem; }
+    .founder .kicker, .founder blockquote { grid-column: 1 / -1; }
+    .specialist { align-self: start; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .dial-ring { animation: none; }
+    .btn { transition: none; }
+  }
+</style>
