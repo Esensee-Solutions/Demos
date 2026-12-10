@@ -22,8 +22,9 @@
 
    The look: a media plan printed like a poster. The italic serif of its
    wordmark at billboard size, its gold on its ink, and the 360° of its name
-   as the thing that moves: a ring of the places an ad can run, and a gauge
-   that counts the page's scroll in degrees. One message, "Tu tienda aquí.",
+   as a gauge that counts the page's scroll in degrees. The top is a rotating
+   billboard: its lamps come on and its slats turn between the headline and
+   the two lines of the business's own campaign. One message, "Tu tienda aquí.",
    is shown in each of the five environments the business sells.
    Typefaces are served from this site (no request leaves it). */
 import '@fontsource-variable/playfair-display/wght.css';
@@ -41,9 +42,9 @@ const email = 'info@glezper.com';
 const mail = `mailto:${email}?subject=Glezper%20360`;
 const mediaSite = 'https://media.glezper.com/es/';
 
-const headline = [
-  { w: 'Mi' }, { w: 'negocio' }, { w: 'es' }, { w: 'ayudar', em: true }, { w: 'a' }, { w: 'otros' }, { w: 'negocios.' },
-];
+/* The billboard at the top turns between three messages: the business's
+   headline, then the two lines of its own campaign. */
+const SLATS = 10;
 
 const ask =
   'Para inaugurar un local en Ponce, quizás convenga combinar publicidad exterior en las rutas de la clientela con anuncios digitales que indiquen cómo llegar. Si una agencia ya tiene un plan, podemos cotizar inventario en el sur sin rehacer la campaña.'.split(
@@ -167,30 +168,33 @@ const band = ['En pantalla', 'En la calle', 'En radio', 'En prensa'];
     <div class="cursor" aria-hidden="true" data-cursor></div>
 
     <main id="inicio">
-      <section class="hero">
-        <div class="dial" aria-hidden="true" data-dial>
-          <svg class="dial-ring" viewBox="0 0 400 400">
-            <defs><path id="gz-ring" d="M200 200m-168 0a168 168 0 1 1 336 0a168 168 0 1 1-336 0"/></defs>
-            <circle cx="200" cy="200" r="197" class="dial-edge"/>
-            <circle cx="200" cy="200" r="139" class="dial-edge"/>
-            <g class="dial-ticks">{Array.from({ length: 72 }, (_, i) => <line x1="200" y1="62" x2="200" y2={i % 6 === 0 ? 76 : 68} transform={`rotate(${i * 5} 200 200)`}/>)}</g>
-            <text><textPath href="#gz-ring" textLength="1040">EN PANTALLA&#160;&#160;·&#160;&#160;EN LA CALLE&#160;&#160;·&#160;&#160;EN RADIO&#160;&#160;·&#160;&#160;EN PRENSA&#160;&#160;·&#160;&#160;</textPath></text>
-          </svg>
-          <p class="dial-mid">360°</p>
+      <section class="hero" data-hero>
+        <h1 class="sr">Mi negocio es ayudar a otros negocios.</h1>
+        <div class="sign" aria-hidden="true">
+          <div class="lamps">{[0, 1, 2, 3].map(() => <i></i>)}</div>
+          <div class="board" data-board>
+            {Array.from({ length: SLATS }, (_, i) => (
+              <div class="slat" style={`--i:${i}`}>
+                <div class="side" style="--f:0"><div class="face face-1"><p>Mi negocio es <em>ayudar</em> a otros negocios.</p></div></div>
+                <div class="side" style="--f:1"><div class="face face-2"><p>¿Tu marca <span>se pierde en el feed?</span></p></div></div>
+                <div class="side" style="--f:2"><div class="face face-3"><p>Aquí, tu marca <span>se encuentra.</span></p></div></div>
+              </div>
+            ))}
+            <div class="wash"></div>
+          </div>
+          <div class="under">
+            <b></b>
+            <p>Glezper 360° · Ponce, Puerto Rico</p>
+            <b></b>
+          </div>
         </div>
         <div class="hero-words">
-          <p class="kicker rise" style="--d:0">Glezper 360° · Ponce, Puerto Rico</p>
-          <h1 aria-label="Mi negocio es ayudar a otros negocios.">
-            {headline.map((h, i) => (
-              <><span class="word" aria-hidden="true"><span style={`--d:${i + 1}`} class={h.em ? 'em' : undefined}>{h.w}</span></span>{' '}</>
-            ))}
-          </h1>
-          <p class="hero-sub rise" style="--d:9">
+          <p class="hero-sub rise" style="--d:0">
             Comunicaciones integradas, estrategia de medios y publicidad para negocios y agencias
             en Puerto Rico. Desde Ponce, te ayudamos a aclarar tu mensaje, escoger dónde pautar y
             decidir cuánto invertir.
           </p>
-          <div class="links rise" style="--d:10">
+          <div class="links rise" style="--d:2">
             <a class="btn btn-fill" href="#negocios">Para mi negocio</a>
             <a class="btn" href="#agencias">Para mi agencia</a>
           </div>
@@ -380,7 +384,6 @@ const band = ['En pantalla', 'En la calle', 'En radio', 'En prensa'];
 
     const gauge = $('[data-gauge]');
     const deg = $('[data-deg]');
-    const dial = $('[data-dial]');
     const askBox = $('[data-ask]');
     const words = $$('[data-w]');
     const slides = $$('[data-slide]');
@@ -412,7 +415,6 @@ const band = ['En pantalla', 'En la calle', 'En radio', 'En prensa'];
         deg.textContent = `${Math.round(turn * 360)}°`;
         gauge.classList.toggle('show', y > vh * 0.5);
       }
-      if (dial && y < vh * 1.2) dial.style.setProperty('--spin', `${y * 0.12}deg`);
 
       /* The paragraph is read as it's scrolled. */
       if (askBox && words.length) {
@@ -441,6 +443,17 @@ const band = ['En pantalla', 'En la calle', 'En radio', 'En prensa'];
     document.fonts.ready.then(() => { measure(); ask(); });
     measure();
     frame();
+
+    /* The billboard turns to its next message every few seconds, while it's on screen. */
+    const board = $('[data-board]');
+    const heroBox = $('[data-hero]');
+    if (board && heroBox) {
+      let turn = 0, onScreen = true, timer = 0;
+      const next = () => { if (onScreen && !document.hidden) board.style.setProperty('--turn', String(++turn)); };
+      new IntersectionObserver(([e]) => { onScreen = e.isIntersecting; }, { threshold: 0.3 }).observe(board);
+      setTimeout(() => { next(); timer = window.setInterval(next, 4200); }, 4200);
+      board.addEventListener('click', () => { clearInterval(timer); next(); timer = window.setInterval(next, 4200); });
+    }
 
     /* With a mouse: a gold dot follows it, and the poster leans toward it. */
     if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
@@ -557,31 +570,56 @@ const band = ['En pantalla', 'En la calle', 'En radio', 'En prensa'];
   .cursor.show { opacity: 1; }
   .cursor.big { width: 3.5rem; height: 3.5rem; margin: -1.75rem 0 0 -1.75rem; }
 
-  /* Hero */
+  /* Hero: a billboard at night. Its lamps come on, then its slats turn
+     between three messages, the way a rotating billboard does. */
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
   .gz .hero {
-    position: relative; display: flex; flex-direction: column; justify-content: flex-end; min-height: calc(100svh - var(--bar));
-    padding-top: 3rem; padding-bottom: 0; background: var(--ink); color: var(--paper); overflow: hidden;
+    --n: 10; --bw: min(calc(100vw - var(--pad) * 2), 30rem); --bh: calc(var(--bw) * 1.12); --fs: calc(var(--bw) * 0.15);
+    position: relative; padding-top: 3.25rem; padding-bottom: 0; background: radial-gradient(120% 70% at 50% 0%, #34352b 0%, var(--ink) 60%); color: var(--paper); overflow: hidden;
   }
-  .hero-words { position: relative; z-index: 2; }
-  .hero .kicker { color: var(--gold-soft); }
-  .hero h1 { font-size: clamp(3.4rem, 15.5vw, 10.5rem); line-height: 0.92; letter-spacing: -0.035em; }
-  .hero .word { display: inline-block; overflow: hidden; padding: 0.06em 0.04em 0.16em 0; margin-bottom: -0.16em; vertical-align: top; }
-  .hero .word > span { display: inline-block; }
-  .hero .word .em { font-style: italic; color: var(--gold); padding-right: 0.06em; }
-  .gz-js .hero .word > span { transform: translateY(115%) rotate(6deg); transform-origin: left bottom; transition: transform 1.2s var(--ease); transition-delay: calc(var(--d) * 70ms + 100ms); }
-  .gz-js.gz-go .hero .word > span { transform: none; }
-  .hero-sub { margin-top: 2rem !important; max-width: 34rem; font-size: 1.125rem; color: #d8d4c6; }
-  .links { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 2rem; }
+  .sign { position: relative; width: var(--bw); margin: 0 auto; }
+  .lamps { position: absolute; z-index: 3; left: 0; right: 0; bottom: 100%; display: flex; justify-content: space-around; padding: 0 8%; }
+  .lamps i { position: relative; width: 2.2rem; height: 1.5rem; border-top: 3px solid #55564a; }
+  .lamps i::before { content: ''; position: absolute; left: 50%; top: 0; width: 3px; height: 1.5rem; margin-left: -1.5px; background: #55564a; }
+  .lamps i::after { content: ''; position: absolute; left: 0; top: -0.5rem; width: 100%; height: 0.5rem; border-radius: 3px 3px 0 0; background: var(--yellow); box-shadow: 0 0.4rem 1.6rem 0.3rem rgb(255 220 23 / 0.55); }
+  .board { position: relative; display: flex; width: var(--bw); height: var(--bh); perspective: 90rem; outline: 0.5rem solid #15130d; box-shadow: 0 0 0 calc(0.5rem + 1px) #55564a, 0 3rem 6rem rgb(0 0 0 / 0.55), 0 0 9rem rgb(227 148 0 / 0.18); background: #15130d; }
+  .slat {
+    --r: calc(var(--bw) / var(--n) * 0.2887);
+    position: relative; flex: 1; transform-style: preserve-3d;
+    transform: translateZ(calc(var(--r) * -1)) rotateY(calc(var(--turn, 0) * -120deg));
+    transition: transform 0.95s cubic-bezier(0.65, 0, 0.2, 1); transition-delay: calc(var(--i) * 55ms);
+  }
+  .side { position: absolute; inset: 0; overflow: hidden; backface-visibility: hidden; transform: rotateY(calc(var(--f) * 120deg)) translateZ(var(--r)); }
+  .face {
+    position: absolute; top: 0; left: calc(var(--i) * var(--bw) / var(--n) * -1); width: var(--bw); height: 100%;
+    display: grid; align-content: center; padding: 0 calc(var(--bw) * 0.075); background: var(--paper); color: var(--ink);
+  }
+  .face p { font-family: var(--serif); font-weight: 500; font-size: var(--fs); line-height: 0.96; letter-spacing: -0.03em; text-wrap: balance; }
+  .face-1 em { font-style: italic; color: var(--gold); }
+  .face-2 { background: #3b3b37; color: #f1efe8; }
+  .face-2 span { color: #a9a79e; filter: blur(1.5px); }
+  .face-3 { background: var(--yellow); color: #15130d; }
+  .face-3 p { font-weight: 700; }
+  .face-3 span { font-style: italic; text-decoration: underline; text-decoration-thickness: 0.06em; text-underline-offset: 0.12em; }
+  .wash { position: absolute; inset: 0; z-index: 2; pointer-events: none; background: linear-gradient(rgb(255 240 190 / 0.22), transparent 38%, rgb(21 19 13 / 0.14)); }
+  .under { display: flex; align-items: flex-start; justify-content: space-between; padding: 0 16%; }
+  .under b { width: 0.7rem; height: 3.75rem; background: linear-gradient(90deg, #15130d, #45463b 45%, #15130d); }
+  .under p { margin-top: 1.3rem; font-size: 0.625rem; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: var(--gold-soft); text-align: center; white-space: nowrap; }
+  .hero-words { position: relative; margin: 0 calc(var(--pad) * -1); padding: 2.25rem var(--pad) 0; border-top: 1px solid var(--ink-line); }
+  .hero-sub { max-width: 34rem; font-size: 1.125rem; color: #d8d4c6; }
+  .links { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1.75rem; }
+  .hero .btn { flex: 1 1 auto; padding-inline: 1rem; }
   .hero .btn:not(.btn-fill):hover { background: var(--paper); color: var(--ink); border-color: var(--paper); }
 
-  .dial { position: absolute; z-index: 1; top: -24vw; right: -46vw; width: 100vw; max-width: 44rem; aspect-ratio: 1; opacity: 0.5; transform: rotate(var(--spin, 0deg)); }
-  .dial-ring { display: block; width: 100%; height: 100%; animation: gz-turn 60s linear infinite; }
-  .dial-edge { fill: none; stroke: var(--gold); stroke-opacity: 0.4; stroke-width: 0.75; }
-  .dial-ticks line { stroke: var(--gold); stroke-opacity: 0.55; stroke-width: 0.75; }
-  .dial-ring text { font-family: var(--sans); font-size: 19px; font-weight: 700; letter-spacing: 0.2em; fill: var(--gold-soft); }
-  .dial-mid { position: absolute; inset: 0; display: grid; place-items: center; font-family: var(--serif); font-style: italic; font-size: clamp(4rem, 19vw, 9rem); color: var(--gold); line-height: 1; transform: rotate(calc(var(--spin, 0deg) * -1)); }
-  @media (max-width: 59.99rem) { .dial-mid { display: none; } }
-  @keyframes gz-turn { to { transform: rotate(360deg); } }
+  /* The lamps come on (only when the script is running). */
+  .gz-js .sign { animation: gz-power 2.2s 0.3s both; }
+  .gz-js .lamps i::after { animation: gz-bulb 2.2s 0.3s both; }
+  @keyframes gz-power {
+    0%, 12% { filter: brightness(0.14); } 14% { filter: brightness(0.9); } 17% { filter: brightness(0.2); }
+    30% { filter: brightness(0.22); } 33% { filter: brightness(1.05); } 37% { filter: brightness(0.4); }
+    46% { filter: brightness(1); } 50% { filter: brightness(0.7); } 58%, 100% { filter: none; }
+  }
+  @keyframes gz-bulb { 0%, 12% { opacity: 0.15; } 14% { opacity: 1; } 17%, 30% { opacity: 0.2; } 33% { opacity: 1; } 37% { opacity: 0.4; } 46%, 100% { opacity: 1; } }
 
   /* The band of places an ad can run */
   .band { margin: clamp(3rem, 8vw, 5rem) calc(var(--pad) * -1) 0; padding: 1.1rem 0; border-top: 1px solid var(--ink-line); overflow: hidden; }
@@ -735,10 +773,11 @@ const band = ['En pantalla', 'En la calle', 'En radio', 'En prensa'];
 
   @media (min-width: 60rem) {
     .top-nav { display: flex; }
-    .gz .hero { padding-top: 5rem; }
-    .dial { top: 50%; right: -14vw; width: 46vw; margin-top: -27vw; opacity: 0.75; }
-    .dial-mid { display: grid; }
-    .hero h1 { max-width: 9.5em; }
+    .gz .hero { --bw: min(88vw, 132svh, 78rem); --bh: calc(var(--bw) * 0.42); --fs: calc(var(--bw) * 0.1); padding-top: 4.25rem; }
+    .face { padding: 0 calc(var(--bw) * 0.06); }
+    .under b { height: 3rem; }
+    .hero-words { display: flex; align-items: center; justify-content: space-between; gap: 3rem; padding-top: 2rem; }
+    .links { margin-top: 0; flex: none; }
     .gz .ask { grid-template-columns: 1fr 2fr; column-gap: 5rem; }
     .ask h2 { font-size: clamp(2.5rem, 4.4vw, 4.5rem); position: sticky; top: calc(var(--bar) + 3rem); align-self: start; }
     .ask-line { grid-column: 2; }
@@ -761,7 +800,7 @@ const band = ['En pantalla', 'En la calle', 'En radio', 'En prensa'];
 
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
-    .dial-ring, .band .band-row, .swipe span { animation: none; }
+    .band .band-row, .swipe span { animation: none; }
     .gz *, .gz *::before, .gz *::after { transition: none !important; }
     .card { position: static; min-height: 0; }
   }
