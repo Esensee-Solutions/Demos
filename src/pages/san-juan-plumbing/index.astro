@@ -8,13 +8,15 @@
    Puerto Rico, its phone (787-634-8992), its Facebook page, and three services:
    destapes, calentadores and detección electrónica.
    Left out for lack of facts: reviews (it has no Google profile), photos and a
-   logo (none gathered), hours, a street address (so no "Cómo llegar"), and
-   WhatsApp. Nothing here claims speed, prices, years or emergencies.
+   logo, hours, a street address (so no "Cómo llegar"), and WhatsApp. Nothing
+   here claims speed, prices, years, licences or emergencies.
 
-   The look: copper pipe on deep water. The name is set tall and industrial
-   (Big Shoulders Display), the text warm and plain (Figtree). The signature:
-   a copper pipe runs under the name and drips, one drop at a time, onto the
-   call button; the same pipe runs down the services, a fitting at each one. */
+   The look: an engineer's drawing sheet. Warm concrete paper, ink, and one
+   safety orange. The name is set tall and narrow (Barlow Condensed at its heaviest
+), labels in a drafting mono (JetBrains Mono). The signature: "Lámina
+   01", a technical plate where the three services are drawn as one pipe run
+   (a trap, a water heater, a leak sensor), with numbered callouts, drawn in
+   line by line, water moving through it. */
 import Demo from '../../layouts/Demo.astro';
 
 const phone = '787-634-8992';
@@ -22,390 +24,449 @@ const tel = 'tel:+17876348992';
 const facebook = 'https://www.facebook.com/SanJuanPlumbing/';
 
 const services = [
-  { name: 'Destapes', line: 'Cuando el agua no baja.', icon: 'drain' },
-  { name: 'Calentadores', line: 'Cuando el agua no calienta.', icon: 'heater' },
-  { name: 'Detección electrónica', line: 'Para el problema que no se ve.', icon: 'signal' },
+  { n: '01', name: 'Destapes', line: 'Cuando el agua no baja.', spec: 'Servicio 01 de 03' },
+  { n: '02', name: 'Calentadores', line: 'Cuando el agua no calienta.', spec: 'Servicio 02 de 03' },
+  { n: '03', name: 'Detección electrónica', line: 'Para el problema que no se ve.', spec: 'Servicio 03 de 03' },
 ];
 ---
 <Demo
   business="San Juan Plumbing"
   description="Plomería en San Juan, Puerto Rico: destapes, calentadores y detección electrónica. Llama al 787-634-8992."
   lang="es"
-  brand="#0a2230"
+  brand="#16181b"
 >
   <Fragment slot="head">
+    <script is:inline>document.documentElement.classList.add('sj-js');</script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;900&family=Figtree:wght@400;600;800&display=swap">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=JetBrains+Mono:wght@400;600&display=swap">
   </Fragment>
 
-  <header class="sj-bar">
-    <span class="sj-bar__name">San Juan <b>Plumbing</b></span>
-    <a class="sj-bar__call" href={tel}>
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>
-      Llamar
-    </a>
-  </header>
-
-  <main class="sj">
-    <section class="sj-hero" aria-labelledby="sj-title">
-      <p class="sj-kicker">Plomería · San Juan, Puerto Rico</p>
-      <h1 id="sj-title" class="sj-title">
-        <span class="sj-title__a">San Juan</span>
-        <span class="sj-title__b">Plumbing</span>
-      </h1>
-
-      <!-- The signature: a copper pipe under the name, ending in a spout that drips. -->
-      <div class="sj-pipe" aria-hidden="true">
-        <svg viewBox="0 0 400 120" class="sj-pipe__svg">
-          <path class="sj-pipe__run" pathLength="1" d="M0 30 H350 Q372 30 372 52 V96" />
-          <rect class="sj-pipe__joint" x="120" y="19" width="14" height="22" rx="3" />
-          <rect class="sj-pipe__joint" x="262" y="19" width="14" height="22" rx="3" />
-          <rect class="sj-pipe__mouth" x="358" y="92" width="28" height="12" rx="3" />
+  <div class="sj">
+    <header class="sj-bar">
+      <a class="sj-mark" href="#top" aria-label="San Juan Plumbing, inicio">
+        <svg viewBox="0 0 40 40" aria-hidden="true">
+          <rect x="1" y="1" width="38" height="38" />
+          <path d="M8 14h16a6 6 0 0 1 6 6v12" />
+          <path d="M8 26h8" />
         </svg>
-        <span class="sj-drop"></span>
-      </div>
-
-      <p class="sj-lede">¿Algo tapado?<br>¿Sin agua caliente?<br><strong>Llama.</strong></p>
-
-      <div class="sj-actions">
-        <a class="sj-btn sj-btn--call" href={tel}>
-          <span class="sj-btn__label">Llamar</span>
-          <span class="sj-btn__num">{phone}</span>
-        </a>
-        <a class="sj-btn sj-btn--fb" href={facebook} target="_blank" rel="noopener">
-          Ver en Facebook
-        </a>
-      </div>
-
-      <svg class="sj-wave" viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true">
-        <path d="M0 40 C 240 0 480 80 720 40 S 1200 0 1440 40 V80 H0 Z" />
-      </svg>
-    </section>
-
-    <section class="sj-services" aria-labelledby="sj-services-title">
-      <p class="sj-eyebrow">Lo que arreglamos</p>
-      <h2 id="sj-services-title" class="sj-h2">Tres servicios.<br>Una llamada.</h2>
-
-      <ol class="sj-list">
-        {services.map((s, i) => (
-          <li class="sj-item reveal" style={`--i:${i}`}>
-            <span class="sj-item__fit" aria-hidden="true"></span>
-            <span class="sj-item__icon" aria-hidden="true">
-              {s.icon === 'drain' && (
-                <svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="17" /><path d="M17 17h14M14 24h20M17 31h14" /></svg>
-              )}
-              {s.icon === 'heater' && (
-                <svg viewBox="0 0 48 48"><rect x="12" y="5" width="24" height="36" rx="10" /><path d="M18 41v3M30 41v3M24 17c-4 5 4 7 0 13" /></svg>
-              )}
-              {s.icon === 'signal' && (
-                <svg viewBox="0 0 48 48"><circle cx="24" cy="30" r="3" /><path d="M16 22a11 11 0 0 1 16 0M10 16a19 19 0 0 1 28 0M24 33v10" /></svg>
-              )}
-            </span>
-            <span class="sj-item__text">
-              <span class="sj-item__num">0{i + 1}</span>
-              <h3 class="sj-item__name">{s.name}</h3>
-              <p class="sj-item__line">{s.line}</p>
-            </span>
-          </li>
-        ))}
-      </ol>
-    </section>
-
-    <section class="sj-call" aria-labelledby="sj-call-title">
-      <p class="sj-eyebrow sj-eyebrow--light reveal">San Juan, Puerto Rico</p>
-      <h2 id="sj-call-title" class="sj-call__title reveal">Un plomero<br>a una llamada.</h2>
-      <a class="sj-call__num reveal" href={tel} aria-label={`Llamar al ${phone}`}>
-        <span>787</span><span>634</span><span>8992</span>
+        <span>San Juan Plumbing</span>
       </a>
-      <p class="sj-call__fb reveal">
-        También en <a href={facebook} target="_blank" rel="noopener">Facebook</a>.
-      </p>
-    </section>
-  </main>
+      <a class="sj-bar__call" href={tel}>Llamar</a>
+    </header>
 
-  <a class="sj-dock" href={tel}>
-    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>
-    Llamar · {phone}
-  </a>
+    <main id="top">
+      <!-- Hero: the name, what they do, the call. -->
+      <section class="sj-hero" aria-labelledby="sj-title">
+        <div class="sj-hero__text">
+          <p class="sj-label sj-rise" style="--d:0">
+            <span>Plomería</span><span aria-hidden="true">/</span><span>San Juan, Puerto Rico</span>
+          </p>
+          <h1 id="sj-title" class="sj-title">
+            <span class="sj-line"><span style="--d:1">San Juan</span></span>
+            <span class="sj-line"><span style="--d:2">Plumbing<i aria-hidden="true">.</i></span></span>
+          </h1>
+          <p class="sj-lede sj-rise" style="--d:3">
+            Destapes, calentadores y detección electrónica. Tres servicios. Una sola llamada.
+          </p>
+          <div class="sj-ctas sj-rise" style="--d:4">
+            <a class="sj-call" href={tel}>
+              <span class="sj-call__k">Llamar</span>
+              <span class="sj-call__n">{phone}</span>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" /></svg>
+            </a>
+            <a class="sj-ghost" href={facebook} target="_blank" rel="noopener">Ver en Facebook</a>
+          </div>
+        </div>
+
+        <!-- The signature: Lámina 01, the services drawn as one pipe run. -->
+        <figure class="sj-plate" aria-labelledby="sj-plate-cap">
+          <div class="sj-plate__sheet">
+            <svg class="sj-draw" viewBox="0 0 400 330" aria-hidden="true">
+              <defs>
+                <pattern id="sj-grid" width="10" height="10" patternUnits="userSpaceOnUse">
+                  <path d="M10 0H0V10" fill="none" stroke="currentColor" stroke-width=".4" opacity=".18" />
+                </pattern>
+                <pattern id="sj-grid5" width="50" height="50" patternUnits="userSpaceOnUse">
+                  <rect width="50" height="50" fill="url(#sj-grid)" />
+                  <path d="M50 0H0V50" fill="none" stroke="currentColor" stroke-width=".7" opacity=".22" />
+                </pattern>
+              </defs>
+              <rect width="400" height="330" fill="url(#sj-grid5)" />
+
+              <!-- dimension line -->
+              <g class="sj-dim">
+                <path d="M30 34H370M30 28v12M370 28v12" />
+                <path d="M30 34l7-3v6zM370 34l-7-3v6z" class="sj-dim__head" />
+                <text x="200" y="27" text-anchor="middle">SAN JUAN · PR</text>
+              </g>
+
+              <!-- the pipe: drawn twice (ink outline, paper bore) so it reads as a section -->
+              <g class="sj-pipe">
+                <path class="sj-pipe__o" pathLength="1" d="M18 92H112V178Q112 210 140 210Q168 210 168 178V92H272V150" />
+                <path class="sj-pipe__b" pathLength="1" d="M18 92H112V178Q112 210 140 210Q168 210 168 178V92H272V150" />
+                <path class="sj-pipe__w" d="M18 92H112V178Q112 210 140 210Q168 210 168 178V92H272V150" />
+              </g>
+
+              <!-- 02: the water heater -->
+              <g class="sj-part" style="--p:1">
+                <rect x="238" y="150" width="68" height="128" rx="30" class="sj-ink" />
+                <path d="M254 190h36M254 206h36M254 222h36" class="sj-thin" />
+                <path d="M258 278v14M286 278v14" class="sj-ink" />
+                <path d="M272 246c-7 8-7 14 0 18c7-4 7-10 0-18z" class="sj-flame" />
+              </g>
+
+              <!-- 03: the leak sensor, listening through the wall -->
+              <g class="sj-part" style="--p:2">
+                <path d="M336 60V300" class="sj-wall" />
+                <circle cx="362" cy="140" r="5" class="sj-dot" />
+                <path d="M350 128a17 17 0 0 0 0 24M341 119a30 30 0 0 0 0 42" class="sj-wave" />
+              </g>
+
+              <!-- fittings -->
+              <g class="sj-part" style="--p:0">
+                <rect x="104" y="84" width="16" height="16" class="sj-fit" />
+                <rect x="160" y="84" width="16" height="16" class="sj-fit" />
+                <rect x="264" y="84" width="16" height="16" class="sj-fit" />
+              </g>
+
+              <!-- callouts -->
+              <g class="sj-callout" style="--p:0">
+                <path d="M140 222V262H70" />
+                <circle cx="56" cy="262" r="14" />
+                <text x="56" y="266.5" text-anchor="middle">01</text>
+              </g>
+              <g class="sj-callout" style="--p:1">
+                <path d="M306 214H322V310H200" />
+                <circle cx="186" cy="310" r="14" />
+                <text x="186" y="314.5" text-anchor="middle">02</text>
+              </g>
+              <g class="sj-callout" style="--p:2">
+                <path d="M362 128V70H346" />
+                <circle cx="362" cy="56" r="14" class="sj-callout__hot" />
+                <text x="362" y="60.5" text-anchor="middle" class="sj-callout__hotT">03</text>
+              </g>
+
+              <!-- registration marks -->
+              <g class="sj-reg">
+                <path d="M6 6h10M6 6v10M394 6h-10M394 6v10M6 324h10M6 324v-10M394 324h-10M394 324v-10" />
+              </g>
+            </svg>
+
+            <dl class="sj-title-block">
+              <div><dt>Lámina</dt><dd>01 · Servicios</dd></div>
+              <div><dt>Lugar</dt><dd>San Juan, PR</dd></div>
+              <div class="sj-tb-wide"><dt>Teléfono</dt><dd><a href={tel}>{phone}</a></dd></div>
+            </dl>
+          </div>
+          <figcaption id="sj-plate-cap" class="sj-plate__cap">
+            <span>01 Destapes</span><span>02 Calentadores</span><span>03 Detección electrónica</span>
+          </figcaption>
+        </figure>
+      </section>
+
+      <!-- Services: a numbered index, like a specification. -->
+      <section class="sj-index" aria-labelledby="sj-index-t">
+        <div class="sj-index__head">
+          <p class="sj-label sj-reveal">Especificación</p>
+          <h2 id="sj-index-t" class="sj-h2 sj-reveal">Lo que <em>arreglamos.</em></h2>
+        </div>
+        <ol class="sj-rows">
+          {services.map((s, i) => (
+            <li class="sj-row sj-reveal" style={`--i:${i}`}>
+              <span class="sj-row__n">{s.n}</span>
+              <h3 class="sj-row__name">{s.name}</h3>
+              <p class="sj-row__line">{s.line}</p>
+              <p class="sj-row__spec" aria-hidden="true">{s.spec}</p>
+            </li>
+          ))}
+        </ol>
+      </section>
+
+      <!-- The number, as the statement. -->
+      <section class="sj-final" aria-labelledby="sj-final-t">
+        <div class="sj-final__in">
+          <p class="sj-label sj-label--ink sj-reveal">San Juan, Puerto Rico</p>
+          <h2 id="sj-final-t" class="sj-final__t sj-reveal">Una llamada<br>y lo vemos.</h2>
+          <a class="sj-num sj-reveal" href={tel} aria-label={`Llamar al ${phone}`}>
+            <span>787</span><span>634</span><span>8992</span>
+          </a>
+          <p class="sj-final__fb sj-reveal">
+            También en <a href={facebook} target="_blank" rel="noopener">Facebook</a>
+          </p>
+        </div>
+        <svg class="sj-final__pipe" viewBox="0 0 1200 60" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M0 30H1200" />
+        </svg>
+      </section>
+    </main>
+
+    <!-- Phone: the call never leaves the thumb. -->
+    <a class="sj-dock" href={tel} aria-label={`Llamar a San Juan Plumbing al ${phone}`}>
+      <span>Llamar</span><b>{phone}</b>
+    </a>
+  </div>
 </Demo>
 
 <script>
-  /* Entrance reveals: shown as they scroll in. Without this script, or with
-     reduced motion, everything is simply shown. */
-  const items = document.querySelectorAll('.reveal');
+  /* Reveals and the plate's drawing. With JS off or reduced motion, everything
+     is simply shown (the hiding only applies under .sj-js and motion allowed). */
   const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (!still && 'IntersectionObserver' in window) {
-    document.documentElement.classList.add('sj-js');
+  const root = document.documentElement;
+  if (still || !('IntersectionObserver' in window)) {
+    root.classList.add('sj-still');
+  } else {
     const io = new IntersectionObserver((entries) => {
       for (const e of entries) {
-        if (e.isIntersecting) {
-          e.target.classList.add('is-in');
-          io.unobserve(e.target);
-        }
+        if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); }
       }
-    }, { rootMargin: '0px 0px -10% 0px' });
-    items.forEach((el) => io.observe(el));
+    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.05 });
+    document.querySelectorAll('.sj-reveal, .sj-plate').forEach((el) => io.observe(el));
+    requestAnimationFrame(() => root.classList.add('sj-go'));
   }
 </script>
 
 <style is:global>
-  /* This Demo's look, and only this Demo's. */
+  /* San Juan Plumbing: concrete paper, ink, safety orange. */
   :root {
-    --sj-deep: #0a2230;
-    --sj-deep-2: #10344a;
-    --sj-cream: #f5ecdd;
-    --sj-copper: #e07b39;
-    --sj-copper-dark: #a24d17;
-    --sj-water: #7fd3ea;
-    --sj-ink: #0a2230;
-    --sj-display: 'Big Shoulders Display', 'Arial Narrow', Impact, sans-serif;
-    --sj-text: 'Figtree', system-ui, sans-serif;
+    --sj-paper: #e7e2d7;
+    --sj-paper-2: #dcd6c9;
+    --sj-ink: #16181b;
+    --sj-ink-2: #3d4046;
+    --sj-orange: #ff5a1f;
+    --sj-orange-ink: #b33a0c; /* orange for text on paper (AA) */
+    --sj-pad: clamp(1.25rem, 5vw, 4rem);
+    --sj-display: 'Barlow Condensed', 'Arial Narrow', sans-serif;
+    --sj-mono: 'JetBrains Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace;
   }
 
-  *, *::before, *::after { box-sizing: border-box; }
   html { -webkit-text-size-adjust: 100%; }
   body {
     margin: 0;
-    background: var(--sj-deep);
-    color: var(--sj-cream);
-    font-family: var(--sj-text);
+    background: var(--sj-paper);
+    color: var(--sj-ink);
+    font-family: var(--sj-display);
+   
     font-size: 1.0625rem;
-    line-height: 1.5;
-    overflow-x: hidden;
-    padding-bottom: 76px; /* room for the call dock on phones */
+    line-height: 1.55;
   }
-  a { color: inherit; }
-  a:focus-visible { outline: 3px solid var(--sj-water); outline-offset: 3px; border-radius: 6px; }
+  .sj { overflow-x: clip; position: relative; }
+  .sj *, .sj *::before, .sj *::after { box-sizing: border-box; }
+  .sj :where(h1, h2, h3, p, ol, dl, dd, figure) { margin: 0; padding: 0; }
+  .sj a { color: inherit; }
+  .sj :focus-visible, .demo-footer :focus-visible { outline: 3px solid var(--sj-orange); outline-offset: 3px; }
 
-  /* Top bar */
+  .sj-label {
+    display: flex; flex-wrap: wrap; gap: .25rem .6rem;
+    font-family: var(--sj-mono); font-size: .75rem; font-weight: 600;
+    letter-spacing: .12em; text-transform: uppercase; color: var(--sj-ink-2);
+  }
+  .sj-label--ink { color: var(--sj-ink); }
+
+  /* ── Bar ── */
   .sj-bar {
     position: sticky; top: 0; z-index: 10;
     display: flex; align-items: center; justify-content: space-between; gap: 1rem;
-    padding: .7rem clamp(1rem, 4vw, 2.5rem);
-    background: rgba(10, 34, 48, .92);
-    backdrop-filter: blur(8px);
-    border-bottom: 1px solid rgba(245, 236, 221, .08);
+    padding: .55rem var(--sj-pad);
+    background: color-mix(in srgb, var(--sj-paper) 90%, transparent);
+    -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--sj-ink);
   }
-  .sj-bar__name {
-    font-family: var(--sj-display); font-weight: 900; font-size: 1.35rem;
-    text-transform: uppercase; letter-spacing: .02em;
+  .sj-mark {
+    display: inline-flex; align-items: center; gap: .65rem; min-height: 44px;
+    text-decoration: none; font-weight: 800; font-size: 1.05rem;
+    text-transform: uppercase; letter-spacing: .04em;
   }
-  .sj-bar__name b { color: var(--sj-copper); }
+  .sj-mark svg { width: 30px; height: 30px; fill: none; stroke: var(--sj-ink); stroke-width: 2.6; }
+  .sj-mark svg path:first-of-type { stroke: var(--sj-orange); stroke-width: 4; }
   .sj-bar__call {
-    display: inline-flex; align-items: center; gap: .45rem;
-    padding: .5rem 1rem; border-radius: 999px;
-    background: var(--sj-copper); color: var(--sj-ink);
-    font-weight: 800; text-decoration: none; font-size: .95rem;
+    display: inline-flex; align-items: center; min-height: 44px; padding: 0 1.1rem;
+    background: var(--sj-ink); color: var(--sj-paper) !important; text-decoration: none;
+    font-family: var(--sj-mono); font-size: .8rem; font-weight: 600; letter-spacing: .12em; text-transform: uppercase;
   }
-  .sj-bar__call svg, .sj-dock svg { width: 1.05em; height: 1.05em; fill: currentColor; }
 
-  /* Hero */
+  /* ── Hero ── */
   .sj-hero {
-    position: relative;
-    padding: clamp(2.5rem, 8vw, 6rem) clamp(1.25rem, 6vw, 5rem) clamp(5rem, 10vw, 8rem);
-    background:
-      radial-gradient(120% 70% at 85% 0%, rgba(127, 211, 234, .14), transparent 60%),
-      radial-gradient(80% 60% at 0% 100%, rgba(224, 123, 57, .12), transparent 60%),
-      var(--sj-deep);
-    overflow: hidden;
-  }
-  .sj-kicker {
-    margin: 0 0 1rem;
-    font-weight: 600; font-size: .85rem; letter-spacing: .16em; text-transform: uppercase;
-    color: var(--sj-water);
+    display: grid; gap: 2.5rem;
+    padding: clamp(2rem, 6vw, 5rem) var(--sj-pad) clamp(3rem, 7vw, 6rem);
+    max-width: 90rem; margin: 0 auto;
   }
   .sj-title {
-    margin: 0;
-    font-family: var(--sj-display); font-weight: 900; text-transform: uppercase;
-    line-height: .84; letter-spacing: -.005em;
+    margin-top: 1.1rem !important;
+    font-weight: 900; text-transform: uppercase;
+    font-size: clamp(4.5rem, 23vw, 13.5rem); line-height: .82; letter-spacing: -.012em;
   }
-  .sj-title span { display: block; }
-  .sj-title__a { font-size: clamp(4.6rem, 25vw, 13rem); color: var(--sj-cream); }
-  .sj-title__b { font-size: clamp(3.4rem, 18.4vw, 9.6rem); color: var(--sj-copper); }
-
-  .sj-pipe {
-    position: relative;
-    width: min(100%, 560px);
-    aspect-ratio: 400 / 120;
-    margin-top: .6rem;
+  .sj-line { display: block; overflow: hidden; padding-bottom: .04em; }
+  .sj-line > span { display: block; }
+  .sj-title i { font-style: normal; color: var(--sj-orange); }
+  .sj-lede { text-wrap: balance;
+    margin-top: 1.5rem !important; max-width: 30ch;
+    font-size: clamp(1.15rem, 4.4vw, 1.4rem); line-height: 1.4; font-weight: 500;
   }
-  .sj-pipe__svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
-  .sj-pipe__run {
-    fill: none; stroke: var(--sj-copper); stroke-width: 12; stroke-linecap: butt;
-    stroke-dasharray: 1; stroke-dashoffset: 0;
-    animation: sj-lay 1.4s cubic-bezier(.6, 0, .2, 1) .2s both;
-  }
-  .sj-pipe__joint, .sj-pipe__mouth { fill: #f19a5c; animation: sj-fade .4s ease 1.2s both; }
-  .sj-drop {
-    position: absolute; right: 7%; top: 87%;
-    width: 14px; height: 18px; margin-right: -7px;
-    background: var(--sj-water);
-    border-radius: 50% 50% 50% 50% / 62% 62% 38% 38%;
-    transform-origin: top center;
-    opacity: 0;
-    animation: sj-drip 3.2s cubic-bezier(.55, 0, 1, .45) 1.8s infinite;
-  }
-  @keyframes sj-lay { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
-  @keyframes sj-fade { from { opacity: 0; } to { opacity: 1; } }
-  @keyframes sj-drip {
-    0%   { opacity: 0; transform: translateY(0) scale(.2, .3); }
-    20%  { opacity: 1; transform: translateY(0) scale(1, 1); }
-    35%  { opacity: 1; transform: translateY(0) scale(.9, 1.15); }
-    70%  { opacity: 1; transform: translateY(clamp(120px, 32vw, 190px)) scale(.85, 1.2); }
-    74%, 100% { opacity: 0; transform: translateY(clamp(120px, 32vw, 190px)) scale(1.6, .2); }
-  }
-
-  .sj-lede {
-    margin: 1.2rem 0 1.8rem;
-    font-size: clamp(1.45rem, 5.4vw, 2.2rem); line-height: 1.2; font-weight: 600;
-    max-width: 22ch;
-  }
-  .sj-lede strong { color: var(--sj-copper); font-weight: 800; }
-
-  .sj-actions { display: flex; flex-wrap: wrap; gap: .8rem; position: relative; z-index: 1; }
-  .sj-btn {
-    display: inline-flex; flex-direction: column; justify-content: center;
-    min-height: 64px; padding: .8rem 1.6rem; border-radius: 18px;
-    text-decoration: none; font-weight: 800;
+  .sj-ctas { display: grid; gap: .75rem; margin-top: 1.75rem; max-width: 28rem; }
+  .sj-call {
+    display: grid; grid-template-columns: 1fr auto; align-items: center; column-gap: 1rem;
+    padding: .95rem 1.2rem 1rem; min-height: 4.5rem;
+    background: var(--sj-orange); color: var(--sj-ink) !important; text-decoration: none;
+    box-shadow: 6px 6px 0 var(--sj-ink);
     transition: transform .2s ease, box-shadow .2s ease;
   }
-  .sj-btn:hover { transform: translateY(-2px); }
-  .sj-btn--call {
-    flex: 1 1 15rem; max-width: 26rem;
-    background: var(--sj-copper); color: var(--sj-ink);
-    box-shadow: 0 10px 0 -2px #8a3f12, 0 18px 40px -10px rgba(224, 123, 57, .55);
+  .sj-call:hover { transform: translate(-2px, -2px); box-shadow: 8px 8px 0 var(--sj-ink); }
+  .sj-call:active { transform: translate(4px, 4px); box-shadow: 2px 2px 0 var(--sj-ink); }
+  .sj-call__k { font-family: var(--sj-mono); font-size: .75rem; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; }
+  .sj-call__n { grid-row: 2; font-weight: 900; font-size: 2.3rem; line-height: 1; letter-spacing: .01em; }
+  .sj-call svg { grid-row: 1 / span 2; grid-column: 2; width: 28px; height: 28px; fill: none; stroke: currentColor; stroke-width: 2.4; }
+  .sj-ghost {
+    display: flex; align-items: center; justify-content: center; min-height: 3.25rem;
+    border: 1.5px solid var(--sj-ink); text-decoration: none;
+    font-family: var(--sj-mono); font-size: .8rem; font-weight: 600; letter-spacing: .12em; text-transform: uppercase;
   }
-  .sj-btn__label { font-size: .85rem; letter-spacing: .14em; text-transform: uppercase; }
-  .sj-btn__num { font-family: var(--sj-display); font-size: 2.1rem; line-height: 1; font-weight: 900; letter-spacing: .02em; }
-  .sj-btn--fb {
-    flex: 0 1 auto; align-items: center;
-    border: 2px solid rgba(245, 236, 221, .35); color: var(--sj-cream);
-  }
-  .sj-btn--fb:hover { border-color: var(--sj-cream); }
+  .sj-ghost:hover { background: var(--sj-ink); color: var(--sj-paper); }
 
-  .sj-wave { position: absolute; left: 0; bottom: -1px; width: 100%; height: 60px; }
-  .sj-wave path { fill: var(--sj-cream); }
+  /* ── The plate ── */
+  .sj-hero > * { min-width: 0; }
+  .sj-plate { color: var(--sj-ink); }
+  .sj-plate__sheet { border: 1.5px solid var(--sj-ink); background: #ebe6dc; }
+  .sj-draw { display: block; width: 100%; height: auto; }
+  .sj-dim path { fill: none; stroke: var(--sj-ink); stroke-width: 1; }
+  .sj-dim .sj-dim__head { fill: var(--sj-ink); stroke: none; }
+  .sj-dim text, .sj-callout text { font-family: var(--sj-mono); font-weight: 600; font-size: 11px; letter-spacing: .12em; fill: var(--sj-ink); }
+  .sj-pipe__o { fill: none; stroke: var(--sj-ink); stroke-width: 18; stroke-linejoin: round; }
+  .sj-pipe__b { fill: none; stroke: #ebe6dc; stroke-width: 12; stroke-linejoin: round; }
+  .sj-pipe__w { fill: none; stroke: var(--sj-orange); stroke-width: 4; stroke-dasharray: 10 14; stroke-linecap: round; }
+  .sj-ink { fill: #ebe6dc; stroke: var(--sj-ink); stroke-width: 3; }
+  .sj-thin { fill: none; stroke: var(--sj-ink); stroke-width: 1; opacity: .5; }
+  .sj-flame { fill: var(--sj-orange); stroke: var(--sj-ink); stroke-width: 1.5; }
+  .sj-wall { fill: none; stroke: var(--sj-ink); stroke-width: 1.2; stroke-dasharray: 6 5; }
+  .sj-dot { fill: var(--sj-orange); stroke: var(--sj-ink); stroke-width: 1.5; }
+  .sj-wave { fill: none; stroke: var(--sj-ink); stroke-width: 2; stroke-linecap: round; }
+  .sj-fit { fill: var(--sj-ink); }
+  .sj-callout path { fill: none; stroke: var(--sj-ink); stroke-width: 1; }
+  .sj-callout circle { fill: #ebe6dc; stroke: var(--sj-ink); stroke-width: 1.5; }
+  .sj-callout .sj-callout__hot { fill: var(--sj-orange); }
+  .sj-reg path { fill: none; stroke: var(--sj-ink); stroke-width: 1; }
 
-  /* Services */
-  .sj-services {
-    background: var(--sj-cream); color: var(--sj-ink);
-    padding: clamp(2.5rem, 7vw, 5rem) clamp(1.25rem, 6vw, 5rem) clamp(3rem, 8vw, 6rem);
+  .sj-title-block {
+    display: grid; grid-template-columns: 1fr 1fr;
+    border-top: 1.5px solid var(--sj-ink);
   }
-  .sj-eyebrow {
-    margin: 0 0 .6rem;
-    font-weight: 800; font-size: .85rem; letter-spacing: .16em; text-transform: uppercase;
-    color: var(--sj-copper-dark);
+  .sj-title-block div { padding: .55rem .8rem .65rem; border-right: 1px solid var(--sj-ink); }
+  .sj-title-block div:nth-child(2) { border-right: 0; }
+  .sj-title-block .sj-tb-wide { grid-column: 1 / -1; border-right: 0; border-top: 1px solid var(--sj-ink); display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; }
+  .sj-title-block dt { font-family: var(--sj-mono); font-size: .65rem; letter-spacing: .14em; text-transform: uppercase; color: var(--sj-ink-2); }
+  .sj-title-block dd { font-weight: 800; font-size: 1.1rem; text-transform: uppercase; letter-spacing: .02em; }
+  .sj-title-block a { text-decoration: none; color: var(--sj-orange-ink); }
+  .sj-plate__cap {
+    display: flex; flex-wrap: wrap; gap: .2rem 1rem; margin-top: .7rem;
+    font-family: var(--sj-mono); font-size: .7rem; letter-spacing: .08em; text-transform: uppercase; color: var(--sj-ink-2);
   }
-  .sj-eyebrow--light { color: var(--sj-water); }
+
+  /* ── Index ── */
+  .sj-index {
+    background: var(--sj-ink); color: var(--sj-paper);
+    padding: clamp(3.5rem, 9vw, 7rem) var(--sj-pad);
+  }
+  .sj-index .sj-label { color: #b9b4aa; }
+  .sj-index__head, .sj-rows { max-width: 90rem; margin: 0 auto; }
   .sj-h2 {
-    margin: 0 0 2.2rem;
-    font-family: var(--sj-display); font-weight: 900; text-transform: uppercase;
-    font-size: clamp(2.6rem, 11vw, 5rem); line-height: .92;
+    margin-top: .8rem !important;
+    font-weight: 900; text-transform: uppercase;
+    font-size: clamp(3.6rem, 17vw, 9rem); line-height: .84; letter-spacing: -.005em;
   }
-  .sj-list {
-    list-style: none; margin: 0; padding: 0 0 0 1.6rem;
-    position: relative; display: grid; gap: 1.1rem;
-    max-width: 1100px;
+  .sj-h2 em { font-style: normal; color: var(--sj-orange); }
+  .sj-rows { list-style: none; margin-top: clamp(2.5rem, 6vw, 4rem) !important; border-top: 1px solid #4a4d52; }
+  .sj-row {
+    display: grid; grid-template-columns: 3.2rem 1fr; column-gap: .5rem;
+    padding: 1.6rem 0 1.7rem; border-bottom: 1px solid #4a4d52;
   }
-  /* The copper pipe the services hang from. */
-  .sj-list::before {
-    content: ''; position: absolute; left: 0; top: .5rem; bottom: .5rem; width: 10px;
-    border-radius: 5px;
-    background: linear-gradient(90deg, #a24d17, #f19a5c 45%, #c4612a);
+  .sj-row__n { grid-row: 1 / span 3; font-family: var(--sj-mono); font-size: .85rem; font-weight: 600; color: var(--sj-orange); padding-top: .55rem; }
+  .sj-row__name {
+    font-weight: 900; text-transform: uppercase;
+    font-size: clamp(2.6rem, 12vw, 5.5rem); line-height: .9; letter-spacing: .005em;
+    overflow-wrap: anywhere; hyphens: manual;
   }
-  .sj-item {
-    position: relative;
-    display: grid; grid-template-columns: auto 1fr; gap: 1.1rem; align-items: center;
-    padding: 1.3rem 1.3rem 1.3rem 1.1rem;
-    background: #fffaf1; border-radius: 20px;
-    box-shadow: 0 1px 0 rgba(10, 34, 48, .08), 0 14px 30px -18px rgba(10, 34, 48, .35);
-  }
-  .sj-item__fit {
-    position: absolute; left: calc(-1.6rem - 4px); top: 50%;
-    width: 18px; height: 26px; margin-top: -13px; border-radius: 4px;
-    background: #8a3f12;
-  }
-  .sj-item__fit::after {
-    content: ''; position: absolute; left: 18px; top: 9px; width: calc(1.6rem - 14px); height: 8px;
-    background: #c4612a;
-  }
-  .sj-item__icon {
-    display: grid; place-items: center;
-    width: 64px; height: 64px; border-radius: 18px;
-    background: var(--sj-deep); color: var(--sj-water);
-  }
-  .sj-item__icon svg { width: 36px; height: 36px; fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
-  .sj-item__num { font-family: var(--sj-display); font-weight: 700; color: var(--sj-copper-dark); font-size: 1rem; letter-spacing: .1em; }
-  .sj-item__name {
-    margin: .1rem 0 .2rem;
-    font-family: var(--sj-display); font-weight: 900; text-transform: uppercase;
-    font-size: clamp(1.7rem, 7vw, 2.4rem); line-height: 1;
-  }
-  .sj-item__line { margin: 0; color: #2c4a5a; }
+  .sj-row__line { margin-top: .6rem !important; font-size: 1.15rem; color: #efeae0; }
+  .sj-row__spec { margin-top: .35rem !important; font-family: var(--sj-mono); font-size: .72rem; letter-spacing: .1em; text-transform: uppercase; color: #a9a49a; }
 
-  @media (min-width: 900px) {
-    .sj-list { grid-template-columns: repeat(3, 1fr); padding: 1.8rem 0 0; gap: 1.4rem; }
-    .sj-list::before { left: 0; right: 0; top: 0; bottom: auto; width: auto; height: 10px;
-      background: linear-gradient(180deg, #a24d17, #f19a5c 45%, #c4612a); }
-    .sj-item { grid-template-columns: 1fr; align-items: start; align-content: start; padding: 1.8rem; }
-    .sj-item__fit { left: 50%; top: -1.8rem; margin: 0 0 0 -13px; width: 26px; height: 18px; }
-    .sj-item__fit::after { left: 9px; top: 18px; width: 8px; height: calc(1.8rem - 14px); }
+  /* ── Final ── */
+  .sj-final { position: relative; background: var(--sj-orange); color: var(--sj-ink); padding: clamp(3.5rem, 10vw, 7rem) var(--sj-pad) clamp(4.5rem, 10vw, 7rem); }
+  .sj-final__in { max-width: 90rem; margin: 0 auto; }
+  .sj-final__t {
+    margin-top: .9rem !important;
+    font-weight: 900; text-transform: uppercase;
+    font-size: clamp(3.4rem, 15vw, 8rem); line-height: .86;
   }
+  .sj-num {
+    display: flex; flex-wrap: wrap; gap: 0 .18em; margin-top: 2rem;
+    text-decoration: none; font-weight: 900;
+    font-size: clamp(4.6rem, 25vw, 15rem); line-height: .86; letter-spacing: -.01em;
+  }
+  .sj-num span { border-bottom: 6px solid var(--sj-ink); }
+  .sj-num:hover span { color: #fff6ee; }
+  .sj-final__fb { margin-top: 2rem !important; font-family: var(--sj-mono); font-size: .8rem; letter-spacing: .1em; text-transform: uppercase; }
+  .sj-final__fb a { display: inline-block; padding: .7rem 0; font-weight: 600; text-underline-offset: 4px; text-decoration-thickness: 2px; }
+  .sj-final__pipe { position: absolute; left: 0; bottom: 0; width: 100%; height: 22px; }
+  .sj-final__pipe path { stroke: var(--sj-ink); stroke-width: 60; }
 
-  /* Final call */
-  .sj-call {
-    padding: clamp(3.5rem, 10vw, 7rem) clamp(1.25rem, 6vw, 5rem);
-    background:
-      radial-gradient(90% 80% at 100% 100%, rgba(127, 211, 234, .12), transparent 60%),
-      var(--sj-deep-2);
-    text-align: center;
-  }
-  .sj-call__title {
-    margin: 0 0 1.6rem;
-    font-family: var(--sj-display); font-weight: 900; text-transform: uppercase;
-    font-size: clamp(2.8rem, 12vw, 6rem); line-height: .9;
-  }
-  .sj-call__num {
-    display: inline-flex; flex-wrap: wrap; justify-content: center; gap: .1em .3em;
-    padding: .9rem 1.4rem; border-radius: 22px;
-    background: var(--sj-copper); color: var(--sj-ink); text-decoration: none;
-    font-family: var(--sj-display); font-weight: 900;
-    font-size: clamp(2.6rem, 13vw, 5.5rem); line-height: 1;
-    box-shadow: 0 10px 0 -2px #8a3f12;
-  }
-  .sj-call__fb { margin: 1.8rem 0 0; }
-  .sj-call__fb a { color: var(--sj-water); font-weight: 600; }
-
-  /* Call dock: phone only */
+  /* ── Dock (phone) ── */
   .sj-dock {
-    position: fixed; left: 12px; right: 12px; bottom: max(12px, env(safe-area-inset-bottom)); z-index: 20;
-    display: flex; align-items: center; justify-content: center; gap: .55rem;
-    min-height: 54px; border-radius: 16px;
-    background: var(--sj-copper); color: var(--sj-ink);
-    font-weight: 800; font-size: 1.1rem; text-decoration: none;
-    box-shadow: 0 12px 30px -8px rgba(0, 0, 0, .55);
+    position: fixed; z-index: 20; left: 12px; right: 12px; bottom: max(12px, env(safe-area-inset-bottom));
+    display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+    min-height: 56px; padding: 0 1.2rem;
+    background: var(--sj-ink); color: var(--sj-paper) !important; text-decoration: none;
+    box-shadow: 0 14px 30px -10px rgba(0,0,0,.5);
+    border-left: 8px solid var(--sj-orange);
   }
-  @media (min-width: 720px) {
-    .sj-dock { display: none; }
-    body { padding-bottom: 0; }
-  }
+  .sj-dock span { font-family: var(--sj-mono); font-size: .8rem; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; }
+  .sj-dock b { font-weight: 900; font-size: 1.6rem; letter-spacing: .02em; }
 
-  /* The Demo layout's footer: kept, set in this page's colors. */
+  /* ── Footer from the Demo layout, in this page's colours ── */
   .demo-footer {
-    padding: 2rem clamp(1.25rem, 6vw, 5rem) 2.4rem;
-    background: var(--sj-deep); color: #c9d6dc;
-    font-size: .9rem; text-align: center;
+    background: var(--sj-ink); color: #cfcac0;
+    padding: 2rem var(--sj-pad) calc(2rem + 76px);
+    font-family: var(--sj-mono); font-size: .75rem; line-height: 1.7; text-align: left;
   }
-  .demo-footer p { margin: .4rem auto; max-width: 60ch; }
-  .demo-footer a { color: var(--sj-cream); }
+  .demo-footer p { margin: 0 auto; max-width: 90rem; }
+  .demo-footer p + p { margin-top: .6rem; }
+  .demo-footer a { color: var(--sj-paper); }
 
-  /* Reveals */
-  .sj-js .reveal { opacity: 0; transform: translateY(24px); transition: opacity .7s ease, transform .7s cubic-bezier(.2, .7, .2, 1); transition-delay: calc(var(--i, 0) * 120ms); }
-  .sj-js .reveal.is-in { opacity: 1; transform: none; }
+  /* ── Wider screens ── */
+  @media (min-width: 900px) {
+    .sj-hero { grid-template-columns: 6fr 5fr; column-gap: clamp(2rem, 5vw, 5rem); align-items: end; }
+    .sj-title { font-size: clamp(6rem, 11.4vw, 12rem); }
+    .sj-index__head { display: grid; grid-template-columns: 5fr 7fr; align-items: end; }
+    .sj-row { grid-template-columns: 5rem 7fr 5fr; column-gap: 2rem; align-items: baseline; }
+    .sj-row__n { grid-row: auto; }
+    .sj-row__name { grid-row: 1 / span 2; }
+    .sj-row__line { margin: 0 !important; grid-column: 3; grid-row: 1; }
+    .sj-row__spec { grid-column: 3; grid-row: 2; }
+    .sj-final__in { display: grid; grid-template-columns: 1fr 1fr; align-items: end; column-gap: 3rem; }
+    .sj-final__in .sj-label { grid-column: 1 / -1; }
+    .sj-num { flex-direction: column; margin: 0; font-size: clamp(6rem, 12vw, 12rem); justify-self: end; text-align: right; }
+    .sj-num span { border: 0; }
+    .sj-dock { display: none; }
+    .demo-footer { padding-bottom: 2rem; }
+  }
+
+  /* ── Motion (only with JS and motion allowed) ── */
+  .sj-js:not(.sj-still) .sj-line > span { transform: translateY(105%); transition: transform 1s cubic-bezier(.2, .75, .15, 1); transition-delay: calc(var(--d) * 110ms); }
+  .sj-js:not(.sj-still) .sj-rise { opacity: 0; transform: translateY(18px); transition: opacity .8s ease, transform .8s cubic-bezier(.2, .75, .15, 1); transition-delay: calc(var(--d) * 110ms + 150ms); }
+  .sj-go .sj-line > span, .sj-go .sj-rise { transform: none !important; opacity: 1 !important; }
+
+  .sj-js:not(.sj-still) .sj-reveal { opacity: 0; transform: translateY(26px); transition: opacity .8s ease, transform .8s cubic-bezier(.2, .75, .15, 1); transition-delay: calc(var(--i, 0) * 110ms); }
+  .sj-js:not(.sj-still) .sj-reveal.is-in { opacity: 1; transform: none; }
+
+  .sj-js:not(.sj-still) .sj-pipe__o, .sj-js:not(.sj-still) .sj-pipe__b { stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 1.8s cubic-bezier(.6, 0, .2, 1) .2s; }
+  .sj-js:not(.sj-still) .sj-pipe__w { opacity: 0; transition: opacity .6s ease 2s; }
+  .sj-js:not(.sj-still) .sj-part, .sj-js:not(.sj-still) .sj-callout { opacity: 0; transition: opacity .6s ease; transition-delay: calc(1.2s + var(--p) * .25s); }
+  .sj-js:not(.sj-still) .sj-plate.is-in .sj-pipe__o, .sj-js:not(.sj-still) .sj-plate.is-in .sj-pipe__b { stroke-dashoffset: 0; }
+  .sj-js:not(.sj-still) .sj-plate.is-in .sj-pipe__w, .sj-js:not(.sj-still) .sj-plate.is-in .sj-part, .sj-js:not(.sj-still) .sj-plate.is-in .sj-callout { opacity: 1; }
+  .sj-js:not(.sj-still) .sj-pipe__w { animation: sj-flow 1.4s linear infinite; }
+  .sj-js:not(.sj-still) .sj-wave { animation: sj-ping 2.4s ease-in-out infinite; }
+  @keyframes sj-flow { to { stroke-dashoffset: -24; } }
+  @keyframes sj-ping { 0%, 100% { opacity: .25; } 50% { opacity: 1; } }
 
   @media (prefers-reduced-motion: reduce) {
-    *, *::before, *::after { animation: none !important; transition: none !important; }
-    .sj-drop { opacity: 1; }
+    .sj *, .sj *::before, .sj *::after { animation: none !important; transition: none !important; }
   }
 </style>

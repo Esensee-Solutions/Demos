@@ -1,805 +1,568 @@
 ---
 /* The Demo for Panadería Park Gardens: https://demo.esensee.app/panaderia-park-gardens/
 
-   Everything this Demo needs lives in this folder: its page, its styles (the
-   <style> below) and its photos and logo in _assets/.
-   The business has posted no photos we can use, so this Demo has none: its
-   look is type, color and the warmth of a panadería that opens at 6:00.
-   Every fact here comes from its Google Business Profile.
-   Deleting the folder takes the Demo down. */
+   Everything this Demo needs lives in this folder: its page and its styles
+   (the <style> below). Deleting the folder takes the Demo down.
+
+   Where each fact comes from (all public, its Google Business Profile):
+   name, phone, the Maps place (plus code 9XQ9+H62, San Juan 00926), hours,
+   the 4.5 rating from 498 reviews and the review lines quoted below. What
+   people come for (sándwiches, pan, repostería, desayunos y almuerzos) is
+   what reviewers wrote; the short notes on "la carta" are their own words.
+   No menu or prices are published, so none here. No photos: the business has
+   none we can use, so the page is type and ornament only.
+
+   The look: a printed menu card from a garden café. Warm paper, bottle-green
+   ink and one guava accent. Cormorant Garamond (with its italic) for display,
+   Jost for text. Centered and framed like a card, with a laurel wreath drawn
+   in SVG around a "PG" monogram. The signature: the wreath draws itself in,
+   then comes back on the green page around the huge pull-quote, "Ahí se come
+   con gusto." */
 import Demo from '../../layouts/Demo.astro';
 
-const tel = 'tel:+17877553410';
+const business = 'Panadería Park Gardens';
 const phone = '(787) 755-3410';
+const tel = 'tel:+17877553410';
 const maps =
   'https://maps.google.com/?cid=12153372359237317272&g_mp=CiVnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLkdldFBsYWNlEAIYBCAA';
 
-// 0 = domingo, as JavaScript counts. Minutes after midnight.
+/* Hours as Google lists them, grouped. Days use Date.getDay() (0 = Sunday). */
 const hours = [
-  { day: 1, name: 'Lunes', open: 360, close: 1170, label: '6:00 a.m. – 7:30 p.m.' },
-  { day: 2, name: 'Martes', open: 360, close: 1170, label: '6:00 a.m. – 7:30 p.m.' },
-  { day: 3, name: 'Miércoles', open: 360, close: 1170, label: '6:00 a.m. – 7:30 p.m.' },
-  { day: 4, name: 'Jueves', open: 360, close: 1170, label: '6:00 a.m. – 7:30 p.m.' },
-  { day: 5, name: 'Viernes', open: 360, close: 1170, label: '6:00 a.m. – 7:30 p.m.' },
-  { day: 6, name: 'Sábado', open: 360, close: 1170, label: '6:00 a.m. – 7:30 p.m.' },
-  { day: 0, name: 'Domingo', open: 360, close: 840, label: '6:00 a.m. – 2:00 p.m.' },
+  { days: [1, 2, 3, 4, 5, 6], name: 'Lunes a sábado', time: '6:00 a.m. – 7:30 p.m.' },
+  { days: [0], name: 'Domingo', time: '6:00 a.m. – 2:00 p.m.' },
 ];
 
-const loves = [
-  { n: '01', title: 'Sándwiches', line: 'Grandes, para compartir y hechos al momento.' },
-  { n: '02', title: 'Pan', line: 'El que la gente describe como “buenísimo”.' },
-  { n: '03', title: 'Repostería', line: 'Siempre fresca: lo repiten en las reseñas.' },
-  { n: '04', title: 'Desayunos y almuerzos', line: 'Porción buena, sabor en su punto y precios accesibles.' },
+/* La carta: what reviewers wrote they ate, with their own words as notes. */
+const carta = [
+  { name: 'Sándwiches', note: '«para dos, grandes»' },
+  { name: 'Pan', note: '«buenísimo»' },
+  { name: 'Repostería', note: '«siempre fresca»' },
+  { name: 'Desayunos y almuerzos', note: '«precios insuperables»' },
 ];
 
-const quotes = [
-  {
-    text: 'Atención al cliente excelente, sandwich para dos grandes, sabrosos… repostería siempre fresca.',
-    who: 'Jose',
-  },
-  {
-    text: 'Tan simple como… pedir un simple guineo… la muchacha que me atendió me buscó uno de adentro más hermoso aún y hasta fríiito de nevera 😍',
-    who: 'Mary',
-  },
-  {
-    text: 'Sabor exquisito y unos precios insuperables en los almuerzos. Altamente recomendado.',
-    who: 'Wilfredo',
-  },
-];
-
-// The day bar runs from 5:00 to 21:00.
-const BAR_START = 300;
-const BAR_END = 1260;
-const pct = (m: number) => ((m - BAR_START) / (BAR_END - BAR_START)) * 100;
+/* Laurel wreath: leaves placed along two arcs, mirrored. Drawn once, used twice. */
+const R = 64;
+const C = 80;
+const leaves: { x: number; y: number; r: number; side: number }[] = [];
+for (let i = 0; i < 9; i++) {
+  const deg = 112 + i * 15; // from the lower left, up and over
+  const a = (deg * Math.PI) / 180;
+  for (const side of [-1, 1]) {
+    leaves.push({
+      x: C + (side === -1 ? 1 : -1) * R * Math.cos(a),
+      y: C + R * Math.sin(a),
+      r: side === -1 ? deg + 118 : 180 - (deg + 118),
+      side,
+    });
+  }
+}
+const stemL = `M ${C + R * Math.cos((112 * Math.PI) / 180)} ${C + R * Math.sin((112 * Math.PI) / 180)} A ${R} ${R} 0 0 1 ${C + R * Math.cos((232 * Math.PI) / 180)} ${C + R * Math.sin((232 * Math.PI) / 180)}`;
+const stemR = `M ${C - R * Math.cos((112 * Math.PI) / 180)} ${C + R * Math.sin((112 * Math.PI) / 180)} A ${R} ${R} 0 0 0 ${C - R * Math.cos((232 * Math.PI) / 180)} ${C + R * Math.sin((232 * Math.PI) / 180)}`;
+const f = (n: number) => n.toFixed(2);
 ---
 <Demo
-  business="Panadería Park Gardens"
-  description="Panadería en San Juan, Puerto Rico: sándwiches, pan, repostería, desayunos y almuerzos. Abre todos los días desde las 6:00 a.m."
+  business={business}
+  description="Panadería en San Juan, Puerto Rico: sándwiches, pan, repostería, desayunos y almuerzos. Abre todos los días a las 6:00 a.m."
   lang="es"
-  brand="#A2470F"
+  brand="#1C3A2E"
 >
   <Fragment slot="head">
+    <script is:inline>
+      if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('pg-js');
+    </script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link
       rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Shrikhand&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@400;500;600&display=swap"
     >
   </Fragment>
 
-  <div class="ppg">
-    <!-- ───────── Hero ───────── -->
+  <div class="pg">
+    <!-- Hero: the card -->
     <header class="hero">
-      <div class="awning" aria-hidden="true"></div>
-      <div class="hero__inner">
-        <p class="kicker reveal">Panadería · San Juan, Puerto Rico</p>
-
-        <h1 class="name reveal">
-          <span class="name__small">Panadería</span>
-          <span class="name__big">
-            <span class="steam" aria-hidden="true"><i></i><i></i><i></i></span>
-            Park Gardens
-          </span>
-        </h1>
-
-        <p class="promise reveal">
-          Sándwiches grandes, repostería fresca y un pan que la gente llama <em>buenísimo</em>.
-          Todos los días desde las&nbsp;6.
-        </p>
-
-        <p class="status reveal" data-status hidden>
-          <span class="status__dot"></span><span data-status-text></span>
-        </p>
-
-        <div class="actions reveal" data-hero-actions>
-          <a class="btn btn--call" href={tel}>
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>
-            Llamar
-          </a>
-          <a class="btn btn--go" href={maps} target="_blank" rel="noopener">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>
-            Cómo llegar
-          </a>
-        </div>
-
-        <a class="rating reveal" href={maps} target="_blank" rel="noopener">
-          <span class="rating__stars" aria-hidden="true">★★★★<span class="half">★</span></span>
-          <span><strong>4.5</strong> en Google · 498 reseñas</span>
-        </a>
-      </div>
-
-      <!-- Signature: the 6:00 stamp, turning like the day starts at the panadería. -->
-      <div class="stamp" aria-hidden="true">
-        <svg viewBox="0 0 200 200" class="stamp__ring">
-          <defs>
-            <path id="ppg-circle" d="M100,100 m-78,0 a78,78 0 1,1 156,0 a78,78 0 1,1 -156,0" />
-          </defs>
-          <text>
-            <textPath href="#ppg-circle" textLength="486" lengthAdjust="spacing">ABIERTO TODOS LOS DÍAS ✺ DESDE TEMPRANO ✺ SAN JUAN ✺</textPath>
-          </text>
+      <div class="card">
+        <svg class="wreath" viewBox="0 0 160 160" aria-hidden="true">
+          <path class="stem" d={stemL} />
+          <path class="stem" d={stemR} />
+          {leaves.map((l, i) => (
+            <g transform={`translate(${f(l.x)} ${f(l.y)}) rotate(${f(l.r)})`}><ellipse class="leaf" style={`--i:${Math.floor(i / 2)}`} rx="8.5" ry="3.4" /></g>
+          ))}
+          <text class="mono" x="80" y="92" text-anchor="middle">PG</text>
         </svg>
-        <div class="stamp__center">
-          <span class="stamp__small">desde las</span>
-          <span class="stamp__time">6:00</span>
-          <span class="stamp__small">a.m.</span>
+
+        <p class="kicker rise" style="--d:1">Panadería</p>
+        <h1 class="name">
+          <span class="rise" style="--d:2">Park</span>
+          <span class="rise" style="--d:3"><em>Gardens</em></span>
+        </h1>
+        <p class="place rise" style="--d:4"><span aria-hidden="true">—</span> San Juan · Puerto Rico <span aria-hidden="true">—</span></p>
+
+        <p class="lede rise" style="--d:5">Sándwiches para dos, repostería siempre fresca y un pan que la gente llama <em>buenísimo</em>. Todos los días desde las 6:00 a.m.</p>
+
+        <div class="cta rise" style="--d:6" data-hero-cta>
+          <a class="btn btn-ink" href={tel}>Llamar</a>
+          <a class="btn btn-line" href={maps} target="_blank" rel="noopener">Cómo llegar</a>
         </div>
+
+        <p class="status rise" style="--d:6" data-status hidden><span class="status-dot" aria-hidden="true"></span><span data-status-text></span></p>
+
+        <a class="rating rise" style="--d:7" href="#resenas">
+          <span class="rating-num">4.5</span>
+          <span class="rating-stars" aria-hidden="true">★★★★<span class="half">★</span></span>
+          <span class="rating-txt">498 reseñas en Google</span>
+        </a>
       </div>
     </header>
 
-    <!-- ───────── Ribbon ───────── -->
-    <div class="ribbon" aria-hidden="true">
-      <div class="ribbon__track">
-        {[0, 1].map(() => (
-          <span class="ribbon__set">
-            <span>Sándwiches grandes</span><b>✺</b>
-            <span>Repostería fresca</span><b>✺</b>
-            <span>Pan buenísimo</span><b>✺</b>
-            <span>Desayunos</span><b>✺</b>
-            <span>Almuerzos</span><b>✺</b>
-          </span>
-        ))}
-      </div>
-    </div>
-
     <main>
-      <!-- ───────── What people come for ───────── -->
-      <section class="section loves" aria-labelledby="loves-h">
-        <p class="eyebrow reveal">Lo que vienes a buscar</p>
-        <h2 id="loves-h" class="h2 reveal">Hecho al momento,<br>frente a ti.</h2>
-        <ol class="loves__list">
-          {loves.map((item) => (
-            <li class="love reveal">
-              <span class="love__n">{item.n}</span>
-              <h3 class="love__title">{item.title}</h3>
-              <p class="love__line">{item.line}</p>
+      <!-- La carta -->
+      <section class="carta" aria-labelledby="carta-h">
+        <div class="sec-head reveal">
+          <p class="kicker">I</p>
+          <h2 id="carta-h" class="h2"><em>La carta</em></h2>
+          <p class="sub">Lo preparan al momento, frente a ti.</p>
+        </div>
+        <ul class="menu">
+          {carta.map((c) => (
+            <li class="item reveal">
+              <span class="item-name">{c.name}</span>
+              <span class="leader" aria-hidden="true"></span>
+              <span class="item-note">{c.note}</span>
             </li>
           ))}
-        </ol>
-        <ul class="perks reveal" aria-label="Lo que más se nota">
-          <li>Atención excelente</li>
-          <li>Lugar cómodo y bien limpio</li>
-          <li>Personal atento y servicial</li>
         </ul>
+        <p class="footnote reveal">Las notas en cursiva son palabras de clientes en Google. Para saber qué hay hoy, <a href={tel}>llama al {phone}</a>.</p>
       </section>
 
-      <!-- ───────── Reviews ───────── -->
-      <section class="section reviews" aria-labelledby="reviews-h">
-        <div class="reviews__head">
-          <p class="eyebrow eyebrow--light reveal">Lo que dice la gente</p>
-          <h2 id="reviews-h" class="h2 reveal">4.5 estrellas,<br>498 reseñas.</h2>
-          <p class="reviews__score reveal">Esto escriben en Google.</p>
+      <!-- The pull quote -->
+      <section class="pull" aria-label="Lo que dice la gente">
+        <div class="stage">
+        <svg class="wreath wreath-lg reveal" viewBox="0 0 160 160" aria-hidden="true">
+          <path class="stem" d={stemL} />
+          <path class="stem" d={stemR} />
+          {leaves.map((l, i) => (
+            <g transform={`translate(${f(l.x)} ${f(l.y)}) rotate(${f(l.r)})`}><ellipse class="leaf" style={`--i:${Math.floor(i / 2)}`} rx="8.5" ry="3.4" /></g>
+          ))}
+        </svg>
+        <figure class="reveal">
+          <blockquote><p>«Ahí se come <em>con gusto.»</em></p></blockquote>
+          <figcaption>Zaida · Reseña en Google</figcaption>
+        </figure>
+        </div>
+      </section>
+
+      <!-- Reviews -->
+      <section class="resenas" id="resenas" aria-labelledby="resenas-h">
+        <div class="sec-head reveal">
+          <p class="kicker">II</p>
+          <h2 id="resenas-h" class="h2"><em>4.5</em> de 5</h2>
+          <p class="sub">498 reseñas en Google</p>
         </div>
         <div class="quotes">
-          {quotes.map((q) => (
-            <figure class="quote reveal">
-              <span class="quote__mark" aria-hidden="true">“</span>
-              <blockquote><p>{q.text}</p></blockquote>
-              <figcaption><span aria-hidden="true">★★★★★</span> {q.who}, en Google</figcaption>
-            </figure>
-          ))}
+          <figure class="q q-story reveal">
+            <blockquote><p>«…pedir un simple guineo que estaba en una canasta (que se venían muy bien) y la muchacha que me atendió me buscó uno de adentro más hermoso aún y hasta fríiito de nevera.»</p></blockquote>
+            <figcaption>Mary · Reseña en Google</figcaption>
+          </figure>
+          <figure class="q reveal">
+            <blockquote><p>«Atención al cliente excelente, sandwich para dos grandes, sabrosos…»</p></blockquote>
+            <figcaption>Jose · Reseña en Google</figcaption>
+          </figure>
+          <figure class="q reveal">
+            <blockquote><p>«Buen servicio y precios. El pan es buenísimo. Tienen desayunos y almuerzo.»</p></blockquote>
+            <figcaption>Reseña en Google</figcaption>
+          </figure>
         </div>
       </section>
 
-      <!-- ───────── Hours ───────── -->
-      <section class="section hours" id="horario" aria-labelledby="hours-h">
-        <p class="eyebrow reveal">Horario</p>
-        <h2 id="hours-h" class="h2 reveal">Temprano, <span class="script">todos</span> los días.</h2>
-
-        <ul class="days reveal" data-days>
+      <!-- Hours -->
+      <section class="horario" aria-labelledby="horario-h">
+        <div class="sec-head reveal">
+          <p class="kicker">III</p>
+          <h2 id="horario-h" class="h2"><em>Horario</em></h2>
+          <p class="sub">Siete días a la semana, desde las seis.</p>
+        </div>
+        <ul class="menu hours">
           {hours.map((h) => (
-            <li class="day" data-day={h.day} data-open={h.open} data-close={h.close}>
-              <span class="day__name">{h.name}</span>
-              <span class="day__bar" aria-hidden="true">
-                <span class="day__fill" style={`left:${pct(h.open)}%;width:${pct(h.close) - pct(h.open)}%`}></span>
-                <span class="day__now"></span>
-              </span>
-              <span class="day__time">{h.label}</span>
-              <span class="day__tag">Hoy</span>
+            <li class="item reveal" data-days={h.days.join(',')}>
+              <span class="item-name">{h.name}<span class="today">Hoy</span></span>
+              <span class="leader" aria-hidden="true"></span>
+              <span class="item-time">{h.time}</span>
             </li>
           ))}
         </ul>
-        <p class="days__scale" aria-hidden="true"><span>5 a.m.</span><span>mediodía</span><span>9 p.m.</span></p>
       </section>
 
-      <!-- ───────── Where ───────── -->
-      <section class="section where" aria-labelledby="where-h">
-        <div class="where__card reveal">
-          <div class="where__pin" aria-hidden="true">
-            <svg viewBox="0 0 24 24"><path d="M12 2a7 7 0 0 0-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>
-          </div>
-          <p class="eyebrow">Dónde estamos</p>
-          <h2 id="where-h" class="h2">San Juan, PR&nbsp;00926</h2>
-          <p class="where__addr">Código de Google Maps: <strong>9XQ9+H62</strong></p>
-          <div class="where__actions">
-            <a class="btn btn--go" href={maps} target="_blank" rel="noopener">Abrir en Google Maps</a>
-            <a class="btn btn--ghost" href={tel}>{phone}</a>
-          </div>
+      <!-- Where -->
+      <section class="donde" aria-labelledby="donde-h">
+        <div class="sec-head reveal">
+          <p class="kicker">IV</p>
+          <h2 id="donde-h" class="h2"><em>Dónde</em></h2>
+        </div>
+        <address class="addr reveal">
+          <span class="addr-big">San Juan</span>
+          <span class="addr-small">Puerto Rico 00926 · Código de Google Maps <strong>9XQ9+H62</strong></span>
+        </address>
+        <div class="cta cta-center reveal">
+          <a class="btn btn-ink" href={maps} target="_blank" rel="noopener">Abrir en Google Maps</a>
         </div>
       </section>
 
-      <!-- ───────── Final call ───────── -->
+      <!-- Final -->
       <section class="final" aria-labelledby="final-h">
-        <div class="final__inner">
-          <h2 id="final-h" class="final__h reveal">¿Ya te dio <span>hambre?</span></h2>
-          <p class="final__p reveal">Llama antes de pasar o ven directo. Abre a las 6 a.m. todos los días.</p>
-          <div class="actions actions--center reveal">
-            <a class="btn btn--butter" href={tel}>Llamar {phone}</a>
-            <a class="btn btn--outline" href={maps} target="_blank" rel="noopener">Cómo llegar</a>
-          </div>
-        </div>
+        <p class="kicker reveal">Para llamar</p>
+        <h2 id="final-h" class="sr">Llamar a la panadería</h2>
+        <a class="final-phone reveal" href={tel}>787 · 755 · 3410</a>
+        <p class="final-note reveal">Todos los días, desde las <em>6:00 a.m.</em></p>
       </section>
     </main>
 
-    <!-- On a phone: call and directions stay at hand once the hero scrolls away. -->
-    <nav class="dock" aria-label="Llamar o llegar" data-dock>
-      <a class="dock__btn dock__btn--call" href={tel}>Llamar</a>
-      <a class="dock__btn" href={maps} target="_blank" rel="noopener">Cómo llegar</a>
+    <nav class="bar" aria-label="Llamar o llegar" data-bar>
+      <a class="bar-call" href={tel}>Llamar</a>
+      <a href={maps} target="_blank" rel="noopener">Cómo llegar</a>
     </nav>
   </div>
-
-  <script>
-    // Today in Puerto Rico: highlight its row, say if the panadería is open, and
-    // place the "now" mark on today's bar.
-    const parts = new Intl.DateTimeFormat('en-US', {
-      timeZone: 'America/Puerto_Rico',
-      weekday: 'short',
-      hour: 'numeric',
-      minute: 'numeric',
-      hourCycle: 'h23',
-    }).formatToParts(new Date());
-    const get = (t: string) => parts.find((p) => p.type === t)?.value ?? '';
-    const day = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].indexOf(get('weekday'));
-    const now = Number(get('hour')) * 60 + Number(get('minute'));
-
-    const fmt = (m: number) => {
-      const h = Math.floor(m / 60);
-      const mm = m % 60;
-      const suffix = h < 12 ? 'a.m.' : 'p.m.';
-      const h12 = h % 12 === 0 ? 12 : h % 12;
-      return `${h12}${mm ? ':' + String(mm).padStart(2, '0') : ''} ${suffix}`;
-    };
-
-    const row = document.querySelector<HTMLElement>(`.day[data-day="${day}"]`);
-    if (row) {
-      row.classList.add('is-today');
-      const open = Number(row.dataset.open);
-      const close = Number(row.dataset.close);
-      const mark = row.querySelector<HTMLElement>('.day__now');
-      if (mark && now >= 300 && now <= 1260) {
-        mark.style.left = `${((now - 300) / 960) * 100}%`;
-        mark.classList.add('is-on');
-      }
-
-      const status = document.querySelector<HTMLElement>('[data-status]');
-      const text = document.querySelector<HTMLElement>('[data-status-text]');
-      if (status && text) {
-        if (now >= open && now < close) {
-          status.classList.add('is-open');
-          text.textContent = `Abierto ahora · cierra a las ${fmt(close)}`;
-        } else {
-          const tomorrow = now >= close ? 'mañana ' : '';
-          text.textContent = `Cerrado ahora · abre ${tomorrow}a las 6 a.m.`;
-        }
-        status.hidden = false;
-      }
-    }
-
-    // Entrance reveals.
-    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const items = document.querySelectorAll('.reveal');
-    if (!reduce && 'IntersectionObserver' in window) {
-      document.documentElement.classList.add('ppg-js');
-      const io = new IntersectionObserver(
-        (entries) => {
-          for (const e of entries) {
-            if (e.isIntersecting) {
-              e.target.classList.add('is-in');
-              io.unobserve(e.target);
-            }
-          }
-        },
-        { rootMargin: '0px 0px -8% 0px', threshold: 0.08 },
-      );
-      items.forEach((el) => io.observe(el));
-    }
-
-    // The dock shows once the hero's buttons leave the screen.
-    const dock = document.querySelector('[data-dock]');
-    const heroActions = document.querySelector('[data-hero-actions]');
-    const final = document.querySelector('.final');
-    if (dock && heroActions && final && 'IntersectionObserver' in window) {
-      let heroGone = false;
-      let finalIn = false;
-      const sync = () => dock.classList.toggle('is-shown', heroGone && !finalIn);
-      new IntersectionObserver(([e]) => {
-        heroGone = !e.isIntersecting && e.boundingClientRect.top < 0;
-        sync();
-      }).observe(heroActions);
-      new IntersectionObserver(([e]) => {
-        finalIn = e.isIntersecting;
-        sync();
-      }).observe(final);
-    }
-  </script>
 </Demo>
 
-<style is:global>
-  /* Panadería Park Gardens: crema, corteza, tostado y mantequilla. */
-  :root {
-    --crema: #fbf1de;
-    --crema-2: #f5e3c3;
-    --corteza: #a2470f;
-    --corteza-hi: #c4621f;
-    --tostado: #2f190e;
-    --tostado-2: #4a2a18;
-    --mantequilla: #f4c34f;
-    --ink: #2f190e;
-    --ink-soft: #5c3b27;
-    --display: 'Shrikhand', 'Georgia', serif;
-    --sans: 'Bricolage Grotesque', system-ui, -apple-system, 'Segoe UI', sans-serif;
+<script>
+  /* Today's hours row and "open now", in Puerto Rico's time. Minutes after midnight. */
+  const OPEN = 360;
+  const CLOSE = [840, 1170, 1170, 1170, 1170, 1170, 1170]; // Sunday first
+  const parts = new Intl.DateTimeFormat('en-US', {
+    timeZone: 'America/Puerto_Rico',
+    weekday: 'short',
+    hour: 'numeric',
+    minute: 'numeric',
+    hourCycle: 'h23',
+  }).formatToParts(new Date());
+  const get = (t: string) => parts.find((p) => p.type === t)?.value ?? '';
+  const day = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].indexOf(get('weekday'));
+  const now = Number(get('hour')) * 60 + Number(get('minute'));
+
+  document.querySelectorAll<HTMLElement>('[data-days]').forEach((li) => {
+    if ((li.dataset.days ?? '').split(',').map(Number).includes(day)) li.classList.add('is-today');
+  });
+
+  const status = document.querySelector<HTMLElement>('[data-status]');
+  const text = document.querySelector('[data-status-text]');
+  if (status && text && day >= 0) {
+    if (now >= OPEN && now < CLOSE[day]) {
+      text.textContent = `Abierto ahora · cierra a las ${day === 0 ? '2:00' : '7:30'} p.m.`;
+      status.classList.add('is-open');
+    } else {
+      text.textContent = `Cerrado ahora · abre ${now >= CLOSE[day] ? 'mañana' : 'hoy'} a las 6:00 a.m.`;
+    }
+    status.hidden = false;
   }
 
+  /* Reveals as sections scroll in (only when .pg-js is on). */
+  const items = document.querySelectorAll('.reveal');
+  if (document.documentElement.classList.contains('pg-js') && 'IntersectionObserver' in window) {
+    const io = new IntersectionObserver(
+      (entries) => {
+        for (const e of entries) {
+          if (e.isIntersecting) {
+            e.target.classList.add('in');
+            io.unobserve(e.target);
+          }
+        }
+      },
+      { rootMargin: '0px 0px -10% 0px' },
+    );
+    items.forEach((el) => io.observe(el));
+  } else {
+    items.forEach((el) => el.classList.add('in'));
+  }
+
+  /* The call bar shows once the hero's buttons are off screen. */
+  const bar = document.querySelector('[data-bar]');
+  const heroCta = document.querySelector('[data-hero-cta]');
+  if (bar && heroCta && 'IntersectionObserver' in window) {
+    new IntersectionObserver(([e]) => bar.classList.toggle('show', !e.isIntersecting && e.boundingClientRect.top < 0)).observe(heroCta);
+  }
+</script>
+
+<style is:global>
+  /* This Demo's look, and only this Demo's. */
+  :root {
+    --paper: #f4eee2;
+    --paper-2: #ebe3d2;
+    --ink: #1c3a2e;
+    --ink-soft: #4a5e53;
+    --guava: #ad3a4e;
+    --guava-lt: #f0b3b9;
+    --rule: rgba(28, 58, 46, 0.22);
+    --serif: 'Cormorant Garamond', 'Garamond', 'Times New Roman', serif;
+    --sans: 'Jost', system-ui, -apple-system, 'Segoe UI', sans-serif;
+    --pad: clamp(1.25rem, 5.5vw, 3.5rem);
+    --ease: cubic-bezier(0.2, 0.7, 0.1, 1);
+  }
   *, *::before, *::after { box-sizing: border-box; }
-  html { -webkit-text-size-adjust: 100%; }
+  html { background: var(--paper); -webkit-text-size-adjust: 100%; }
   body {
     margin: 0;
-    background: var(--crema);
+    background: var(--paper);
     color: var(--ink);
     font-family: var(--sans);
     font-size: 1.0625rem;
-    line-height: 1.55;
-    overflow-x: hidden;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
   }
-  .ppg { overflow-x: clip; }
-  .ppg a { color: inherit; }
-  .ppg :focus-visible { outline: 3px solid var(--corteza); outline-offset: 3px; border-radius: 6px; }
-
-  /* ── Hero ── */
-  .hero {
-    position: relative;
-    min-height: min(100svh, 860px);
-    padding: 3.75rem 1.25rem 3rem;
-    background:
-      radial-gradient(120% 70% at 85% 105%, rgba(244, 195, 79, 0.55), transparent 60%),
-      radial-gradient(90% 60% at 0% 0%, rgba(196, 98, 31, 0.14), transparent 60%),
-      var(--crema);
-    overflow: hidden;
-    display: flex;
-    align-items: center;
-  }
-  .awning {
-    position: absolute;
-    inset: 0 0 auto 0;
-    height: 30px;
-    background: repeating-linear-gradient(90deg, var(--corteza) 0 36px, var(--crema) 36px 72px);
-  }
-  .awning::after {
-    content: '';
-    position: absolute;
-    left: 0; right: 0; top: 100%;
-    height: 14px;
-    background: radial-gradient(circle at 18px 0, var(--corteza) 17px, transparent 18px) 0 0 / 72px 14px repeat-x;
-  }
-  .hero__inner { position: relative; z-index: 2; max-width: 60rem; margin: 0 auto; width: 100%; }
+  .pg { overflow-x: clip; }
+  .pg h1, .pg h2, .pg p, .pg ul, .pg figure, .pg blockquote, .pg address { margin: 0; }
+  .pg a { color: inherit; }
+  .pg :focus-visible, .demo-footer :focus-visible { outline: 2px solid var(--guava); outline-offset: 4px; }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
   .kicker {
-    margin: 0 0 1rem;
-    font-size: 0.8125rem;
-    font-weight: 700;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    color: var(--corteza);
-  }
-
-  .name { margin: 0; line-height: 0.9; font-weight: 400; }
-  .name__small {
-    display: block;
-    font-family: var(--sans);
-    font-weight: 800;
-    font-size: clamp(1.5rem, 6vw, 2.5rem);
-    letter-spacing: -0.02em;
-    color: var(--ink);
-    margin-bottom: 0.35rem;
-  }
-  .name__big {
-    position: relative;
-    display: block;
-    font-family: var(--display);
-    font-size: clamp(3.6rem, 17vw, 9.5rem);
-    color: var(--corteza);
-    letter-spacing: -0.01em;
-    text-shadow: 0.045em 0.05em 0 var(--mantequilla);
-    padding-bottom: 0.08em;
-  }
-
-  /* Steam off the fresh bread. */
-  .steam { position: absolute; left: 3.05em; top: -0.2em; display: flex; gap: 0.13em; pointer-events: none; }
-  .steam i {
-    display: block;
-    width: 0.07em;
-    height: 0.42em;
-    border-radius: 99px;
-    background: linear-gradient(to top, rgba(162, 71, 15, 0.45), transparent);
-    filter: blur(1.5px);
-    animation: steam 3.2s ease-in-out infinite;
-    opacity: 0;
-  }
-  .steam i:nth-child(2) { animation-delay: 0.9s; height: 0.5em; }
-  .steam i:nth-child(3) { animation-delay: 1.8s; }
-  @keyframes steam {
-    0% { opacity: 0; transform: translateY(0.15em) scaleY(0.6) skewX(0); }
-    35% { opacity: 0.9; }
-    100% { opacity: 0; transform: translateY(-0.35em) scaleY(1.1) skewX(-12deg); }
-  }
-
-  .promise {
-    max-width: 30rem;
-    margin: 1.5rem 0 0;
-    font-size: clamp(1.15rem, 3.6vw, 1.4rem);
-    line-height: 1.4;
+    font-size: 0.75rem;
     font-weight: 500;
-    color: var(--ink);
+    letter-spacing: 0.32em;
+    text-transform: uppercase;
+    color: var(--guava);
+    padding-left: 0.32em; /* balance the tracking when centered */
   }
-  .promise em { font-style: normal; font-family: var(--display); color: var(--corteza); font-size: 1.08em; }
 
-  .status {
-    display: inline-flex;
+  /* ---------- Wreath ---------- */
+  .wreath { display: block; overflow: visible; }
+  .wreath .stem { fill: none; stroke: var(--ink); stroke-width: 1.1; stroke-linecap: round; }
+  .wreath .leaf { fill: var(--ink); }
+  .wreath .mono { font-family: var(--serif); font-size: 30px; font-weight: 500; letter-spacing: 1px; fill: var(--ink); }
+
+  /* ---------- Hero card ---------- */
+  .hero { padding: 0.75rem; }
+  .card {
+    position: relative;
+    text-align: center;
+    padding: 2.25rem 1.25rem 2rem;
+    border: 1px solid var(--ink);
+    outline: 1px solid var(--ink);
+    outline-offset: -6px;
+    min-height: calc(100svh - 1.5rem);
+    display: flex;
+    flex-direction: column;
     align-items: center;
-    gap: 0.55rem;
-    margin: 1.25rem 0 0;
-    padding: 0.4rem 0.85rem 0.4rem 0.7rem;
-    border-radius: 99px;
-    background: #fff8ea;
-    border: 1.5px solid rgba(47, 25, 14, 0.18);
-    font-size: 0.9375rem;
-    font-weight: 700;
-    color: var(--ink);
+    justify-content: center;
   }
-  .status[hidden] { display: none; }
-  .status__dot { width: 0.6rem; height: 0.6rem; border-radius: 50%; background: #8a6a55; }
-  .status.is-open .status__dot { background: #1f7a3a; box-shadow: 0 0 0 0 rgba(31, 122, 58, 0.5); animation: pulse 2s infinite; }
-  @keyframes pulse { 70% { box-shadow: 0 0 0 9px rgba(31, 122, 58, 0); } 100% { box-shadow: 0 0 0 0 rgba(31, 122, 58, 0); } }
+  .card .wreath { width: 6.5rem; height: 6.5rem; margin-bottom: 1.25rem; }
+  .name {
+    margin-top: 0.75rem !important;
+    font-family: var(--serif);
+    font-weight: 500;
+    font-size: clamp(4.5rem, 23vw, 10rem);
+    line-height: 0.82;
+    letter-spacing: -0.02em;
+    display: grid;
+  }
+  .name em { font-weight: 400; font-style: italic; font-size: 0.92em; letter-spacing: -0.03em; }
+  .place { margin-top: 1.25rem !important; font-family: var(--serif); font-style: italic; font-size: 1.25rem; color: var(--ink-soft); }
+  .place span { color: var(--guava); }
+  .lede { margin-top: 1.25rem !important; max-width: 22rem; color: var(--ink-soft); font-size: 1rem; line-height: 1.55; }
+  .lede em { font-family: var(--serif); font-size: 1.3em; color: var(--guava); line-height: 1; }
 
-  .actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1.75rem; }
-  .actions--center { justify-content: center; }
+  .cta { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; width: 100%; max-width: 22rem; margin-top: 1.75rem; }
+  .cta-center { margin-inline: auto; grid-template-columns: 1fr; max-width: 20rem; }
   .btn {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    gap: 0.55rem;
-    min-height: 3.5rem;
-    padding: 0.85rem 1.25rem;
-    white-space: nowrap;
-    border-radius: 999px;
-    font-weight: 800;
-    font-size: 1.0625rem;
+    min-height: 3.25rem;
+    padding: 0.75rem 1rem;
+    font-size: 0.8125rem;
+    font-weight: 500;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
     text-decoration: none;
-    transition: transform 0.18s ease, box-shadow 0.18s ease, background 0.18s ease;
+    transition: background-color 0.3s ease, color 0.3s ease;
   }
-  .btn svg { width: 1.2rem; height: 1.2rem; fill: currentColor; flex: none; }
-  .btn:hover { transform: translateY(-2px); }
-  .ppg .btn--call { background: var(--corteza); color: #fff; box-shadow: 0 6px 0 var(--tostado); }
-  .ppg .btn--call:hover { box-shadow: 0 8px 0 var(--tostado); }
-  .ppg .btn--go { background: var(--tostado); color: var(--crema); box-shadow: 0 6px 0 rgba(47, 25, 14, 0.25); }
-  .ppg .btn--ghost { border: 2px solid var(--tostado); color: var(--tostado); }
-  .ppg .btn--butter { background: var(--mantequilla); color: var(--tostado); }
-  .ppg .btn--outline { border: 2px solid var(--crema); color: var(--crema); }
-  .hero .actions .btn { flex: 1 1 10rem; }
-  @media (min-width: 640px) { .hero .actions .btn { flex: 0 0 auto; min-width: 12rem; } }
+  .pg .btn-ink { background: var(--ink); color: var(--paper); }
+  .pg .btn-ink:hover { background: var(--guava); }
+  .pg .btn-line { border: 1px solid var(--ink); color: var(--ink); }
+  .pg .btn-line:hover { background: var(--ink); color: var(--paper); }
+
+  .status { display: inline-flex; align-items: center; gap: 0.55rem; margin-top: 1rem !important; font-size: 0.875rem; color: var(--ink-soft); }
+  .status[hidden] { display: none; }
+  .status-dot { width: 0.45rem; height: 0.45rem; border-radius: 50%; background: var(--guava); }
+  .status.is-open .status-dot { background: #2f7d4f; }
 
   .rating {
-    display: inline-flex;
+    display: grid;
+    justify-items: center;
+    gap: 0.1rem;
+    margin-top: 1.5rem;
+    text-decoration: none;
+  }
+  .rating-num { font-family: var(--serif); font-size: 2.75rem; line-height: 1; font-weight: 500; }
+  .rating-stars { color: var(--guava); letter-spacing: 0.25em; font-size: 0.85rem; padding-left: 0.25em; }
+  .rating-stars .half { background: linear-gradient(90deg, var(--guava) 50%, rgba(173, 58, 78, 0.25) 50%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .rating-txt { font-size: 0.75rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--ink-soft); padding-left: 0.2em; }
+
+  /* ---------- Sections ---------- */
+  .pg section { padding: clamp(5rem, 15vw, 9rem) var(--pad); }
+  .sec-head { text-align: center; }
+  .h2 { margin-top: 0.75rem !important; font-family: var(--serif); font-weight: 400; font-size: clamp(3.5rem, 17vw, 7rem); line-height: 0.9; letter-spacing: -0.02em; }
+  .h2 em { font-style: italic; }
+  .sub { margin-top: 1rem !important; font-family: var(--serif); font-style: italic; font-size: 1.3rem; color: var(--ink-soft); line-height: 1.3; }
+
+  /* Printed menu rows with dot leaders */
+  .menu { list-style: none; padding: 0; margin: 3rem auto 0 !important; max-width: 46rem; }
+  .item {
+    display: flex;
     flex-wrap: wrap;
-    align-items: center;
-    gap: 0.5rem;
-    margin-top: 1.6rem;
-    font-size: 0.9375rem;
-    color: var(--ink-soft);
-    text-decoration: none;
+    align-items: baseline;
+    column-gap: 0.5rem;
+    padding: 1.1rem 0;
+    border-bottom: 1px solid var(--rule);
   }
-  .rating strong { color: var(--ink); }
-  .rating__stars { color: var(--corteza); letter-spacing: 0.08em; font-size: 1.05rem; }
-  .rating__stars .half {
-    background: linear-gradient(90deg, var(--corteza) 50%, rgba(162, 71, 15, 0.25) 50%);
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
-  }
+  .item:first-child { border-top: 1px solid var(--rule); }
+  .item-name { font-family: var(--serif); font-weight: 500; font-size: clamp(1.75rem, 7.8vw, 2.75rem); line-height: 1.1; letter-spacing: -0.01em; }
+  .leader { flex: 1 1 2rem; min-width: 2rem; border-bottom: 2px dotted rgba(28, 58, 46, 0.4); transform: translateY(-0.35rem); }
+  .item-note { margin-left: auto; font-family: var(--serif); font-style: italic; font-size: 1.25rem; color: var(--guava); white-space: nowrap; }
+  .footnote { margin: 2rem auto 0 !important; max-width: 32rem; text-align: center; font-size: 0.9375rem; color: var(--ink-soft); }
+  .footnote a { color: var(--ink); text-underline-offset: 3px; white-space: nowrap; }
 
-  /* Signature: the 6:00 stamp. */
-  .stamp {
-    position: absolute;
-    z-index: 1;
-    right: -2.5rem;
-    bottom: -2.5rem;
-    width: 13rem;
-    height: 13rem;
-    color: var(--tostado);
-  }
-  .stamp__ring { width: 100%; height: 100%; animation: spin 26s linear infinite; }
-  .stamp__ring text { font: 800 12px/1 var(--sans); letter-spacing: 0.1em; fill: var(--tostado); }
-  .stamp__center {
-    position: absolute;
-    inset: 22%;
-    border-radius: 50%;
-    background: var(--tostado);
-    color: var(--mantequilla);
-    display: grid;
-    place-content: center;
-    text-align: center;
-    line-height: 1;
-    box-shadow: inset 0 0 0 4px var(--tostado), inset 0 0 0 6px var(--mantequilla);
-  }
-  .stamp__time { font-family: var(--display); font-size: 2.3rem; margin: 0.15rem 0 0.05rem; }
-  .stamp__small { font-size: 0.7rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--crema); }
-  @keyframes spin { to { transform: rotate(360deg); } }
-  @media (max-width: 639px) {
-    .hero { min-height: 0; padding-bottom: 11rem; align-items: flex-start; padding-top: 4.25rem; }
-    .stamp { width: 9.5rem; height: 9.5rem; right: 1rem; bottom: 1rem; }
-    .stamp__time { font-size: 1.75rem; }
-    .stamp__small { font-size: 0.6rem; }
-  }
-  @media (min-width: 900px) {
-    .stamp { width: 17rem; height: 17rem; right: 6%; bottom: auto; top: 50%; margin-top: -8.5rem; }
-    .stamp__time { font-size: 3rem; }
-  }
+  /* ---------- Pull quote ---------- */
+  .pull { background: var(--ink); color: var(--paper); text-align: center; overflow: hidden; }
+  .stage { display: grid; grid-template-columns: minmax(0, 1fr); place-items: center; }
+  .stage > * { grid-area: 1 / 1; }
+  .wreath-lg { width: min(122vw, 40rem); height: auto; }
+  .wreath-lg .leaf { fill: #2f5444; }
+  .wreath-lg .stem { stroke: #3f6654; }
+  .pull figure { position: relative; padding-top: 2.5rem; max-width: 72vw; }
+  .pull .stage { padding-block: 1rem; }
+  .pull blockquote p { font-family: var(--serif); font-weight: 400; font-size: clamp(2.9rem, 12vw, 6rem); line-height: 0.95; letter-spacing: -0.02em; }
+  .pull em { font-style: italic; color: var(--guava-lt); display: block; white-space: nowrap; }
+  .pull figcaption { margin-top: 2rem; font-size: 0.75rem; letter-spacing: 0.32em; text-transform: uppercase; color: #cfd8d0; }
 
-  /* ── Ribbon ── */
-  .ribbon {
-    background: var(--corteza);
-    color: #fff;
-    overflow: hidden;
-    padding: 0.9rem 0;
-    border-block: 3px solid var(--tostado);
-  }
-  .ribbon__track { display: flex; width: max-content; animation: ribbon 28s linear infinite; }
-  .ribbon__set { display: flex; align-items: center; gap: 1.1rem; padding-right: 1.1rem; white-space: nowrap; }
-  .ribbon__set span { font-family: var(--display); font-size: 1.35rem; line-height: 1; }
-  .ribbon__set b { color: var(--mantequilla); font-weight: 400; }
-  @keyframes ribbon { to { transform: translateX(-50%); } }
+  /* ---------- Reviews ---------- */
+  .resenas { background: var(--paper-2); }
+  .resenas .h2 em { color: var(--guava); }
+  .quotes { display: grid; gap: 0; max-width: 46rem; margin: 3rem auto 0; }
+  .q { padding: 2rem 0; border-top: 1px solid var(--rule); text-align: center; }
+  .q blockquote p { font-family: var(--serif); font-style: italic; font-size: clamp(1.5rem, 6.4vw, 2.1rem); line-height: 1.2; }
+  .q figcaption { margin-top: 1rem; font-size: 0.75rem; letter-spacing: 0.28em; text-transform: uppercase; color: var(--ink-soft); }
 
-  /* ── Sections ── */
-  .section { padding: 4.5rem 1.25rem; max-width: 64rem; margin: 0 auto; }
-  .eyebrow {
-    margin: 0 0 0.6rem;
-    font-size: 0.8125rem;
-    font-weight: 800;
-    letter-spacing: 0.16em;
-    text-transform: uppercase;
-    color: var(--corteza);
-  }
-  .eyebrow--light { color: var(--mantequilla); }
-  .h2 {
-    margin: 0 0 2rem;
-    font-family: var(--sans);
-    font-weight: 800;
-    font-size: clamp(2rem, 7.5vw, 3.4rem);
-    line-height: 1.02;
-    letter-spacing: -0.03em;
-  }
-  .script { font-family: var(--display); font-weight: 400; color: var(--corteza); letter-spacing: 0; }
-
-  /* What people come for */
-  .loves__list { list-style: none; margin: 0; padding: 0; display: grid; gap: 1rem; }
-  @media (min-width: 720px) { .loves__list { grid-template-columns: 1fr 1fr; } }
-  .love {
-    position: relative;
-    padding: 1.5rem 1.4rem 1.4rem;
-    background: #fff8ea;
-    border: 2px solid var(--tostado);
-    border-radius: 1.25rem;
-    box-shadow: 6px 6px 0 var(--mantequilla);
-  }
-  .love__n { font-weight: 800; font-size: 0.8125rem; letter-spacing: 0.1em; color: var(--corteza); }
-  .love__title { margin: 0.25rem 0 0.35rem; font-family: var(--display); font-weight: 400; font-size: 2rem; line-height: 1.05; color: var(--tostado); }
-  .love__line { margin: 0; color: var(--ink-soft); font-size: 1.05rem; }
-  .perks { list-style: none; padding: 0; margin: 1.75rem 0 0; display: flex; flex-wrap: wrap; gap: 0.5rem; }
-  .perks li {
-    padding: 0.45rem 0.9rem;
-    border-radius: 99px;
-    background: var(--crema-2);
-    font-weight: 700;
-    font-size: 0.9375rem;
-    color: var(--tostado);
-  }
-  .perks li::before { content: '✓ '; color: var(--corteza); }
-
-  /* Reviews */
-  .reviews {
-    max-width: none;
-    background: var(--tostado);
-    color: var(--crema);
-    position: relative;
-  }
-  .reviews > * { max-width: 64rem; margin-left: auto; margin-right: auto; }
-  .reviews .h2 { font-family: var(--display); font-weight: 400; letter-spacing: 0; color: var(--mantequilla); margin-bottom: 0.75rem; }
-  .reviews__score { margin: 0 0 2.25rem; color: #ead7bd; }
-  .reviews__score strong { color: #fff; font-size: 1.2em; }
-  .quotes { display: grid; gap: 1rem; }
-  @media (min-width: 860px) { .quotes { grid-template-columns: repeat(3, 1fr); } }
-  .quote {
-    position: relative;
-    margin: 0;
-    padding: 2.1rem 1.4rem 1.4rem;
-    background: var(--tostado-2);
-    border-radius: 1.25rem;
-    border: 1px solid rgba(244, 195, 79, 0.25);
-  }
-  .quote__mark {
-    position: absolute;
-    top: -0.2rem;
-    left: 1rem;
-    font-family: var(--display);
-    font-size: 4rem;
-    line-height: 1;
-    color: var(--mantequilla);
-  }
-  .quote blockquote { margin: 0; }
-  .quote p { margin: 0; font-size: 1.15rem; line-height: 1.45; font-weight: 500; color: #fff6e6; }
-  .quote figcaption { margin-top: 1rem; font-size: 0.9375rem; font-weight: 700; color: #ead7bd; }
-  .quote figcaption span { color: var(--mantequilla); letter-spacing: 0.06em; margin-right: 0.25rem; }
-
-  /* Hours */
-  .days { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.35rem; }
-  .day {
-    display: grid;
-    grid-template-columns: 6.25rem 1fr;
-    grid-template-areas: 'name time' 'bar bar';
-    align-items: center;
-    gap: 0.45rem 0.75rem;
-    padding: 0.8rem 1rem;
-    border-radius: 0.9rem;
-    position: relative;
-  }
-  .day__name { grid-area: name; font-weight: 700; }
-  .day__time { grid-area: time; justify-self: end; font-variant-numeric: tabular-nums; color: var(--ink-soft); font-weight: 500; }
-  .day__bar { grid-area: bar; position: relative; height: 8px; border-radius: 99px; background: var(--crema-2); }
-  .day__fill { position: absolute; top: 0; bottom: 0; border-radius: 99px; background: var(--corteza); opacity: 0.55; }
-  .day__now {
-    display: none;
-    position: absolute;
-    top: 50%;
-    width: 16px;
-    height: 16px;
-    margin: -8px 0 0 -8px;
-    border-radius: 50%;
-    background: var(--mantequilla);
-    border: 3px solid var(--tostado);
-  }
-  .day__now.is-on { display: block; }
-  .day__tag { display: none; }
-  .day.is-today { background: var(--tostado); color: var(--crema); }
-  .day.is-today .day__time { color: var(--crema); font-weight: 700; }
-  .day.is-today .day__bar { background: rgba(251, 241, 222, 0.18); }
-  .day.is-today .day__fill { background: var(--mantequilla); opacity: 1; }
-  .day.is-today .day__tag {
+  /* ---------- Hours ---------- */
+  .hours .item-name { font-size: clamp(1.6rem, 7vw, 2.5rem); }
+  .item-time { margin-left: auto; font-size: 1rem; font-variant-numeric: tabular-nums; white-space: nowrap; color: var(--ink); }
+  .today { display: none; }
+  .hours .is-today .today {
     display: inline-block;
-    position: absolute;
-    top: -0.55rem;
-    left: 0.8rem;
-    padding: 0.1rem 0.55rem;
-    border-radius: 99px;
-    background: var(--mantequilla);
-    color: var(--tostado);
-    font-size: 0.75rem;
-    font-weight: 800;
-    letter-spacing: 0.08em;
+    margin-left: 0.6rem;
+    padding: 0.15rem 0.5rem;
+    font-family: var(--sans);
+    font-size: 0.625rem;
+    font-weight: 600;
+    letter-spacing: 0.2em;
     text-transform: uppercase;
-  }
-  .days__scale {
-    display: flex;
-    justify-content: space-between;
-    margin: 0.6rem 1rem 0;
-    font-size: 0.8125rem;
-    color: var(--ink-soft);
-  }
-  @media (min-width: 720px) {
-    .day { grid-template-columns: 7.5rem 1fr 12rem; grid-template-areas: 'name bar time'; gap: 1.25rem; }
-    .days__scale { margin-left: 9.75rem; margin-right: 14.25rem; }
+    vertical-align: 0.5em;
+    background: var(--guava);
+    color: #fff;
   }
 
-  /* Where */
-  .where { padding-top: 1rem; }
-  .where__card {
-    position: relative;
-    padding: 2.25rem 1.5rem 1.75rem;
-    border-radius: 1.5rem;
-    background:
-      repeating-linear-gradient(45deg, rgba(162, 71, 15, 0.06) 0 2px, transparent 2px 14px),
-      #fff8ea;
-    border: 2px solid var(--tostado);
-    box-shadow: 8px 8px 0 var(--corteza);
-  }
-  .where__pin {
-    width: 3.25rem;
-    height: 3.25rem;
-    border-radius: 50%;
-    display: grid;
-    place-items: center;
-    background: var(--corteza);
-    margin-bottom: 1rem;
-  }
-  .where__pin svg { width: 1.6rem; height: 1.6rem; fill: #fff; }
-  .where .h2 { margin-bottom: 0.5rem; }
-  .where__addr { margin: 0 0 1.5rem; color: var(--ink-soft); }
-  .where__addr strong { color: var(--ink); letter-spacing: 0.03em; }
-  .where__actions { display: flex; flex-wrap: wrap; gap: 0.75rem; }
-  .where__actions .btn { flex: 1 1 13rem; }
+  /* ---------- Where ---------- */
+  .donde { text-align: center; border-top: 1px solid var(--rule); }
+  .addr { display: grid; gap: 0.75rem; margin-top: 2.5rem !important; font-style: normal; }
+  .addr-big { font-family: var(--serif); font-size: clamp(3rem, 15vw, 6rem); line-height: 0.95; font-style: italic; }
+  .addr-small { color: var(--ink-soft); font-size: 0.9375rem; }
+  .addr-small strong { color: var(--ink); font-weight: 600; letter-spacing: 0.05em; white-space: nowrap; }
+  .donde .cta { margin-top: 2rem; }
 
-  /* Final call */
-  .final {
-    margin-top: 2rem;
-    background:
-      radial-gradient(80% 90% at 50% 120%, rgba(244, 195, 79, 0.35), transparent 70%),
-      var(--corteza);
-    color: var(--crema);
-    text-align: center;
-    padding: 5rem 1.25rem 5.25rem;
-  }
-  .final__inner { max-width: 40rem; margin: 0 auto; }
-  .final__h { margin: 0; font-family: var(--sans); font-weight: 800; font-size: clamp(2.3rem, 9vw, 4.25rem); line-height: 1; letter-spacing: -0.03em; color: #fff; }
-  .final__h span { display: block; font-family: var(--display); font-weight: 400; letter-spacing: 0; color: var(--mantequilla); font-size: 1.2em; text-shadow: 0.04em 0.05em 0 var(--tostado); }
-  .final__p { margin: 1.25rem auto 0; max-width: 26rem; font-size: 1.15rem; color: #fff; }
-
-  /* Dock */
-  .dock {
-    position: fixed;
-    z-index: 20;
-    left: 0.75rem;
-    right: 0.75rem;
-    bottom: calc(0.75rem + env(safe-area-inset-bottom));
-    display: flex;
-    gap: 0.5rem;
-    padding: 0.4rem;
-    border-radius: 999px;
-    background: var(--tostado);
-    box-shadow: 0 12px 30px rgba(47, 25, 14, 0.35);
-    transform: translateY(150%);
-    transition: transform 0.3s ease;
-  }
-  .dock.is-shown { transform: none; }
-  .dock__btn {
-    flex: 1;
-    display: grid;
-    place-items: center;
-    min-height: 3rem;
-    border-radius: 999px;
-    font-weight: 800;
+  /* ---------- Final ---------- */
+  .final { background: var(--ink); color: var(--paper); text-align: center; }
+  .final .kicker { color: var(--guava-lt); }
+  .final-phone {
+    display: inline-block;
+    margin-top: 1.25rem;
+    font-family: var(--serif);
+    font-weight: 400;
+    font-size: clamp(2.6rem, 12.5vw, 6.5rem);
+    line-height: 1;
+    letter-spacing: -0.01em;
     text-decoration: none;
-    color: var(--crema);
+    white-space: nowrap;
+    font-variant-numeric: lining-nums;
   }
-  .ppg .dock__btn--call { background: var(--corteza); color: #fff; }
-  @media (min-width: 720px) { .dock { display: none; } }
+  .final-phone:hover { color: var(--guava-lt); }
+  .final-note { margin-top: 1.5rem !important; font-family: var(--serif); font-style: italic; font-size: 1.35rem; color: #d7ddd5; }
+  .final-note em { color: var(--guava-lt); }
 
-  /* Footer: the Demo note and the Credit, in this Demo's colors. */
+  /* ---------- Call bar (phones) ---------- */
+  .bar {
+    position: fixed;
+    z-index: 10;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    padding-bottom: env(safe-area-inset-bottom);
+    background: var(--paper);
+    border-top: 1px solid var(--ink);
+    translate: 0 110%;
+    transition: translate 0.45s var(--ease);
+  }
+  .bar.show { translate: 0 0; }
+  .bar a {
+    display: grid;
+    place-items: center;
+    min-height: 3.5rem;
+    font-size: 0.8125rem;
+    font-weight: 500;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    text-decoration: none;
+    color: var(--ink);
+  }
+  .pg .bar .bar-call { background: var(--ink); color: var(--paper); }
+
+  /* ---------- Footer (from the Demo layout) ---------- */
   .demo-footer {
-    background: var(--tostado);
-    color: #ead7bd;
-    padding: 2rem 1.25rem calc(5.5rem + env(safe-area-inset-bottom));
+    padding: 2.5rem var(--pad) 6rem;
+    background: var(--ink);
+    border-top: 1px solid rgba(244, 238, 226, 0.15);
+    color: #cfd8d0;
+    font-family: var(--sans);
+    font-size: 0.8125rem;
+    line-height: 1.6;
     text-align: center;
-    font-size: 0.875rem;
   }
-  .demo-footer p { max-width: 36rem; margin: 0.5rem auto; }
-  .demo-footer a { color: #fff; }
-  @media (min-width: 720px) { .demo-footer { padding-bottom: 2rem; } }
+  .demo-footer p { margin: 0 auto; max-width: 40rem; }
+  .demo-footer p + p { margin-top: 0.75rem; }
+  .demo-footer a { color: var(--paper); }
 
-  /* Reveals (only when JS runs and motion is welcome). */
-  .ppg-js .reveal { opacity: 0; transform: translateY(18px); transition: opacity 0.7s ease, transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1); }
-  .ppg-js .reveal.is-in { opacity: 1; transform: none; }
-  .ppg-js .hero .reveal:nth-child(2) { transition-delay: 0.08s; }
-  .ppg-js .hero .reveal:nth-child(3) { transition-delay: 0.18s; }
-  .ppg-js .hero .reveal:nth-child(5) { transition-delay: 0.28s; }
-  .ppg-js .hero .reveal:nth-child(6) { transition-delay: 0.36s; }
-  .ppg-js .loves__list .reveal:nth-child(2) { transition-delay: 0.08s; }
-  .ppg-js .loves__list .reveal:nth-child(3) { transition-delay: 0.16s; }
-  .ppg-js .loves__list .reveal:nth-child(4) { transition-delay: 0.24s; }
+  /* ---------- Motion (only with .pg-js, which reduced motion never gets) ---------- */
+  .pg-js .rise { animation: rise 1.1s calc(var(--d, 0) * 0.1s + 0.35s) var(--ease) both; }
+  @keyframes rise { from { opacity: 0; transform: translateY(1rem); } }
+  .pg-js .card .wreath .stem { stroke-dasharray: 140; stroke-dashoffset: 140; animation: draw 1.4s 0.1s ease forwards; }
+  @keyframes draw { to { stroke-dashoffset: 0; } }
+  .pg-js .card .wreath .leaf, .pg-js .wreath-lg.in .leaf { transform-box: fill-box; transform-origin: center; }
+  .pg-js .card .wreath .leaf { animation: leaf 0.6s calc(var(--i) * 0.09s + 0.3s) var(--ease) both; }
+  .pg-js .wreath-lg .leaf { opacity: 0; }
+  .pg-js .wreath-lg.in .leaf { animation: leaf 0.8s calc(var(--i) * 0.1s + 0.2s) var(--ease) both; }
+  @keyframes leaf { from { opacity: 0; scale: 0.2; } to { opacity: 1; scale: 1; } }
+  .pg-js .card .wreath .mono { animation: rise 1s 0.9s ease both; }
+  .pg-js .reveal { opacity: 0; transform: translateY(1.5rem); transition: opacity 1s ease, transform 1.1s var(--ease); }
+  .pg-js .reveal.in { opacity: 1; transform: none; }
 
   @media (prefers-reduced-motion: reduce) {
-    *, *::before, *::after { animation: none !important; transition: none !important; }
-    .steam { display: none; }
-    .ribbon__track { width: auto; }
-    .ribbon__set { flex-wrap: wrap; justify-content: center; white-space: normal; padding: 0 1rem; }
-    .ribbon__set + .ribbon__set { display: none; }
-    .btn:hover { transform: none; }
+    .btn, .bar { transition: none; }
+  }
+
+  /* ---------- Wider screens ---------- */
+  @media (min-width: 48rem) {
+    .hero { padding: 1.25rem; }
+    .card { min-height: calc(100svh - 2.5rem); padding: 3rem 2rem; outline-offset: -8px; }
+    .card .wreath { width: 8rem; height: 8rem; }
+    .name { display: block; }
+    .name span { display: inline; }
+    .name span + span { margin-left: 0.2em; }
+    .lede { max-width: 30rem; font-size: 1.0625rem; }
+    .cta { max-width: 26rem; }
+    .quotes { grid-template-columns: 1fr 1fr; column-gap: 3rem; max-width: 64rem; }
+    .q-story { grid-column: 1 / -1; }
+    .q-story blockquote p { font-size: 2.5rem; }
+    .bar { display: none; }
+    .demo-footer { padding-bottom: 2.5rem; }
   }
 </style>
