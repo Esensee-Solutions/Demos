@@ -5,15 +5,17 @@
    <style> below) and its photos in _assets/ (from its Google Business Profile,
    posted by the business). Deleting the folder takes the Demo down.
 
-   The look comes from its own photos: glazed-dough gold, toasted crust brown,
-   powdered-sugar cream. Its signature: the hero photo is a round pan that
-   takes two bites ("dos bocas") when the page opens. */
+   The look: a printed bakery journal. Fraunces (with its real italics) over
+   Manrope, on warm paper with espresso ink and one caramel accent taken from
+   the glaze in its own photos. The photos are "plates" (Lám.) with captions.
+   Its signature: the round tray of pan-de-colores sandwiches, cut as a circle,
+   turns slowly as you scroll past it, like a tray on the counter. */
 import { Image } from 'astro:assets';
 import Demo from '../../layouts/Demo.astro';
-import vitrina from './_assets/photo-1.jpg';
+import mesa from './_assets/photo-1.jpg';
 import costillas from './_assets/photo-2.jpg';
 import bandeja from './_assets/photo-3.jpg';
-import dulces from './_assets/photo-4.jpg';
+import rollos from './_assets/photo-4.jpg';
 import arroz from './_assets/photo-5.jpg';
 import mostrador from './_assets/photo-6.jpg';
 
@@ -39,184 +41,231 @@ const clock = (m: number) => {
   return `${h > 12 ? h - 12 : h}:${mm} ${h < 12 ? 'a.m.' : 'p.m.'}`;
 };
 
-/* Two bites out of the round photo, each a cluster of three circles on the
-   rim. --s1 and --s2 grow from 0 to 1 when the page opens. */
-const bite = (angle: number, s: string) =>
-  [-13, 0, 13]
-    .map((step, i) => {
-      const a = ((angle + step) * Math.PI) / 180;
-      const x = (50 + 52 * Math.cos(a)).toFixed(2);
-      const y = (50 + 52 * Math.sin(a)).toFixed(2);
-      const r = i === 1 ? 0.135 : 0.11;
-      return `radial-gradient(circle calc(var(${s}) * ${r} * var(--d)) at ${x}% ${y}%, #0000 96%, #000 100%)`;
-    })
-    .join(', ');
-const biteMask = `${bite(-48, '--s1')}, ${bite(-8, '--s2')}`;
-
-const quotes = [
-  {
-    text: 'Donde se comen los mejores quesitos de la vida y el mejor pan, tanto de agua como el sobao.',
-    who: 'Carmen Iris',
-  },
-  {
-    text: 'Un excelente servicio, y rápido […] el café y los sandwiches exquisitos.',
-    who: 'Ginn',
-  },
-  {
-    text: 'Le doy 10 en calidad de servicio al cliente, 10 limpieza, todo fresco y amabilidad.',
-    who: 'Magaly',
-  },
-];
-
 const loved = ['Quesitos', 'Pan de agua', 'Pan sobao', 'Café', 'Sandwiches'];
+
+/* Real Google reviews, quoted as written (only trimmed). */
+const more = [
+  { text: 'Un excelente servicio, y rápido q es difícil de encontrar aquí en Puerto Rico, el café y los sandwiches exquisitos.', who: 'Ginn' },
+  { text: 'Buenos precios con comida riquisima.', who: 'Kidanny' },
+  { text: 'Le doy 10 en calidad de servicio al cliente, 10 limpieza, todo fresco y amabilidad.', who: 'Magaly' },
+];
 ---
 <Demo
   business="Dos Bocas Bakery"
   description="Panadería en la Carr. 181 de Trujillo Alto: quesitos, pan de agua y sobao, café y sandwiches. Abierta todos los días desde temprano."
   lang="es"
-  brand="#7a3b12"
+  brand="#9c4a18"
 >
   <Fragment slot="head">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link
       rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Shrikhand&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..700&family=Manrope:wght@400..800&display=swap"
     >
     <script is:inline>document.documentElement.classList.add('js');</script>
   </Fragment>
 
   <main class="db">
-    <header class="db-top">
-      <p class="db-kicker">Panadería · Trujillo Alto</p>
-      <p class="db-status" data-status>Todos los días desde temprano</p>
+    <!-- Masthead -->
+    <header class="db-mast">
+      <a class="db-seal-mini" href="#db-top" aria-label="Dos Bocas Bakery, inicio">
+        <svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22.5" /><text x="24" y="31" text-anchor="middle">DB</text></svg>
+      </a>
+      <p class="db-status" data-status>Abre todos los días desde temprano</p>
+      <a class="db-mast-call" href={tel}>{phone}</a>
     </header>
 
-    <section class="db-hero" aria-labelledby="db-name">
-      <div class="db-hero-text">
+    <!-- Hero -->
+    <section class="db-hero" id="db-top" aria-labelledby="db-name" data-hero>
+      <div class="db-hero-copy">
+        <p class="db-eyebrow db-in" style="--d:0">Panadería <span aria-hidden="true">·</span> Carr. 181 <span aria-hidden="true">·</span> Trujillo Alto</p>
         <h1 id="db-name" class="db-name">
-          <span class="db-name-big">Dos Bocas</span>
-          <span class="db-name-small">Bakery</span>
+          <span class="db-line"><span class="db-in" style="--d:1">Dos</span></span>
+          <span class="db-line"><em class="db-in" style="--d:2">Bocas</em></span>
+          <span class="db-line db-line-small"><span class="db-in" style="--d:3">Bakery</span></span>
         </h1>
-        <p class="db-promise">
-          Quesitos, pan de agua y sobao.
-          <span>Todo fresco, rápido y con amabilidad.</span>
+        <p class="db-lede db-in" style="--d:4">
+          Quesitos, pan de agua y sobao, café y sandwiches.
+          <span>Abiertos desde las cinco de la mañana.</span>
         </p>
-        <div class="db-actions">
-          <a class="db-btn db-btn-main" href={tel}>
+        <div class="db-actions db-in" style="--d:5">
+          <a class="db-btn db-btn-ink" href={tel}>
             <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6.6 10.8a15.2 15.2 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>
             Llamar
-            <small>{phone}</small>
           </a>
-          <a class="db-btn db-btn-alt" href={maps} target="_blank" rel="noopener">
+          <a class="db-btn db-btn-line" href={maps} target="_blank" rel="noopener">
             <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2a7 7 0 0 0-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>
             Cómo llegar
-            <small>Carr. 181</small>
           </a>
         </div>
-        <p class="db-rating">
-          <span class="db-stars" aria-hidden="true">★★★★<span>★</span></span>
-          <strong>4.4</strong> · 403 reseñas en Google
+        <p class="db-rating db-in" style="--d:6">
+          <b>4.4</b> <span class="db-star" aria-hidden="true">★</span>
+          <span class="db-rating-sep" aria-hidden="true"></span>
+          403 reseñas en Google
         </p>
       </div>
 
-      <div class="db-hero-art">
-        <div class="db-bun" style={`--bite: ${biteMask}`}>
+      <figure class="db-hero-fig">
+        <div class="db-arch">
           <Image
-            src={vitrina}
-            alt="Mesa de la panadería llena de donas azucaradas, rellenas y glaseadas"
-            widths={[420, 640, 900]}
-            width={900}
-            sizes="(min-width: 900px) 460px, 84vw"
+            src={mesa}
+            alt="Mesa de la panadería con bandejas de donas azucaradas, donas rellenas de crema con glaseado y bolitas cubiertas de azúcar en polvo"
+            widths={[480, 760, 1100]}
+            width={1100}
+            sizes="(min-width: 960px) 40vw, 88vw"
             loading="eager"
             fetchpriority="high"
-            class="db-bun-img"
+            class="db-arch-img"
           />
         </div>
-        <p class="db-sticker" aria-hidden="true"><span>Lun a sáb</span><b>5</b><span>a.m.</span></p>
+        <svg class="db-seal" viewBox="0 0 200 200" aria-hidden="true">
+          <defs><path id="db-ring" d="M100 100m-74 0a74 74 0 1 1 148 0a74 74 0 1 1-148 0" /></defs>
+          <circle cx="100" cy="100" r="98" class="db-seal-bg" />
+          <g class="db-seal-spin">
+            <text><textPath href="#db-ring" startOffset="0" textLength="462" lengthAdjust="spacing">Panadería · Trujillo Alto · Desde las 5 a.m. ·</textPath></text>
+          </g>
+          <text x="100" y="118" text-anchor="middle" class="db-seal-mark">DB</text>
+        </svg>
+        <figcaption class="db-cap"><span>Lám. 01</span> La mesa de dulces: donas azucaradas, rellenas y glaseadas.</figcaption>
+      </figure>
+    </section>
+
+    <!-- What they come for: one slow line -->
+    <div class="db-marquee">
+      <p class="sr-only">Lo que más celebran sus clientes: quesitos, pan de agua, pan sobao, café y sandwiches.</p>
+      <div class="db-marquee-track" aria-hidden="true">
+        {[0, 1, 2].map(() => loved.map((w) => <span>{w}<i>✦</i></span>))}
+      </div>
+    </div>
+
+    <!-- 01: the quote -->
+    <section class="db-sec db-quote" aria-labelledby="db-q-title">
+      <p class="db-num reveal"><span>01</span> Lo que dicen</p>
+      <h2 id="db-q-title" class="sr-only">Lo que dicen sus clientes</h2>
+      <figure class="db-pull reveal">
+        <blockquote>
+          <p>“Donde se comen los mejores <em>quesitos</em> de la vida y el mejor pan, tanto de agua como el sobao.”</p>
+        </blockquote>
+        <figcaption>Carmen Iris <span aria-hidden="true">—</span> Reseña en Google <span class="db-stars" aria-label="5 de 5 estrellas">★★★★★</span></figcaption>
+      </figure>
+    </section>
+
+    <!-- 02: the showcase -->
+    <section class="db-sec db-vitrina" aria-labelledby="db-v-title">
+      <div class="db-sec-head">
+        <p class="db-num reveal"><span>02</span> La vitrina</p>
+        <h2 id="db-v-title" class="db-h2 reveal">Hecho para <em>antojar.</em></h2>
+      </div>
+
+      <div class="db-plates">
+        <figure class="db-plate db-plate-rollos reveal">
+          <div class="db-frame">
+            <Image src={rollos} alt="Dos rollos de canela con manzana caramelizada encima y glaseado blanco, en un plato de la vitrina" widths={[420, 720, 1000]} width={1000} sizes="(min-width: 960px) 46vw, 90vw" class="db-img" />
+          </div>
+          <figcaption class="db-cap"><span>Lám. 02</span> Rollos de canela con manzana y glaseado.</figcaption>
+        </figure>
+
+        <figure class="db-plate db-plate-bandeja reveal">
+          <div class="db-round">
+            <Image src={bandeja} alt="Bandeja redonda vista desde arriba, llena de sandwichitos enrollados en pan de colores verde, rosado y azul, con una rosa de salami a un lado" widths={[420, 720]} width={720} sizes="(min-width: 960px) 30vw, 76vw" class="db-img db-spin" />
+          </div>
+          <figcaption class="db-cap"><span>Lám. 03</span> Bandeja de sandwichitos en pan de colores.</figcaption>
+        </figure>
+
+        <figure class="db-plate db-plate-costillas reveal">
+          <div class="db-frame db-frame-paper">
+            <Image src={costillas} alt="Dos costillares glaseados con salsa barbacoa en una bandeja de metal" widths={[400, 640]} width={640} sizes="(min-width: 960px) 26vw, 62vw" class="db-img" />
+          </div>
+          <figcaption class="db-cap"><span>Lám. 04</span> Costillas glaseadas.</figcaption>
+        </figure>
+      </div>
+
+      <div class="db-counter">
+        <div class="db-counter-text reveal">
+          <p class="db-kick">Del mostrador caliente</p>
+          <p class="db-counter-lede">Arroz amarillo, arroz blanco y carne guisada, servidos en el mostrador.</p>
+        </div>
+        <figure class="db-plate db-plate-mostrador reveal">
+          <div class="db-frame">
+            <Image src={mostrador} alt="Mostrador caliente con carne guisada con cebolla, chuletas y una bandeja de arroz amarillo con cilantro" widths={[480, 800, 1200]} width={1200} sizes="(min-width: 960px) 52vw, 90vw" class="db-img" />
+          </div>
+          <figcaption class="db-cap"><span>Lám. 05</span> Carne guisada, chuletas y arroz amarillo.</figcaption>
+        </figure>
+        <figure class="db-plate db-plate-arroz reveal">
+          <div class="db-frame">
+            <Image src={arroz} alt="Bandeja de arroz blanco en el mostrador, decorada con una línea de pimientos rojos y verdes" widths={[360, 600]} width={600} sizes="(min-width: 960px) 22vw, 42vw" class="db-img" />
+          </div>
+          <figcaption class="db-cap"><span>Lám. 06</span> Arroz blanco.</figcaption>
+        </figure>
       </div>
     </section>
 
-    <section class="db-loved" aria-labelledby="db-loved-title">
-      <div class="db-wrap">
-        <h2 id="db-loved-title" class="db-loved-title reveal">Lo que vienen a buscar</h2>
-        <ul class="db-loved-list">
-          {loved.map((item, i) => <li class="reveal" style={`--i: ${i}`}>{item}</li>)}
-        </ul>
-        <p class="db-loved-note reveal">Lo que más celebran sus clientes en Google.</p>
+    <!-- 03: more voices -->
+    <section class="db-sec db-voices" aria-labelledby="db-r-title">
+      <div class="db-sec-head">
+        <p class="db-num reveal"><span>03</span> Reseñas</p>
+        <h2 id="db-r-title" class="db-h2 reveal"><b>4.4</b> <em>de 5,</em> en 403 reseñas.</h2>
       </div>
-    </section>
-
-    <section class="db-quotes db-wrap" aria-labelledby="db-quotes-title">
-      <h2 id="db-quotes-title" class="db-h2 reveal">Lo dice la gente</h2>
-      <div class="db-quote-list">
-        {quotes.map((q, i) => (
-          <figure class="db-quote reveal" style={`--i: ${i}`}>
-            <span class="db-quote-mark" aria-hidden="true">“</span>
-            <blockquote><p>{q.text}</p></blockquote>
-            <figcaption><b>{q.who}</b>, en Google <span aria-label="5 estrellas">★★★★★</span></figcaption>
-          </figure>
+      <ul class="db-voice-list">
+        {more.map((q, i) => (
+          <li class="reveal" style={`--i:${i}`}>
+            <blockquote><p>“{q.text}”</p></blockquote>
+            <p class="db-who">{q.who} <span aria-hidden="true">—</span> Reseña en Google</p>
+          </li>
         ))}
+      </ul>
+    </section>
+
+    <!-- 04: hours -->
+    <section class="db-sec db-hours-sec" aria-labelledby="db-h-title">
+      <div class="db-hours-head">
+        <p class="db-num reveal"><span>04</span> Horario</p>
+        <h2 id="db-h-title" class="sr-only">Horario</h2>
+        <p class="db-five reveal" aria-hidden="true">5<span>:00</span><em>a.m.</em></p>
+        <p class="db-hours-lede reveal">De lunes a sábado abren a las 5:00 a.m.; el domingo, a las 6:00. Todos los días, hasta las 9:00 de la noche.</p>
+        <p class="db-status db-status-big reveal" data-status>Consulta el horario de hoy</p>
+      </div>
+      <table class="db-hours reveal">
+        <caption class="sr-only">Horario de Dos Bocas Bakery</caption>
+        <tbody>
+          {hours.map((h) => (
+            <tr data-day={h.day} data-open={h.open} data-close={h.close}>
+              <th scope="row">{h.name}<span class="db-today"> · hoy</span></th>
+              <td aria-hidden="true" class="db-dots"></td>
+              <td class="db-time">{clock(h.open)} – {clock(h.close)}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </section>
+
+    <!-- 05: where -->
+    <section class="db-sec db-where" aria-labelledby="db-w-title">
+      <p class="db-num reveal"><span>05</span> Dónde</p>
+      <h2 id="db-w-title" class="db-where-road reveal">Carr. <em>181</em></h2>
+      <address class="reveal">Trujillo Alto, 00976<br>Puerto Rico</address>
+      <div class="db-where-links reveal">
+        <a class="db-btn db-btn-ink" href={maps} target="_blank" rel="noopener">Abrir en Google Maps</a>
+        <a class="db-ig" href={instagram} target="_blank" rel="noopener">@2bocasbakery en Instagram <span aria-hidden="true">↗</span></a>
       </div>
     </section>
 
-    <section class="db-photos db-wrap" aria-labelledby="db-photos-title">
-      <h2 id="db-photos-title" class="db-h2 reveal">De la vitrina</h2>
-      <div class="db-grid">
-        <Image src={dulces} alt="Rollos de canela con manzana y glaseado en la vitrina" widths={[400, 700]} width={700} sizes="(min-width: 900px) 520px, 92vw" class="db-shot db-shot-wide reveal" />
-        <Image src={mostrador} alt="Arroz amarillo y guiso de carne servidos en el mostrador caliente" widths={[400, 700]} width={700} sizes="(min-width: 900px) 520px, 92vw" class="db-shot db-shot-wide reveal" />
-        <Image src={costillas} alt="Dos costillares glaseados en su bandeja" widths={[300, 500]} width={500} sizes="(min-width: 900px) 340px, 45vw" class="db-shot reveal" />
-        <Image src={bandeja} alt="Bandeja redonda de sandwiches enrollados en pan de colores" widths={[300, 500]} width={500} sizes="(min-width: 900px) 340px, 45vw" class="db-shot reveal" />
-        <Image src={arroz} alt="Bandeja de arroz blanco con pimientos en el mostrador" widths={[300, 500]} width={500} sizes="(min-width: 900px) 340px, 45vw" class="db-shot db-shot-tall reveal" />
+    <!-- Last call -->
+    <section class="db-last" aria-labelledby="db-l-title">
+      <h2 id="db-l-title" class="reveal">¿Se te <em>antojó?</em></h2>
+      <p class="reveal">Llama o pasa por la Carr. 181, en Trujillo Alto.</p>
+      <div class="db-actions db-actions-last reveal">
+        <a class="db-btn db-btn-caramel" href={tel}>Llamar · {phone}</a>
+        <a class="db-btn db-btn-ghost" href={maps} target="_blank" rel="noopener">Cómo llegar</a>
       </div>
     </section>
 
-    <section class="db-hours-wrap" aria-labelledby="db-hours-title">
-      <div class="db-wrap db-hours-in">
-        <div class="db-hours-head reveal">
-          <h2 id="db-hours-title" class="db-h2">Horario</h2>
-          <p class="db-big-time">5<small>a.m.</small></p>
-          <p>Abren a las 5 de la mañana de lunes a sábado, y a las 6 los domingos. Todos los días hasta las 9 de la noche.</p>
-        </div>
-        <table class="db-hours reveal">
-          <caption class="sr-only">Horario de Dos Bocas Bakery</caption>
-          <tbody>
-            {hours.map((h) => (
-              <tr data-day={h.day} data-open={h.open} data-close={h.close}>
-                <th scope="row">{h.name} <span class="db-today">Hoy</span></th>
-                <td>{clock(h.open)} – {clock(h.close)}</td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
-    </section>
-
-    <section class="db-where db-wrap" aria-labelledby="db-where-title">
-      <div class="db-where-card reveal">
-        <h2 id="db-where-title" class="db-h2">Dónde estamos</h2>
-        <address>
-          Carr. 181<br>
-          Trujillo Alto, 00976<br>
-          Puerto Rico
-        </address>
-        <div class="db-where-links">
-          <a class="db-btn db-btn-main" href={maps} target="_blank" rel="noopener">Abrir en Google Maps</a>
-          <a class="db-link" href={instagram} target="_blank" rel="noopener">@2bocasbakery en Instagram</a>
-        </div>
-      </div>
-    </section>
-
-    <section class="db-final" aria-labelledby="db-final-title">
-      <div class="db-wrap">
-        <h2 id="db-final-title" class="db-final-title reveal">¿Se te antojó?</h2>
-        <p class="reveal">Llama o pasa por la Carr. 181, en Trujillo Alto.</p>
-        <div class="db-actions db-actions-center reveal">
-          <a class="db-btn db-btn-gold" href={tel}>Llamar · {phone}</a>
-          <a class="db-btn db-btn-ghost" href={maps} target="_blank" rel="noopener">Cómo llegar</a>
-        </div>
-      </div>
-    </section>
+    <!-- Slim call bar on phones, once the hero is gone -->
+    <nav class="db-bar" aria-label="Contacto rápido" data-bar>
+      <a href={tel}>Llamar</a>
+      <a href={maps} target="_blank" rel="noopener">Cómo llegar</a>
+    </nav>
   </main>
 </Demo>
 
@@ -237,24 +286,28 @@ const loved = ['Quesitos', 'Pan de agua', 'Pan sobao', 'Café', 'Sandwiches'];
   const row = (d: number) => rows.find((r) => Number(r.dataset.day) === d);
   const hr = (m: number) => {
     const h = Math.floor(m / 60);
-    return `${h > 12 ? h - 12 : h} ${h < 12 ? 'a.m.' : 'p.m.'}`;
+    return `${h > 12 ? h - 12 : h}:00 ${h < 12 ? 'a.m.' : 'p.m.'}`;
   };
 
   const today = row(day);
-  const status = document.querySelector<HTMLElement>('[data-status]');
-  if (today && status) {
+  if (today) {
     today.classList.add('is-today');
     const open = Number(today.dataset.open);
     const close = Number(today.dataset.close);
+    let text = '';
+    let isOpen = false;
     if (now >= open && now < close) {
-      status.textContent = `Abierto ahora · hasta las ${hr(close)}`;
-      status.classList.add('is-open');
+      text = `Abierto ahora · hasta las ${hr(close)}`;
+      isOpen = true;
     } else if (now < open) {
-      status.textContent = `Cerrado · abre hoy a las ${hr(open)}`;
+      text = `Cerrado · abre hoy a las ${hr(open)}`;
     } else {
-      const next = row((day + 1) % 7);
-      status.textContent = `Cerrado · abre mañana a las ${hr(Number(next?.dataset.open))}`;
+      text = `Cerrado · abre mañana a las ${hr(Number(row((day + 1) % 7)?.dataset.open))}`;
     }
+    document.querySelectorAll<HTMLElement>('[data-status]').forEach((el) => {
+      el.textContent = text;
+      el.classList.toggle('is-open', isOpen);
+    });
   }
 
   /* Entrance reveals. */
@@ -272,6 +325,26 @@ const loved = ['Quesitos', 'Pan de agua', 'Pan sobao', 'Café', 'Sandwiches'];
       { rootMargin: '0px 0px -8% 0px' },
     );
     items.forEach((el) => io.observe(el));
+
+    /* The slim call bar shows once the hero's own buttons are out of view. */
+    const hero = document.querySelector('[data-hero] .db-actions');
+    const bar = document.querySelector<HTMLElement>('[data-bar]');
+    if (hero && bar) {
+      let past = false;
+      let atEnd = false;
+      const sync = () => bar.classList.toggle('is-on', past && !atEnd);
+      new IntersectionObserver(([e]) => {
+        past = !e.isIntersecting && e.boundingClientRect.top < 0;
+        sync();
+      }).observe(hero);
+      const last = document.querySelector('.db-last');
+      if (last) {
+        new IntersectionObserver(([e]) => {
+          atEnd = e.isIntersecting || e.boundingClientRect.top < 0;
+          sync();
+        }).observe(last);
+      }
+    }
   } else {
     items.forEach((el) => el.classList.add('is-in'));
   }
@@ -279,441 +352,492 @@ const loved = ['Quesitos', 'Pan de agua', 'Pan sobao', 'Café', 'Sandwiches'];
 
 <style is:global>
   /* Dos Bocas Bakery's look, and only this Demo's. */
-  @property --s1 { syntax: '<number>'; inherits: false; initial-value: 1; }
-  @property --s2 { syntax: '<number>'; inherits: false; initial-value: 1; }
+  .db {
+    --paper: #f4ecdf;
+    --paper-2: #ebe0cd;
+    --ink: #1e1511;
+    --muted: #5e4b3f;
+    --caramel: #9c4a18;
+    --glaze: #e2a45c;
+    --rule: #cdbba1;
+    --serif: 'Fraunces', 'Iowan Old Style', Georgia, serif;
+    --sans: 'Manrope', system-ui, -apple-system, 'Segoe UI', sans-serif;
+    --gut: clamp(1.25rem, 5.5vw, 4rem);
+    --max: 76rem;
 
-  :root {
-    --cream: #fbf3e4;
-    --sugar: #fffaf1;
-    --crust: #7a3b12;
-    --cocoa: #2b160a;
-    --gold: #eeaa45;
-    --glaze: #f6d79a;
-    --pepper: #b3261e;
-    --ink: #2b160a;
-    --muted: #6b4a33;
-    --display: 'Shrikhand', 'Georgia', serif;
-    --body: 'Bricolage Grotesque', system-ui, sans-serif;
+    overflow-x: clip;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--sans);
+    font-size: 1.0625rem;
+    line-height: 1.55;
   }
 
   *, *::before, *::after { box-sizing: border-box; }
-
   html { -webkit-text-size-adjust: 100%; }
-  body {
-    margin: 0;
-    background: var(--cream);
-    color: var(--ink);
-    font-family: var(--body);
-    font-size: 1.0625rem;
-    line-height: 1.5;
-    overflow-x: clip;
-  }
+  body { margin: 0; background: #f4ecdf; -webkit-font-smoothing: antialiased; }
+
+  .db :where(h1, h2, h3, p, figure, blockquote, ul, address) { margin: 0; padding: 0; }
+  .db ul { list-style: none; }
+  .db address { font-style: normal; }
+  .db a { color: inherit; }
+  .db :focus-visible { outline: 2px solid var(--caramel); outline-offset: 4px; border-radius: 4px; }
+  .db img { display: block; }
 
   .sr-only {
     position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
     overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
   }
 
-  .db a { color: inherit; }
-  .db :focus-visible { outline: 3px solid var(--pepper); outline-offset: 3px; border-radius: 6px; }
-
-  .db-wrap { width: min(100% - 2.5rem, 1120px); margin-inline: auto; }
-
-  .db-h2 {
-    font-family: var(--display);
-    font-weight: 400;
-    font-size: clamp(2.1rem, 8vw, 3.2rem);
-    line-height: 1.05;
-    color: var(--crust);
-    margin: 0 0 1.25rem;
-  }
-
-  /* Top line */
-  .db-top {
-    width: min(100% - 2.5rem, 1120px);
-    margin: 0 auto;
-    padding: 1.1rem 0 0;
-    display: flex;
-    flex-wrap: wrap;
-    gap: .5rem 1rem;
-    align-items: center;
-    justify-content: space-between;
-  }
-  .db-kicker {
-    margin: 0;
+  /* Shared type */
+  .db-eyebrow, .db-num, .db-kick, .db-cap span {
+    font-family: var(--sans);
+    font-size: .72rem;
     font-weight: 700;
-    letter-spacing: .14em;
+    letter-spacing: .2em;
     text-transform: uppercase;
-    font-size: .78rem;
-    color: var(--crust);
   }
-  .db-status {
-    margin: 0;
-    font-size: .85rem;
-    font-weight: 600;
-    padding: .3rem .8rem .3rem .7rem;
+  .db-num { display: flex; align-items: center; gap: .9rem; color: var(--muted); }
+  .db-num span { font-family: var(--serif); font-style: italic; font-weight: 400; font-size: 1.05rem; letter-spacing: 0; color: var(--caramel); }
+  .db-num::after { content: ''; flex: 1; height: 1px; background: var(--rule); }
+  .db-h2 {
+    font-family: var(--serif);
+    font-weight: 350;
+    font-variation-settings: 'opsz' 144;
+    font-size: clamp(2.6rem, 12vw, 5.6rem);
+    line-height: .95;
+    letter-spacing: -.035em;
+    margin-top: 1.25rem;
+  }
+  .db-h2 em, .db-h2 b { font-weight: 400; }
+  .db-h2 em { color: var(--caramel); }
+
+  .db-sec { width: min(100% - 2 * var(--gut), var(--max)); margin-inline: auto; padding-block: clamp(4.5rem, 14vw, 9rem); }
+
+  /* Buttons */
+  .db-actions { display: grid; grid-template-columns: 1fr 1fr; gap: .65rem; }
+  .db-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: .55rem;
+    min-height: 3.4rem;
+    padding: .85rem 1.25rem;
     border-radius: 999px;
-    background: var(--sugar);
-    border: 1px solid #e7d3b4;
+    font-weight: 700;
+    font-size: 1rem;
+    letter-spacing: -.005em;
+    text-decoration: none;
+    transition: background-color .3s ease, color .3s ease, transform .3s ease;
+  }
+  .db-btn svg { width: 1.1rem; height: 1.1rem; fill: currentColor; flex: none; }
+  .db-btn-ink { background: var(--ink); color: var(--paper) !important; }
+  .db-btn-ink:hover { background: var(--caramel); }
+  .db-btn-line { border: 1px solid var(--ink); }
+  .db-btn-line:hover { background: var(--ink); color: var(--paper) !important; }
+
+  /* Masthead */
+  .db-mast {
+    width: min(100% - 2 * var(--gut), var(--max));
+    margin-inline: auto;
+    padding-top: 1rem;
+    display: flex;
+    align-items: center;
+    gap: .75rem;
+  }
+  .db-seal-mini { display: grid; place-items: center; width: 44px; height: 44px; flex: none; }
+  .db-seal-mini svg { width: 40px; height: 40px; }
+  .db-seal-mini circle { fill: none; stroke: var(--ink); stroke-width: 1; }
+  .db-seal-mini text { font-family: var(--serif); font-style: italic; font-size: 20px; fill: var(--ink); }
+  .db-status {
+    font-size: .8rem;
+    font-weight: 600;
     color: var(--muted);
     display: inline-flex;
     align-items: center;
-    gap: .45rem;
+    gap: .5rem;
+    min-width: 0;
   }
-  .db-status::before {
-    content: '';
-    width: .55rem; height: .55rem; border-radius: 50%;
-    background: #a08670;
+  .db-status::before { content: ''; width: .45rem; height: .45rem; border-radius: 50%; background: #a08670; flex: none; }
+  .db-status.is-open { color: #1e5a30; }
+  .db-status.is-open::before { background: #2b8a46; box-shadow: 0 0 0 3px #2b8a4626; }
+  .db-mast-call {
+    margin-left: auto;
+    font-size: .82rem;
+    font-weight: 700;
+    text-decoration: none;
+    white-space: nowrap;
+    min-height: 44px;
+    display: none;
+    align-items: center;
   }
-  .db-status.is-open { color: #1f5d2e; }
-  .db-status.is-open::before { background: #2f9a4a; box-shadow: 0 0 0 3px #2f9a4a33; }
 
   /* Hero */
   .db-hero {
-    width: min(100% - 2.5rem, 1120px);
-    margin: 0 auto;
-    padding: 1.75rem 0 3.5rem;
+    width: min(100% - 2 * var(--gut), var(--max));
+    margin-inline: auto;
+    padding: clamp(2rem, 7vw, 4rem) 0 clamp(3rem, 8vw, 5rem);
     display: grid;
-    gap: 2.25rem;
+    gap: 3rem;
   }
-  .db-name { margin: 0; line-height: .9; }
-  .db-name-big {
-    display: block;
-    font-family: var(--display);
-    font-weight: 400;
-    font-size: clamp(3.9rem, 19vw, 7.6rem);
-    color: var(--crust);
-    letter-spacing: -.01em;
-    text-shadow: .045em .045em 0 var(--glaze);
+  .db-eyebrow { color: var(--caramel); }
+  .db-eyebrow span { color: var(--rule); margin-inline: .25rem; }
+  .db-name {
+    margin-top: 1.25rem !important;
+    font-family: var(--serif);
+    font-weight: 330;
+    font-variation-settings: 'opsz' 144;
+    font-size: clamp(5.4rem, 30vw, 11.5rem);
+    line-height: .82;
+    letter-spacing: -.05em;
   }
-  .db-name-small {
-    display: block;
-    margin-top: .55rem;
-    font-family: var(--body);
-    font-weight: 800;
-    font-size: clamp(1.05rem, 4.6vw, 1.5rem);
+  .db-line { display: block; overflow: hidden; padding-bottom: .06em; }
+  .db-line > * { display: inline-block; }
+  .db-name em { font-style: italic; font-weight: 300; color: var(--caramel); margin-left: .32em; letter-spacing: -.04em; }
+  .db-line-small {
+    font-family: var(--sans);
+    font-size: clamp(.85rem, 3.6vw, 1.15rem);
+    font-weight: 700;
     letter-spacing: .62em;
     text-transform: uppercase;
-    color: var(--ink);
-    padding-left: .2rem;
-  }
-  .db-promise {
-    margin: 1.4rem 0 0;
-    font-size: clamp(1.25rem, 5.2vw, 1.6rem);
-    line-height: 1.3;
-    font-weight: 700;
-    max-width: 26ch;
-  }
-  .db-promise span { display: block; font-weight: 450; color: var(--muted); font-size: .86em; margin-top: .3rem; }
-
-  .db-actions {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: .75rem;
-    margin-top: 1.75rem;
-    max-width: 30rem;
-  }
-  .db-btn {
-    display: inline-flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: .1rem;
-    min-height: 3.5rem;
-    padding: .8rem 1.1rem;
-    border-radius: 1.1rem;
-    font-weight: 800;
-    font-size: 1.1rem;
-    text-decoration: none;
-    text-align: center;
-    transition: transform .2s ease, box-shadow .2s ease, background-color .2s ease;
-  }
-  .db-btn svg { width: 1.35rem; height: 1.35rem; fill: currentColor; }
-  .db-btn small { font-size: .78rem; font-weight: 600; opacity: .85; }
-  .db-btn-main {
-    background: var(--crust);
-    color: var(--sugar) !important;
-    box-shadow: 0 .3rem 0 var(--cocoa);
-  }
-  .db-btn-alt {
-    background: var(--sugar);
-    color: var(--crust) !important;
-    border: 2px solid var(--crust);
-    box-shadow: 0 .3rem 0 var(--crust);
-  }
-  .db-btn:hover { transform: translateY(-2px); }
-  .db-btn:active { transform: translateY(2px); box-shadow: 0 .1rem 0 var(--cocoa); }
-
-  .db-rating { margin: 1.4rem 0 0; font-size: .95rem; color: var(--muted); }
-  .db-rating strong { color: var(--ink); }
-  .db-stars { color: #b86a0c; letter-spacing: .08em; margin-right: .35rem; }
-  .db-stars span { opacity: .45; }
-
-  /* The signature: a round "pan" that takes two bites */
-  .db-hero-art { position: relative; justify-self: center; }
-  .db-bun {
-    --d: min(84vw, 460px);
-    width: var(--d);
-    aspect-ratio: 1;
-    border-radius: 50%;
-    overflow: hidden;
-    background: var(--glaze);
-    -webkit-mask: var(--bite);
-    -webkit-mask-composite: source-in;
-    mask: var(--bite);
-    mask-composite: intersect;
-  }
-  .js .db-bun { animation: db-chomp1 .32s cubic-bezier(.3, 1.6, .5, 1) .9s both, db-chomp2 .32s cubic-bezier(.3, 1.6, .5, 1) 1.45s both; }
-  @keyframes db-chomp1 { from { --s1: 0.001; } to { --s1: 1; } }
-  @keyframes db-chomp2 { from { --s2: 0.001; } to { --s2: 1; } }
-  .db-bun-img { width: 100%; height: 100%; object-fit: cover; object-position: 42% 60%; display: block; }
-
-  .db-sticker {
-    position: absolute;
-    left: -.25rem;
-    bottom: .5rem;
-    width: 6.4rem;
-    height: 6.4rem;
-    margin: 0;
-    border-radius: 50%;
-    background: var(--pepper);
-    color: #fff;
-    display: grid;
-    place-content: center;
-    text-align: center;
     line-height: 1;
-    rotate: -12deg;
-    box-shadow: 0 0 0 4px var(--cream), 0 10px 18px #2b160a40;
-    font-weight: 800;
-    font-size: .72rem;
-    letter-spacing: .1em;
-    text-transform: uppercase;
+    margin-top: .9rem;
+    padding-left: .2em;
   }
-  .db-sticker b { font-family: var(--display); font-weight: 400; font-size: 2.6rem; line-height: .95; letter-spacing: 0; }
-  .js .db-sticker { animation: db-pop .5s cubic-bezier(.3, 1.7, .5, 1) 2s both; }
-  @keyframes db-pop { from { scale: 0; rotate: -60deg; } to { scale: 1; rotate: -12deg; } }
-
-  .js .db-hero-text > * { animation: db-rise .7s cubic-bezier(.2, .8, .2, 1) both; }
-  .js .db-hero-text > :nth-child(2) { animation-delay: .12s; }
-  .js .db-hero-text > :nth-child(3) { animation-delay: .22s; }
-  .js .db-hero-text > :nth-child(4) { animation-delay: .32s; }
-  .js .db-hero-art { animation: db-rise .8s cubic-bezier(.2, .8, .2, 1) .15s both; }
-  @keyframes db-rise { from { opacity: 0; translate: 0 18px; } to { opacity: 1; translate: 0 0; } }
-
-  /* What people come for: a dark band with a bitten (scalloped) top edge */
-  .db-loved {
-    --sc: 22px;
-    background: var(--cocoa);
-    color: var(--cream);
-    padding: 4rem 0 3.5rem;
-    -webkit-mask:
-      radial-gradient(var(--sc) at 50% 0, #0000 98%, #000) 50% 0 / calc(var(--sc) * 2) 51% repeat-x,
-      linear-gradient(#000 0 0) 0 100% / 100% 50% no-repeat;
-    mask:
-      radial-gradient(var(--sc) at 50% 0, #0000 98%, #000) 50% 0 / calc(var(--sc) * 2) 51% repeat-x,
-      linear-gradient(#000 0 0) 0 100% / 100% 50% no-repeat;
+  .db-lede {
+    margin-top: 1.75rem !important;
+    font-family: var(--serif);
+    font-weight: 380;
+    font-size: clamp(1.3rem, 5.4vw, 1.65rem);
+    line-height: 1.25;
+    letter-spacing: -.015em;
+    max-width: 24ch;
   }
-  .db-loved-title {
-    margin: 0 0 1.5rem;
-    font-size: .82rem;
-    letter-spacing: .2em;
-    text-transform: uppercase;
-    font-weight: 800;
-    color: var(--glaze);
-  }
-  .db-loved-list {
-    list-style: none;
-    margin: 0;
-    padding: 0;
+  .db-lede span { display: block; font-style: italic; color: var(--muted); margin-top: .3rem; }
+  .db-hero .db-actions { margin-top: 2rem; max-width: 28rem; }
+  .db-rating {
+    margin-top: 1.5rem !important;
     display: flex;
-    flex-wrap: wrap;
-    gap: .1rem .9rem;
-    font-family: var(--display);
-    font-size: clamp(2.3rem, 11vw, 4.6rem);
-    line-height: 1.12;
+    align-items: center;
+    gap: .6rem;
+    font-size: .88rem;
+    color: var(--muted);
   }
-  .db-loved-list li { color: var(--gold); }
-  .db-loved-list li:nth-child(even) { color: var(--sugar); }
-  .db-loved-list li:not(:last-child)::after {
-    content: '·';
-    margin-left: .9rem;
-    color: #a0623a;
-  }
-  .db-loved-note { margin: 1.75rem 0 0; color: #e8d6bd; font-size: .95rem; }
+  .db-rating b { font-family: var(--serif); font-weight: 400; font-size: 1.6rem; color: var(--ink); letter-spacing: -.02em; }
+  .db-star { color: var(--caramel); margin-left: -.35rem; }
+  .db-rating-sep { width: 1.5rem; height: 1px; background: var(--rule); }
 
-  /* Quotes */
-  .db-quotes { padding: 4.5rem 0 1rem; }
-  .db-quote-list { display: grid; gap: 1.25rem; }
-  .db-quote {
-    position: relative;
-    margin: 0;
-    padding: 1.6rem 1.4rem 1.3rem;
-    background: var(--sugar);
-    border-radius: 1.5rem;
-    border: 2px solid #ecd9bb;
+  .db-hero-fig { position: relative; }
+  .db-arch {
+    border-radius: 999px 999px 0 0;
+    overflow: hidden;
+    aspect-ratio: 4 / 5;
+    background: var(--paper-2);
   }
-  .db-quote:nth-child(2) { background: var(--glaze); border-color: var(--glaze); }
-  .db-quote-mark {
+  .db-arch-img { width: 100%; height: 100%; object-fit: cover; object-position: 40% 78%; }
+  .db-seal {
     position: absolute;
-    top: -.9rem;
-    left: 1.1rem;
-    font-family: var(--display);
-    font-size: 3.6rem;
-    line-height: 1;
-    color: var(--pepper);
+    top: -1.5rem;
+    right: -.75rem;
+    width: clamp(7rem, 30vw, 9.5rem);
+    height: auto;
   }
-  .db-quote blockquote { margin: 0; }
-  .db-quote blockquote p { margin: 0; font-size: 1.2rem; line-height: 1.4; font-weight: 600; }
-  .db-quote figcaption { margin-top: 1rem; font-size: .92rem; color: var(--muted); }
-  .db-quote:nth-child(2) figcaption { color: #5a3a24; }
-  .db-quote figcaption b { color: var(--ink); }
-  .db-quote figcaption span { color: #a65c08; margin-left: .3rem; letter-spacing: .05em; }
+  .db-seal-bg { fill: var(--ink); }
+  .db-seal text { fill: var(--paper); font-family: var(--sans); font-size: 12.6px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
+  .db-seal .db-seal-mark { font-family: var(--serif); font-style: italic; font-weight: 300; font-size: 50px; letter-spacing: -.02em; text-transform: none; fill: var(--glaze); }
+  .db-seal-spin { transform-origin: 100px 100px; }
 
-  /* Photos */
-  .db-photos { padding: 4rem 0 1rem; }
-  .db-grid {
+  .db-cap {
+    margin-top: .85rem;
+    font-size: .85rem;
+    line-height: 1.45;
+    color: var(--muted);
+    display: flex;
+    gap: .75rem;
+    align-items: baseline;
+  }
+  .db-cap span { color: var(--caramel); white-space: nowrap; font-size: .66rem; }
+  .db-plate-mostrador .db-cap { max-width: 40%; flex-direction: column; gap: .2rem; }
+
+  /* Marquee */
+  .db-marquee {
+    border-block: 1px solid var(--rule);
+    overflow: hidden;
+    padding: 1.1rem 0;
+  }
+  .db-marquee-track { display: flex; width: max-content; }
+  .db-marquee span {
+    display: inline-flex;
+    align-items: center;
+    font-family: var(--serif);
+    font-style: italic;
+    font-weight: 300;
+    font-size: clamp(2rem, 8vw, 3.4rem);
+    line-height: 1.1;
+    letter-spacing: -.02em;
+    white-space: nowrap;
+  }
+  .db-marquee i { font-style: normal; font-size: .4em; color: var(--caramel); margin: 0 1.6rem; }
+
+  /* 01 quote */
+  .db-pull { margin-top: 2.5rem !important; }
+  .db-pull blockquote p {
+    font-family: var(--serif);
+    font-weight: 300;
+    font-variation-settings: 'opsz' 144;
+    font-size: clamp(2.05rem, 9.4vw, 5rem);
+    line-height: 1.06;
+    letter-spacing: -.02em;
+    word-spacing: .04em;
+    text-wrap: balance;
+  }
+  .db-pull em { font-style: italic; color: var(--caramel); }
+  .db-pull figcaption { margin-top: 1.75rem; font-size: .9rem; color: var(--muted); }
+  .db-stars { color: var(--caramel); letter-spacing: .12em; margin-left: .4rem; }
+
+  /* 02 showcase */
+  .db-vitrina { padding-top: 0; }
+  .db-plates { margin-top: 3rem; display: grid; grid-template-columns: repeat(12, 1fr); gap: 3.25rem 0; }
+  .db-plate { min-width: 0; }
+  .db-frame { overflow: hidden; background: var(--paper-2); }
+  .db-img { width: 100%; height: 100%; object-fit: cover; }
+  .db-plate-rollos { grid-column: 1 / -1; }
+  .db-plate-rollos .db-frame { aspect-ratio: 4 / 5; }
+  .db-plate-rollos .db-img { object-position: 30% 60%; }
+  .db-plate-bandeja { grid-column: 3 / -1; }
+  .db-round { border-radius: 50%; overflow: hidden; aspect-ratio: 1; box-shadow: 0 1.5rem 3rem -1.5rem #1e151166; }
+  .db-round .db-img { scale: 1.12; }
+  .db-plate-bandeja .db-cap { justify-content: flex-end; text-align: right; }
+  .db-plate-costillas { grid-column: 1 / 10; }
+  .db-frame-paper { padding: .6rem; background: #fbf7ef; box-shadow: 0 1px 0 var(--rule), 0 1.25rem 2.5rem -1.5rem #1e151155; rotate: -2deg; }
+  .db-frame-paper .db-img { aspect-ratio: 3 / 4; }
+
+  .db-counter { margin-top: clamp(5rem, 14vw, 9rem); display: grid; grid-template-columns: repeat(12, 1fr); gap: 2rem .75rem; align-items: end; }
+  .db-counter-text { grid-column: 1 / -1; }
+  .db-kick { color: var(--caramel); }
+  .db-counter-lede { margin-top: .9rem !important; font-family: var(--serif); font-weight: 350; font-size: clamp(1.6rem, 6.6vw, 2.6rem); line-height: 1.1; letter-spacing: -.025em; max-width: 20ch; }
+  .db-plate-mostrador { grid-column: 1 / -1; }
+  .db-plate-mostrador .db-frame { aspect-ratio: 4 / 3; }
+  .db-plate-mostrador .db-img { object-position: 50% 50%; }
+  .db-plate-arroz { grid-column: 6 / -1; margin-top: -6.5rem; position: relative; }
+  .db-plate-arroz .db-frame { aspect-ratio: 3 / 4; border: .5rem solid var(--paper); }
+  .db-plate-arroz .db-img { object-position: 45% 40%; }
+
+  /* 03 voices */
+  .db-voices { padding-top: 0; }
+  .db-voices .db-h2 b { font-weight: 350; }
+  .db-voice-list { margin-top: 2.5rem !important; border-top: 1px solid var(--ink); }
+  .db-voice-list li { padding: 1.75rem 0; border-bottom: 1px solid var(--rule); }
+  .db-voice-list blockquote p { font-family: var(--serif); font-weight: 380; font-size: clamp(1.3rem, 5.4vw, 1.75rem); line-height: 1.25; letter-spacing: -.015em; }
+  .db-who { margin-top: .8rem !important; font-size: .82rem; color: var(--muted); }
+
+  /* 04 hours */
+  .db-hours-sec { padding-top: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 2.5rem; }
+  .db-hours-sec > * { min-width: 0; }
+  .db-five {
+    margin-top: 1rem !important;
+    font-family: var(--serif);
+    font-weight: 250;
+    font-variation-settings: 'opsz' 144;
+    font-size: clamp(7rem, 42vw, 17rem);
+    line-height: .8;
+    letter-spacing: -.045em;
+    color: var(--ink);
+    display: flex;
+    align-items: flex-start;
+  }
+  .db-five span { color: var(--rule); margin-left: .04em; }
+  .db-five em { font-style: italic; font-weight: 400; font-size: .17em; letter-spacing: 0; color: var(--caramel); margin: .35em 0 0 .3em; }
+  .db-hours-lede { margin-top: 1.5rem !important; max-width: 32ch; color: var(--muted); }
+  .db-status-big { margin-top: 1.25rem !important; font-size: .95rem; }
+  .db-hours { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+  .db-hours tr { border-bottom: 1px solid var(--rule); }
+  .db-hours tr:first-child { border-top: 1px solid var(--ink); }
+  .db-hours th, .db-hours td { padding: 1rem 0; text-align: left; font-weight: 400; vertical-align: baseline; }
+  .db-hours th { font-family: var(--serif); font-style: italic; font-size: 1.25rem; white-space: nowrap; padding-right: .75rem; }
+  .db-dots { width: 100%; background: radial-gradient(circle, var(--rule) 1px, transparent 1.5px) 0 72% / 7px 7px repeat-x; }
+  .db-time { white-space: nowrap; padding-left: .75rem !important; text-align: right !important; font-size: .95rem; }
+  .db-today { display: none; font-family: var(--sans); font-style: normal; font-size: .7rem; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: var(--caramel); }
+  .db-hours tr.is-today .db-today { display: inline; }
+  .db-hours tr.is-today th, .db-hours tr.is-today .db-time { color: var(--caramel); font-weight: 600; }
+
+  /* 05 where */
+  .db-where { padding-top: 0; }
+  .db-where-road {
+    margin-top: 1.5rem !important;
+    font-family: var(--serif);
+    font-weight: 300;
+    font-variation-settings: 'opsz' 144;
+    font-size: clamp(5rem, 28vw, 12rem);
+    line-height: .85;
+    letter-spacing: -.06em;
+  }
+  .db-where-road em { font-style: italic; color: var(--caramel); }
+  .db-where address { margin-top: 1.25rem; font-size: 1.15rem; line-height: 1.45; }
+  .db-where-links { margin-top: 2rem; display: flex; flex-wrap: wrap; gap: 1rem 1.75rem; align-items: center; }
+  .db-ig { font-weight: 700; font-size: .95rem; text-decoration: none; border-bottom: 1px solid var(--ink); padding: .6rem 0 .2rem; }
+  .db-ig:hover { color: var(--caramel); border-color: var(--caramel); }
+
+  /* Last call */
+  .db-last {
+    background: var(--ink);
+    color: var(--paper);
+    text-align: center;
+    padding: clamp(5rem, 16vw, 9rem) var(--gut);
+  }
+  .db-last h2 {
+    font-family: var(--serif);
+    font-weight: 300;
+    font-variation-settings: 'opsz' 144;
+    font-size: clamp(3.4rem, 17vw, 8rem);
+    line-height: .9;
+    letter-spacing: -.05em;
+  }
+  .db-last h2 em { font-style: italic; color: var(--glaze); }
+  .db-last > p { margin-top: 1.25rem; color: #d9cbb6; }
+  .db-actions-last { margin: 2.25rem auto 0; max-width: 30rem; grid-template-columns: 1fr; }
+  .db-btn-caramel { background: var(--glaze); color: var(--ink) !important; }
+  .db-btn-caramel:hover { background: var(--paper); }
+  .db-btn-ghost { border: 1px solid #f4ecdf80; color: var(--paper) !important; }
+  .db-btn-ghost:hover { border-color: var(--paper); }
+
+  /* Slim call bar (phones) */
+  .db-bar { display: none; }
+  .js .db-bar {
+    position: fixed;
+    z-index: 20;
+    left: .75rem;
+    right: .75rem;
+    bottom: calc(.75rem + env(safe-area-inset-bottom));
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: .75rem;
-  }
-  .db-shot {
-    width: 100%;
-    height: 100%;
-    aspect-ratio: 1;
-    object-fit: cover;
-    border-radius: 1.25rem;
-    display: block;
-    background: var(--glaze);
-  }
-  .db-shot-wide { grid-column: span 2; aspect-ratio: 16 / 10; }
-  .db-shot-tall { grid-column: span 2; aspect-ratio: 16 / 10; }
-
-  /* Hours */
-  .db-hours-wrap { padding: 4rem 0; }
-  .db-hours-in { display: grid; gap: 2rem; }
-  .db-hours-head p { margin: 0; max-width: 34ch; color: var(--muted); }
-  .db-big-time {
-    font-family: var(--display);
-    color: var(--pepper) !important;
-    font-size: clamp(5.5rem, 30vw, 9rem);
-    line-height: .9;
-    margin: -.5rem 0 .75rem !important;
-  }
-  .db-big-time small { font-family: var(--body); font-weight: 800; font-size: .22em; margin-left: .3rem; color: var(--crust); letter-spacing: .05em; }
-  .db-hours {
-    width: 100%;
-    border-collapse: separate;
-    border-spacing: 0 .3rem;
-    font-size: 1.05rem;
-  }
-  .db-hours th, .db-hours td { padding: .75rem 1rem; text-align: left; background: var(--sugar); }
-  .db-hours th { font-weight: 700; border-radius: .9rem 0 0 .9rem; }
-  .db-hours td { text-align: right; border-radius: 0 .9rem .9rem 0; font-variant-numeric: tabular-nums; white-space: nowrap; }
-  .db-today { display: none; }
-  .db-hours tr.is-today th, .db-hours tr.is-today td { background: var(--crust); color: var(--sugar); }
-  .db-hours tr.is-today .db-today {
-    display: inline-block;
-    margin-left: .4rem;
-    padding: .05rem .5rem;
+    background: var(--ink);
     border-radius: 999px;
-    background: var(--gold);
-    color: var(--cocoa);
-    font-size: .72rem;
-    font-weight: 800;
-    letter-spacing: .08em;
-    text-transform: uppercase;
-    vertical-align: .1em;
+    padding: .3rem;
+    box-shadow: 0 1rem 2rem -1rem #1e1511aa;
+    translate: 0 160%;
+    transition: translate .5s cubic-bezier(.2, .8, .2, 1);
   }
+  .js .db-bar.is-on { translate: 0 0; }
+  .db-bar a {
+    min-height: 2.9rem;
+    display: grid;
+    place-items: center;
+    border-radius: 999px;
+    color: var(--paper) !important;
+    text-decoration: none;
+    font-weight: 700;
+    font-size: .95rem;
+  }
+  .db-bar a:first-child { background: var(--glaze); color: var(--ink) !important; }
 
-  /* Where */
-  .db-where { padding: 0 0 4rem; }
-  .db-where-card {
-    background: var(--glaze);
-    border-radius: 2rem;
-    padding: 2rem 1.5rem;
-    position: relative;
-    overflow: hidden;
-  }
-  .db-where-card::after {
-    content: '181';
-    position: absolute;
-    right: -.4rem;
-    top: -2.4rem;
-    font-family: var(--display);
-    font-size: 9rem;
-    line-height: 1;
-    color: #7a3b121a;
-    pointer-events: none;
-  }
-  .db-where address { font-style: normal; font-size: 1.35rem; font-weight: 700; line-height: 1.35; position: relative; z-index: 1; }
-  .db-where-links { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.5rem; margin-top: 1.5rem; position: relative; z-index: 1; }
-  .db-link { font-weight: 700; text-underline-offset: .2em; color: var(--crust) !important; }
-
-  /* Final call */
-  .db-final {
-    background: var(--crust);
-    color: var(--sugar);
-    padding: 4.5rem 0 4.5rem;
-    text-align: center;
-  }
-  .db-final-title {
-    font-family: var(--display);
-    font-weight: 400;
-    font-size: clamp(2.8rem, 13vw, 5.5rem);
-    line-height: 1;
-    margin: 0 0 .75rem;
-    color: var(--glaze);
-  }
-  .db-final p { margin: 0; font-size: 1.15rem; }
-  .db-actions-center { margin-inline: auto; grid-template-columns: 1fr; }
-  .db-btn-gold { background: var(--gold); color: var(--cocoa) !important; box-shadow: 0 .3rem 0 var(--cocoa); }
-  .db-btn-ghost { border: 2px solid var(--glaze); color: var(--sugar) !important; }
-
-  /* The Demo layout's footer: give it this Demo's ground, keep it readable */
+  /* The Demo layout's footer, in this page's ink and paper */
   .demo-footer {
-    background: var(--cocoa);
-    color: #eadbc6;
-    padding: 2rem 1.25rem 2.5rem;
+    background: var(--ink, #1e1511);
+    background: #1e1511;
+    color: #d9cbb6;
+    padding: 2.25rem 1.5rem calc(6rem + env(safe-area-inset-bottom));
     text-align: center;
-    font-size: .9rem;
+    font-family: 'Manrope', system-ui, sans-serif;
+    font-size: .82rem;
+    line-height: 1.5;
+    border-top: 1px solid #3a2d25;
   }
-  .demo-footer a { color: var(--glaze); }
+  .demo-footer p { margin: 0 auto; max-width: 38rem; }
+  .demo-footer p + p { margin-top: .75rem; }
+  .demo-footer a { color: #e2a45c; }
 
-  /* Reveals (only hidden when the script can show them) */
-  .js .reveal { opacity: 0; translate: 0 22px; transition: opacity .7s ease, translate .7s cubic-bezier(.2, .8, .2, 1); transition-delay: calc(var(--i, 0) * 80ms); }
+  /* Motion: content is visible unless the script is there to show it */
+  .js .db-in { animation: db-up 1.1s cubic-bezier(.16, 1, .3, 1) both; animation-delay: calc(var(--d, 0) * 90ms + 100ms); }
+  .js .db-line .db-in { animation-name: db-line; }
+  @keyframes db-up { from { opacity: 0; translate: 0 1.25rem; } to { opacity: 1; translate: 0 0; } }
+  @keyframes db-line { from { translate: 0 105%; } to { translate: 0 0; } }
+  .js .db-arch { animation: db-wipe 1.5s cubic-bezier(.7, 0, .2, 1) .35s both; }
+  @keyframes db-wipe { from { clip-path: inset(100% 0 0 0); } to { clip-path: inset(0 0 0 0); } }
+  .js .db-arch-img { animation: db-settle 2.2s cubic-bezier(.16, 1, .3, 1) .35s both; }
+  @keyframes db-settle { from { scale: 1.18; } to { scale: 1; } }
+  .js .db-seal { animation: db-up 1s cubic-bezier(.16, 1, .3, 1) 1.2s both; }
+  .db-seal-spin { animation: db-turn 40s linear infinite; }
+  @keyframes db-turn { to { rotate: 360deg; } }
+  .db-marquee-track { animation: db-slide 60s linear infinite; }
+  @keyframes db-slide { to { translate: -33.333% 0; } }
+
+  .js .reveal { opacity: 0; translate: 0 1.75rem; transition: opacity 1s ease, translate 1.1s cubic-bezier(.16, 1, .3, 1); transition-delay: calc(var(--i, 0) * 90ms); }
   .js .reveal.is-in { opacity: 1; translate: 0 0; }
+  .js .db-plate.reveal .db-frame, .js .db-plate.reveal .db-round { clip-path: inset(12% 0 0 0); transition: clip-path 1.3s cubic-bezier(.7, 0, .2, 1); }
+  .js .db-plate.reveal.is-in .db-frame, .js .db-plate.reveal.is-in .db-round { clip-path: inset(0 0 0 0); }
+  .js .db-plate.reveal .db-round { clip-path: circle(38% at 50% 50%); }
+  .js .db-plate.reveal.is-in .db-round { clip-path: circle(50% at 50% 50%); }
 
-  @media (min-width: 560px) {
-    .db-actions-center { grid-template-columns: 1fr 1fr; }
+  /* The signature: the round tray turns as it passes */
+  @supports (animation-timeline: view()) {
+    .db-spin { animation: db-tray linear both; animation-timeline: view(); }
+    @keyframes db-tray { from { rotate: -28deg; } to { rotate: 28deg; } }
   }
 
-  @media (min-width: 900px) {
+  @media (min-width: 30rem) {
+    .db-mast-call { display: inline-flex; }
+  }
+
+  @media (min-width: 60rem) {
+    .db-bar, .js .db-bar { display: none; }
+    .demo-footer { padding-bottom: 2.5rem; }
+    .db-mast { padding-top: 1.5rem; }
     .db-hero {
-      grid-template-columns: 1.1fr 1fr;
-      align-items: center;
-      padding: 3rem 0 5rem;
-      min-height: min(88vh, 760px);
+      grid-template-columns: repeat(12, 1fr);
+      gap: 0 2rem;
+      align-items: end;
+      padding-top: 3rem;
     }
-    .db-sticker { width: 8rem; height: 8rem; font-size: .85rem; left: -1rem; }
-    .db-sticker b { font-size: 3.4rem; }
-    .db-loved { --sc: 30px; padding: 5.5rem 0 5rem; }
-    .db-quote-list { grid-template-columns: repeat(3, 1fr); align-items: start; }
-    .db-quote:nth-child(2) { margin-top: 2rem; }
-    .db-grid { grid-template-columns: repeat(6, 1fr); }
-    .db-shot-wide { grid-column: span 3; }
-    .db-shot { grid-column: span 2; }
-    .db-shot.db-shot-wide { grid-column: span 3; }
-    .db-shot.db-shot-tall { grid-column: span 2; aspect-ratio: 1; }
-    .db-hours-in { grid-template-columns: 1fr 1.1fr; align-items: center; gap: 4rem; }
-    .db-where-card { padding: 3rem; display: grid; grid-template-columns: 1fr auto; align-items: end; gap: 1rem 2rem; }
-    .db-where-card .db-h2 { grid-column: 1 / -1; }
-    .db-where-links { margin-top: 0; flex-direction: column; align-items: flex-end; }
+    .db-hero-copy { grid-column: 1 / 8; padding-bottom: 2rem; }
+    .db-hero-fig { grid-column: 8 / -1; }
+    .db-name { font-size: clamp(7rem, 13vw, 12.5rem); }
+    .db-arch { aspect-ratio: 4 / 5.2; }
+    .db-seal { left: -4.5rem; right: auto; top: 3rem; width: 10rem; }
+
+    .db-quote { display: grid; grid-template-columns: repeat(12, 1fr); gap: 0 2rem; }
+    .db-quote .db-num { grid-column: 1 / -1; }
+    .db-pull { grid-column: 2 / 12; }
+
+    .db-sec-head { display: grid; grid-template-columns: repeat(12, 1fr); gap: 0 2rem; }
+    .db-sec-head .db-num { grid-column: 1 / -1; }
+    .db-sec-head .db-h2 { grid-column: 1 / 10; }
+    .db-plates { gap: 0 2rem; margin-top: 4rem; }
+    .db-plate-rollos { grid-column: 1 / 7; grid-row: 1 / 3; align-self: start; position: sticky; top: 3rem; }
+    .db-plate-mostrador .db-cap { max-width: none; flex-direction: row; gap: .75rem; }
+    .db-plate-bandeja { grid-column: 8 / 13; grid-row: 1; margin-top: 4rem; }
+    .db-plate-costillas { grid-column: 8 / 12; grid-row: 2; margin-top: 4rem; align-self: start; }
+    .db-plate-rollos .db-frame { aspect-ratio: 4 / 5.4; }
+
+    .db-counter { gap: 0 2rem; }
+    .db-counter-text { grid-column: 1 / 5; align-self: start; padding-top: 2rem; }
+    .db-plate-mostrador { grid-column: 5 / 11; grid-row: 1; }
+    .db-plate-arroz { grid-column: 10 / 13; grid-row: 1; margin-top: 0; align-self: end; translate: 0 4rem; }
+
+    .db-voices .db-h2 { grid-column: 1 / 11; }
+    .db-voice-list { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0 2rem; border-top: 0; }
+    .db-voice-list li { border-top: 1px solid var(--ink); border-bottom: 0; padding-top: 2rem; }
+
+    .db-hours-sec { grid-template-columns: repeat(12, 1fr); gap: 0 2rem; align-items: end; }
+    .db-hours-head { grid-column: 1 / 7; }
+    .db-hours { grid-column: 8 / 13; }
+    .db-five { font-size: clamp(12rem, 22vw, 20rem); }
+
+    .db-where { display: grid; grid-template-columns: repeat(12, 1fr); gap: 0 2rem; align-items: end; }
+    .db-where .db-num { grid-column: 1 / -1; }
+    .db-where-road { grid-column: 1 / 8; }
+    .db-where address { grid-column: 8 / 13; font-size: 1.35rem; }
+    .db-where-links { grid-column: 8 / 13; }
+
+    .db-actions-last { grid-template-columns: 1fr 1fr; }
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .js .db-bun, .js .db-sticker, .js .db-hero-text > *, .js .db-hero-art { animation: none; }
-    .js .reveal { opacity: 1; translate: none; transition: none; }
+    .js .db-in, .js .db-arch, .js .db-arch-img, .js .db-seal, .db-seal-spin, .db-marquee-track, .db-spin { animation: none !important; }
+    .js .reveal, .js .db-plate.reveal .db-frame, .js .db-plate.reveal .db-round { opacity: 1; translate: none; clip-path: none; transition: none; }
+    .db-marquee-track { flex-wrap: wrap; width: auto; justify-content: center; padding-inline: var(--gut); }
+    .db-marquee-track span:nth-child(n + 6) { display: none; }
+    .js .db-bar { transition: none; }
     .db-btn { transition: none; }
-    .db-btn:hover, .db-btn:active { transform: none; }
   }
 </style>

@@ -8,22 +8,24 @@
    - Its Google Business Profile: name, kind of business (pastelería), town,
      address (plus code 9X8R+MGG, Trujillo Alto 00976), phone, hours, the
      4.9 rating over 83 reviews, and the review text quoted or named below.
-   - Its own photos on that profile: the cúpula dessert, the café with
-     macarons, and the storefront (its square sign, under "Plaza San Miguel").
+   - Its own photos on that profile: the cúpula dessert, the espresso with
+     macarons, and the storefront (its square sign under "Plaza San Miguel").
    - Facebook and Instagram: @bakeryboxpr.
-   Not known, so left out: a menu or prices, ordering, WhatsApp, the street
-   name. The dishes named on the page are the ones its reviewers name, and the
-   page says so.
+   Not known, so left out: a menu with prices, ordering, WhatsApp, the street
+   name. The dishes on "la carta" are the ones its reviewers name, and the page
+   says so.
 
-   The look comes from its sign: a thin navy square around "Bakery Box" set in
-   a high-contrast serif. The hero draws that square around the name (the
-   signature detail), and the yellow is the one from its storefront doors and
-   the cúpula in its photo. */
+   The look is its sign: a white box, a thin navy square drawn inside it, and
+   the name set low and left in a Didone. Bodoni Moda for display, Jost for
+   reading; navy ink on gallery white, with the yellow of its doors (and of the
+   cúpula) as the only accent. Everything sits in squares and hairlines.
+   The signature: the sign itself, built in type, its inner square drawing on
+   as the page opens, and the same box closing the page around the phone. */
 import { Image } from 'astro:assets';
 import Demo from '../../layouts/Demo.astro';
+import fachada from './_assets/photo-1.jpg';
 import cupula from './_assets/photo-2.jpg';
 import cafe from './_assets/photo-3.jpg';
-import fachada from './_assets/photo-1.jpg';
 
 const phone = '(787) 905-9694';
 const tel = 'tel:+17879059694';
@@ -33,37 +35,33 @@ const facebook = 'https://www.facebook.com/bakeryboxpr/';
 const instagram = 'https://www.instagram.com/bakeryboxpr/';
 
 /* What its reviewers name on Google. Not a menu: the page says so. */
-const dulce = [
-  'Cheesecake',
-  'Tarta de frutas',
-  'Mousse de parcha',
-  'Chocolate raspberry tart',
-  'Budín con salsa de vainilla',
-  'Cinnamon roll',
+const carta = [
+  {
+    n: 'I',
+    title: 'Dulce',
+    items: [
+      'Cheesecake',
+      'Tarta de frutas',
+      'Mousse de parcha',
+      'Chocolate raspberry tart',
+      'Barra de chocolate con frambuesa',
+      'Budín con salsa de vainilla',
+      'Cinnamon roll',
+    ],
+  },
+  {
+    n: 'II',
+    title: 'Salado',
+    items: ['Sopa de tomate', 'Sopa de calabaza', 'Sopa de viandas', 'Sándwich de pavo en pan ciabatta', 'Tortilla española'],
+  },
+  { n: 'III', title: 'En la taza', items: ['Café', 'Chocolate caliente'] },
 ];
-const salado = [
-  'Sopa de tomate',
-  'Sopa de calabaza',
-  'Sopa de viandas',
-  'Sándwich de pavo en pan ciabatta',
-  'Tortilla española',
-];
-const tazas = ['Café', 'Chocolate caliente'];
 
-/* Short quotes from Google reviews, first name only. */
+/* Short excerpts of Google reviews, word for word. */
 const quotes = [
-  {
-    text: 'Lugar super acogedor con una amplia variedad de postres. El personal sumamente amable.',
-    name: 'Emily',
-  },
-  {
-    text: 'Tanto los cafés como la chocolate raspberry tart estaban INMEJORABLES!!',
-    name: 'Ángela',
-  },
-  {
-    text: 'Me siento siempre como en casa cada vez que visito este coffee shop. Y ni hablar del cinnamon roll.',
-    name: 'Felicia',
-  },
+  { text: 'Lugar super acogedor con una amplia variedad de postres. El personal sumamente amable.', who: 'Emily R.' },
+  { text: 'Tanto los cafés como la chocolate raspberry tart estaban INMEJORABLES!!', who: 'Ángela P.' },
+  { text: 'Me siento siempre como en casa cada vez que visito este coffee shop.', who: 'Felicia I.' },
 ];
 
 /* Hours from Google. day: 0 = domingo, as JavaScript counts. */
@@ -76,12 +74,13 @@ const hours = [
   { day: 0, name: 'Domingo', time: 'Cerrado' },
   { day: 1, name: 'Lunes', time: 'Cerrado' },
 ];
+const nb = (t: string) => t.replace(/ (?=[ap]\. m\.)/g, ' ').replace(/(\. )(?=m\.)/g, '. ');
 ---
 <Demo
   business="Bakery Box"
-  description="Bakery Box, pastelería y café en Trujillo Alto, Puerto Rico: postres, café y un rincón acogedor."
+  description="Bakery Box, pastelería y café en Trujillo Alto, Puerto Rico: postres, sopas, café y un rincón acogedor."
   lang="es"
-  brand="#1f2a44"
+  brand="#17203a"
 >
   <Fragment slot="head">
     <script is:inline>document.documentElement.classList.add('bb-js');</script>
@@ -93,248 +92,227 @@ const hours = [
     />
   </Fragment>
 
-  <main class="bb">
-    <!-- 1. La caja: the name, drawn inside its sign's square -->
-    <header class="hero">
-      <div class="hero-text">
-        <p class="kicker">Pastelería &amp; café · Trujillo Alto</p>
+  <div class="bb">
+    <div class="top">
+      <p>Trujillo Alto, PR</p>
+      <a href={tel}>Llamar</a>
+    </div>
 
-        <h1 class="box">
-          <svg class="box-line" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
-            <rect x="1" y="1" width="98" height="98" pathLength="400" />
-          </svg>
-          <span class="box-word">Bakery</span>
-          <span class="box-word">Box</span>
-        </h1>
-
-        <p class="promise">
-          Postres que dan ganas de volver, café, y un rincón que se siente <em>como en casa.</em>
-        </p>
-
-        <p class="rating">
-          <span class="stars" aria-hidden="true">★★★★★</span>
-          <strong>4.9</strong> en Google · 83 reseñas
-        </p>
-
-        <div class="actions">
-          <a class="btn btn-call" href={tel}>
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.2 15.2 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z" /></svg>
-            Llamar
-          </a>
-          <a class="btn btn-map" href={maps} target="_blank" rel="noopener">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z" /></svg>
-            Cómo llegar
-          </a>
+    <main>
+      <!-- The sign, built in type -->
+      <header class="hero">
+        <div class="hero-sign">
+          <h1 class="sign" aria-label="Bakery Box">
+            <svg class="sign-line" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+              <rect x="0.5" y="0.5" width="99" height="99" pathLength="400" />
+            </svg>
+            <span class="sign-word" aria-hidden="true">Bakery</span>
+            <span class="sign-word" aria-hidden="true">Box</span>
+          </h1>
         </div>
-        <p class="today" data-today hidden></p>
-      </div>
 
-      <figure class="hero-photo">
-        <div class="hero-sun" aria-hidden="true"></div>
-        <Image
-          src={cupula}
-          alt="Postre en forma de cúpula amarilla brillante, con una hoja de chocolate y borde de coco, de Bakery Box."
-          widths={[420, 640, 900, 1200]}
-          sizes="(min-width: 60rem) 34rem, 86vw"
-          loading="eager"
-          fetchpriority="high"
-        />
-      </figure>
-    </header>
-
-    <!-- 2. La vitrina: what its Customers name in their reviews -->
-    <section class="vitrina" aria-labelledby="vitrina-h">
-      <div class="wrap vitrina-grid">
-        <div class="vitrina-head reveal">
-          <p class="eyebrow"><span class="sq" aria-hidden="true"></span> La vitrina</p>
-          <h2 id="vitrina-h">Lo que la gente <em>viene a buscar</em></h2>
-          <p class="lede">
-            Así lo cuentan sus clientes en Google. La vitrina cambia: llama y pregunta qué hay hoy.
+        <div class="hero-copy">
+          <p class="kind">Pastelería &amp; café</p>
+          <p class="lede">Postres de vitrina, sopas y café en un rincón que se siente <em>como en casa.</em></p>
+          <p class="score">
+            <span class="score-n">4.9</span>
+            <span class="score-s" aria-hidden="true">★</span>
+            <span class="score-t">83 reseñas en Google</span>
           </p>
-          <figure class="cafe-photo">
+          <div class="actions">
+            <a class="btn btn-ink" href={tel}>Llamar</a>
+            <a class="btn btn-line" href={maps} target="_blank" rel="noopener">Cómo llegar</a>
+          </div>
+          <p class="status" data-status>Martes a viernes, 8:00&nbsp;a.&nbsp;m. – 4:00&nbsp;p.&nbsp;m. · Sábado desde las 9:00&nbsp;a.&nbsp;m.</p>
+        </div>
+
+        <figure class="hero-photo">
+          <div class="sun" aria-hidden="true"></div>
+          <div class="frame">
             <Image
-              src={cafe}
-              alt="Un café espresso en taza de cristal y tres macarons de colores en un plato oscuro, en Bakery Box."
-              widths={[360, 560, 800]}
-              sizes="(min-width: 60rem) 26rem, 80vw"
+              src={cupula}
+              alt="Postre en forma de cúpula amarilla brillante, con una hoja de chocolate encima y borde de coco rallado, sobre mármol."
+              widths={[420, 640, 900, 1200]}
+              sizes="(min-width: 64rem) 30rem, 82vw"
+              loading="eager"
+              fetchpriority="high"
             />
-          </figure>
-        </div>
-
-        <div class="labels">
-          <div class="shelf reveal">
-            <h3>Dulce</h3>
-            <ul>
-              {dulce.map((item) => <li>{item}</li>)}
-            </ul>
           </div>
-          <div class="shelf reveal">
-            <h3>Salado</h3>
-            <ul>
-              {salado.map((item) => <li>{item}</li>)}
-            </ul>
-          </div>
-          <div class="shelf reveal">
-            <h3>En la taza</h3>
-            <ul>
-              {tazas.map((item) => <li>{item}</li>)}
-            </ul>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 3. Lo que dicen: three short Google quotes -->
-    <section class="voces" aria-labelledby="voces-h">
-      <div class="wrap">
-        <p class="eyebrow eyebrow-light reveal"><span class="sq" aria-hidden="true"></span> 4.9 de 5 en Google</p>
-        <h2 id="voces-h" class="reveal">Lo que <em>dicen</em></h2>
-        <ul class="quotes">
-          {
-            quotes.map((q) => (
-              <li class="quote reveal">
-                <blockquote>
-                  <p>“{q.text}”</p>
-                </blockquote>
-                <p class="who">{q.name}, en Google</p>
-              </li>
-            ))
-          }
-        </ul>
-      </div>
-    </section>
-
-    <!-- 4. Horario -->
-    <section class="horario" aria-labelledby="horario-h">
-      <div class="wrap horario-grid">
-        <div class="reveal">
-          <p class="eyebrow"><span class="sq" aria-hidden="true"></span> Horario</p>
-          <h2 id="horario-h">Martes a sábado, <em>hasta&nbsp;las&nbsp;4</em></h2>
-          <p class="lede">Lunes y domingo, cerrado.</p>
-        </div>
-        <table class="hours reveal">
-          <caption class="sr-only">Horario de Bakery Box</caption>
-          <tbody>
-            {
-              hours.map((h) => (
-                <tr
-                  data-day={h.day}
-                  data-open={h.open ?? ''}
-                  data-close={h.close ?? ''}
-                  class={h.open === undefined ? 'closed' : ''}
-                >
-                  <th scope="row">{h.name}</th>
-                  <td>
-                    {h.time}
-                    <span class="hoy">hoy</span>
-                  </td>
-                </tr>
-              ))
-            }
-          </tbody>
-        </table>
-      </div>
-    </section>
-
-    <!-- 5. Dónde: its storefront, the sign to look for -->
-    <section class="donde" aria-labelledby="donde-h">
-      <div class="wrap donde-grid">
-        <figure class="fachada reveal">
-          <Image
-            src={fachada}
-            alt="La fachada de Bakery Box: su letrero cuadrado bajo el rótulo de Plaza San Miguel, con puertas amarillas."
-            widths={[400, 640, 900]}
-            sizes="(min-width: 60rem) 28rem, 88vw"
-          />
+          <figcaption><span>Fig. 1</span> La cúpula, con hoja de chocolate y coco.</figcaption>
         </figure>
-        <div class="donde-text reveal">
-          <p class="eyebrow"><span class="sq" aria-hidden="true"></span> Dónde</p>
-          <h2 id="donde-h">Busca <em>la caja</em></h2>
-          <p class="lede">
-            El letrero cuadrado, bajo el rótulo de Plaza San Miguel, con las puertas amarillas.
-          </p>
-          <address>
-            Bakery Box<br />
-            9X8R+MGG, Trujillo Alto<br />
-            Puerto Rico 00976
-          </address>
-          <a class="btn btn-map btn-ink" href={maps} target="_blank" rel="noopener">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z" /></svg>
-            Abrir en Google Maps
-          </a>
-        </div>
-      </div>
-    </section>
+      </header>
 
-    <!-- 6. Final call -->
-    <section class="cierre" aria-labelledby="cierre-h">
-      <div class="wrap cierre-inner reveal">
-        <div class="cierre-box">
-          <h2 id="cierre-h">¿Antojo de <em>algo rico?</em></h2>
-          <p>Llama y pregunta qué hay hoy en la vitrina.</p>
-          <a class="phone-big" href={tel}>{phone}</a>
-          <div class="actions actions-center">
-            <a class="btn btn-call" href={tel}>Llamar ahora</a>
-            <a class="btn btn-ghost" href={maps} target="_blank" rel="noopener">Cómo llegar</a>
+      <!-- 01 La carta -->
+      <section class="carta-sec" aria-labelledby="carta-h">
+        <div class="wrap">
+          <p class="label" data-r><span class="sq">01</span> La carta</p>
+          <h2 id="carta-h" class="statement" data-r>
+            Postres en amplia variedad, sopas, sándwiches en <em>pan ciabatta hecho en el lugar,</em> y café.
+          </h2>
+
+          <div class="carta-grid">
+            <figure class="cafe" data-r>
+              <div class="frame frame-sq">
+                <Image
+                  src={cafe}
+                  alt="Un espresso con crema en taza de cristal sobre platillo negro y, detrás, tres macarons (café, vainilla y rosa) en un plato gris."
+                  widths={[360, 560, 800]}
+                  sizes="(min-width: 64rem) 26rem, 86vw"
+                  loading="lazy"
+                />
+              </div>
+              <figcaption><span>Fig. 2</span> Espresso y macarons.</figcaption>
+            </figure>
+
+            <div class="menu" data-r>
+              <p class="menu-top">Según sus clientes en Google</p>
+              {carta.map((g) => (
+                <div class="menu-group">
+                  <h3><span>{g.n}</span>{g.title}</h3>
+                  <ul>
+                    {g.items.map((it) => <li>{it}</li>)}
+                  </ul>
+                </div>
+              ))}
+              <p class="menu-foot">¿Qué hay hoy en la vitrina? <a href={tel}>Llama y pregunta.</a></p>
+            </div>
           </div>
         </div>
-        <p class="social">
-          Síguelos:{' '}
-          <a href={instagram} target="_blank" rel="noopener">Instagram</a>{' · '}
-          <a href={facebook} target="_blank" rel="noopener">Facebook</a>
-          <span class="handle">@bakeryboxpr</span>
-        </p>
-      </div>
-    </section>
+      </section>
 
-    <!-- Phone only: call and directions within reach of a thumb -->
+      <!-- 02 Reseñas -->
+      <section class="voces" aria-labelledby="voces-h">
+        <div class="wrap">
+          <p class="label label-light" data-r><span class="sq">02</span> Reseñas · 4.9 de 5</p>
+          <h2 id="voces-h" class="sr">Lo que dicen en Google</h2>
+          <figure class="pull" data-r>
+            <blockquote>
+              <p>“Cinco estrellas <em>no es suficiente.</em>”</p>
+            </blockquote>
+            <figcaption>José S. · Reseña en Google</figcaption>
+          </figure>
+          <ul class="quotes">
+            {quotes.map((q) => (
+              <li data-r>
+                <blockquote><p>“{q.text}”</p></blockquote>
+                <p class="who">{q.who} · Reseña en Google</p>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      <!-- 03 Horario + 04 Dónde -->
+      <section class="visita" aria-labelledby="hor-h">
+        <div class="wrap visita-grid">
+          <div class="horario">
+            <p class="label" data-r><span class="sq">03</span> Horario</p>
+            <h2 id="hor-h" data-r>Martes a sábado, <em>hasta las cuatro.</em></h2>
+            <p class="now" data-now hidden></p>
+            <table data-r>
+              <caption class="sr">Horario de Bakery Box</caption>
+              <tbody>
+                {hours.map((h) => (
+                  <tr data-day={h.day} data-open={h.open ?? ''} data-close={h.close ?? ''} class={h.open === undefined ? 'off' : ''}>
+                    <th scope="row">{h.name}</th>
+                    <td>{nb(h.time)}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+
+          <div class="donde">
+            <p class="label" data-r><span class="sq">04</span> Dónde</p>
+            <figure class="fachada" data-r>
+              <div class="frame">
+                <Image
+                  src={fachada}
+                  alt="El letrero de Bakery Box: una caja blanca con un cuadrado azul marino y el nombre adentro, bajo el rótulo de Plaza San Miguel y sobre puertas amarillas."
+                  widths={[400, 640, 900]}
+                  sizes="(min-width: 64rem) 28rem, 86vw"
+                  loading="lazy"
+                />
+              </div>
+              <figcaption><span>Fig. 3</span> Busca la caja bajo el rótulo de Plaza San Miguel.</figcaption>
+            </figure>
+            <address data-r>
+              Plaza San Miguel<br />
+              9X8R+MGG, Trujillo Alto<br />
+              Puerto Rico 00976
+            </address>
+            <a class="btn btn-line" href={maps} target="_blank" rel="noopener" data-r>Abrir en Google Maps</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- The box again, around the phone -->
+      <section class="cierre" aria-labelledby="cierre-h">
+        <div class="wrap">
+          <div class="sign sign-end" data-r>
+            <span class="sign-inner" aria-hidden="true"></span>
+            <h2 id="cierre-h">¿Antojo de <em>algo rico?</em></h2>
+            <a class="phone" href={tel}>{phone}</a>
+          </div>
+          <div class="actions actions-end" data-r>
+            <a class="btn btn-ink" href={tel}>Llamar ahora</a>
+            <a class="btn btn-line" href={maps} target="_blank" rel="noopener">Cómo llegar</a>
+          </div>
+          <p class="social" data-r>
+            <a href={instagram} target="_blank" rel="noopener">Instagram</a>
+            <span aria-hidden="true">/</span>
+            <a href={facebook} target="_blank" rel="noopener">Facebook</a>
+            <span class="handle">@bakeryboxpr</span>
+          </p>
+        </div>
+      </section>
+    </main>
+
     <nav class="dock" aria-label="Contacto rápido" data-dock>
       <a href={tel}>Llamar</a>
       <a href={maps} target="_blank" rel="noopener">Cómo llegar</a>
     </nav>
-  </main>
+  </div>
 </Demo>
 
 <script>
   /* Today's row in the hours, and whether it's open now, on Puerto Rico's clock. */
-  const fmt = new Intl.DateTimeFormat('en-US', {
-    timeZone: 'America/Puerto_Rico',
-    weekday: 'short',
-    hour: 'numeric',
-    minute: 'numeric',
-    hourCycle: 'h23',
-  });
-  const parts = Object.fromEntries(fmt.formatToParts(new Date()).map((p) => [p.type, p.value]));
+  const parts = Object.fromEntries(
+    new Intl.DateTimeFormat('en-US', {
+      timeZone: 'America/Puerto_Rico',
+      weekday: 'short',
+      hour: 'numeric',
+      minute: 'numeric',
+      hourCycle: 'h23',
+    })
+      .formatToParts(new Date())
+      .map((p) => [p.type, p.value]),
+  );
   const day = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].indexOf(parts.weekday);
   const now = Number(parts.hour) + Number(parts.minute) / 60;
-
-  const row = document.querySelector<HTMLTableRowElement>(`.hours tr[data-day="${day}"]`);
-  const today = document.querySelector<HTMLElement>('[data-today]');
+  const row = document.querySelector<HTMLTableRowElement>(`.horario tr[data-day="${day}"]`);
   if (row) {
     row.classList.add('is-today');
     const open = row.dataset.open ? Number(row.dataset.open) : null;
     const close = row.dataset.close ? Number(row.dataset.close) : null;
-    let text = 'Hoy está cerrado. Abre de martes a sábado.';
-    let state = 'closed';
+    let text = day === 1 ? 'Hoy está cerrado. Abre mañana, martes, a las 8:00 a. m.' : 'Hoy está cerrado. Abre el martes a las 8:00 a. m.';
+    let isOpen = false;
     if (open !== null && close !== null) {
       if (now >= open && now < close) {
-        text = 'Abierto ahora, hasta las 4:00 p. m.';
-        state = 'open';
-      } else if (now < open) {
-        text = `Hoy abre a las ${open}:00 a. m.`;
-      } else {
-        text = 'Ya cerró por hoy.';
-      }
+        text = 'Abierto ahora, hasta las 4:00 p. m.';
+        isOpen = true;
+      } else if (now < open) text = `Hoy abre a las ${open}:00 a. m.`;
+      else text = day === 6 ? 'Ya cerró por hoy. Abre el martes a las 8:00 a. m.' : 'Ya cerró por hoy. Abre mañana temprano.';
     }
-    if (today) {
-      today.textContent = text;
-      today.dataset.state = state;
-      today.hidden = false;
+    for (const el of document.querySelectorAll<HTMLElement>('[data-status], [data-now]')) {
+      el.textContent = text;
+      el.hidden = false;
+      el.classList.toggle('is-open', isOpen);
     }
   }
 
-  /* Entrance reveals. Nothing hides if this script never runs (no .bb-js). */
-  const items = document.querySelectorAll('.reveal');
+  /* Reveals. Nothing hides if this script never runs. */
+  const items = document.querySelectorAll('[data-r]');
   if ('IntersectionObserver' in window) {
     const io = new IntersectionObserver(
       (entries) => {
@@ -345,273 +323,461 @@ const hours = [
           }
         }
       },
-      { rootMargin: '0px 0px -8% 0px', threshold: 0.12 },
+      { rootMargin: '0px 0px -10% 0px' },
     );
     items.forEach((el) => io.observe(el));
-  } else {
-    items.forEach((el) => el.classList.add('in'));
-  }
+  } else items.forEach((el) => el.classList.add('in'));
 
-  /* The dock shows once the hero's buttons have scrolled away. */
+  /* The dock shows once the hero's buttons have scrolled away, and steps aside at the footer. */
   const dock = document.querySelector<HTMLElement>('[data-dock]');
   const heroActions = document.querySelector('.hero .actions');
+  const footer = document.querySelector('.demo-footer');
   if (dock && heroActions && 'IntersectionObserver' in window) {
-    new IntersectionObserver(([e]) => dock.classList.toggle('show', !e.isIntersecting && e.boundingClientRect.top < 0)).observe(heroActions);
+    let past = false;
+    let end = false;
+    const sync = () => dock.classList.toggle('show', past && !end);
+    new IntersectionObserver(([e]) => {
+      past = !e.isIntersecting && e.boundingClientRect.top < 0;
+      sync();
+    }).observe(heroActions);
+    if (footer)
+      new IntersectionObserver(([e]) => {
+        end = e.isIntersecting;
+        sync();
+      }).observe(footer);
   }
 </script>
 
 <style is:global>
   /* Bakery Box's look, and only Bakery Box's. */
   :root {
-    --ink: #1f2a44;        /* the navy of its sign */
-    --ink-soft: #3b4663;
-    --cream: #fbf7ee;
-    --paper: #ffffff;
-    --parcha: #f4cf47;     /* its doors and the cúpula */
-    --parcha-soft: #fbe9a6;
-    --cielo: #d7ebf6;      /* the sky over its plaza */
-    --rosa: #e88b7c;       /* the pink macaron */
+    --ink: #17203a;        /* the navy of its sign */
+    --ink-2: #3d4660;
+    --paper: #f6f4ef;      /* gallery white */
+    --white: #fdfcf9;
+    --sun: #f3cd3f;        /* its doors, and the cúpula */
+    --line: rgba(23, 32, 58, 0.16);
     --serif: 'Bodoni Moda', 'Didot', 'Bodoni 72', Georgia, serif;
     --sans: 'Jost', 'Futura', 'Avenir Next', system-ui, sans-serif;
-    --pad: clamp(1.25rem, 5vw, 3rem);
+    --pad: clamp(1.25rem, 6vw, 4rem);
     --ease: cubic-bezier(0.22, 1, 0.36, 1);
   }
 
   *, *::before, *::after { box-sizing: border-box; }
-  .bb { overflow-x: clip; position: relative; }
-  html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+  html { -webkit-text-size-adjust: 100%; }
   body {
     margin: 0;
-    background: var(--cream);
+    background: var(--ink);
     color: var(--ink);
     font-family: var(--sans);
     font-size: 1.0625rem;
-    line-height: 1.55;
-    overflow-x: hidden;
+    line-height: 1.6;
   }
-  img { display: block; max-width: 100%; height: auto; }
-  a { color: inherit; }
-  :focus-visible { outline: 3px solid var(--rosa); outline-offset: 3px; }
-  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .bb { overflow-x: clip; background: var(--paper); }
+  .bb img { display: block; max-width: 100%; height: auto; }
+  .bb h1, .bb h2, .bb h3, .bb p, .bb figure, .bb blockquote, .bb ul { margin: 0; }
+  .bb a { color: inherit; }
+  .bb :focus-visible, .demo-footer :focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; box-shadow: 0 0 0 6px var(--sun); }
+  .bb ::selection { background: var(--sun); color: var(--ink); }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .wrap { max-width: 76rem; margin: 0 auto; padding: 0 var(--pad); }
 
-  .bb h1, .bb h2, .bb h3 { font-family: var(--serif); font-weight: 500; margin: 0; line-height: 1.02; }
-  .bb h2 { font-size: clamp(2.3rem, 9vw, 4.2rem); letter-spacing: -0.015em; }
-  .bb h2 em, .promise em { font-style: italic; font-weight: 400; }
-  .wrap { max-width: 72rem; margin: 0 auto; padding: 0 var(--pad); }
-
-  .eyebrow {
-    display: flex; align-items: center; gap: 0.6rem;
-    margin: 0 0 1rem;
-    font-size: 0.8rem; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase;
+  .bb h2 {
+    font-family: var(--serif);
+    font-weight: 400;
+    font-size: clamp(2.3rem, 10vw, 4.75rem);
+    line-height: 1.02;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
   }
-  .sq { width: 0.8rem; height: 0.8rem; border: 2px solid currentColor; flex: none; }
-  .lede { margin: 1rem 0 0; max-width: 30rem; font-size: 1.125rem; color: var(--ink-soft); }
+  .bb h2 em, .lede em { font-style: italic; }
 
-  /* ---------- Buttons ---------- */
-  .actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1.75rem; }
+  /* Section label: a number in a little box, like the sign */
+  .label {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: 1.75rem !important;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+  }
+  .sq {
+    display: inline-grid;
+    place-items: center;
+    width: 2.1rem;
+    height: 2.1rem;
+    border: 1px solid currentColor;
+    font-family: var(--serif);
+    font-size: 0.85rem;
+    letter-spacing: 0;
+  }
+
+  /* Buttons: square, quiet, exact */
   .btn {
-    display: inline-flex; align-items: center; justify-content: center; gap: 0.55rem;
-    min-height: 3.5rem; padding: 0 1.1rem;
-    font-family: var(--sans); font-size: 1.0625rem; font-weight: 600; letter-spacing: 0.02em;
-    text-decoration: none; border: 2px solid var(--ink);
-    transition: transform 0.25s var(--ease), box-shadow 0.25s var(--ease), background 0.2s;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 3.25rem;
+    padding: 0.75rem 1.4rem;
+    font-family: var(--sans);
+    font-size: 0.875rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    text-decoration: none;
+    white-space: nowrap;
+    border: 1px solid var(--ink);
+    transition: background-color 0.3s, color 0.3s, box-shadow 0.4s var(--ease);
   }
-  .btn svg { width: 1.2rem; height: 1.2rem; fill: currentColor; }
-  .btn-call { background: var(--ink); color: var(--paper); box-shadow: 5px 5px 0 var(--parcha); }
-  .btn-map { background: var(--paper); color: var(--ink); box-shadow: 5px 5px 0 var(--ink); }
-  .btn-ink { margin-top: 1.75rem; }
-  .btn-ghost { background: transparent; color: var(--ink); }
-  .btn:hover { transform: translate(-2px, -2px); }
-  .btn-call:hover { box-shadow: 7px 7px 0 var(--parcha); }
-  .btn-map:hover { box-shadow: 7px 7px 0 var(--ink); }
-  .actions .btn { flex: 1 1 9.5rem; }
+  .bb .btn-ink { background: var(--ink); color: var(--white); }
+  .bb .btn-line { background: transparent; color: var(--ink); }
+  @media (hover: hover) {
+    .bb .btn-ink:hover { box-shadow: 6px 6px 0 var(--sun); }
+    .bb .btn-line:hover { background: var(--ink); color: var(--white); }
+  }
+  .actions { display: grid; grid-template-columns: 1fr 1fr; gap: 0.6rem; margin-top: 1.75rem; max-width: 26rem; }
 
-  /* ---------- Hero ---------- */
+  /* Top line */
+  .top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.75rem var(--pad);
+    border-bottom: 1px solid var(--line);
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+  }
+  .top a { display: inline-flex; align-items: center; min-height: 44px; padding-left: 1rem; text-decoration: none; border-left: 1px solid var(--line); }
+
+  /* Hero */
   .hero {
+    display: grid;
+    gap: 2.25rem;
+    max-width: 76rem;
+    margin: 0 auto;
+    padding: 1.75rem var(--pad) 5rem;
+  }
+  .hero-sign { padding: 0; }
+  .sign {
     position: relative;
-    display: grid; gap: 2.5rem;
-    max-width: 72rem; margin: 0 auto;
-    padding: clamp(1.5rem, 6vw, 4rem) var(--pad) 3.5rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    width: 100%;
+    max-width: 34rem;
+    aspect-ratio: 1;
+    container-type: inline-size;
+    padding: 0 0 22% 22%;
+    background: var(--white);
+    box-shadow: 0 1px 0 rgba(23, 32, 58, 0.08), 0 30px 60px -40px rgba(23, 32, 58, 0.45);
+    font-family: var(--serif);
+    font-weight: 400;
+    line-height: 0.95;
+    letter-spacing: -0.005em;
   }
-  .kicker {
-    margin: 0 0 1.25rem;
-    font-size: 0.82rem; font-weight: 600; letter-spacing: 0.22em; text-transform: uppercase;
+  .sign-word { display: block; font-size: 17cqi; }
+  @supports not (font-size: 1cqi) { .sign-word { font-size: clamp(3.2rem, 15vw, 5.6rem); } }
+  .sign-word + .sign-word { margin-top: 0.02em; }
+  .sign-line { position: absolute; inset: 12%; width: 76%; height: 76%; overflow: visible; }
+  .sign-line rect { fill: none; stroke: var(--ink); stroke-width: 0.75; stroke-dasharray: 400; stroke-dashoffset: 0; }
+
+  .kind {
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+    color: var(--ink-2);
+  }
+  .lede {
+    margin-top: 0.9rem !important;
+    max-width: 22ch;
+    font-family: var(--serif);
+    font-size: clamp(1.55rem, 6.6vw, 2.35rem);
+    line-height: 1.15;
+    letter-spacing: -0.01em;
+  }
+  .score {
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 0.25rem 0.6rem;
+    margin-top: 1.5rem !important;
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--line);
+  }
+  .score-n { font-family: var(--serif); font-size: 2.1rem; line-height: 1; }
+  .score-s { color: #a77c00; font-size: 1.1rem; }
+  .score-t { font-size: 0.9375rem; color: var(--ink-2); }
+  .status { margin-top: 1rem !important; font-size: 0.9rem; color: var(--ink-2); }
+  .status.is-open, .now.is-open { color: #12663a; font-weight: 600; }
+  .status.is-open::before, .now.is-open::before {
+    content: '';
+    display: inline-block;
+    width: 0.5rem;
+    height: 0.5rem;
+    margin-right: 0.5rem;
+    background: #1f8a4c;
   }
 
-  /* The sign: a thin square, the name low and left inside it. */
-  .box {
+  .hero-photo { position: relative; width: 88%; margin-left: auto !important; }
+  .sun { position: absolute; z-index: 0; top: -1.25rem; right: -1.25rem; width: 62%; aspect-ratio: 1; background: var(--sun); }
+  .frame { position: relative; z-index: 1; overflow: hidden; background: #e8e6e1; }
+  .frame img { width: 100%; height: 100%; object-fit: cover; }
+  .hero-photo .frame { aspect-ratio: 4 / 5; }
+  .hero-photo .frame img { object-position: 50% 45%; }
+  figcaption {
+    display: flex;
+    gap: 0.6rem;
+    align-items: baseline;
+    margin-top: 0.85rem;
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: 0.95rem;
+    line-height: 1.35;
+    color: var(--ink-2);
+  }
+  figcaption span {
+    flex: none;
+    font-family: var(--sans);
+    font-style: normal;
+    font-size: 0.68rem;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--ink);
+  }
+
+  /* Hero entrance (JS only) */
+  .bb-js .sign-line rect { animation: bb-draw 1.8s 0.2s var(--ease) both; }
+  .bb-js .sign-word { animation: bb-rise 1.1s var(--ease) both; }
+  .bb-js .sign-word:first-of-type { animation-delay: 0.7s; }
+  .bb-js .sign-word:last-of-type { animation-delay: 0.85s; }
+  .bb-js .hero-copy > * { animation: bb-rise 1s var(--ease) both; }
+  .bb-js .hero-copy > :nth-child(2) { animation-delay: 0.9s; }
+  .bb-js .hero-copy > :nth-child(3) { animation-delay: 1s; }
+  .bb-js .hero-copy > :nth-child(4) { animation-delay: 1.1s; }
+  .bb-js .hero-copy > :nth-child(5) { animation-delay: 1.2s; }
+  .bb-js .sun { animation: bb-sun 1.4s 0.6s var(--ease) both; }
+  .bb-js .hero-photo .frame { animation: bb-wipe 1.4s 0.4s var(--ease) both; }
+
+  /* 01 La carta */
+  .carta-sec { padding: clamp(5rem, 14vw, 9rem) 0; background: var(--white); border-top: 1px solid var(--line); }
+  .statement { max-width: 20ch; font-size: clamp(2rem, 8.4vw, 4.25rem) !important; }
+  .carta-grid { display: grid; gap: 3.5rem; margin-top: 3.5rem; }
+  .frame-sq { aspect-ratio: 1; outline: 1px solid var(--ink); outline-offset: -14px; }
+  .frame-sq img { object-position: 40% 50%; }
+  .menu {
+    padding: 2.5rem 1.25rem 2rem;
+    border: 1px solid var(--ink);
+    outline: 1px solid var(--ink);
+    outline-offset: -7px;
+    text-align: center;
+  }
+  .menu-top {
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+    color: var(--ink-2);
+  }
+  .menu-group { margin-top: 2.25rem; }
+  .menu-group h3 {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
+    font-family: var(--sans);
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.26em;
+    text-transform: uppercase;
+  }
+  .menu-group h3::before, .menu-group h3::after { content: ''; width: 2.25rem; height: 1px; background: var(--ink); opacity: 0.5; }
+  .menu-group h3 span { font-family: var(--serif); font-size: 0.95rem; letter-spacing: 0; text-transform: none; font-style: italic; }
+  .menu ul { list-style: none; padding: 0; margin-top: 1rem; }
+  .menu li {
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: clamp(1.3rem, 5.6vw, 1.6rem);
+    line-height: 1.25;
+    padding: 0.28rem 0;
+    text-wrap: balance;
+  }
+  .menu-group + .menu-group::before {
+    content: '';
+    display: block;
+    width: 0.4rem;
+    height: 0.4rem;
+    margin: 0 auto 2.25rem;
+    background: var(--sun);
+    outline: 1px solid rgba(23, 32, 58, 0.6);
+    transform: rotate(45deg);
+  }
+  .menu-foot { margin-top: 2.25rem !important; padding-top: 1.5rem; border-top: 1px solid var(--line); font-size: 0.95rem; color: var(--ink-2); }
+  .menu-foot a { display: inline-block; padding: 0.4rem 0; color: var(--ink); font-weight: 600; text-underline-offset: 4px; text-decoration-color: var(--sun); text-decoration-thickness: 2px; }
+
+  /* 02 Voces */
+  .voces { padding: clamp(5rem, 14vw, 9rem) 0; background: var(--ink); color: var(--white); }
+  .label-light .sq { color: var(--sun); }
+  .pull blockquote p {
+    font-family: var(--serif);
+    font-weight: 400;
+    font-size: clamp(3rem, 15vw, 8.5rem);
+    line-height: 0.95;
+    letter-spacing: -0.035em;
+    max-width: 11ch;
+  }
+  .pull em { font-style: italic; color: var(--sun); }
+  .pull figcaption, .who {
+    display: block;
+    margin-top: 1.75rem;
+    font-family: var(--sans);
+    font-style: normal;
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: #c9cedb;
+  }
+  .quotes { list-style: none; padding: 0; margin-top: 4rem !important; display: grid; gap: 0; border-top: 1px solid rgba(253, 252, 249, 0.2); }
+  .quotes li { padding: 1.75rem 0; border-bottom: 1px solid rgba(253, 252, 249, 0.2); }
+  .quotes blockquote p { font-family: var(--serif); font-size: clamp(1.3rem, 5.4vw, 1.6rem); line-height: 1.3; }
+  .bb .who { margin-top: 1rem; }
+
+  /* 03 Horario + 04 Dónde */
+  .visita { padding: clamp(5rem, 14vw, 9rem) 0; }
+  .visita-grid { display: grid; gap: 5rem; }
+  .horario h2 { font-size: clamp(2.3rem, 10vw, 4rem); max-width: 12ch; }
+  .now { margin-top: 1.5rem !important; font-weight: 500; }
+  .horario table { width: 100%; margin-top: 1.5rem; border-collapse: collapse; font-size: 1rem; }
+  .horario th, .horario td { padding: 0.85rem 0; border-top: 1px solid var(--line); }
+  .horario tr:last-child th, .horario tr:last-child td { border-bottom: 1px solid var(--line); }
+  .horario th { text-align: left; font-weight: 500; }
+  .horario td { text-align: right; font-variant-numeric: tabular-nums; }
+  .horario tr.off td { font-family: var(--serif); font-style: italic; color: var(--ink-2); }
+  .horario tr.is-today th, .horario tr.is-today td { font-weight: 600; }
+  .horario tr.is-today th::before {
+    content: '';
+    display: inline-block;
+    width: 0.6rem;
+    height: 0.6rem;
+    margin-right: 0.6rem;
+    background: var(--sun);
+    outline: 1px solid var(--ink);
+    vertical-align: 0.05em;
+  }
+  .fachada .frame { aspect-ratio: 4 / 5; }
+  .fachada .frame img { object-position: 40% 55%; }
+  .donde address {
+    margin-top: 2rem;
+    font-style: normal;
+    font-family: var(--serif);
+    font-size: 1.45rem;
+    line-height: 1.3;
+  }
+  .donde .btn { margin-top: 1.5rem; }
+
+  /* Cierre: the box again */
+  .cierre { padding: clamp(4rem, 12vw, 8rem) 0 clamp(5rem, 14vw, 9rem); background: var(--paper); border-top: 1px solid var(--line); }
+  .sign-end { max-width: 40rem; margin: 0 auto; padding: 0 0 16% 16%; aspect-ratio: auto; min-height: 0; padding-top: 22%; }
+  .sign-inner { position: absolute; inset: 8%; border: 1.5px solid var(--ink); pointer-events: none; }
+  .sign-end h2 { position: relative; font-size: clamp(2rem, 9vw, 3.75rem); max-width: 10ch; }
+  .phone {
     position: relative;
-    display: flex; flex-direction: column; justify-content: flex-end;
-    width: min(100%, 31rem); aspect-ratio: 1; container-type: inline-size;
-    padding: 0 0 15% 13%;
-    font-weight: 400 !important; letter-spacing: -0.01em;
-    line-height: 0.92 !important;
-    background: var(--paper);
+    display: inline-block;
+    margin-top: 1.25rem;
+    font-family: var(--serif);
+    font-size: clamp(1.75rem, 8.4vw, 3.25rem);
+    letter-spacing: -0.01em;
+    white-space: nowrap;
+    text-decoration: none;
+    align-self: flex-start;
+    background: linear-gradient(var(--sun), var(--sun)) 0 100% / 100% 0.14em no-repeat;
   }
-  .box-word { position: relative; display: block; font-size: 24cqi; }
-  @supports not (font-size: 1cqi) { .box-word { font-size: clamp(3.4rem, 16vw, 5.4rem); } }
-  .box-line { position: absolute; inset: 7%; width: 86%; height: 86%; overflow: visible; }
-  .box-line rect {
-    fill: none; stroke: var(--ink); stroke-width: 1;
-    stroke-dasharray: 400; stroke-dashoffset: 0;
-  }
-  .bb-js .box-line rect { animation: draw 1.6s var(--ease) 0.15s both; }
-  .bb-js .box-word { animation: rise 0.9s var(--ease) both; }
-  .bb-js .box-word:first-of-type { animation-delay: 0.55s; }
-  .bb-js .box-word:last-of-type { animation-delay: 0.75s; }
-  @keyframes draw { from { stroke-dashoffset: 400; } to { stroke-dashoffset: 0; } }
-  @keyframes rise { from { opacity: 0; transform: translateY(0.35em); } to { opacity: 1; transform: none; } }
+  .actions-end { margin: 2rem auto 0; }
+  .social { margin-top: 2rem !important; display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 0.25rem 0.6rem; font-size: 0.8rem; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; }
+  .social a { display: inline-block; padding: 0.7rem 0.2rem; text-decoration: none; border-bottom: 1px solid var(--ink); padding-bottom: 0.2rem; }
+  .handle { flex-basis: 100%; text-align: center; font-family: var(--serif); font-style: italic; font-size: 1.05rem; letter-spacing: 0; text-transform: none; font-weight: 400; color: var(--ink-2); }
 
-  .promise {
-    margin: 1.75rem 0 0; max-width: 26rem;
-    font-family: var(--serif); font-size: clamp(1.45rem, 5.6vw, 1.9rem); line-height: 1.22;
+  /* Dock (phone) */
+  .dock {
+    position: fixed;
+    z-index: 20;
+    left: 0.75rem;
+    right: 0.75rem;
+    bottom: calc(0.75rem + env(safe-area-inset-bottom));
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    background: var(--white);
+    border: 1px solid var(--ink);
+    box-shadow: 5px 5px 0 var(--sun);
+    transform: translateY(170%);
+    transition: transform 0.5s var(--ease);
   }
-  .rating { margin: 1.1rem 0 0; font-size: 0.98rem; color: var(--ink-soft); }
-  .rating strong { color: var(--ink); }
-  .stars { color: #b07d00; letter-spacing: 0.1em; margin-right: 0.35rem; }
-  .today { margin: 1.1rem 0 0; font-size: 0.95rem; font-weight: 500; display: flex; align-items: center; gap: 0.5rem; }
-  .today::before { content: ''; width: 0.6rem; height: 0.6rem; border-radius: 50%; background: #8a93a8; }
-  .today[data-state='open']::before { background: #1f8a4c; box-shadow: 0 0 0 4px #1f8a4c22; }
+  .dock.show { transform: none; }
+  .dock a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 3.25rem;
+    font-size: 0.85rem;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    text-decoration: none;
+  }
+  .dock a:first-child { background: var(--ink); color: var(--white); }
 
-  .hero-photo { position: relative; margin: 0; align-self: center; }
-  .hero-sun {
-    position: absolute; z-index: 0;
-    inset: -1.25rem -1.25rem 2rem 2.5rem;
-    background: var(--parcha);
-  }
-  .hero-photo img {
-    position: relative; z-index: 1;
-    width: 100%; aspect-ratio: 4 / 5; object-fit: cover;
-    border: 2px solid var(--ink);
-  }
-  .bb-js .hero-photo img { animation: lift 1.1s var(--ease) 0.4s both; }
-  .bb-js .hero-sun { animation: slide 1.1s var(--ease) 0.2s both; }
-  @keyframes lift { from { opacity: 0; transform: translateY(1.5rem) rotate(-1.5deg); } to { opacity: 1; transform: none; } }
-  @keyframes slide { from { transform: translate(1.25rem, -1.25rem); opacity: 0; } to { transform: none; opacity: 1; } }
-
-  /* ---------- Vitrina ---------- */
-  .vitrina { padding: 5rem 0; background: var(--cielo); border-block: 2px solid var(--ink); }
-  .vitrina-grid { display: grid; gap: 2.5rem; }
-  .cafe-photo { margin: 2rem 0 0; max-width: 24rem; }
-  .cafe-photo img { aspect-ratio: 1; object-fit: cover; border: 2px solid var(--ink); box-shadow: 8px 8px 0 var(--rosa); }
-  .labels { display: grid; gap: 1.25rem; align-content: start; }
-  .shelf { background: var(--paper); border: 2px solid var(--ink); padding: 1.4rem 1.4rem 1.2rem; }
-  .shelf h3 {
-    font-size: 0.8rem !important; font-family: var(--sans) !important; font-weight: 600 !important;
-    letter-spacing: 0.22em; text-transform: uppercase; margin-bottom: 0.9rem !important;
-    padding-bottom: 0.7rem; border-bottom: 1px solid var(--ink);
-  }
-  .shelf ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.5rem; }
-  .shelf li {
-    font-family: var(--serif); font-size: 1.2rem; line-height: 1.2;
-    padding: 0.45rem 0.8rem; border: 1px solid var(--ink); background: var(--cream);
-    transition: background 0.2s, transform 0.2s var(--ease);
-  }
-  .shelf li:hover { background: var(--parcha-soft); transform: translateY(-2px); }
-
-  /* ---------- Voces ---------- */
-  .voces { padding: 5.5rem 0; background: var(--ink); color: var(--cream); }
-  .eyebrow-light { color: var(--parcha); }
-  .quotes { list-style: none; margin: 2.5rem 0 0; padding: 0; display: grid; gap: 1.25rem; }
-  .quote { position: relative; border: 1px solid #ffffff40; padding: 2rem 1.5rem 1.5rem; }
-  .quote::before {
-    content: ''; position: absolute; top: -0.6rem; left: 1.5rem;
-    width: 1.2rem; height: 1.2rem; background: var(--parcha);
-  }
-  .quote blockquote { margin: 0; }
-  .quote blockquote p { margin: 0; font-family: var(--serif); font-size: clamp(1.3rem, 5vw, 1.55rem); line-height: 1.3; }
-  .who { margin: 1.25rem 0 0; font-size: 0.85rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--parcha); }
-
-  /* ---------- Horario ---------- */
-  .horario { padding: 5rem 0; }
-  .horario-grid { display: grid; gap: 2.25rem; align-items: start; }
-  .hours { width: 100%; border-collapse: collapse; background: var(--paper); border: 2px solid var(--ink); font-size: 1.05rem; }
-  .hours th, .hours td { padding: 1rem 1.1rem; text-align: left; border-bottom: 1px solid #1f2a4426; }
-  .hours tr:last-child th, .hours tr:last-child td { border-bottom: 0; }
-  .hours th { font-weight: 600; }
-  .hours td { text-align: right; font-variant-numeric: tabular-nums; }
-  .hours tr.closed td { color: #5d6579; font-style: italic; }
-  .hoy {
-    display: none; margin-left: 0.6rem; padding: 0.1rem 0.5rem;
-    font-size: 0.72rem; font-weight: 600; font-style: normal; letter-spacing: 0.15em; text-transform: uppercase;
-    background: var(--ink); color: var(--parcha); vertical-align: 0.1em;
-  }
-  .hours tr.is-today { background: var(--parcha); }
-  .hours tr.is-today td { color: var(--ink); }
-  .hours tr.is-today .hoy { display: inline-block; }
-
-  /* ---------- Dónde ---------- */
-  .donde { padding: 5rem 0; background: var(--paper); border-top: 2px solid var(--ink); }
-  .donde-grid { display: grid; gap: 2.5rem; align-items: center; }
-  .fachada { margin: 0; position: relative; }
-  .fachada img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 45%; border: 2px solid var(--ink); box-shadow: -10px 10px 0 var(--cielo); }
-  address { margin-top: 1.5rem; font-style: normal; font-size: 1.15rem; line-height: 1.5; padding-left: 1rem; border-left: 4px solid var(--parcha); }
-
-  /* ---------- Cierre ---------- */
-  .cierre { padding: 5rem 0 4.5rem; background: var(--parcha); border-top: 2px solid var(--ink); }
-  .cierre-inner { text-align: center; }
-  .cierre-box {
-    position: relative; max-width: 40rem; margin: 0 auto;
-    padding: clamp(2.25rem, 8vw, 4rem) clamp(1.25rem, 6vw, 3.5rem);
-    background: var(--paper); border: 2px solid var(--ink);
-    outline: 2px solid var(--ink); outline-offset: -12px;
-  }
-  .cierre-box p { margin: 1rem 0 0; font-size: 1.15rem; color: var(--ink-soft); }
-  .phone-big {
-    display: inline-block; margin-top: 1rem;
-    font-family: var(--sans); font-weight: 500; font-size: clamp(1.9rem, 8.5vw, 3rem); text-decoration: none;
-    letter-spacing: 0.01em; white-space: nowrap;
-    background: linear-gradient(var(--parcha), var(--parcha)) 0 88% / 100% 0.3em no-repeat;
-  }
-  .actions-center { justify-content: center; }
-  .social { margin: 2rem 0 0; font-size: 1rem; }
-  .social a { font-weight: 600; }
-  .handle { display: block; margin-top: 0.25rem; font-family: var(--serif); font-style: italic; font-size: 1.15rem; }
-
-  /* ---------- Footer (from the Demo layout) ---------- */
-  .demo-footer { padding: 2rem var(--pad) 6.5rem; background: var(--ink); color: #d5d9e3; font-size: 0.78rem; text-align: center; }
+  /* Footer from the Demo layout */
+  .demo-footer { padding: 2.5rem var(--pad) 6.5rem; background: var(--ink); color: #d5d9e3; font-family: var(--sans); font-size: 0.8rem; line-height: 1.6; text-align: center; }
   .demo-footer p { margin: 0 auto; max-width: 40rem; }
   .demo-footer p + p { margin-top: 0.75rem; }
   .demo-footer a { color: inherit; }
 
-  /* ---------- Dock (phone) ---------- */
-  .dock {
-    position: fixed; z-index: 20; left: 0.75rem; right: 0.75rem; bottom: max(0.75rem, env(safe-area-inset-bottom));
-    display: grid; grid-template-columns: 1fr 1fr;
-    border: 2px solid var(--ink); background: var(--paper); box-shadow: 4px 4px 0 var(--ink);
-    transform: translateY(160%); transition: transform 0.4s var(--ease);
-  }
-  .dock.show { transform: none; }
-  .dock a { display: flex; align-items: center; justify-content: center; min-height: 3.25rem; font-weight: 600; text-decoration: none; }
-  .dock a:first-child { background: var(--ink); color: var(--paper); }
+  /* Reveals (JS only) */
+  .bb-js [data-r] { opacity: 0; transform: translateY(24px); transition: opacity 1s var(--ease), transform 1.1s var(--ease); }
+  .bb-js [data-r].in { opacity: 1; transform: none; }
 
-  /* ---------- Reveals ---------- */
-  .bb-js .reveal { opacity: 0; transform: translateY(1.5rem); transition: opacity 0.8s var(--ease), transform 0.8s var(--ease); }
-  .bb-js .reveal.in { opacity: 1; transform: none; }
-  .bb-js .labels .shelf:nth-child(2) { transition-delay: 0.1s; }
-  .bb-js .labels .shelf:nth-child(3) { transition-delay: 0.2s; }
-  .bb-js .quote:nth-child(2) { transition-delay: 0.1s; }
-  .bb-js .quote:nth-child(3) { transition-delay: 0.2s; }
+  @keyframes bb-draw { from { stroke-dashoffset: 400; } to { stroke-dashoffset: 0; } }
+  @keyframes bb-rise { from { opacity: 0; transform: translateY(0.6em); } to { opacity: 1; transform: none; } }
+  @keyframes bb-sun { from { opacity: 0; transform: translate(-1.25rem, 1.25rem); } to { opacity: 1; transform: none; } }
+  @keyframes bb-wipe { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(0 0 0 0); } }
 
-  /* ---------- Wider screens ---------- */
-  @media (min-width: 40rem) {
-    .quotes { grid-template-columns: repeat(3, 1fr); }
-    .quote { display: flex; flex-direction: column; justify-content: space-between; }
-  }
-  @media (min-width: 60rem) {
-    .hero { grid-template-columns: 1.1fr 0.9fr; gap: 4rem; padding-top: 4.5rem; padding-bottom: 5.5rem; align-items: center; }
-    .actions .btn { flex: 0 1 auto; }
-    .vitrina-grid { grid-template-columns: 0.9fr 1.1fr; gap: 4rem; }
-    .horario-grid { grid-template-columns: 1fr 1fr; gap: 4rem; }
-    .donde-grid { grid-template-columns: 0.85fr 1.15fr; gap: 4.5rem; }
+  @media (min-width: 48rem) {
+    .quotes { grid-template-columns: repeat(3, 1fr); gap: 2.5rem; border-top: 0; }
+    .quotes li { border-bottom: 0; border-top: 1px solid rgba(253, 252, 249, 0.25); }
     .dock { display: none; }
-    .demo-footer { padding-bottom: 2rem; }
+    .demo-footer { padding-bottom: 2.5rem; }
+    .menu { padding: 3rem 2.5rem 2.5rem; }
+  }
+  @media (min-width: 64rem) {
+    .hero {
+      grid-template-columns: 1fr 1fr;
+      grid-template-rows: auto 1fr;
+      column-gap: 6rem;
+      row-gap: 2.5rem;
+      padding-top: 3rem;
+      padding-bottom: 7rem;
+    }
+    .hero-sign { grid-column: 1; grid-row: 1; }
+    .hero-sign .sign { max-width: 25rem; }
+    .hero-copy { grid-column: 1; grid-row: 2; }
+    .lede { font-size: 2.1rem; max-width: 24ch; }
+    .hero-photo { grid-column: 2; grid-row: 1 / 3; align-self: start; width: 100%; max-width: 32rem; margin: 3rem 0 0 auto !important; }
+    .carta-grid { grid-template-columns: 5fr 6fr; gap: 5rem; align-items: start; }
+    .cafe { position: sticky; top: 2rem; }
+    .visita-grid { grid-template-columns: 1fr 1fr; gap: 7rem; }
+    .fachada { max-width: 26rem; }
+    .sign-end { padding-left: 14%; }
   }
 
   @media (prefers-reduced-motion: reduce) {
-    html { scroll-behavior: auto; }
-    .bb-js .box-line rect, .bb-js .box-word, .bb-js .hero-photo img, .bb-js .hero-sun { animation: none !important; }
-    .bb-js .reveal { opacity: 1; transform: none; transition: none; }
-    .btn, .shelf li, .dock { transition: none; }
+    .bb-js .sign-line rect, .bb-js .sign-word, .bb-js .hero-copy > *, .bb-js .sun, .bb-js .hero-photo .frame { animation: none !important; }
+    .bb-js [data-r] { opacity: 1; transform: none; transition: none; }
+    .btn, .dock { transition: none; }
   }
 </style>

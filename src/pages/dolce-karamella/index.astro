@@ -6,34 +6,30 @@
    folder takes the Demo down.
 
    Where each fact comes from (all public):
-   - Its Google Business Profile: name, address, phone, hours, the 5,0 rating
-     and its 61 reviews, the Maps link, and the six photos in _assets/ (posted
-     by the business itself).
-   - The reviews quoted are on that profile, shortened, with the reviewer's
-     first name. Two spelling slips are fixed ("desde", "servicio").
-   - The "antojos" are the things reviewers name in those reviews, shown as
-     what reviewers mention, not as a menu: no prices, no flavours, no list of
-     products the business hasn't published here.
+   - Its Google Business Profile: name, address, phone, hours, the 5.0 rating
+     over 61 reviews, the Maps link, and the six photos in _assets/ (posted by
+     the business itself).
+   - Quotes are excerpts of reviews on that profile, word for word.
+   - "Antojos" are the things its reviewers name, each with the reviewer's own
+     word for it. Not a menu: no prices, nothing the business hasn't shown.
    - Facebook and Instagram: the business's own pages.
-   No WhatsApp: the business doesn't publish one. No logo file: the look takes
-   its colours from the storefront (photo-1): lilac walls, the caramel oval
-   sign, plum script lettering.
 
-   The look: a repostería on a lilac street. The name is set on a caramel oval
-   like the sign over its door. The signature: a ribbon of buttercream piped
-   in a spiral around the hero cake, the same spiral its cakes wear on top,
-   turning slowly like a decorator's turntable, with gold pearls dropped on it.
-   Typefaces (Fraunces, Yellowtail, Figtree) are served from this site. */
+   The look: a cake atelier after dark. Deep plum (the lettering on its sign),
+   lilac (its walls), caramel (its oval sign) on warm cream. One typeface with
+   character, Fraunces, soft and a little wonky in italic; Figtree for reading.
+   Arches and ovals throughout, like the sign over its door.
+   The signature: the name set huge in cream on plum, and the swirl cake in a
+   tall arch with a caramel seal turning slowly against it. */
 import { Image } from 'astro:assets';
 import Demo from '../../layouts/Demo.astro';
 import fachada from './_assets/photo-1.jpg';
 import cupcakes from './_assets/photo-2.jpg';
 import hojas from './_assets/photo-3.jpg';
-import rosa from './_assets/photo-4.jpg';
+import pinceladas from './_assets/photo-4.jpg';
 import fucsia from './_assets/photo-5.jpg';
-import espiral from './_assets/photo-6.jpg';
+import remolino from './_assets/photo-6.jpg';
 import frauncesUrl from './_assets/fonts/fraunces.woff2?url';
-import yellowtailUrl from './_assets/fonts/yellowtail.woff2?url';
+import frauncesItalicUrl from './_assets/fonts/fraunces-italic.woff2?url';
 
 const phone = '(787) 473-1043';
 const tel = 'tel:+17874731043';
@@ -53,296 +49,312 @@ const hours = [
   { day: 1, name: 'Lunes', open: false },
 ];
 
-/* What reviewers name, in their words. */
+/* The cakes, as the business photographed them. Captions describe what's in the photo. */
+const plates = [
+  {
+    src: fucsia,
+    n: '01',
+    caption: 'Fucsia, rosetas y confeti dorado',
+    alt: 'Bizcocho fucsia de crema con textura en franjas, una corona de rosetas con perlas doradas y confeti dorado en la base.',
+    pos: '50% 45%',
+  },
+  {
+    src: hojas,
+    n: '02',
+    caption: 'Blanco, hojas verdes y filos de oro',
+    alt: 'Bizcocho blanco de crema peinada con hojas verdes pintadas con espátula, filos dorados y perlas doradas.',
+    pos: '50% 40%',
+  },
+  {
+    src: pinceladas,
+    n: '03',
+    caption: 'Pinceladas en rosa con perlas',
+    alt: 'Bizcocho blanco con pinceladas de crema en tonos de rosa y vino alrededor de la base, con perlas doradas y rosadas.',
+    pos: '50% 50%',
+  },
+];
+
+/* What reviewers name, and the word they used for it. */
 const antojos = [
-  'Bizcochos de cumpleaños',
-  'Flan de queso',
-  'Bolitas de coco',
-  'Dulces de calabaza',
-  'Coquito de calabaza',
-  'Café pumpkin spice',
-  'Tortilla española',
+  { item: 'Bizcocho de cumpleaños', word: 'a todos nos encantó' },
+  { item: 'Flan de queso', word: 'a otro nivel' },
+  { item: 'Bolitas de coco', word: 'las mejores' },
+  { item: 'Dulces de calabaza', word: 'super rico' },
+  { item: 'Coquito de calabaza', word: 'a otro nivel de rico' },
+  { item: 'Café pumpkin spice', word: 'de la casa' },
+  { item: 'Café', word: 'exquisito' },
+  { item: 'Tortilla española', word: 'entre otras delicias' },
 ];
 
-const quotes = [
-  {
-    text: 'Me realizó un bizcocho para el cumpleaños de mi hijo y a todos nos encantó, bueno de sabor diferente a otros bizcochos.',
-    who: 'Melissa',
-  },
-  {
-    text: 'Pedí una de sus delicias para un regalo desde los U.S… La decoración muy bella, el sabor, la calidad y el servicio excelente.',
-    who: 'Jary',
-  },
-  {
-    text: 'Un buen ambiente. La dueña super amable. Flan de queso a otro nivel y las bolitas de coco las mejores.',
-    who: 'Cariris',
-  },
-];
-
-const gallery = [
-  { src: fucsia, alt: 'Bizcocho fucsia con rosetas de crema, perlas doradas y confeti dorado.' },
-  { src: hojas, alt: 'Bizcocho blanco con hojas verdes pintadas con espátula y filos dorados.' },
-  { src: cupcakes, alt: 'Bandeja de mini cupcakes de chocolate con crema rosada en forma de flor.' },
-  { src: rosa, alt: 'Bizcocho blanco con pinceladas en tonos de rosa y perlas doradas y rosadas.' },
-];
-
-/* The piped spiral around the hero cake: an Archimedean spiral in a 400×400
-   box, from just outside the photo to the edge, three and a half turns. */
-const spiral = (() => {
-  const turns = 3.5;
-  const steps = 420;
-  const r0 = 158;
-  const r1 = 196;
-  const pts: string[] = [];
-  for (let i = 0; i <= steps; i++) {
-    const t = i / steps;
-    const a = t * turns * Math.PI * 2 - Math.PI / 2;
-    const r = r0 + (r1 - r0) * t;
-    pts.push(`${(200 + r * Math.cos(a)).toFixed(1)},${(200 + r * Math.sin(a)).toFixed(1)}`);
-  }
-  return 'M' + pts.join(' L');
-})();
-/* Gold pearls placed along the spiral. */
-const pearls = [0.12, 0.27, 0.41, 0.58, 0.7, 0.86, 0.95].map((t, i) => {
-  const a = t * 3.5 * Math.PI * 2 - Math.PI / 2;
-  const r = 158 + 38 * t;
-  return { x: +(200 + r * Math.cos(a)).toFixed(1), y: +(200 + r * Math.sin(a)).toFixed(1), d: i };
-});
+/* The seal's text, set on a circle. */
+const seal = '5.0 en Google · 61 reseñas · Trujillo Alto · ';
 ---
 <Demo
   business="Dolce Karamella"
   description="Repostería en Trujillo Alto: bizcochos para tus celebraciones, dulces y café. Martes a sábado, 9 a. m. a 6 p. m."
   lang="es"
-  brand="#3b1d5a"
+  brand="#2a1236"
 >
   <Fragment slot="head">
+    <script is:inline>document.documentElement.classList.add('dk-js');</script>
     <link rel="preload" href={frauncesUrl} as="font" type="font/woff2" crossorigin />
-    <link rel="preload" href={yellowtailUrl} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={frauncesItalicUrl} as="font" type="font/woff2" crossorigin />
   </Fragment>
 
-  <main class="dk">
-    <!-- 1. Hero -->
-    <header class="hero">
-      <p class="eyebrow" data-in style="--d: 0">Repostería · Trujillo Alto</p>
-
-      <div class="cake" data-in style="--d: 1">
-        <svg class="ribbon" viewBox="0 0 400 400" aria-hidden="true">
-          <g class="turn">
-            <path class="pipe pipe-shadow" d={spiral} pathLength="1" />
-            <path class="pipe" d={spiral} pathLength="1" />
-            {pearls.map((p) => (
-              <circle class="pearl" cx={p.x} cy={p.y} r="6.5" style={`--p: ${p.d}`} />
-            ))}
-          </g>
+  <div class="dk">
+    <!-- Top bar -->
+    <div class="bar">
+      <a class="mark" href="#inicio" aria-label="Dolce Karamella, inicio">
+        <svg viewBox="0 0 120 64" aria-hidden="true">
+          <ellipse cx="60" cy="32" rx="57" ry="29" />
+          <text x="60" y="41" text-anchor="middle">DK</text>
         </svg>
-        <Image
-          class="cake-photo"
-          src={espiral}
-          width={760}
-          widths={[320, 520, 760]}
-          sizes="(min-width: 60rem) 28rem, 72vw"
-          alt="Bizcocho de Dolce Karamella con un remolino de crema rosa, turquesa y dorado en el tope."
-          loading="eager"
-          fetchpriority="high"
-        />
-      </div>
+      </a>
+      <a class="bar-call" href={tel}>Llamar <span aria-hidden="true">→</span></a>
+    </div>
 
-      <h1 class="name" data-in style="--d: 2">
-        <span class="oval" aria-hidden="true"></span>
-        <span class="dolce">Dolce</span>
-        <span class="karamella">Karamella</span>
-      </h1>
+    <main id="inicio">
+      <!-- Hero -->
+      <header class="hero">
+        <p class="eyebrow up"><span class="rule" aria-hidden="true"></span>Repostería · Trujillo Alto</p>
 
-      <p class="promise" data-in style="--d: 3">
-        Bizcochos bellos por fuera y con un sabor <em>diferente</em> por dentro.
-      </p>
+        <h1 class="name">
+          <span class="line"><span class="in">Dolce</span></span>
+          <span class="line line-2"><span class="in">Karamella</span></span>
+        </h1>
 
-      <p class="stars" data-in style="--d: 4">
-        <span class="star-row" aria-hidden="true">★★★★★</span>
-        <span>5,0 · 61 reseñas en Google</span>
-      </p>
+        <div class="hero-grid">
+          <div class="hero-copy">
+            <p class="lede up" style="--d: 3">
+              Bizcochos para celebrar, dulces y café, en una <em>joya escondida</em> de Trujillo Alto.
+            </p>
+            <p class="score up" style="--d: 4">
+              <span class="score-n">5.0</span>
+              <span class="score-stars" aria-hidden="true">★★★★★</span>
+              <span class="score-t">61 reseñas en Google</span>
+            </p>
+            <div class="actions up" style="--d: 5">
+              <a class="btn btn-solid" href={tel}>Llamar</a>
+              <a class="btn btn-line" href={maps} target="_blank" rel="noopener">Cómo llegar</a>
+            </div>
+            <p class="status up" style="--d: 6" data-status>Martes a sábado · 9:00&nbsp;a.&nbsp;m. – 6:00&nbsp;p.&nbsp;m.</p>
+          </div>
 
-      <div class="actions" data-in style="--d: 5">
-        <a class="btn btn-call" href={tel}>
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.46.57 3.6a1 1 0 0 1-.25 1z"/></svg>
-          Llamar
-        </a>
-        <a class="btn btn-go" href={maps} target="_blank" rel="noopener">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>
-          Cómo llegar
-        </a>
-      </div>
-
-      <p class="today" data-in style="--d: 6" data-status>
-        Martes a sábado · 9:00&nbsp;a.&nbsp;m. – 6:00&nbsp;p.&nbsp;m.
-      </p>
-    </header>
-
-    <!-- 2. What people come for -->
-    <section class="antojos" aria-labelledby="antojos-h">
-      <p class="kicker" data-r>Lo que más mencionan sus clientes</p>
-      <h2 id="antojos-h" data-r>¿A qué vienes <span class="script">hoy?</span></h2>
-      <ul class="chips">
-        {antojos.map((a, i) => <li data-r style={`--i: ${i}`}>{a}</li>)}
-      </ul>
-      <p class="fine" data-r>Según las reseñas en Google. Llama para saber qué hay hoy.</p>
-    </section>
-
-    <!-- 3. Gallery -->
-    <section class="galeria" aria-labelledby="galeria-h">
-      <div class="galeria-head">
-        <p class="kicker" data-r>Hechos en Trujillo Alto</p>
-        <h2 id="galeria-h" data-r>Para cada <span class="script">celebración</span></h2>
-        <p class="lede" data-r>¿Cumpleaños, un regalo, una sorpresa? Llama y cuéntale tu idea.</p>
-      </div>
-      <div class="grid">
-        {gallery.map((g, i) => (
-          <figure class={`tile tile-${i + 1}`} data-r>
-            <Image
-              src={g.src}
-              width={720}
-              widths={[300, 480, 720]}
-              sizes="(min-width: 60rem) 22rem, 46vw"
-              alt={g.alt}
-              loading="lazy"
-            />
+          <figure class="arch">
+            <div class="arch-frame">
+              <Image
+                src={remolino}
+                width={900}
+                widths={[360, 560, 900]}
+                sizes="(min-width: 64rem) 30rem, 78vw"
+                alt="Bizcocho de Dolce Karamella con un remolino de crema rosa, turquesa y dorado en el tope y pinceladas en los lados."
+                loading="eager"
+                fetchpriority="high"
+              />
+            </div>
+            <svg class="seal" viewBox="0 0 200 200" aria-hidden="true">
+              <defs>
+                <path id="dk-ring" d="M100,100 m-74,0 a74,74 0 1,1 148,0 a74,74 0 1,1 -148,0" />
+              </defs>
+              <circle cx="100" cy="100" r="98" class="seal-disc" />
+              <g class="seal-turn">
+                <text><textPath href="#dk-ring" textLength="462">{seal}</textPath></text>
+              </g>
+              <text x="100" y="118" text-anchor="middle" class="seal-star">★</text>
+            </svg>
+            <figcaption>El remolino, en rosa, turquesa y oro.</figcaption>
           </figure>
-        ))}
-      </div>
-      <p class="more" data-r>
-        Más bizcochos en{' '}<a href={instagram} target="_blank" rel="noopener">Instagram</a>{' '}y{' '}<a href={facebook} target="_blank" rel="noopener">Facebook</a>.
-      </p>
-    </section>
+        </div>
+      </header>
 
-    <!-- 4. What people love -->
-    <section class="resenas" aria-labelledby="resenas-h">
-      <p class="kicker" data-r>5,0 en Google · 61 reseñas</p>
-      <h2 id="resenas-h" data-r>Lo dicen <span class="script">ellos</span></h2>
-      <div class="quotes">
-        {quotes.map((q) => (
-          <figure class="quote" data-r>
-            <blockquote><p>{q.text}</p></blockquote>
-            <figcaption><strong>{q.who}</strong>, en Google</figcaption>
-          </figure>
-        ))}
-      </div>
-    </section>
+      <!-- 01 La colección -->
+      <section class="coleccion" aria-labelledby="col-h">
+        <div class="head">
+          <p class="num" data-r>01 <span>La colección</span></p>
+          <h2 id="col-h" data-r>Bellos por fuera, <em>diferentes</em> por dentro.</h2>
+          <p class="sub" data-r>Para cumpleaños, regalos y sorpresas. Llama y cuéntale tu idea.</p>
+        </div>
 
-    <!-- 5. Hours -->
-    <section class="horario" aria-labelledby="horario-h">
-      <div class="horario-card" data-r>
-        <h2 id="horario-h">Horario</h2>
-        <p class="now" data-now hidden></p>
-        <table>
-          <tbody>
-            {hours.map((h) => (
-              <tr data-day={h.day}>
-                <th scope="row">{h.name}</th>
-                <td>{h.open ? '9:00\u00a0a.\u00a0m. – 6:00\u00a0p.\u00a0m.' : 'Cerrado'}</td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
-    </section>
+        <div class="plates">
+          {plates.map((p, i) => (
+            <figure class={`plate plate-${i + 1}`} data-r>
+              <div class="plate-frame">
+                <Image
+                  src={p.src}
+                  width={820}
+                  widths={[320, 520, 820]}
+                  sizes={i === 0 ? '(min-width: 64rem) 34rem, 100vw' : '(min-width: 64rem) 24rem, 68vw'}
+                  alt={p.alt}
+                  loading="lazy"
+                  style={`object-position: ${p.pos}`}
+                />
+              </div>
+              <figcaption><span>Nº {p.n}</span>{p.caption}</figcaption>
+            </figure>
+          ))}
+        </div>
+      </section>
 
-    <!-- 6. Where -->
-    <section class="donde" aria-labelledby="donde-h">
-      <figure class="fachada" data-r>
+      <!-- Cupcakes, edge to edge -->
+      <figure class="band">
         <Image
-          src={fachada}
-          width={1000}
-          widths={[400, 700, 1000]}
-          sizes="(min-width: 60rem) 34rem, 100vw"
-          alt="La fachada de Dolce Karamella: edificio lila con el letrero ovalado dorado y estacionamiento al frente."
+          src={cupcakes}
+          width={1600}
+          widths={[480, 900, 1600]}
+          sizes="100vw"
+          alt="Una bandeja llena de mini cupcakes de chocolate, cada uno con una flor de crema rosa pálido y una perlita blanca."
           loading="lazy"
         />
+        <figcaption>Nº 04 · Mini cupcakes de chocolate con flor de crema</figcaption>
       </figure>
-      <div class="donde-text">
-        <p class="kicker" data-r>Dónde estamos</p>
-        <h2 id="donde-h" data-r>Busca la casita <span class="script">lila</span></h2>
-        <address data-r>
-          H-18 Av. AA<br />
-          Trujillo Alto, PR 00976
-        </address>
-        <p class="hint" data-r>Con el letrero dorado al frente.</p>
-        <a class="btn btn-go btn-dark" href={maps} target="_blank" rel="noopener" data-r>
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>
-          Abrir en Google Maps
-        </a>
-      </div>
-    </section>
 
-    <!-- 7. Final call -->
-    <section class="cta" aria-labelledby="cta-h">
-      <p class="cta-script" aria-hidden="true" data-r>¡Qué rico!</p>
-      <h2 id="cta-h" data-r>Tu próxima celebración empieza con una llamada.</h2>
-      <a class="phone-big" href={tel} data-r>{phone}</a>
-      <div class="actions" data-r>
-        <a class="btn btn-call" href={tel}>Llamar ahora</a>
-        <a class="btn btn-go btn-light" href={maps} target="_blank" rel="noopener">Cómo llegar</a>
-      </div>
-      <p class="socials" data-r>
-        <a href={instagram} target="_blank" rel="noopener">Instagram</a>
-        <span aria-hidden="true">·</span>
-        <a href={facebook} target="_blank" rel="noopener">Facebook</a>
-      </p>
-    </section>
-  </main>
+      <!-- 02 Antojos -->
+      <section class="antojos" aria-labelledby="ant-h">
+        <div class="card" data-r>
+          <svg class="card-mark" viewBox="0 0 120 64" aria-hidden="true">
+            <ellipse cx="60" cy="32" rx="57" ry="29" />
+            <text x="60" y="41" text-anchor="middle">DK</text>
+          </svg>
+          <p class="num num-c">02 <span>Antojos</span></p>
+          <h2 id="ant-h">Lo que piden <em>sus clientes</em></h2>
+          <p class="card-note">Cada uno, con la palabra que usaron en Google.</p>
+          <ul class="carta">
+            {antojos.map((a) => (
+              <li>
+                <span class="it">{a.item}</span>
+                <span class="dots" aria-hidden="true"></span>
+                <span class="wd">“{a.word}”</span>
+              </li>
+            ))}
+          </ul>
+          <p class="card-foot">¿Qué hay hoy? <a href={tel}>Llama y pregunta</a>.</p>
+        </div>
+      </section>
 
-  <nav class="dock" aria-label="Contacto rápido" data-dock>
-    <a href={tel}>Llamar</a>
-    <a href={maps} target="_blank" rel="noopener">Cómo llegar</a>
-  </nav>
+      <!-- 03 Reseñas -->
+      <section class="voces" aria-labelledby="voc-h">
+        <p class="num" data-r>03 <span>Reseñas</span></p>
+        <h2 id="voc-h" class="sr">Lo que dicen en Google</h2>
+        <figure class="pull" data-r>
+          <blockquote>
+            <p><span class="q" aria-hidden="true">“</span>Bueno de sabor <em>diferente a otros bizcochos,</em> recomendamos a un 200%”</p>
+          </blockquote>
+          <figcaption>Melissa M. · Reseña en Google</figcaption>
+        </figure>
+        <div class="minor">
+          <figure data-r>
+            <blockquote><p>“Pedí una de sus delicias para un regalo […] mi entrega fue puntual. La decoración muy bella.”</p></blockquote>
+            <figcaption>Jary R. · Reseña en Google</figcaption>
+          </figure>
+          <figure data-r>
+            <blockquote><p>“Mi esposa me recomendó y me llevó a esta joya escondida.”</p></blockquote>
+            <figcaption>José S. · Reseña en Google</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <!-- 04 Visítanos -->
+      <section class="visita" aria-labelledby="vis-h">
+        <div class="visita-grid">
+          <figure class="fachada" data-r>
+            <div class="fachada-frame">
+              <Image
+                src={fachada}
+                width={1200}
+                widths={[480, 800, 1200]}
+                sizes="(min-width: 64rem) 36rem, 100vw"
+                alt="El local de Dolce Karamella: un edificio lila con su letrero ovalado color caramelo y estacionamiento al frente, entre palmas."
+                loading="lazy"
+              />
+            </div>
+            <figcaption>Busca el letrero ovalado sobre la pared lila.</figcaption>
+          </figure>
+
+          <div class="visita-text">
+            <p class="num" data-r>04 <span>Visítanos</span></p>
+            <h2 id="vis-h" data-r>La casita <em>lila</em></h2>
+            <address data-r>
+              H-18 Av. AA<br />
+              Trujillo Alto, PR 00976
+            </address>
+            <a class="btn btn-solid" href={maps} target="_blank" rel="noopener" data-r>Abrir en Google Maps</a>
+
+            <div class="horario" data-r>
+              <p class="now" data-now hidden></p>
+              <table>
+                <caption class="sr">Horario de Dolce Karamella</caption>
+                <tbody>
+                  {hours.map((h) => (
+                    <tr data-day={h.day} class={h.open ? '' : 'off'}>
+                      <th scope="row">{h.name}</th>
+                      <td>{h.open ? '9:00 a. m. – 6:00 p. m.' : 'Cerrado'}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Final call -->
+      <section class="cierre" aria-labelledby="cie-h">
+        <p class="num num-light" data-r>Pedidos</p>
+        <h2 id="cie-h" data-r>¿Qué <em>celebramos?</em></h2>
+        <a class="phone" href={tel} data-r>{phone}</a>
+        <div class="actions" data-r>
+          <a class="btn btn-cream" href={tel}>Llamar ahora</a>
+          <a class="btn btn-line-light" href={maps} target="_blank" rel="noopener">Cómo llegar</a>
+        </div>
+        <p class="social" data-r>
+          <a href={instagram} target="_blank" rel="noopener">Instagram</a>
+          <span aria-hidden="true">·</span>
+          <a href={facebook} target="_blank" rel="noopener">Facebook</a>
+        </p>
+      </section>
+    </main>
+
+    <nav class="dock" aria-label="Contacto rápido" data-dock>
+      <a href={tel}>Llamar</a>
+      <a href={maps} target="_blank" rel="noopener">Cómo llegar</a>
+    </nav>
+  </div>
 </Demo>
 
 <script>
-  /* Today's row in the hours, and "open now", in Puerto Rico time. */
+  /* Today's row and "open now", on Puerto Rico's clock. */
   const parts = new Intl.DateTimeFormat('en-US', {
     timeZone: 'America/Puerto_Rico',
     weekday: 'short',
     hour: 'numeric',
     minute: 'numeric',
-    hour12: false,
+    hourCycle: 'h23',
   }).formatToParts(new Date());
   const get = (t: string) => parts.find((p) => p.type === t)?.value ?? '';
   const day = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].indexOf(get('weekday'));
-  const mins = (Number(get('hour')) % 24) * 60 + Number(get('minute'));
+  const mins = Number(get('hour')) * 60 + Number(get('minute'));
   const openDay = day >= 2 && day <= 6;
   const open = openDay && mins >= 9 * 60 && mins < 18 * 60;
 
-  const row = document.querySelector(`tr[data-day="${day}"]`);
-  if (row) {
-    row.classList.add('is-today');
-    const th = row.querySelector('th');
-    if (th) th.insertAdjacentHTML('beforeend', ' <span class="hoy">hoy</span>');
-  }
+  const row = document.querySelector(`.horario tr[data-day="${day}"]`);
+  if (row) row.classList.add('is-today');
 
-  let line = '';
-  const nb = (t: string) => t.replace(/ (?=[ap]\. m\.|m\.)/g, '\u00a0');
-  if (open) line = 'Abierto ahora · hasta las 6:00 p. m.';
-  else if (openDay && mins < 9 * 60) line = 'Abre hoy a las 9:00 a. m.';
+  let line: string;
+  if (open) line = 'Abierto ahora · hasta las 6:00 p. m.';
+  else if (openDay && mins < 9 * 60) line = 'Abre hoy a las 9:00 a. m.';
   else {
-    const next = day === 6 || day === 0 ? 'el martes' : day === 1 ? 'mañana martes' : 'mañana';
-    line = `Cerrado · abre ${next} a las 9:00 a. m.`;
+    const next = day === 6 || day === 0 ? 'el martes' : day === 1 ? 'mañana, martes,' : 'mañana';
+    line = `Cerrado ahora · abre ${next} a las 9:00 a. m.`;
   }
-  line = nb(line);
-  const now = document.querySelector<HTMLElement>('[data-now]');
-  if (now) {
-    now.textContent = line;
-    now.hidden = false;
-    now.classList.toggle('is-open', open);
-  }
-  const status = document.querySelector<HTMLElement>('[data-status]');
-  if (status) {
-    status.textContent = line;
-    status.classList.toggle('is-open', open);
+  for (const el of document.querySelectorAll<HTMLElement>('[data-status], [data-now]')) {
+    el.textContent = line;
+    el.hidden = false;
+    el.classList.toggle('is-open', open);
   }
 
-  /* Reveals as sections come into view. */
+  /* Reveals as things come into view. */
   const els = document.querySelectorAll('[data-r]');
-  if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    document.documentElement.classList.add('dk-reveal');
+  if ('IntersectionObserver' in window) {
     const io = new IntersectionObserver(
       (entries) => {
         for (const e of entries) {
@@ -352,26 +364,28 @@ const pearls = [0.12, 0.27, 0.41, 0.58, 0.7, 0.86, 0.95].map((t, i) => {
           }
         }
       },
-      { rootMargin: '0px 0px -8% 0px' },
+      { rootMargin: '0px 0px -10% 0px' },
     );
     els.forEach((el) => io.observe(el));
+  } else {
+    els.forEach((el) => el.classList.add('is-in'));
   }
 
-  /* The call dock shows once the hero's buttons are off screen, and hides at the footer. */
+  /* The call dock shows once the hero's buttons are gone, and hides at the footer. */
   const dock = document.querySelector<HTMLElement>('[data-dock]');
   const heroActions = document.querySelector('.hero .actions');
   const footer = document.querySelector('.demo-footer');
   if (dock && heroActions && 'IntersectionObserver' in window) {
-    let pastHero = false;
-    let atFooter = false;
-    const sync = () => dock.classList.toggle('is-on', pastHero && !atFooter);
+    let past = false;
+    let atEnd = false;
+    const sync = () => dock.classList.toggle('is-on', past && !atEnd);
     new IntersectionObserver(([e]) => {
-      pastHero = !e.isIntersecting && e.boundingClientRect.top < 0;
+      past = !e.isIntersecting && e.boundingClientRect.top < 0;
       sync();
     }).observe(heroActions);
     if (footer)
       new IntersectionObserver(([e]) => {
-        atFooter = e.isIntersecting;
+        atEnd = e.isIntersecting;
         sync();
       }).observe(footer);
   }
@@ -393,12 +407,6 @@ const pearls = [0.12, 0.27, 0.41, 0.58, 0.7, 0.86, 0.95].map((t, i) => {
     font-display: swap;
   }
   @font-face {
-    font-family: 'DK Yellowtail';
-    src: url('./_assets/fonts/yellowtail.woff2') format('woff2');
-    font-weight: 400;
-    font-display: swap;
-  }
-  @font-face {
     font-family: 'DK Figtree';
     src: url('./_assets/fonts/figtree.woff2') format('woff2');
     font-weight: 300 900;
@@ -406,450 +414,486 @@ const pearls = [0.12, 0.27, 0.41, 0.58, 0.7, 0.86, 0.95].map((t, i) => {
   }
 
   :root {
-    --plum: #3b1d5a;
-    --plum-2: #5a3380;
-    --lila: #d9caf0;
-    --lila-2: #e9e0f7;
-    --lila-3: #f5f0fc;
-    --crema: #fdf8f1;
-    --caramelo: #d1a05a;
-    --caramelo-2: #e7c68f;
-    --caramelo-ink: #7d4f12;
-    --rosa: #b8166f;
-    --rosa-soft: #f6c9de;
-    --menta: #2aa79b;
-    --serif: 'DK Fraunces', Georgia, serif;
-    --script: 'DK Yellowtail', 'Brush Script MT', cursive;
-    --sans: 'DK Figtree', system-ui, -apple-system, sans-serif;
-    --pad: clamp(1.25rem, 5vw, 4rem);
-    --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+    --ink: #2a1236;        /* the plum of its sign's lettering */
+    --plum: #45205a;
+    --paper: #f8f2ea;      /* warm cream */
+    --lila: #e6dcef;       /* its walls */
+    --lila-deep: #cdbbe0;
+    --caramel: #d29c55;    /* its oval sign */
+    --caramel-ink: #85531a;
+    --muted: #5e4a6a;
+    --serif: 'DK Fraunces', 'Iowan Old Style', Georgia, serif;
+    --sans: 'DK Figtree', system-ui, -apple-system, 'Segoe UI', sans-serif;
+    --pad: clamp(1.25rem, 6vw, 5rem);
+    --ease: cubic-bezier(0.16, 1, 0.3, 1);
   }
 
-  *,
-  *::before,
-  *::after { box-sizing: border-box; }
-  html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+  *, *::before, *::after { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
   body {
     margin: 0;
-    background: var(--crema);
-    color: var(--plum);
+    background: var(--ink);
+    color: var(--ink);
     font-family: var(--sans);
     font-size: 1.0625rem;
-    line-height: 1.55;
-    overflow-x: clip;
+    line-height: 1.6;
   }
+  .dk { overflow-x: clip; background: var(--paper); }
   .dk img { display: block; max-width: 100%; height: auto; }
   .dk h1, .dk h2, .dk p, .dk figure, .dk blockquote, .dk ul { margin: 0; }
   .dk a { color: inherit; }
-  .dk :focus-visible, .dock :focus-visible, .demo-footer :focus-visible {
-    outline: 3px solid var(--rosa);
-    outline-offset: 3px;
-    border-radius: 6px;
+  .dk :focus-visible, .demo-footer :focus-visible {
+    outline: 2px solid var(--caramel);
+    outline-offset: 4px;
+    border-radius: 4px;
   }
-  .dk ::selection { background: var(--caramelo-2); color: var(--plum); }
+  .dk ::selection { background: var(--caramel); color: var(--ink); }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
-  .dk section { padding: clamp(4rem, 12vw, 8rem) var(--pad); }
   .dk h2 {
     font-family: var(--serif);
-    font-style: italic;
-    font-weight: 800;
-    font-variation-settings: 'SOFT' 100, 'opsz' 96;
-    font-size: clamp(2.4rem, 10vw, 4.75rem);
-    line-height: 1;
-    letter-spacing: -0.02em;
+    font-weight: 380;
+    font-variation-settings: 'SOFT' 100, 'opsz' 144;
+    font-size: clamp(2.5rem, 11vw, 5.25rem);
+    line-height: 0.98;
+    letter-spacing: -0.03em;
     text-wrap: balance;
   }
-  .script {
-    font-family: var(--script);
-    font-style: normal;
-    font-weight: 400;
-    color: var(--rosa);
-    font-size: 1.15em;
-    letter-spacing: 0;
+  .dk h2 em, .lede em {
+    font-style: italic;
+    font-weight: 500;
+    font-variation-settings: 'SOFT' 100, 'WONK' 1, 'opsz' 144;
   }
-  .kicker {
-    font-size: 0.8125rem;
-    font-weight: 700;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    color: var(--caramelo-ink);
-    margin-bottom: 0.9rem !important;
+  .num {
     display: flex;
-    align-items: center;
-    gap: 0.55rem;
+    align-items: baseline;
+    gap: 0.75rem;
+    margin-bottom: 1.25rem !important;
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: 1rem;
+    color: var(--caramel-ink);
   }
-  .kicker::before {
-    content: '';
-    width: 0.6rem;
-    height: 0.6rem;
-    border-radius: 50%;
-    background: radial-gradient(circle at 35% 30%, #fff3d6, var(--caramelo) 55%, #9a6a24);
-    flex: none;
+  .num span {
+    font-family: var(--sans);
+    font-style: normal;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--ink);
   }
+  .num::after { content: ''; flex: 1; max-width: 6rem; height: 1px; background: currentColor; opacity: 0.5; align-self: center; }
 
   /* Buttons */
   .btn {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    gap: 0.55rem;
-    min-height: 3.5rem;
-    padding: 0.8rem 1rem;
-    white-space: nowrap;
+    min-height: 3.25rem;
+    padding: 0.75rem 1.5rem;
     border-radius: 999px;
     font-family: var(--sans);
-    font-weight: 800;
-    font-size: 1.0625rem;
+    font-size: 1rem;
+    font-weight: 700;
+    letter-spacing: 0.01em;
     text-decoration: none;
-    transition: transform 0.35s var(--ease), box-shadow 0.35s var(--ease), background-color 0.25s;
-  }
-  .btn svg { width: 1.25rem; height: 1.25rem; fill: currentColor; flex: none; }
-  .dk .btn-call { background: var(--plum); color: #fff; box-shadow: 0 10px 24px -10px rgba(59, 29, 90, 0.7); }
-  .dk .btn-go { background: var(--caramelo-2); color: var(--plum); box-shadow: inset 0 0 0 2px var(--plum); }
-  .dk .btn-dark { background: var(--plum); color: #fff; box-shadow: none; }
-  .dk .btn-light { background: transparent; color: #fff; box-shadow: inset 0 0 0 2px #fff; }
-  @media (hover: hover) {
-    .btn:hover { transform: translateY(-2px); }
+    white-space: nowrap;
+    transition: background-color 0.3s, color 0.3s, transform 0.4s var(--ease);
   }
   .btn:active { transform: scale(0.97); }
-
-  /* 1. Hero */
-  .hero {
-    position: relative;
-    display: grid;
-    justify-items: center;
-    text-align: center;
-    padding: 1.5rem var(--pad) 3.5rem;
-    background:
-      radial-gradient(120% 60% at 50% 0%, var(--lila-3) 0%, transparent 60%),
-      var(--lila);
-    overflow: hidden;
-    isolation: isolate;
+  .dk .btn-solid { background: var(--caramel); color: var(--ink); }
+  .dk .btn-line { box-shadow: inset 0 0 0 1px rgba(248, 242, 234, 0.55); color: var(--paper); }
+  .dk .btn-cream { background: var(--paper); color: var(--ink); }
+  .dk .btn-line-light { box-shadow: inset 0 0 0 1px rgba(248, 242, 234, 0.55); color: var(--paper); }
+  @media (hover: hover) {
+    .dk .btn-solid:hover { background: #e2b273; }
+    .dk .btn-line:hover, .dk .btn-line-light:hover { background: rgba(248, 242, 234, 0.1); }
   }
-  .hero::after {
-    /* a scalloped edge, like piped trim, into the cream below */
-    content: '';
+
+  /* Top bar */
+  .bar {
     position: absolute;
+    z-index: 5;
+    top: 0;
     left: 0;
     right: 0;
-    bottom: -1px;
-    height: 22px;
-    background: radial-gradient(circle at 50% 100%, var(--crema) 10px, transparent 10.5px) 0 0 / 28px 22px repeat-x;
-    z-index: 1;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem var(--pad);
+    color: var(--paper);
+  }
+  .mark { display: block; width: 4.25rem; min-height: 44px; display: flex; align-items: center; }
+  .mark svg, .card-mark { width: 100%; height: auto; overflow: visible; }
+  .mark ellipse, .card-mark ellipse { fill: none; stroke: var(--caramel); stroke-width: 1.5; }
+  .mark text, .card-mark text {
+    font-family: var(--serif);
+    font-style: italic;
+    font-weight: 500;
+    font-size: 28px;
+    fill: currentColor;
+    letter-spacing: -0.02em;
+  }
+  .bar-call {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    min-height: 44px;
+    padding: 0 0.25rem;
+    font-size: 0.8125rem;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    text-decoration: none;
+  }
+
+  /* Hero */
+  .hero {
+    position: relative;
+    padding: 6rem var(--pad) 4.5rem;
+    background:
+      radial-gradient(90% 50% at 85% 75%, rgba(205, 187, 224, 0.16), transparent 70%),
+      var(--ink);
+    color: var(--paper);
   }
   .eyebrow {
-    font-weight: 700;
-    font-size: 0.8125rem;
-    letter-spacing: 0.16em;
-    text-transform: uppercase;
-    color: var(--plum);
-  }
-  .cake {
-    position: relative;
-    width: min(78vw, 22rem);
-    aspect-ratio: 1;
-    margin: 1rem 0 0.25rem;
-  }
-  .cake-photo {
-    position: absolute;
-    inset: 11%;
-    width: 78% !important;
-    height: 78% !important;
-    object-fit: cover;
-    object-position: 50% 45%;
-    border-radius: 50%;
-    box-shadow: 0 0 0 6px #fff, 0 24px 50px -20px rgba(59, 29, 90, 0.55);
-  }
-  .ribbon { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
-  .turn { transform-origin: 200px 200px; animation: dk-turn 80s linear infinite; }
-  .pipe {
-    fill: none;
-    stroke: #fff;
-    stroke-width: 7;
-    stroke-linecap: round;
-    stroke-dasharray: 1;
-    stroke-dashoffset: 1;
-    animation: dk-pipe 2.6s 0.5s var(--ease) forwards;
-  }
-  .pipe-shadow { stroke: var(--plum-2); stroke-width: 11; opacity: 0.18; transform: translateY(2px); }
-  .pearl {
-    fill: var(--caramelo);
-    stroke: #fff7e6;
-    stroke-width: 2;
-    transform-box: fill-box;
-    transform-origin: center;
-    transform: scale(0);
-    animation: dk-pearl 0.6s calc(1.4s + var(--p) * 0.16s) cubic-bezier(0.3, 1.6, 0.5, 1) forwards;
-  }
-
-  .name {
-    position: relative;
-    display: grid;
-    justify-items: center;
-    margin: -0.5rem 0 0;
-    padding: 1.1rem 2.2rem 1.4rem;
-    line-height: 0.85;
-    font-weight: 400;
-    isolation: isolate;
-  }
-  .oval {
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-    border-radius: 50%;
-    background: linear-gradient(160deg, var(--caramelo-2), var(--caramelo) 70%);
-    box-shadow: 0 0 0 3px var(--crema), 0 0 0 5px var(--caramelo), 0 18px 30px -18px rgba(59, 29, 90, 0.6);
-    transform: rotate(-3deg);
-  }
-  .dolce {
-    font-family: var(--serif);
-    font-style: italic;
-    font-weight: 900;
-    font-variation-settings: 'SOFT' 100, 'WONK' 1, 'opsz' 144;
-    font-size: clamp(2.2rem, 11vw, 4.5rem);
-    letter-spacing: -0.02em;
-    transform: translateX(-18%);
-  }
-  .karamella {
-    font-family: var(--script);
-    font-size: clamp(3.4rem, 18vw, 7.5rem);
-    margin-top: -0.15em;
-    padding: 0 0.1em;
-  }
-  .promise {
-    margin-top: 1.6rem !important;
-    max-width: 22ch;
-    font-family: var(--serif);
-    font-weight: 500;
-    font-variation-settings: 'SOFT' 100, 'opsz' 40;
-    font-size: clamp(1.35rem, 5.6vw, 2rem);
-    line-height: 1.2;
-    text-wrap: balance;
-  }
-  .promise em { font-family: var(--script); font-style: normal; font-size: 1.2em; color: var(--rosa); }
-  .stars { margin-top: 0.9rem !important; font-weight: 700; font-size: 0.95rem; display: flex; gap: 0.5rem; align-items: center; flex-wrap: wrap; justify-content: center; }
-  .star-row { color: var(--caramelo-ink); letter-spacing: 0.1em; font-size: 1.05rem; }
-  .actions {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
+    display: flex;
+    align-items: center;
     gap: 0.75rem;
-    width: 100%;
-    max-width: 26rem;
-    margin-top: 1.6rem;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+    color: var(--lila-deep);
   }
-  .today { margin-top: 1rem !important; font-size: 0.9375rem; font-weight: 600; }
-  .today.is-open::before, .now.is-open::before {
-    content: '';
-    display: inline-block;
-    width: 0.55rem;
-    height: 0.55rem;
-    margin-right: 0.45rem;
-    border-radius: 50%;
-    background: #138a4e;
-    vertical-align: 0.05em;
-    box-shadow: 0 0 0 3px rgba(19, 138, 78, 0.2);
+  .rule { width: 2rem; height: 1px; background: var(--caramel); }
+  .name {
+    margin-top: 1.25rem !important;
+    font-family: var(--serif);
+    font-weight: 300;
+    line-height: 0.86;
+    letter-spacing: -0.045em;
+    font-variation-settings: 'SOFT' 100, 'opsz' 144;
   }
-
-  /* Entrance for the hero */
-  [data-in] { animation: dk-rise 0.9s calc(var(--d) * 0.09s) var(--ease) both; }
-
-  /* 2. Antojos */
-  .antojos { text-align: center; display: grid; justify-items: center; }
-  .chips {
-    list-style: none;
-    padding: 0;
-    margin-top: 2rem !important;
+  .line { display: block; overflow: hidden; padding-bottom: 0.08em; }
+  .line .in { display: block; }
+  .name .line:first-child { font-size: clamp(4.5rem, 24vw, 11rem); }
+  .line-2 {
+    font-style: italic;
+    font-weight: 400;
+    font-variation-settings: 'SOFT' 100, 'WONK' 1, 'opsz' 144;
+    font-size: clamp(3.6rem, 19.5vw, 9.5rem);
+    color: var(--caramel);
+    margin-top: -0.04em;
+    padding-left: 0.35em;
+    letter-spacing: -0.035em;
+  }
+  .hero-grid { display: grid; gap: 3rem; margin-top: 1.75rem; }
+  .lede {
+    max-width: 24ch;
+    font-family: var(--serif);
+    font-weight: 350;
+    font-variation-settings: 'SOFT' 100, 'opsz' 36;
+    font-size: clamp(1.3rem, 5.4vw, 1.75rem);
+    line-height: 1.3;
+    color: var(--paper);
+  }
+  .lede em { color: var(--lila-deep); }
+  .score {
     display: flex;
     flex-wrap: wrap;
-    justify-content: center;
-    gap: 0.6rem;
-    max-width: 44rem;
+    align-items: baseline;
+    gap: 0.25rem 0.75rem;
+    margin-top: 1.5rem !important;
+    padding-top: 1.1rem;
+    border-top: 1px solid rgba(248, 242, 234, 0.18);
   }
-  .chips li {
-    padding: 0.6rem 1.1rem;
-    border-radius: 999px;
-    background: #fff;
-    box-shadow: inset 0 0 0 2px var(--lila), 0 6px 14px -10px rgba(59, 29, 90, 0.5);
-    font-weight: 700;
-    font-size: 1rem;
+  .score-n { font-family: var(--serif); font-size: 2rem; line-height: 1; font-weight: 400; }
+  .score-stars { color: var(--caramel); letter-spacing: 0.12em; font-size: 0.95rem; }
+  .score-t { font-size: 0.9375rem; color: #d9cde3; }
+  .hero .actions { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; margin-top: 1.5rem; max-width: 26rem; }
+  .status { margin-top: 1rem !important; font-size: 0.9375rem; color: #d9cde3; }
+  .status.is-open, .now.is-open { color: #c9f0d6; }
+  .status.is-open::before, .now.is-open::before {
+    content: '';
+    display: inline-block;
+    width: 0.5rem;
+    height: 0.5rem;
+    margin-right: 0.55rem;
+    border-radius: 50%;
+    background: #7be0a3;
+    vertical-align: 0.1em;
   }
-  .chips li:nth-child(3n + 1) { background: var(--rosa-soft); box-shadow: none; }
-  .chips li:nth-child(3n + 2) { background: var(--lila-2); box-shadow: none; }
-  .fine { margin-top: 1.5rem !important; font-size: 0.9rem; color: #5b4a6e; }
 
-  /* 3. Gallery */
-  .galeria { background: var(--lila-3); }
-  .galeria-head { text-align: center; display: grid; justify-items: center; }
-  .lede { margin-top: 1rem !important; max-width: 30ch; font-size: 1.125rem; }
-  .grid {
-    margin: 2.5rem auto 0;
-    max-width: 64rem;
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 0.75rem;
-  }
-  .tile {
+  .arch { position: relative; width: min(84%, 30rem); margin-left: auto !important; }
+  .arch-frame {
     overflow: hidden;
-    border-radius: 1.25rem;
-    background: #fff;
-    box-shadow: 0 16px 30px -22px rgba(59, 29, 90, 0.7);
+    border-radius: 999px 999px 0.5rem 0.5rem;
+    aspect-ratio: 4 / 5;
+    box-shadow: 0 0 0 1px rgba(210, 156, 85, 0.6), 0 0 0 8px var(--ink), 0 0 0 9px rgba(210, 156, 85, 0.35);
   }
-  .tile img { width: 100%; height: 100%; object-fit: cover; aspect-ratio: 1; transition: transform 0.8s var(--ease); }
-  .tile-1 { grid-column: span 2; border-radius: 1.75rem; }
-  .tile-1 img { aspect-ratio: 4 / 3; object-position: 50% 40%; }
-  .tile-2 { transform: rotate(-1.5deg); }
-  .tile-3 { transform: rotate(1.5deg); }
-  .tile-4 { grid-column: span 2; }
-  .tile-4 img { aspect-ratio: 16 / 10; object-position: 50% 55%; }
-  @media (hover: hover) {
-    .tile:hover img { transform: scale(1.04); }
-  }
-  .more { margin-top: 1.75rem !important; text-align: center; font-weight: 600; }
-  .more a { color: var(--rosa); font-weight: 800; text-underline-offset: 3px; }
-
-  /* 4. Reviews */
-  .resenas { text-align: center; }
-  .resenas .kicker { justify-content: center; }
-  .quotes {
-    margin: 2.5rem auto 0;
-    max-width: 68rem;
-    display: grid;
-    gap: 1.25rem;
-  }
-  .quote {
-    position: relative;
-    text-align: left;
-    padding: 2.4rem 1.5rem 1.5rem;
-    background: #fff;
-    border-radius: 1.5rem;
-    box-shadow: 0 0 0 2px var(--lila-2), 0 18px 34px -26px rgba(59, 29, 90, 0.8);
-  }
-  .quote::before {
-    content: '“';
+  .arch-frame img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 55%; transform: scale(1.04); }
+  .seal {
     position: absolute;
-    top: -0.35rem;
-    left: 1.1rem;
+    left: -2.75rem;
+    bottom: 2.5rem;
+    width: 7.5rem;
+    height: 7.5rem;
+    overflow: visible;
+  }
+  .seal-disc { fill: var(--caramel); }
+  .seal text {
+    font-family: var(--sans);
+    font-size: 15.5px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    fill: var(--ink);
+  }
+  .seal .seal-star { font-size: 44px; letter-spacing: 0; font-family: var(--serif); }
+  .seal-turn { transform-origin: 100px 100px; }
+  .arch figcaption {
+    margin-top: 1rem;
     font-family: var(--serif);
     font-style: italic;
-    font-weight: 900;
-    font-size: 4.5rem;
-    line-height: 1;
-    color: var(--rosa);
+    font-size: 0.95rem;
+    color: #cdbfd8;
+    text-align: right;
   }
-  .quote blockquote p {
-    font-family: var(--serif);
-    font-weight: 500;
-    font-variation-settings: 'SOFT' 100, 'opsz' 30;
-    font-size: 1.2rem;
-    line-height: 1.4;
-  }
-  .quote figcaption { margin-top: 1rem; font-size: 0.95rem; color: #5b4a6e; }
-  .quote figcaption strong { color: var(--plum); }
 
-  /* 5. Hours */
-  .horario { padding-top: 0 !important; }
-  .horario-card {
-    max-width: 34rem;
-    margin: 0 auto;
-    padding: 2rem 1.5rem 1.25rem;
-    border-radius: 2rem;
-    background: var(--plum);
-    color: #fff;
-    box-shadow: 0 26px 50px -30px rgba(59, 29, 90, 0.9);
-  }
-  .horario-card h2 { text-align: center; color: #fff; }
-  .now { margin-top: 0.75rem !important; text-align: center; font-weight: 700; color: var(--caramelo-2); }
-  .now.is-open { color: #bff0d3; }
-  .now.is-open::before { background: #6ee7a6; box-shadow: 0 0 0 3px rgba(110, 231, 166, 0.25); }
-  .horario table { width: 100%; margin-top: 1.25rem; border-collapse: collapse; font-size: 1.0625rem; }
-  .horario th, .horario td { padding: 0.8rem 0.75rem; border-top: 1px solid rgba(255, 255, 255, 0.14); }
-  .horario th { text-align: left; font-weight: 600; }
-  .horario td { text-align: right; font-variant-numeric: tabular-nums; color: #e9e0f7; }
-  .horario tr:first-child th, .horario tr:first-child td { border-top: 0; }
-  .horario tr.is-today th, .horario tr.is-today td {
-    background: var(--caramelo-2);
-    color: var(--plum);
-    font-weight: 800;
-    border-top-color: transparent;
-  }
-  .horario tr.is-today th { border-radius: 999px 0 0 999px; }
-  .horario tr.is-today td { border-radius: 0 999px 999px 0; }
-  .horario tr.is-today + tr th, .horario tr.is-today + tr td { border-top-color: transparent; }
-  .hoy { font-family: var(--script); font-weight: 400; font-size: 1.35em; color: var(--rosa); margin-left: 0.2rem; line-height: 0; }
+  /* Hero entrance (only with JS, so the page reads fine without it) */
+  .dk-js .name .in { animation: dk-line 1.2s var(--ease) both; }
+  .dk-js .name .line-2 .in { animation-delay: 0.12s; }
+  .dk-js .up { animation: dk-up 1s calc(0.25s + var(--d, 0) * 0.08s) var(--ease) both; }
+  .dk-js .arch-frame { animation: dk-arch 1.6s 0.3s var(--ease) both; }
+  .dk-js .arch-frame img { animation: dk-zoom 2.4s 0.3s var(--ease) both; }
+  .dk-js .seal { animation: dk-up 1s 0.9s var(--ease) both; }
+  .dk-js .seal-turn { animation: dk-spin 40s linear infinite; }
 
-  /* 6. Where */
-  .donde { display: grid; gap: 2rem; align-items: center; max-width: 72rem; margin: 0 auto; }
-  .fachada {
-    overflow: hidden;
-    border-radius: 2rem;
-    box-shadow: 0 0 0 6px #fff, 0 24px 44px -26px rgba(59, 29, 90, 0.8);
-  }
-  .fachada img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; object-position: 30% 38%; transform: scale(1.35); transform-origin: 30% 38%; }
-  .donde address {
-    margin-top: 1.25rem;
-    font-style: normal;
+  /* 01 Colección */
+  .coleccion { padding: clamp(5rem, 16vw, 10rem) var(--pad) clamp(3rem, 10vw, 6rem); }
+  .head { max-width: 40rem; }
+  .sub { margin-top: 1.25rem !important; max-width: 30ch; font-size: 1.125rem; color: var(--muted); }
+  .plates { display: grid; grid-template-columns: repeat(12, 1fr); row-gap: 1rem; margin-top: 3.5rem; }
+  .plate figcaption {
+    display: flex;
+    gap: 0.6rem;
+    align-items: baseline;
+    margin-top: 0.85rem;
     font-family: var(--serif);
-    font-weight: 600;
-    font-variation-settings: 'SOFT' 100, 'opsz' 40;
-    font-size: 1.5rem;
+    font-style: italic;
+    font-size: 1.0625rem;
     line-height: 1.3;
   }
-  .hint { margin-top: 0.5rem !important; color: #5b4a6e; }
-  .donde .btn { margin-top: 1.5rem; }
+  .plate figcaption span {
+    flex: none;
+    font-family: var(--sans);
+    font-style: normal;
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    color: var(--caramel-ink);
+  }
+  .plate-frame { overflow: hidden; background: var(--lila); }
+  .plate-frame img { width: 100%; height: 100%; object-fit: cover; transition: transform 1.4s var(--ease); }
+  @media (hover: hover) { .plate:hover .plate-frame img { transform: scale(1.04); } }
+  .plate-1 { grid-column: 1 / -1; }
+  .plate-1 .plate-frame { aspect-ratio: 4 / 5; border-radius: 999px 999px 0 0; }
+  .plate-2 { grid-column: 4 / -1; margin-top: 2.5rem; }
+  .plate-2 .plate-frame { aspect-ratio: 1; border-radius: 50%; }
+  .plate-3 { grid-column: 1 / 10; margin-top: 2.5rem; }
+  .plate-3 .plate-frame { aspect-ratio: 5 / 4; border-radius: 0.5rem; }
 
-  /* 7. Final call */
-  .dk .cta {
+  .band { position: relative; }
+  .band img { width: 100%; height: clamp(16rem, 70vw, 34rem); object-fit: cover; object-position: 50% 40%; }
+  .band figcaption {
+    padding: 0.85rem var(--pad) 0;
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: 0.95rem;
+    color: var(--muted);
+  }
+
+  /* 02 Antojos: a printed card */
+  .antojos { padding: clamp(4rem, 12vw, 8rem) var(--pad); }
+  .card {
     position: relative;
+    max-width: 40rem;
+    margin: 0 auto;
+    padding: 3rem clamp(1.25rem, 5vw, 3.5rem) 2.5rem;
+    background: #fffaf3;
+    border: 1px solid rgba(42, 18, 54, 0.75);
+    outline: 1px solid rgba(42, 18, 54, 0.35);
+    outline-offset: -8px;
+    text-align: center;
+  }
+  .card-mark { display: block; width: 4.5rem; margin: 0 auto 1.5rem; color: var(--ink); }
+  .num-c { justify-content: center; }
+  .num-c::after { display: none; }
+  .card h2 { font-size: clamp(2.2rem, 9.5vw, 3.6rem); }
+  .card-note { margin-top: 0.75rem !important; font-size: 0.95rem; color: var(--muted); }
+  .carta { list-style: none; padding: 0; margin-top: 2.25rem !important; text-align: left; }
+  .carta li {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    align-items: baseline;
+    gap: 0.5rem;
+    padding: 0.8rem 0;
+    border-top: 1px solid rgba(42, 18, 54, 0.12);
+  }
+  .carta li:last-child { border-bottom: 1px solid rgba(42, 18, 54, 0.12); }
+  .it {
+    font-family: var(--serif);
+    font-style: italic;
+    font-weight: 450;
+    font-variation-settings: 'SOFT' 100, 'WONK' 1, 'opsz' 36;
+    font-size: clamp(1.2rem, 5vw, 1.5rem);
+    line-height: 1.2;
+  }
+  .dots { height: 1px; border-bottom: 2px dotted rgba(42, 18, 54, 0.35); transform: translateY(-0.25em); min-width: 1rem; }
+  @media (max-width: 35.99rem) {
+    .carta li { grid-template-columns: 1fr auto; row-gap: 0.2rem; }
+    .carta .it { grid-column: 1 / -1; }
+  }
+  .wd { max-width: 12rem; font-size: 0.875rem; line-height: 1.3; color: var(--caramel-ink); text-align: right; font-weight: 600; }
+  .card-foot { margin-top: 1.75rem !important; font-size: 0.95rem; color: var(--muted); }
+  .card-foot a { color: var(--ink); font-weight: 700; text-underline-offset: 4px; text-decoration-color: var(--caramel); display: inline-block; padding: 0.6rem 0; }
+
+  /* 03 Voces */
+  .voces { padding: clamp(4rem, 12vw, 8rem) var(--pad); background: var(--lila); }
+  .pull blockquote p {
+    position: relative;
+    font-family: var(--serif);
+    font-weight: 330;
+    font-variation-settings: 'SOFT' 100, 'opsz' 144;
+    font-size: clamp(2.3rem, 10.5vw, 5.5rem);
+    line-height: 1.02;
+    letter-spacing: -0.03em;
+    max-width: 16ch;
+    text-wrap: balance;
+  }
+  .pull em { font-style: italic; font-weight: 450; font-variation-settings: 'SOFT' 100, 'WONK' 1, 'opsz' 144; color: var(--plum); }
+  .q {
+    display: block;
+    height: 0.5em;
+    font-size: 1.6em;
+    line-height: 1;
+    font-style: italic;
+    color: var(--caramel-ink);
+  }
+  .pull figcaption, .minor figcaption {
+    margin-top: 1.5rem;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .minor { display: grid; gap: 2rem; margin-top: 3.5rem; }
+  .minor figure { padding-top: 1.25rem; border-top: 1px solid rgba(42, 18, 54, 0.25); }
+  .minor blockquote p {
+    font-family: var(--serif);
+    font-weight: 380;
+    font-variation-settings: 'SOFT' 100, 'opsz' 30;
+    font-size: 1.3rem;
+    line-height: 1.35;
+  }
+  .minor figcaption { margin-top: 0.9rem; }
+
+  /* 04 Visita */
+  .visita { padding: clamp(4rem, 12vw, 8rem) var(--pad); }
+  .visita-grid { display: grid; gap: 3rem; max-width: 76rem; margin: 0 auto; }
+  .fachada-frame { overflow: hidden; aspect-ratio: 4 / 3; background: var(--lila); box-shadow: 0 0 0 10px var(--lila), 0 0 0 11px rgba(42, 18, 54, 0.25); margin: 11px; }
+  .fachada-frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 30% 34%;
+    transform: scale(1.5);
+    transform-origin: 24% 34%;
+  }
+  .fachada figcaption { margin-top: 0.85rem; font-family: var(--serif); font-style: italic; font-size: 0.95rem; color: var(--muted); }
+  .visita address {
+    margin-top: 1.5rem;
+    font-style: normal;
+    font-family: var(--serif);
+    font-weight: 380;
+    font-variation-settings: 'SOFT' 100, 'opsz' 36;
+    font-size: 1.6rem;
+    line-height: 1.25;
+  }
+  .visita .btn { margin-top: 1.5rem; }
+  .horario { margin-top: 3rem; }
+  .now { font-weight: 700; margin-bottom: 0.75rem !important; color: var(--ink); }
+  .now.is-open { color: #146b3a; }
+  .now.is-open::before { background: #1d8a4d; }
+  .horario table { width: 100%; border-collapse: collapse; font-size: 1rem; }
+  .horario th, .horario td { padding: 0.8rem 0; border-top: 1px solid rgba(42, 18, 54, 0.14); }
+  .horario tr:last-child th, .horario tr:last-child td { border-bottom: 1px solid rgba(42, 18, 54, 0.14); }
+  .horario th { text-align: left; font-weight: 600; }
+  .horario td { text-align: right; font-variant-numeric: tabular-nums; }
+  .horario tr.off td { color: var(--muted); font-style: italic; }
+  .horario tr.is-today th, .horario tr.is-today td { font-weight: 800; }
+  .horario tr.is-today th::after {
+    content: 'hoy';
+    margin-left: 0.6rem;
+    padding: 0.15rem 0.55rem;
+    border-radius: 999px;
+    background: var(--caramel);
+    color: var(--ink);
+    font-size: 0.7rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    vertical-align: 0.15em;
+  }
+
+  /* Cierre */
+  .cierre {
+    padding: clamp(5rem, 16vw, 10rem) var(--pad);
+    background: var(--ink);
+    color: var(--paper);
     text-align: center;
     display: grid;
     justify-items: center;
-    background:
-      radial-gradient(80% 60% at 50% 0%, rgba(209, 160, 90, 0.25), transparent 70%),
-      var(--plum);
-    color: #fff;
-    overflow: hidden;
   }
-  .cta-script {
-    font-family: var(--script);
-    font-size: clamp(2.5rem, 12vw, 5rem);
-    color: var(--caramelo-2);
-    transform: rotate(-4deg);
-    line-height: 1;
-  }
-  .cta h2 { margin-top: 0.5rem !important; max-width: 16ch; }
-  .phone-big {
-    margin-top: 1.5rem;
+  .num-light { color: var(--caramel); }
+  .num-light::after { display: none; }
+  .cierre h2 { font-size: clamp(3rem, 15vw, 8rem); }
+  .cierre h2 em { color: var(--caramel); }
+  .phone {
+    margin-top: 1.75rem;
     font-family: var(--serif);
-    font-weight: 700;
+    font-weight: 300;
     font-variation-settings: 'SOFT' 100, 'opsz' 72;
-    font-size: clamp(1.9rem, 9vw, 3.25rem);
+    font-size: clamp(2.1rem, 10vw, 4.5rem);
+    letter-spacing: -0.02em;
     text-decoration: none;
-    font-variant-numeric: tabular-nums;
     white-space: nowrap;
+    border-bottom: 1px solid rgba(210, 156, 85, 0.6);
+    line-height: 1.2;
   }
-  .cta .btn-call { background: var(--caramelo-2); color: var(--plum); box-shadow: none; }
-  .cta .actions { max-width: 28rem; }
-  .socials { margin-top: 1.75rem !important; display: flex; gap: 0.75rem; justify-content: center; font-weight: 700; }
-  .socials a { text-underline-offset: 3px; color: var(--caramelo-2); }
+  .cierre .actions { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; width: 100%; max-width: 26rem; margin-top: 2.25rem; }
+  .social { margin-top: 2rem !important; display: flex; gap: 0.5rem; align-items: center; font-weight: 600; color: #d9cde3; }
+  .social a { display: inline-block; padding: 0.7rem 0.4rem; text-underline-offset: 4px; }
 
-  /* Call dock (phone) */
+  /* Dock (phone) */
   .dock {
     position: fixed;
+    z-index: 20;
     left: 0.75rem;
     right: 0.75rem;
     bottom: calc(0.75rem + env(safe-area-inset-bottom));
-    z-index: 20;
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: 0.4rem;
-    padding: 0.4rem;
+    gap: 0.35rem;
+    padding: 0.35rem;
     border-radius: 999px;
-    background: rgba(59, 29, 90, 0.94);
-    backdrop-filter: blur(8px);
-    box-shadow: 0 16px 34px -12px rgba(30, 10, 50, 0.7);
-    transform: translateY(150%);
-    transition: transform 0.45s var(--ease);
-    font-family: var(--sans);
+    background: rgba(42, 18, 54, 0.92);
+    backdrop-filter: blur(10px);
+    box-shadow: 0 18px 40px -16px rgba(20, 6, 30, 0.8);
+    transform: translateY(160%);
+    transition: transform 0.5s var(--ease);
   }
   .dock.is-on { transform: none; }
   .dock a {
@@ -858,17 +902,17 @@ const pearls = [0.12, 0.27, 0.41, 0.58, 0.7, 0.86, 0.95].map((t, i) => {
     justify-content: center;
     min-height: 3rem;
     border-radius: 999px;
-    font-weight: 800;
+    font-weight: 700;
     text-decoration: none;
-    color: #fff;
+    color: var(--paper);
   }
-  .dock a:first-child { background: var(--caramelo-2); color: var(--plum); }
+  .dock a:first-child { background: var(--caramel); color: var(--ink); }
 
-  /* Footer: the Demo note and the Credit, in this Demo's colours */
+  /* Footer from the Demo layout, in this Demo's colours */
   .demo-footer {
-    padding: 2rem var(--pad) 6rem;
-    background: #2a1342;
-    color: #ddd0ee;
+    padding: 2.5rem var(--pad) 6.5rem;
+    background: #1d0b26;
+    color: #d6c8e0;
     font-family: var(--sans);
     font-size: 0.8125rem;
     line-height: 1.6;
@@ -878,64 +922,64 @@ const pearls = [0.12, 0.27, 0.41, 0.58, 0.7, 0.86, 0.95].map((t, i) => {
   .demo-footer p + p { margin-top: 0.75rem; }
   .demo-footer a { color: inherit; }
 
-  /* Reveals */
-  .dk-reveal [data-r] { opacity: 0; transform: translateY(22px); transition: opacity 0.8s var(--ease), transform 0.8s var(--ease); }
-  .dk-reveal .chips [data-r] { transition-delay: calc(var(--i, 0) * 60ms); }
-  .dk-reveal [data-r].is-in { opacity: 1; transform: none; }
-  .dk-reveal .tile-2[data-r].is-in { transform: rotate(-1.5deg); }
-  .dk-reveal .tile-3[data-r].is-in { transform: rotate(1.5deg); }
+  /* Scroll reveals (only with JS) */
+  .dk-js [data-r] { opacity: 0; transform: translateY(28px); transition: opacity 1s var(--ease), transform 1.1s var(--ease); }
+  .dk-js [data-r].is-in { opacity: 1; transform: none; }
+  .dk-js .plate[data-r] .plate-frame { clip-path: inset(18% 0 0 0); transition: clip-path 1.4s var(--ease); }
+  .dk-js .plate[data-r].is-in .plate-frame { clip-path: inset(0 0 0 0); }
 
-  @keyframes dk-rise { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
-  @keyframes dk-pipe { to { stroke-dashoffset: 0; } }
-  @keyframes dk-pearl { to { transform: scale(1); } }
-  @keyframes dk-turn { to { transform: rotate(360deg); } }
+  @keyframes dk-line { from { transform: translateY(105%); } to { transform: none; } }
+  @keyframes dk-up { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+  @keyframes dk-arch { from { clip-path: inset(100% 0 0 0 round 999px 999px 0 0); } to { clip-path: inset(0 0 0 0 round 999px 999px 0 0); } }
+  @keyframes dk-zoom { from { transform: scale(1.2); } to { transform: scale(1.04); } }
+  @keyframes dk-spin { to { transform: rotate(360deg); } }
 
-  /* Larger screens */
+  /* Wider screens */
   @media (min-width: 48rem) {
-    .quotes { grid-template-columns: repeat(3, 1fr); }
-    .grid { grid-template-columns: repeat(4, 1fr); gap: 1rem; }
-    .tile-1 { grid-column: span 2; grid-row: span 2; }
-    .tile-1 img { aspect-ratio: auto; height: 100%; }
-    .tile-4 { grid-column: span 2; }
+    .minor { grid-template-columns: 1fr 1fr; gap: 3rem; max-width: 60rem; }
     .dock { display: none; }
-    .demo-footer { padding-bottom: 2rem; }
+    .demo-footer { padding-bottom: 2.5rem; }
+    .seal { width: 9.5rem; height: 9.5rem; left: -4rem; }
   }
-  @media (min-width: 60rem) {
+  @media (min-width: 64rem) {
     .hero {
-      grid-template-columns: 1.05fr 1fr;
-      grid-template-areas:
-        'eyebrow cake'
-        'name cake'
-        'promise cake'
-        'stars cake'
-        'actions cake'
-        'today cake';
-      grid-template-rows: repeat(6, auto);
-      justify-items: start;
-      text-align: left;
-      column-gap: 3rem;
-      padding: 4rem max(var(--pad), calc((100vw - 74rem) / 2)) 5rem;
-      min-height: min(100svh, 50rem);
-      align-content: center;
-      align-items: start;
+      display: grid;
+      grid-template-columns: 7fr 5fr;
+      grid-template-rows: auto auto 1fr;
+      column-gap: 5rem;
+      padding: 8rem max(var(--pad), calc((100vw - 80rem) / 2)) 6rem;
+      min-height: min(100svh, 60rem);
     }
-    .hero .eyebrow { grid-area: eyebrow; }
-    .cake { grid-area: cake; grid-row: 1 / -1; width: min(40vw, 32rem); align-self: center; justify-self: center; margin: 0; }
-    .hero .name { grid-area: name; margin: 1.25rem 0 0 -1rem; }
-    .hero .promise { grid-area: promise; max-width: 20ch; font-size: clamp(1.75rem, 2.6vw, 2.4rem); }
-    .hero .stars { grid-area: stars; justify-content: flex-start; }
-    .hero .actions { grid-area: actions; }
-    .hero .today { grid-area: today; }
-    .karamella { font-size: clamp(5rem, 8.5vw, 8.5rem); }
-    .dolce { font-size: clamp(3rem, 4.8vw, 5rem); }
-    .donde { grid-template-columns: 1.1fr 1fr; gap: 4rem; padding-left: var(--pad); padding-right: var(--pad); }
+    .hero .eyebrow { grid-column: 1; grid-row: 1; }
+    .name { grid-column: 1; grid-row: 2; }
+    .name .line:first-child { font-size: clamp(6rem, 10vw, 10rem); }
+    .line-2 { font-size: clamp(5rem, 8.6vw, 8.5rem); }
+    .hero-grid { display: contents; }
+    .hero-copy { grid-column: 1; grid-row: 3; margin-top: 2.5rem; }
+    .arch { grid-column: 2; grid-row: 1 / 4; align-self: center; width: 100%; margin: 0 !important; }
+
+    .coleccion { max-width: 84rem; margin: 0 auto; }
+    .head { display: grid; grid-template-columns: 1fr 1fr; column-gap: 4rem; max-width: none; align-items: end; }
+    .head .num { grid-column: 1 / -1; }
+    .head .sub { margin-top: 0 !important; justify-self: end; }
+    .plates { column-gap: 2rem; margin-top: 5rem; }
+    .plate-1 { grid-column: 1 / 6; grid-row: 1 / 3; }
+    .plate-2 { grid-column: 7 / 11; margin-top: 6rem; }
+    .plate-3 { grid-column: 8 / 13; margin-top: 3rem; }
+    .band img { height: 36rem; }
+
+    .voces { padding-left: max(var(--pad), calc((100vw - 76rem) / 2)); padding-right: max(var(--pad), calc((100vw - 76rem) / 2)); }
+    .minor { margin-left: auto; }
+    .pull blockquote p { max-width: 20ch; }
+
+    .visita-grid { grid-template-columns: 5fr 6fr; gap: 6rem; align-items: center; }
+    .fachada { max-width: 30rem; }
   }
 
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
-    [data-in], .turn, .pipe, .pearl { animation: none !important; }
-    .pipe { stroke-dashoffset: 0; }
-    .pearl { transform: none; }
-    .btn, .tile img, .dock { transition: none; }
+    .dk-js .name .in, .dk-js .up, .dk-js .arch-frame, .dk-js .arch-frame img, .dk-js .seal, .dk-js .seal-turn { animation: none !important; }
+    .dk-js [data-r], .dk-js .plate[data-r] .plate-frame { opacity: 1; transform: none; clip-path: none; transition: none; }
+    .btn, .plate-frame img, .dock { transition: none; }
   }
 </style>
