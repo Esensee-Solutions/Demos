@@ -9,12 +9,13 @@
    destapes 24 horas, and "muchos servicios" more). No hours, address,
    reviews, photos or logo are known, so those are left out.
 
-   The look: the night shift, done like a good hotel. Midnight blue, warm
-   paper, one clean-water cyan. Fraunces (a soft editorial serif, with real
-   italics) for the name and the numbers, Manrope for the text. The
-   monogram is a valve handwheel with RS at its hub. The signature: a
-   24-hour dial whose hand shows the time in San Juan right now, because
-   the destapes are 24 horas. */
+   The look: workwear and the truck toolbox. Black, hi-vis orange, dark
+   diamond-plate steel (drawn in CSS/SVG), silver reflective tape, and
+   label-maker tape for the small words. Big Shoulders Stencil for
+   everything loud, Archivo for the rest. The signature: a toolbox whose
+   drawers slide open one by one as you scroll (each drawer a service, and
+   each one opens and closes on tap), and the 24-hour destapes turned into a
+   bolted gauge whose needle swings to the time in San Juan right now. */
 import Demo from '../../layouts/Demo.astro';
 
 const phones = [
@@ -24,418 +25,579 @@ const phones = [
 const email = 'rsplumbing76@gmail.com';
 const facebook = 'https://www.facebook.com/p/RS-Plumbing-61565411314108/';
 
-const services = [
-  { name: 'Calentadores', note: 'Agua caliente', mark: 'I' },
-  { name: 'Cisternas', note: 'Agua en reserva', mark: 'II' },
-  { name: 'Destapes', note: 'Las 24 horas', mark: '24 h' },
+const drawers = [
+  { name: 'Calentadores', line: 'Para que vuelva el agua caliente.', tag: '01', icon: 'heater' },
+  { name: 'Cisternas', line: 'Para que no te falte el agua.', tag: '02', icon: 'tank' },
+  { name: 'Destapes 24 h', line: 'A la hora que sea. De día o de noche.', tag: '03', icon: 'drain' },
+  { name: 'Y mucho más', line: 'Muchos servicios más. Pregunta al llamar.', tag: '04', icon: 'wrench' },
 ];
 
+/* The 24-hour gauge */
+const C = 160;
+const pol = (deg: number, r: number) => {
+  const a = ((deg - 90) * Math.PI) / 180;
+  return [C + Math.cos(a) * r, C + Math.sin(a) * r];
+};
 const ticks = Array.from({ length: 96 }, (_, i) => i);
 const hours = [0, 3, 6, 9, 12, 15, 18, 21];
+const bolts = [30, 90, 150, 210, 270, 330];
+const hex = (cx: number, cy: number, r: number) =>
+  Array.from({ length: 6 }, (_, k) => {
+    const a = (Math.PI / 3) * k + Math.PI / 6;
+    return `${(cx + Math.cos(a) * r).toFixed(1)},${(cy + Math.sin(a) * r).toFixed(1)}`;
+  }).join(' ');
+const [n1x, n1y] = pol(270, 112);
+const [n2x, n2y] = pol(90, 112);
 ---
 <Demo
   business="RS Plumbing"
   description="RS Plumbing: plomería en San Juan, Puerto Rico. Calentadores, cisternas y destapes 24 horas. Llama al 787-478-7147."
   lang="es"
-  brand="#0b1420"
+  brand="#ff6a00"
 >
   <Fragment slot="head">
     <script is:inline>document.documentElement.classList.add('rs-js');</script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..800;1,9..144,300..800&family=Manrope:wght@400;500;700&display=swap">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Stencil+Display:wght@700;800;900&family=Archivo:wght@500;700;800&display=swap">
   </Fragment>
 
   <div class="rs">
     <header class="rs-bar">
-      <a class="rs-brand" href="#rs-top">
-        <svg class="rs-wheel rs-wheel--sm" viewBox="0 0 100 100" aria-hidden="true">
-          <circle cx="50" cy="50" r="44" class="rs-wheel__rim" />
-          <path d="M50 6V94M6 50H94M19 19L81 81M81 19L19 81" class="rs-wheel__spoke" />
-          <circle cx="50" cy="50" r="24" class="rs-wheel__hub" />
-          <text x="50" y="58.5" text-anchor="middle" class="rs-wheel__rs">RS</text>
-        </svg>
-        <span>RS Plumbing</span>
+      <a class="rs-brand" href="#rs-top" aria-label="RS Plumbing, inicio">
+        <span class="rs-brand__rs" aria-hidden="true">RS</span>
+        <span class="rs-brand__t">Plumbing</span>
       </a>
       <a class="rs-bar__call" href={phones[0].href}>Llamar</a>
     </header>
 
     <main id="rs-top">
-      <!-- Hero -->
-      <section class="rs-hero" aria-labelledby="rs-title">
-        <div class="rs-hero__seal" aria-hidden="true">
-          <svg class="rs-ring" viewBox="0 0 200 200">
-            <defs><path id="rs-circle" d="M100 100m-82 0a82 82 0 1 1 164 0a82 82 0 1 1 -164 0" /></defs>
-            <text><textPath href="#rs-circle">RS PLUMBING · SAN JUAN · PUERTO RICO · RS PLUMBING · SAN JUAN · PUERTO RICO · </textPath></text>
-          </svg>
-          <svg class="rs-wheel rs-wheel--lg" viewBox="0 0 100 100">
-            <circle cx="50" cy="50" r="44" class="rs-wheel__rim" />
-            <path d="M50 6V94M6 50H94M19 19L81 81M81 19L19 81" class="rs-wheel__spoke" />
-            <circle cx="50" cy="50" r="24" class="rs-wheel__hub" />
-            <text x="50" y="58.5" text-anchor="middle" class="rs-wheel__rs">RS</text>
-          </svg>
-        </div>
-
-        <p class="rs-eyebrow rs-up" style="--d:0">Plomería en San Juan, Puerto Rico</p>
-        <h1 id="rs-title" class="rs-title">
-          <span class="rs-mask"><span style="--d:1">RS</span></span>
-          <span class="rs-mask"><em style="--d:2">Plumbing</em></span>
-        </h1>
-        <p class="rs-lede rs-up" style="--d:3">
-          Calentadores, cisternas y destapes <span class="rs-cyan">las 24 horas</span>.
-          Dos líneas para llamar, de día o de noche.
-        </p>
-
-        <div class="rs-lines rs-up" style="--d:4">
-          {phones.map((p, i) => (
-            <a class={`rs-line ${i === 0 ? 'rs-line--main' : ''}`} href={p.href}>
-              <span class="rs-line__k">{p.name}</span>
-              <span class="rs-line__n">{p.label}</span>
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>
-            </a>
-          ))}
+      <!-- Hero: the toolbox lid. -->
+      <section class="rs-hero rs-plate" aria-labelledby="rs-title">
+        <span class="rs-bolt rs-bolt--tl" aria-hidden="true"></span>
+        <span class="rs-bolt rs-bolt--tr" aria-hidden="true"></span>
+        <div class="rs-hero__in">
+          <p class="rs-tape">Plomería · San Juan, P.R.</p>
+          <h1 id="rs-title" class="rs-title">
+            <span class="rs-title__rs">RS</span>
+            <span class="rs-title__p">Plumbing</span>
+          </h1>
+          <p class="rs-lede">
+            <span>Calentadores.</span> <span>Cisternas.</span> <span class="rs-hot">Destapes 24 horas.</span>
+          </p>
+          <div class="rs-lines">
+            {phones.map((p, i) => (
+              <a class={`rs-line ${i === 0 ? 'rs-line--hi' : ''}`} href={p.href} aria-label={`Llamar a RS Plumbing, ${p.name}: ${p.label}`}>
+                <span class="rs-line__k">{p.name}</span>
+                <span class="rs-line__n">{p.label}</span>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>
+              </a>
+            ))}
+          </div>
         </div>
       </section>
 
-      <!-- Services: set like a printed card. -->
-      <section class="rs-card-wrap" aria-labelledby="rs-serv">
-        <div class="rs-card rs-reveal">
-          <p class="rs-card__eyebrow">RS Plumbing · San Juan</p>
-          <h2 id="rs-serv" class="rs-card__t">Servicios</h2>
-          <svg class="rs-orn" viewBox="0 0 160 16" aria-hidden="true"><path d="M0 8H62M98 8H160" /><path d="M80 1c-5 6-5 10 0 14c5-4 5-8 0-14z" /></svg>
-          <ol class="rs-menu">
-            {services.map((s) => (
-              <li>
-                <span class="rs-menu__name">{s.name}</span>
-                <span class="rs-menu__dots" aria-hidden="true"></span>
-                <span class="rs-menu__mark">{s.mark}</span>
-                <span class="rs-menu__note">{s.note}</span>
+      <!-- Hi-vis vest band -->
+      <div class="rs-vest" aria-hidden="true">
+        <div class="rs-vest__track" data-vest>
+          {[0, 1, 2].map(() => <span>Destapes 24 horas <i></i> Dos líneas <i></i> San Juan <i></i></span>)}
+        </div>
+      </div>
+
+      <!-- The toolbox: one drawer per service. -->
+      <section class="rs-box-wrap" aria-labelledby="rs-box-t">
+        <div class="rs-box-head">
+          <p class="rs-tape rs-tape--o">Servicios</p>
+          <h2 id="rs-box-t" class="rs-h2">Abre la<br>caja.</h2>
+          <p class="rs-box-hint">Cada gaveta, un servicio. Tócala para abrirla o cerrarla.</p>
+        </div>
+
+        <div class="rs-box" data-box>
+          <div class="rs-box__lid rs-plate" aria-hidden="true">
+            <span class="rs-box__handle"></span>
+            <span class="rs-box__stencil">RS</span>
+          </div>
+          <ul class="rs-drawers">
+            {drawers.map((d, i) => (
+              <li class="rs-drawer" style={`--i:${i}`}>
+                <button class="rs-drawer__front" type="button" aria-expanded="true" aria-controls={`rs-tray-${i}`}>
+                  <span class="rs-drawer__label"><span>{d.name}</span></span>
+                  <span class="rs-drawer__pull" aria-hidden="true"></span>
+                </button>
+                <div class="rs-drawer__tray" id={`rs-tray-${i}`}>
+                  <div class="rs-drawer__in">
+                    <span class="rs-drawer__icon" aria-hidden="true">
+                      {d.icon === 'heater' && <svg viewBox="0 0 48 48"><rect x="12" y="5" width="24" height="34" rx="9" /><path d="M18 44v-5M30 44v-5" /><path d="M24 20c-5 6-5 10 0 13c5-3 5-7 0-13z" class="rs-f" /></svg>}
+                      {d.icon === 'tank' && <svg viewBox="0 0 48 48"><path d="M8 14h32v24a4 4 0 0 1-4 4H12a4 4 0 0 1-4-4z" /><path d="M8 14l4-7h24l4 7" /><path d="M8 26c5-3 9 3 16 0s11 3 16 0" class="rs-w" /></svg>}
+                      {d.icon === 'drain' && <svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="17" /><path d="M24 24c0-7 7-10 11-6M24 24c7 0 10 7 6 11M24 24c0 7-7 10-11 6M24 24c-7 0-10-7-6-11" /></svg>}
+                      {d.icon === 'wrench' && <svg viewBox="0 0 48 48"><path d="M30 6a10 10 0 0 0-9 14L7 34a4 4 0 0 0 6 6l14-14a10 10 0 0 0 14-9l-6 6-6-2-2-6z" /></svg>}
+                    </span>
+                    <p>{d.line}</p>
+                    <span class="rs-drawer__tag" aria-hidden="true">{d.tag}</span>
+                  </div>
+                </div>
               </li>
             ))}
-          </ol>
-          <p class="rs-card__more">Y muchos servicios más. Pregunta al llamar.</p>
+          </ul>
+          <div class="rs-box__base" aria-hidden="true"><i></i><i></i></div>
         </div>
       </section>
 
-      <!-- Signature: the 24-hour dial, set to the time in San Juan. -->
-      <section class="rs-clock" aria-labelledby="rs-clock-t">
+      <!-- The 24-hour gauge, set to the time in San Juan. -->
+      <section class="rs-clock rs-plate" aria-labelledby="rs-clock-t">
         <div class="rs-clock__in">
-          <div class="rs-dial-box rs-reveal" aria-hidden="true">
-            <svg class="rs-dial" viewBox="0 0 320 320">
-              <circle cx="160" cy="160" r="150" class="rs-dial__rim" />
-              <g class="rs-dial__ticks">
-                {ticks.map((i) => (
-                  <line x1="160" y1={i % 4 === 0 ? 18 : 22} x2="160" y2="30"
-                    class={i % 4 === 0 ? 'rs-tick rs-tick--h' : 'rs-tick'}
-                    transform={`rotate(${i * 3.75} 160 160)`} />
-                ))}
-              </g>
-              <g class="rs-dial__nums">
-                {hours.map((h) => {
-                  const a = (h / 24) * Math.PI * 2;
-                  const x = 160 + Math.sin(a) * 108;
-                  const y = 160 - Math.cos(a) * 108 + 7;
-                  return <text x={x.toFixed(1)} y={y.toFixed(1)} text-anchor="middle">{String(h).padStart(2, '0')}</text>;
-                })}
-              </g>
-              <circle cx="160" cy="160" r="72" class="rs-dial__inner" />
+          <div class="rs-gauge" aria-hidden="true">
+            <svg viewBox="0 0 320 320">
+              <defs>
+                <radialGradient id="rs-bez" cx="35%" cy="30%" r="85%">
+                  <stop offset="0" stop-color="#5a6067" />
+                  <stop offset=".5" stop-color="#25292d" />
+                  <stop offset="1" stop-color="#0b0c0d" />
+                </radialGradient>
+                <radialGradient id="rs-face" cx="50%" cy="40%" r="70%">
+                  <stop offset="0" stop-color="#23272b" />
+                  <stop offset="1" stop-color="#0e1012" />
+                </radialGradient>
+              </defs>
+              <circle cx="160" cy="160" r="156" fill="url(#rs-bez)" />
+              <circle cx="160" cy="160" r="156" fill="none" stroke="#ff6a00" stroke-width="4" />
+              {bolts.map((b) => {
+                const [x, y] = pol(b, 139);
+                return (
+                  <g>
+                    <polygon points={hex(x, y, 9)} class="rs-g-bolt" />
+                    <circle cx={x.toFixed(1)} cy={y.toFixed(1)} r="3.5" class="rs-g-boltc" />
+                  </g>
+                );
+              })}
+              <circle cx="160" cy="160" r="126" fill="url(#rs-face)" stroke="#000" stroke-width="3" />
+              <path d={`M${n1x.toFixed(1)} ${n1y.toFixed(1)}A112 112 0 0 1 ${n2x.toFixed(1)} ${n2y.toFixed(1)}`} class="rs-g-night" />
+              {ticks.map((i) => {
+                const big = i % 4 === 0;
+                const [x1, y1] = pol(i * 3.75, big ? 94 : 100);
+                const [x2, y2] = pol(i * 3.75, 106);
+                return <line x1={x1.toFixed(1)} y1={y1.toFixed(1)} x2={x2.toFixed(1)} y2={y2.toFixed(1)} class={big ? 'rs-g-tk rs-g-tk--b' : 'rs-g-tk'} />;
+              })}
+              {hours.map((h) => {
+                const [x, y] = pol((h / 24) * 360, 76);
+                return <text x={x.toFixed(1)} y={(y + 9).toFixed(1)} text-anchor="middle" class="rs-g-num">{String(h).padStart(2, '0')}</text>;
+              })}
+              <text x="160" y="213" text-anchor="middle" class="rs-g-24">24H</text>
               <g class="rs-hand" data-hand>
-                <line x1="160" y1="172" x2="160" y2="40" />
-                <circle cx="160" cy="40" r="6" />
+                <path d="M160 186L154 160L160 52L166 160Z" class="rs-g-needle" />
+                <circle cx="160" cy="194" r="10" class="rs-g-needle" />
               </g>
-              <circle cx="160" cy="160" r="8" class="rs-dial__pin" />
+              <polygon points={hex(160, 160, 16)} class="rs-g-nut" />
+              <circle cx="160" cy="160" r="6" fill="#0b0c0d" />
             </svg>
-            <p class="rs-dial__label">24<i>h</i></p>
           </div>
           <div class="rs-clock__text">
-            <p class="rs-eyebrow rs-reveal">Destapes 24 horas</p>
-            <h2 id="rs-clock-t" class="rs-h2 rs-reveal">
-              <span data-now-line>A cualquier hora</span><br><em>también cuenta.</em>
-            </h2>
-            <p class="rs-clock__p rs-reveal">
-              Un destape no espera a la mañana. Los destapes de RS Plumbing son las 24 horas: llama a la hora que sea.
-            </p>
-            <a class="rs-text-call rs-reveal" href={phones[0].href}>Llamar al {phones[0].label}</a>
+            <p class="rs-tape">Destapes 24 horas</p>
+            <h2 id="rs-clock-t" class="rs-h2 rs-h2--clock"><span data-now>A cualquier hora.</span></h2>
+            <p class="rs-clock__p">Un destape no espera a mañana. Los destapes de RS Plumbing son las 24 horas: llama a la hora que sea.</p>
+            <a class="rs-line rs-line--hi rs-line--wide" href={phones[0].href} aria-label={`Llamar a RS Plumbing al ${phones[0].label}`}>
+              <span class="rs-line__k">Llamar ahora</span>
+              <span class="rs-line__n">{phones[0].label}</span>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>
+            </a>
           </div>
         </div>
       </section>
 
-      <!-- Directory: every way to reach them. -->
+      <!-- Every way to reach them, on label tape. -->
       <section class="rs-dir" aria-labelledby="rs-dir-t">
         <div class="rs-dir__in">
-          <h2 id="rs-dir-t" class="rs-dir__t rs-reveal">Para <em>llamar.</em></h2>
-          <dl class="rs-dir__list">
+          <h2 id="rs-dir-t" class="rs-h2">Dos líneas.<br><span>Un correo.</span></h2>
+          <ul class="rs-dir__list">
             {phones.map((p) => (
-              <div class="rs-reveal">
-                <dt>{p.name}</dt>
-                <dd><a href={p.href}>{p.label}</a></dd>
-              </div>
+              <li>
+                <span class="rs-dir__k">{p.name}</span>
+                <a class="rs-dir__big" href={p.href}>{p.label}</a>
+              </li>
             ))}
-            <div class="rs-reveal">
-              <dt>Correo</dt>
-              <dd class="rs-dir__mail"><a href={`mailto:${email}`}>{email}</a></dd>
-            </div>
-            <div class="rs-reveal">
-              <dt>Facebook</dt>
-              <dd class="rs-dir__mail"><a href={facebook} target="_blank" rel="noopener">RS Plumbing</a></dd>
-            </div>
-          </dl>
+            <li>
+              <span class="rs-dir__k">Correo</span>
+              <a class="rs-tape rs-tape--link" href={`mailto:${email}`}>{email}</a>
+            </li>
+            <li>
+              <span class="rs-dir__k">Facebook</span>
+              <a class="rs-tape rs-tape--link rs-tape--o" href={facebook} target="_blank" rel="noopener">RS Plumbing ↗</a>
+            </li>
+          </ul>
         </div>
       </section>
     </main>
 
-    <a class="rs-dock" href={phones[0].href} aria-label={`Llamar a RS Plumbing al ${phones[0].label}`}>
-      <span class="rs-dock__k">Llamar</span>
-      <span class="rs-dock__n">{phones[0].label}</span>
-    </a>
+    <nav class="rs-dock" aria-label="Llamar a RS Plumbing">
+      {phones.map((p, i) => (
+        <a class={i === 0 ? 'rs-dock__a rs-dock__a--hi' : 'rs-dock__a'} href={p.href} aria-label={`Llamar a RS Plumbing, ${p.name}: ${p.label}`}>
+          <span>{p.name}</span><b>{p.label}</b>
+        </a>
+      ))}
+    </nav>
   </div>
 </Demo>
 
 <script>
-  const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const root = document.documentElement;
+  const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  /* The dial: the hour in San Juan, right now. */
+  /* The gauge: the hour in San Juan, right now. */
   const hand = document.querySelector<SVGGElement>('[data-hand]');
-  const line = document.querySelector<HTMLElement>('[data-now-line]');
+  const now = document.querySelector<HTMLElement>('[data-now]');
   const parts = new Intl.DateTimeFormat('es-PR', { timeZone: 'America/Puerto_Rico', hour: 'numeric', minute: '2-digit', hour12: false }).formatToParts(new Date());
   const h = Number(parts.find((p) => p.type === 'hour')?.value ?? 0) % 24;
   const m = Number(parts.find((p) => p.type === 'minute')?.value ?? 0);
-  if (hand) {
-    hand.style.setProperty('--a', `${((h + m / 60) / 24) * 360}deg`);
-    hand.classList.add('is-set');
-  }
-  if (line) {
+  if (hand) hand.style.setProperty('--a', `${((h + m / 60) / 24) * 360}deg`);
+  if (now) {
     const t = new Intl.DateTimeFormat('es-PR', { timeZone: 'America/Puerto_Rico', hour: 'numeric', minute: '2-digit' }).format(new Date());
-    line.textContent = `Son las ${t}${t.endsWith('.') ? '' : '.'}`;
+    now.textContent = `Son las ${t.replace(/\.$/, '')}.`;
   }
+
+  /* Drawers: tap to open and close. */
+  const items = [...document.querySelectorAll<HTMLElement>('.rs-drawer')];
+  const setOpen = (li: HTMLElement, open: boolean) => {
+    li.classList.toggle('is-open', open);
+    li.querySelector('button')?.setAttribute('aria-expanded', String(open));
+  };
+  items.forEach((li) => {
+    li.querySelector('button')?.addEventListener('click', () => setOpen(li, !li.classList.contains('is-open')));
+  });
 
   if (still || !('IntersectionObserver' in window)) {
     root.classList.add('rs-still');
+    items.forEach((li) => setOpen(li, true));
+    hand?.classList.add('is-set');
   } else {
-    const io = new IntersectionObserver((entries) => {
-      for (const e of entries) if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); }
-    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.05 });
-    document.querySelectorAll('.rs-reveal').forEach((el) => io.observe(el));
-    requestAnimationFrame(() => root.classList.add('rs-go'));
+    /* Closed until the box scrolls in, then the drawers open one by one. */
+    items.forEach((li) => setOpen(li, false));
+    root.classList.add('rs-anim');
+    /* Checked on every scroll frame (not only by an observer), so a fast
+       flick past the box still opens it. */
+    const box = document.querySelector<HTMLElement>('[data-box]');
+    const g = document.querySelector<HTMLElement>('.rs-gauge');
+    let boxDone = false, gDone = false;
+    const check = () => {
+      const vh = innerHeight;
+      if (!boxDone && box && box.getBoundingClientRect().top < vh * 0.75) {
+        boxDone = true;
+        items.forEach((li, i) => setTimeout(() => setOpen(li, true), 200 + i * 240));
+      }
+      if (!gDone && g && g.getBoundingClientRect().top < vh * 0.8) { gDone = true; hand?.classList.add('is-set'); }
+    };
+    addEventListener('scroll', check, { passive: true });
+    check();
+
+    /* The vest band drifts with the scroll. */
+    const vest = document.querySelector<HTMLElement>('[data-vest]');
+    let tick = false;
+    const move = () => { tick = false; check(); if (vest) vest.style.transform = `translate3d(${(-scrollY * 0.35) % 1200}px,0,0)`; };
+    addEventListener('scroll', () => { if (!tick) { tick = true; requestAnimationFrame(move); } }, { passive: true });
   }
 </script>
 
 <style is:global>
-  /* RS Plumbing: midnight, paper, clean-water cyan. */
+  /* RS Plumbing: black, hi-vis orange, diamond plate, reflective silver. */
   :root {
-    --rs-night: #0b1420;
-    --rs-night-2: #111d2c;
-    --rs-paper: #f2eee6;
-    --rs-paper-2: #e8e2d6;
-    --rs-ink: #0b1420;
-    --rs-muted: #4b5563;
-    --rs-cyan: #7fd8f5;
-    --rs-cyan-ink: #0f5e78; /* cyan for text on paper (AA) */
-    --rs-soft: #c9d3de;
+    --rs-black: #0c0c0c;
+    --rs-coal: #17191b;
+    --rs-orange: #ff6a00;
+    --rs-orange-d: #d65600;
+    --rs-white: #f4f2ee;
+    --rs-mute: #b9bcbf;
     --rs-pad: clamp(1.25rem, 5vw, 4rem);
-    --rs-serif: 'Fraunces', Georgia, 'Times New Roman', serif;
-    --rs-sans: 'Manrope', system-ui, -apple-system, 'Segoe UI', sans-serif;
+    --rs-stencil: 'Big Shoulders Stencil Display', 'Impact', 'Arial Narrow', sans-serif;
+    --rs-sans: 'Archivo', system-ui, -apple-system, 'Segoe UI', sans-serif;
+    /* diamond plate tile, drawn in SVG */
+    --rs-tread: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='36' height='36'%3E%3Cg stroke-linecap='round' fill='none'%3E%3Cg stroke='%23000' stroke-opacity='.55' stroke-width='5'%3E%3Cpath d='M5.5 14.5l8-8M23.5 32.5l8-8M23.5 6.5l8 8M5.5 24.5l8 8'/%3E%3C/g%3E%3Cg stroke='%236b737b' stroke-width='4.2'%3E%3Cpath d='M4.5 13.5l8-8M22.5 31.5l8-8M22.5 5.5l8 8M4.5 23.5l8 8'/%3E%3C/g%3E%3Cg stroke='%23c3cad0' stroke-opacity='.75' stroke-width='1.3'%3E%3Cpath d='M4 12.4l7.4-7.4M22 30.4l7.4-7.4M23.6 5l7.4 7.4M5.6 23l7.4 7.4'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
   }
 
   html { -webkit-text-size-adjust: 100%; }
-  body { margin: 0; background: var(--rs-night); color: var(--rs-paper); font-family: var(--rs-sans); font-size: 1.0625rem; line-height: 1.6; }
+  body { margin: 0; background: var(--rs-black); color: var(--rs-white); font-family: var(--rs-sans); font-size: 1.0625rem; line-height: 1.55; }
   .rs { overflow-x: clip; position: relative; }
   .rs *, .rs *::before, .rs *::after { box-sizing: border-box; }
-  .rs :where(h1, h2, h3, p, ol, dl, dd) { margin: 0; padding: 0; }
+  .rs :where(h1, h2, h3, p, ul) { margin: 0; padding: 0; }
   .rs a { color: inherit; }
-  .rs :focus-visible, .demo-footer :focus-visible { outline: 2px solid var(--rs-cyan); outline-offset: 4px; border-radius: 4px; }
-  .rs em { font-style: italic; }
+  .rs :focus-visible, .demo-footer :focus-visible { outline: 3px solid #fff; outline-offset: 3px; box-shadow: 0 0 0 6px var(--rs-orange); }
 
-  .rs-eyebrow { font-size: .75rem; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; color: var(--rs-cyan); }
-  .rs-cyan { color: var(--rs-cyan); white-space: nowrap; }
+  /* Dark diamond plate */
+  .rs-plate {
+    background-color: #2f3439;
+    background-image:
+      var(--rs-tread),
+      linear-gradient(125deg, rgba(255,255,255,.14), transparent 35%, rgba(255,255,255,.06) 60%, rgba(0,0,0,.35));
+    background-size: 36px 36px, 100% 100%;
+  }
+
+  /* Label-maker tape */
+  .rs-tape {
+    display: inline-block; padding: .28rem .7rem .3rem;
+    background: #111; color: #fff; border-radius: 3px;
+    font-family: var(--rs-sans); font-weight: 800; font-size: .82rem; letter-spacing: .22em; text-transform: uppercase;
+    text-shadow: 0 1px 0 rgba(0,0,0,.9), 0 -1px 0 rgba(255,255,255,.25);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.18), inset 0 -2px 0 rgba(0,0,0,.6), 0 3px 6px rgba(0,0,0,.5);
+    transform: rotate(-1.2deg);
+  }
+  .rs-tape--o { background: var(--rs-orange); color: #111; text-shadow: 0 1px 0 rgba(255,255,255,.35); }
+
+  /* Bolts */
+  .rs-bolt {
+    position: absolute; width: 18px; height: 18px; border-radius: 50%;
+    background: radial-gradient(circle at 35% 30%, #e7ebee, #7d858c 45%, #2b2f33 75%);
+    box-shadow: 0 2px 3px rgba(0,0,0,.6);
+  }
+  .rs-bolt::after { content: ''; position: absolute; left: 3px; right: 3px; top: 8px; height: 2px; background: #2b2f33; transform: rotate(35deg); }
+  .rs-bolt--tl { left: 12px; top: 12px; }
+  .rs-bolt--tr { right: 12px; top: 12px; }
 
   /* ── Bar ── */
   .rs-bar {
     position: sticky; top: 0; z-index: 10;
     display: flex; align-items: center; justify-content: space-between; gap: 1rem;
-    padding: .5rem max(var(--rs-pad), calc((100% - 84rem) / 2 + var(--rs-pad)));
-    background: rgba(11, 20, 32, .82);
-    -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
-    border-bottom: 1px solid rgba(242, 238, 230, .1);
+    padding: .45rem var(--rs-pad) calc(.45rem + 8px);
+    background: var(--rs-black);
   }
-  .rs-brand { display: inline-flex; align-items: center; gap: .6rem; min-height: 44px; text-decoration: none; font-family: var(--rs-serif); font-size: 1.2rem; font-weight: 500; }
+  .rs-bar::after {
+    content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 8px;
+    background: repeating-linear-gradient(-45deg, var(--rs-orange) 0 12px, #111 12px 24px);
+  }
+  .rs-brand { display: inline-flex; align-items: center; gap: .55rem; min-height: 48px; text-decoration: none; }
+  .rs-brand__rs {
+    display: grid; place-items: center; width: 46px; height: 40px;
+    background: var(--rs-orange); color: #111;
+    font-family: var(--rs-stencil); font-weight: 900; font-size: 1.75rem; line-height: 1;
+  }
+  .rs-brand__t { font-family: var(--rs-stencil); font-weight: 900; font-size: 1.5rem; letter-spacing: .08em; text-transform: uppercase; }
   .rs-bar__call {
-    display: inline-flex; align-items: center; min-height: 44px; padding: 0 1.25rem; border-radius: 999px;
-    border: 1px solid rgba(127, 216, 245, .55); color: var(--rs-cyan) !important; text-decoration: none;
-    font-size: .8rem; font-weight: 700; letter-spacing: .16em; text-transform: uppercase;
+    display: inline-flex; align-items: center; min-height: 48px; padding: 0 1.2rem;
+    background: var(--rs-orange); color: #111 !important; text-decoration: none;
+    font-family: var(--rs-stencil); font-weight: 900; font-size: 1.35rem; letter-spacing: .1em; text-transform: uppercase;
   }
-  .rs-bar__call:hover { background: var(--rs-cyan); color: var(--rs-night) !important; }
-
-  /* The handwheel monogram */
-  .rs-wheel { display: block; }
-  .rs-wheel--sm { width: 34px; height: 34px; }
-  .rs-wheel__rim { fill: none; stroke: var(--rs-paper); stroke-width: 6; }
-  .rs-wheel__spoke { stroke: var(--rs-paper); stroke-width: 4; }
-  .rs-wheel__hub { fill: var(--rs-night); stroke: var(--rs-cyan); stroke-width: 3; }
-  .rs-wheel__rs { font-family: var(--rs-serif); font-style: italic; font-weight: 600; font-size: 25px; fill: var(--rs-paper); }
 
   /* ── Hero ── */
-  .rs-hero {
-    position: relative;
-    max-width: 84rem; margin: 0 auto;
-    padding: clamp(2.25rem, 7vw, 6rem) var(--rs-pad) clamp(3.5rem, 8vw, 7rem);
+  .rs-hero { position: relative; border-bottom: 6px solid #000; }
+  .rs-hero__in { max-width: 84rem; margin: 0 auto; padding: clamp(2.25rem, 6vw, 5rem) var(--rs-pad) clamp(2.5rem, 6vw, 5rem); }
+  .rs-title { margin-top: .6rem !important; font-family: var(--rs-stencil); font-weight: 900; text-transform: uppercase; line-height: .8; }
+  .rs-title__rs {
+    display: block; color: var(--rs-orange);
+    font-size: clamp(11rem, 64vw, 26rem); letter-spacing: -.01em;
+    text-shadow: 0 0 2px rgba(255,106,0,.6), 0 0 18px rgba(255,106,0,.25), 0 6px 0 rgba(0,0,0,.45);
   }
-  .rs-hero::before {
-    content: ''; position: absolute; z-index: -1; right: -30vw; top: -20vw; width: 90vw; height: 90vw; max-width: 900px; max-height: 900px;
-    background: radial-gradient(closest-side, rgba(127, 216, 245, .12), transparent 70%);
-    pointer-events: none;
+  .rs-title__p {
+    display: block; margin-top: .1em; color: var(--rs-white);
+    font-size: clamp(3.4rem, 18.5vw, 9rem); letter-spacing: .06em;
+    text-shadow: 0 4px 0 rgba(0,0,0,.6);
   }
-  .rs-hero__seal { position: absolute; right: calc(var(--rs-pad) - .5rem); top: clamp(1.5rem, 5vw, 5rem); width: clamp(7.5rem, 34vw, 19rem); aspect-ratio: 1; }
-  .rs-ring { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
-  .rs-ring text { font-family: var(--rs-sans); font-size: 12.5px; font-weight: 700; letter-spacing: .28em; fill: var(--rs-soft); }
-  .rs-wheel--lg { position: absolute; inset: 22%; width: 56%; height: 56%; }
-  .rs-wheel--lg .rs-wheel__rim { stroke-width: 5; }
-  .rs-wheel--lg .rs-wheel__spoke { stroke-width: 2.5; opacity: .85; }
+  .rs-lede {
+    margin-top: 1.25rem !important;
+    font-family: var(--rs-stencil); font-weight: 800; text-transform: uppercase;
+    font-size: clamp(1.75rem, 8vw, 2.6rem); line-height: 1; letter-spacing: .03em;
+  }
+  .rs-lede span { display: inline-block; background: rgba(12,12,12,.85); padding: .08em .2em; margin: 0 0 .15em; }
+  .rs-hot { color: var(--rs-orange); }
 
-  .rs-eyebrow.rs-up { max-width: 52%; line-height: 1.7; }
-  .rs-title {
-    margin-top: clamp(2.5rem, 12vw, 6rem) !important;
-    font-family: var(--rs-serif); font-weight: 400; line-height: .86; letter-spacing: -.035em;
-    font-variation-settings: 'opsz' 144;
-  }
-  .rs-mask { display: block; overflow: hidden; padding: 0 .08em .06em 0; margin-right: -.08em; }
-  .rs-mask > * { display: block; }
-  .rs-title .rs-mask:first-child { font-size: clamp(8rem, 46vw, 20rem); font-weight: 300; }
-  .rs-title em { font-size: clamp(4.3rem, 23.5vw, 11rem); font-weight: 300; color: var(--rs-cyan); margin-top: -.05em; }
-
-  .rs-lede { text-wrap: pretty; margin-top: 1.5rem !important; max-width: 32ch; font-size: clamp(1.1rem, 4.2vw, 1.3rem); line-height: 1.5; color: var(--rs-soft); }
-  .rs-lines { display: grid; gap: .7rem; margin-top: 2rem; max-width: 32rem; }
+  .rs-lines { display: grid; gap: .8rem; margin-top: 1.5rem; max-width: 36rem; }
   .rs-line {
-    display: grid; grid-template-columns: 1fr auto; align-items: center; column-gap: 1rem;
-    min-height: 4.4rem; padding: .7rem 1.3rem; border-radius: 999px;
-    border: 1px solid rgba(242, 238, 230, .28); text-decoration: none;
-    transition: background .25s ease, color .25s ease, border-color .25s ease;
+    position: relative; display: grid; grid-template-columns: 1fr auto; align-items: center; column-gap: .8rem;
+    padding: .75rem 1rem .8rem; min-height: 5rem;
+    background: var(--rs-black); color: var(--rs-white) !important; text-decoration: none;
+    border: 3px solid var(--rs-orange);
+    box-shadow: 0 6px 0 #000;
   }
-  .rs-line__k { font-size: .7rem; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; color: var(--rs-soft); }
-  .rs-line__n { grid-row: 2; font-family: var(--rs-serif); font-size: 1.7rem; line-height: 1.1; font-variant-numeric: lining-nums; letter-spacing: -.01em; }
-  .rs-line svg { grid-row: 1 / span 2; grid-column: 2; width: 22px; height: 22px; fill: currentColor; }
-  .rs-line--main { background: var(--rs-cyan); color: var(--rs-night) !important; border-color: var(--rs-cyan); }
-  .rs-line--main .rs-line__k { color: #12384a; }
-  .rs-line:hover { border-color: var(--rs-cyan); }
-  .rs-line--main:hover { background: #a6e6fa; }
+  .rs-line--hi {
+    background:
+      linear-gradient(180deg, transparent 0 10px, #d7dde1 10px 15px, #9aa3aa 15px 16px, transparent 16px calc(100% - 16px), #9aa3aa calc(100% - 16px) calc(100% - 15px), #d7dde1 calc(100% - 15px) calc(100% - 10px), transparent calc(100% - 10px)),
+      var(--rs-orange);
+    color: #111 !important; border-color: #111;
+    padding: 1.15rem 1rem 1.2rem;
+  }
+  .rs-line__k { font-weight: 800; font-size: .8rem; letter-spacing: .22em; text-transform: uppercase; }
+  .rs-line__n { grid-row: 2; font-family: var(--rs-stencil); font-weight: 900; font-size: clamp(2.3rem, 10.5vw, 3.6rem); line-height: 1; letter-spacing: .02em; white-space: nowrap; }
+  .rs-line svg { grid-row: 1 / span 2; grid-column: 2; width: 34px; height: 34px; fill: currentColor; }
+  .rs-line:active { transform: translateY(4px); box-shadow: 0 2px 0 #000; }
+  .rs-line:hover { filter: brightness(1.08); }
 
-  /* ── Printed card ── */
-  .rs-card-wrap { background: var(--rs-paper); color: var(--rs-ink); padding: clamp(3.5rem, 9vw, 7rem) var(--rs-pad); }
-  .rs-card {
-    max-width: 40rem; margin: 0 auto; text-align: center;
-    padding: clamp(2.25rem, 7vw, 3.75rem) clamp(1.25rem, 5vw, 3.5rem);
-    border: 1px solid var(--rs-ink); outline: 1px solid var(--rs-ink); outline-offset: -7px;
+  /* ── Vest band ── */
+  .rs-vest {
+    position: relative; overflow: hidden; padding: 1.1rem 0;
+    background:
+      linear-gradient(180deg, transparent 0 10px, #e3e8eb 10px 22px, transparent 22px calc(100% - 22px), #e3e8eb calc(100% - 22px) calc(100% - 10px), transparent calc(100% - 10px)),
+      var(--rs-orange);
+    border-block: 4px solid #000;
   }
-  .rs-card__eyebrow { font-size: .72rem; font-weight: 700; letter-spacing: .22em; text-transform: uppercase; color: var(--rs-cyan-ink); }
-  .rs-card__t { margin-top: .5rem !important; font-family: var(--rs-serif); font-weight: 400; font-style: italic; font-size: clamp(3.2rem, 15vw, 5.5rem); line-height: 1; letter-spacing: -.03em; font-variation-settings: 'opsz' 144; }
-  .rs-orn { width: 9rem; height: 1rem; margin: 1rem auto 0; display: block; }
-  .rs-orn path:first-child { stroke: var(--rs-ink); stroke-width: 1; fill: none; }
-  .rs-orn path + path { fill: var(--rs-cyan-ink); }
-  .rs-menu { list-style: none; margin-top: 2rem !important; text-align: left; }
-  .rs-menu li {
-    display: grid; grid-template-columns: auto 1fr auto; align-items: baseline; column-gap: .6rem;
-    padding: 1.1rem 0; border-bottom: 1px solid rgba(11, 20, 32, .18);
+  .rs-vest::before {
+    content: ''; position: absolute; inset: 10px 0 auto; height: 12px;
+    background: repeating-linear-gradient(90deg, rgba(0,0,0,.08) 0 2px, transparent 2px 5px);
   }
-  .rs-menu li:first-child { border-top: 1px solid rgba(11, 20, 32, .18); }
-  .rs-menu__name { font-family: var(--rs-serif); font-style: italic; font-size: clamp(1.7rem, 7.4vw, 2.4rem); line-height: 1.1; letter-spacing: -.02em; }
-  .rs-menu__dots { border-bottom: 2px dotted rgba(11, 20, 32, .45); transform: translateY(-.35em); }
-  .rs-menu__mark { font-family: var(--rs-serif); font-size: 1.2rem; color: var(--rs-cyan-ink); font-weight: 600; }
-  .rs-menu__note { grid-column: 1 / -1; font-size: .75rem; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; color: var(--rs-muted); margin-top: .15rem; }
-  .rs-card__more { margin-top: 1.75rem !important; font-family: var(--rs-serif); font-style: italic; font-size: 1.15rem; color: var(--rs-muted); }
+  .rs-vest__track { display: flex; width: max-content; padding: 1.2rem 0; will-change: transform; }
+  .rs-vest__track span {
+    display: flex; align-items: center; gap: 1.2rem; padding-right: 1.2rem; white-space: nowrap;
+    font-family: var(--rs-stencil); font-weight: 900; font-size: clamp(2.2rem, 9vw, 4rem); line-height: 1;
+    text-transform: uppercase; letter-spacing: .06em; color: #111;
+  }
+  .rs-vest__track i { width: 16px; height: 16px; background: #111; transform: rotate(45deg); }
 
-  /* ── 24h dial ── */
-  .rs-clock { padding: clamp(4rem, 10vw, 8rem) var(--rs-pad); background: var(--rs-night); }
-  .rs-clock__in { max-width: 84rem; margin: 0 auto; display: grid; gap: 3rem; align-items: center; }
-  .rs-dial-box { position: relative; width: min(100%, 26rem); margin: 0 auto; }
-  .rs-dial { display: block; width: 100%; height: auto; }
-  .rs-dial__rim { fill: var(--rs-night-2); stroke: rgba(242, 238, 230, .2); stroke-width: 1; }
-  .rs-tick { stroke: rgba(242, 238, 230, .35); stroke-width: 1; }
-  .rs-tick--h { stroke: var(--rs-paper); stroke-width: 2; }
-  .rs-dial__nums text { font-family: var(--rs-sans); font-size: 13px; font-weight: 700; letter-spacing: .08em; fill: var(--rs-soft); }
-  .rs-dial__inner { fill: none; stroke: rgba(127, 216, 245, .25); stroke-width: 1; stroke-dasharray: 2 5; }
-  .rs-hand { transform-origin: 160px 160px; transform: rotate(var(--a, 0deg)); opacity: 0; }
-  .rs-hand.is-set { opacity: 1; }
-  .rs-hand line { stroke: var(--rs-cyan); stroke-width: 3; stroke-linecap: round; }
-  .rs-hand circle { fill: var(--rs-cyan); }
-  .rs-dial__pin { fill: var(--rs-paper); }
-  .rs-dial__label {
-    position: absolute; left: 50%; top: 64%; transform: translate(-50%, 0);
-    font-family: var(--rs-serif); font-size: clamp(2rem, 9vw, 2.6rem); line-height: 1; letter-spacing: -.03em; color: var(--rs-paper);
+  /* ── Toolbox ── */
+  .rs-box-wrap { max-width: 84rem; margin: 0 auto; padding: clamp(3rem, 8vw, 6rem) var(--rs-pad); }
+  .rs-h2 {
+    margin-top: .8rem !important;
+    font-family: var(--rs-stencil); font-weight: 900; text-transform: uppercase;
+    font-size: clamp(3.6rem, 17vw, 8rem); line-height: .86; letter-spacing: .02em;
   }
-  .rs-dial__label i { color: var(--rs-cyan); }
-  .rs-h2 { margin-top: 1rem !important; font-family: var(--rs-serif); font-weight: 300; font-size: clamp(2.8rem, 12.5vw, 5.5rem); line-height: .98; letter-spacing: -.035em; font-variation-settings: 'opsz' 144; }
-  .rs-h2 em { color: var(--rs-cyan); }
-  .rs-clock__p { text-wrap: pretty; margin-top: 1.5rem !important; max-width: 34ch; color: var(--rs-soft); font-size: 1.1rem; }
-  .rs-text-call {
-    display: inline-flex; align-items: center; min-height: 44px; margin-top: 1.5rem;
-    font-family: var(--rs-serif); font-style: italic; font-size: 1.35rem; color: var(--rs-cyan) !important;
-    text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 6px;
+  .rs-h2 span { color: var(--rs-orange); }
+  .rs-box-hint { margin-top: 1rem !important; max-width: 28ch; color: var(--rs-mute); font-weight: 700; }
+  .rs-box { margin-top: 2rem; filter: drop-shadow(0 26px 30px rgba(0,0,0,.6)); }
+  .rs-box__lid {
+    position: relative; height: 5.2rem; border-radius: 10px 10px 0 0;
+    border: 3px solid #000; border-bottom-width: 6px;
   }
+  .rs-box__handle {
+    position: absolute; left: 50%; top: -1.6rem; width: 9rem; height: 2.2rem; transform: translateX(-50%);
+    border: 9px solid #111; border-bottom: 0; border-radius: 12px 12px 0 0;
+  }
+  .rs-box__stencil {
+    position: absolute; right: 1rem; bottom: .5rem;
+    font-family: var(--rs-stencil); font-weight: 900; font-size: 2.6rem; line-height: 1; color: var(--rs-orange);
+  }
+  .rs-drawers {
+    list-style: none; padding: .7rem !important; display: grid; gap: .6rem;
+    background: linear-gradient(90deg, #b84a00, var(--rs-orange) 12%, #ff8a2e 50%, var(--rs-orange) 88%, #b84a00);
+    border: 3px solid #000; border-top: 0;
+  }
+  .rs-drawer { background: #111; border-radius: 4px; }
+  .rs-drawer__front {
+    all: unset; box-sizing: border-box; cursor: pointer; position: relative; z-index: 1;
+    display: grid; grid-template-columns: 1fr; gap: .55rem; width: 100%;
+    padding: .8rem .9rem .75rem;
+    background: linear-gradient(180deg, #ff8a2e, var(--rs-orange) 40%, var(--rs-orange-d));
+    border: 2px solid #000; border-radius: 4px;
+    box-shadow: inset 0 2px 0 rgba(255,255,255,.35), inset 0 -3px 0 rgba(0,0,0,.25);
+    transition: transform .6s cubic-bezier(.3, 1.4, .5, 1), box-shadow .6s ease;
+  }
+  .rs-drawer__front:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+  .rs-drawer__label {
+    justify-self: start; padding: .25rem .4rem;
+    background: linear-gradient(180deg, #d9dee2, #9aa3aa); border: 2px solid #3a3f44; border-radius: 3px;
+  }
+  .rs-drawer__label span {
+    display: block; padding: .15rem .6rem; background: #111; color: #fff; border-radius: 2px;
+    font-family: var(--rs-sans); font-weight: 800; font-size: clamp(1rem, 4.6vw, 1.3rem); letter-spacing: .16em; text-transform: uppercase;
+    text-shadow: 0 -1px 0 rgba(255,255,255,.25);
+  }
+  .rs-drawer__pull {
+    display: block; height: 14px; border-radius: 7px;
+    background: linear-gradient(180deg, #000, #2b2f33 60%, #6d757c);
+    box-shadow: 0 2px 0 rgba(255,255,255,.3);
+  }
+  .rs-drawer__tray { display: grid; grid-template-rows: 1fr; transition: grid-template-rows .6s cubic-bezier(.3, 1.2, .5, 1); }
+  .rs-drawer__in {
+    min-height: 0; overflow: hidden;
+    display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 1rem;
+    padding: 1rem;
+    background: radial-gradient(circle at 10% 50%, #2a2d30, #141618);
+  }
+  .rs-drawer__in { transition: padding .6s cubic-bezier(.3, 1.2, .5, 1); }
+  .rs-drawer__icon {
+    display: grid; place-items: center; width: 3.4rem; height: 3.4rem; border-radius: 8px;
+    background: #0a0a0a; box-shadow: inset 0 3px 6px #000, 0 1px 0 rgba(255,255,255,.12);
+  }
+  .rs-drawer__icon svg { width: 2.2rem; height: 2.2rem; fill: none; stroke: var(--rs-orange); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+  .rs-drawer__icon .rs-f { fill: var(--rs-orange); }
+  .rs-drawer__icon .rs-w { stroke: #7fd0ff; }
+  .rs-drawer__in p { font-weight: 700; font-size: 1.1rem; line-height: 1.3; }
+  .rs-drawer__tag { font-family: var(--rs-stencil); font-weight: 900; font-size: 2rem; color: #4a5056; }
+  .rs-js .rs-drawer:not(.is-open) .rs-drawer__tray { grid-template-rows: 0fr; }
+  .rs-js .rs-drawer:not(.is-open) .rs-drawer__in { padding-block: 0; }
+  .rs-drawer.is-open .rs-drawer__front { box-shadow: inset 0 2px 0 rgba(255,255,255,.35), inset 0 -3px 0 rgba(0,0,0,.25), 0 10px 14px -4px rgba(0,0,0,.7); }
+  .rs-box__base { display: flex; justify-content: space-between; padding: 0 1.4rem; }
+  .rs-box__base i { width: 3.2rem; height: .8rem; background: #000; border-radius: 0 0 6px 6px; }
+
+  /* ── 24h gauge ── */
+  .rs-clock { border-block: 6px solid #000; }
+  .rs-clock__in { max-width: 84rem; margin: 0 auto; padding: clamp(3rem, 8vw, 6rem) var(--rs-pad); display: grid; gap: 2rem; }
+  .rs-gauge { width: min(100%, 26rem); justify-self: center; filter: drop-shadow(0 20px 24px rgba(0,0,0,.7)); }
+  .rs-gauge svg { display: block; width: 100%; height: auto; }
+  .rs-g-bolt { fill: #8d959c; stroke: #16191c; stroke-width: 1.5; }
+  .rs-g-boltc { fill: #3a4046; }
+  .rs-g-night { fill: none; stroke: var(--rs-orange); stroke-width: 10; stroke-dasharray: 6 5; opacity: .9; }
+  .rs-g-tk { stroke: #9ea6ad; stroke-width: 1.4; }
+  .rs-g-tk--b { stroke: #fff; stroke-width: 4; }
+  .rs-g-num { font-family: var(--rs-stencil); font-weight: 900; font-size: 25px; fill: #fff; }
+  .rs-g-24 { font-family: var(--rs-stencil); font-weight: 900; font-size: 30px; fill: var(--rs-orange); letter-spacing: .04em; }
+  .rs-g-needle { fill: var(--rs-orange); stroke: #000; stroke-width: 1.5; }
+  .rs-g-nut { fill: #c3cad0; stroke: #16191c; stroke-width: 2; }
+  .rs-hand { transform-box: view-box; transform-origin: 50% 50%; transform: rotate(var(--a, 0deg)); }
+  .rs-clock__text { background: rgba(12,12,12,.9); border: 3px solid #000; padding: 1.5rem 1.25rem 1.6rem; }
+  .rs-h2--clock { font-size: clamp(3rem, 14vw, 6.5rem); }
+  .rs-h2--clock span { color: var(--rs-white); }
+  .rs-clock__p { margin-top: 1rem !important; max-width: 34ch; color: #e3e1dc; font-size: 1.15rem; }
+  .rs-line--wide { margin-top: 1.5rem; max-width: 30rem; }
 
   /* ── Directory ── */
-  .rs-dir { background: var(--rs-paper); color: var(--rs-ink); padding: clamp(4rem, 10vw, 8rem) var(--rs-pad) clamp(4rem, 10vw, 7rem); }
-  .rs-dir__in { max-width: 84rem; margin: 0 auto; }
-  .rs-dir__t { font-family: var(--rs-serif); font-weight: 300; font-size: clamp(3.6rem, 18vw, 9rem); line-height: .9; letter-spacing: -.04em; font-variation-settings: 'opsz' 144; }
-  .rs-dir__t em { color: var(--rs-cyan-ink); }
-  .rs-dir__list { margin-top: 2.5rem !important; border-top: 1px solid var(--rs-ink); }
-  .rs-dir__list > div { display: grid; gap: .2rem; padding: 1.15rem 0 1.25rem; border-bottom: 1px solid rgba(11, 20, 32, .25); }
-  .rs-dir__list dt { font-size: .72rem; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; color: var(--rs-muted); }
-  .rs-dir__list dd a {
-    display: inline-block; text-decoration: none;
-    font-family: var(--rs-serif); font-size: clamp(2.3rem, 11vw, 4.5rem); line-height: 1.05; letter-spacing: -.025em;
-    font-variant-numeric: lining-nums;
+  .rs-dir { background: var(--rs-black); }
+  .rs-dir__in { max-width: 84rem; margin: 0 auto; padding: clamp(3rem, 8vw, 6rem) var(--rs-pad) clamp(4rem, 9vw, 7rem); }
+  .rs-dir__list { list-style: none; margin-top: 2rem !important; display: grid; gap: 1.3rem; }
+  .rs-dir__list li { display: grid; gap: .35rem; justify-items: start; padding-bottom: 1.2rem; border-bottom: 2px dashed #3a3f44; }
+  .rs-dir__k { font-weight: 800; font-size: .8rem; letter-spacing: .22em; text-transform: uppercase; color: var(--rs-mute); }
+  .rs-dir__big {
+    font-family: var(--rs-stencil); font-weight: 900; font-size: clamp(3rem, 15vw, 5.5rem); line-height: 1;
+    text-decoration: none; color: var(--rs-orange);
   }
-  .rs-dir__list dd a:hover { color: var(--rs-cyan-ink); }
-  .rs-dir__list .rs-dir__mail a { font-style: italic; font-size: clamp(1.35rem, 6vw, 2.4rem); overflow-wrap: anywhere; padding: .3rem 0; }
+  .rs-dir__big:hover { color: #fff; }
+  .rs-tape--link { display: inline-flex; align-items: center; min-height: 48px; padding: .5rem .9rem; text-decoration: none; font-size: clamp(.8rem, 3.8vw, 1rem); letter-spacing: .12em; text-transform: none; max-width: 100%; overflow-wrap: anywhere; }
 
-  /* ── Dock ── */
+  /* ── Dock (phone) ── */
   .rs-dock {
-    position: fixed; z-index: 20; left: 50%; bottom: max(14px, env(safe-area-inset-bottom));
-    transform: translateX(-50%);
-    display: inline-flex; align-items: baseline; gap: .8rem; white-space: nowrap;
-    min-height: 54px; padding: .85rem 1.6rem; border-radius: 999px;
-    background: var(--rs-cyan); color: var(--rs-night) !important; text-decoration: none;
-    box-shadow: 0 16px 40px -12px rgba(0, 0, 0, .6);
+    position: fixed; z-index: 20; left: 0; right: 0; bottom: 0;
+    display: grid; grid-template-columns: 1fr 1fr;
+    padding-bottom: env(safe-area-inset-bottom); background: #000;
+    border-top: 4px solid #000;
+    box-shadow: 0 -10px 24px rgba(0,0,0,.5);
   }
-  .rs-dock__k { font-size: .75rem; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; }
-  .rs-dock__n { font-family: var(--rs-serif); font-size: 1.35rem; line-height: 1; }
+  .rs-dock__a {
+    display: grid; align-content: center; min-height: 64px; padding: .4rem .9rem;
+    background: var(--rs-coal); color: var(--rs-white) !important; text-decoration: none;
+    border-top: 4px solid var(--rs-orange);
+  }
+  .rs-dock__a--hi { background: var(--rs-orange); color: #111 !important; border-top-color: #111; }
+  .rs-dock__a span { font-weight: 800; font-size: .72rem; letter-spacing: .2em; text-transform: uppercase; }
+  .rs-dock__a b { font-family: var(--rs-stencil); font-weight: 900; font-size: 1.6rem; line-height: 1; }
 
   /* ── Footer from the Demo layout ── */
-  .demo-footer { background: var(--rs-night); color: var(--rs-soft); text-align: center; padding: 2.25rem var(--rs-pad) 6.5rem; font-size: .8125rem; line-height: 1.7; }
-  .demo-footer p { margin: 0 auto; max-width: 40rem; }
+  .demo-footer {
+    position: relative; background: #000; color: #cfcfcf;
+    padding: 2.4rem var(--rs-pad) calc(2rem + 76px);
+    font-family: var(--rs-sans); font-size: .9rem; line-height: 1.7;
+  }
+  .demo-footer::before {
+    content: ''; position: absolute; left: 0; right: 0; top: 0; height: 10px;
+    background: repeating-linear-gradient(-45deg, var(--rs-orange) 0 12px, #111 12px 24px);
+  }
+  .demo-footer p { margin: 0 auto; max-width: 84rem; }
   .demo-footer p + p { margin-top: .6rem; }
-  .demo-footer a { color: var(--rs-paper); }
+  .demo-footer a { color: #fff; }
 
   /* ── Wider screens ── */
   @media (min-width: 900px) {
-    .rs-hero { display: grid; grid-template-columns: 7fr 5fr; column-gap: 3rem; }
-    .rs-hero > * { grid-column: 1; }
-    .rs-eyebrow.rs-up { max-width: none; }
-    .rs-title { margin-top: 2.5rem !important; }
-    .rs-hero__seal { position: relative; grid-column: 2; grid-row: 1 / span 4; right: auto; top: auto; align-self: center; justify-self: end; width: min(100%, 24rem); }
-    .rs-title .rs-mask:first-child { font-size: clamp(9rem, 15vw, 15rem); }
-    .rs-title em { font-size: clamp(5rem, 9vw, 9rem); }
-    .rs-lines { grid-template-columns: 1fr 1fr; max-width: 40rem; }
-    .rs-clock__in { grid-template-columns: 5fr 6fr; gap: 5rem; }
-    .rs-dir__in { display: grid; grid-template-columns: 5fr 7fr; gap: 4rem; align-items: start; }
+    .rs-hero__in { display: grid; grid-template-columns: 1.1fr 1fr; column-gap: 4rem; align-items: end; }
+    .rs-hero__in > .rs-tape { grid-column: 1 / -1; justify-self: start; }
+    .rs-title { grid-row: 2 / span 2; }
+    .rs-title__rs { font-size: clamp(14rem, 28vw, 26rem); }
+    .rs-title__p { font-size: clamp(5rem, 8vw, 8rem); }
+    .rs-lede { grid-column: 2; grid-row: 2; align-self: end; }
+    .rs-lines { grid-column: 2; grid-row: 3; }
+    .rs-box-wrap { display: grid; grid-template-columns: 4fr 7fr; column-gap: 4rem; align-items: start; }
+    .rs-box { margin-top: 2.4rem; }
+    .rs-clock__in { grid-template-columns: 1fr 1fr; align-items: center; column-gap: 4rem; }
+    .rs-dir__in { display: grid; grid-template-columns: 5fr 7fr; column-gap: 4rem; }
     .rs-dir__list { margin-top: 0 !important; }
     .rs-dock { display: none; }
-    .demo-footer { padding-bottom: 2.25rem; }
+    .demo-footer { padding-bottom: 2rem; }
   }
 
   /* ── Motion ── */
-  .rs-js:not(.rs-still) .rs-mask > * { transform: translateY(102%); transition: transform 1.1s cubic-bezier(.2, .75, .15, 1); transition-delay: calc(var(--d) * 120ms); }
-  .rs-js:not(.rs-still) .rs-up { opacity: 0; transform: translateY(16px); transition: opacity .9s ease, transform .9s cubic-bezier(.2, .75, .15, 1); transition-delay: calc(var(--d) * 120ms + 200ms); }
-  .rs-go .rs-mask > *, .rs-go .rs-up { transform: none !important; opacity: 1 !important; }
-  .rs-js:not(.rs-still) .rs-reveal { opacity: 0; transform: translateY(24px); transition: opacity .9s ease, transform .9s cubic-bezier(.2, .75, .15, 1); }
-  .rs-js:not(.rs-still) .rs-reveal.is-in { opacity: 1; transform: none; }
-  .rs-js:not(.rs-still) .rs-ring { animation: rs-turn 60s linear infinite; }
-  .rs-js:not(.rs-still) .rs-wheel--lg { animation: rs-turn 24s linear infinite reverse; }
-  .rs-js:not(.rs-still) .rs-hand.is-set { transition: transform 2.2s cubic-bezier(.2, .75, .15, 1) .3s; }
-  .rs-js:not(.rs-still) .rs-dial-box:not(.is-in) .rs-hand { transform: rotate(0deg); }
-  @keyframes rs-turn { to { transform: rotate(360deg); } }
-
+  .rs-anim .rs-hand { transform: rotate(0deg); transition: transform 1.8s cubic-bezier(.3, 1.35, .45, 1); }
+  .rs-anim .rs-hand.is-set { transform: rotate(var(--a, 0deg)); }
   @media (prefers-reduced-motion: reduce) {
     .rs *, .rs *::before, .rs *::after { animation: none !important; transition: none !important; }
   }

@@ -2,24 +2,25 @@
 /* The Demo for Dolce Karamella: https://demo.esensee.app/dolce-karamella/
 
    Everything this Demo needs lives in this folder: its page, its styles (the
-   <style> below), its photos and its typefaces in _assets/. Deleting the
-   folder takes the Demo down.
+   <style> below) and its photos in _assets/. Deleting the folder takes it down.
 
    Where each fact comes from (all public):
    - Its Google Business Profile: name, address, phone, hours, the 5.0 rating
      over 61 reviews, the Maps link, and the six photos in _assets/ (posted by
-     the business itself).
+     the business itself). "Cake & Pastry Shop" is painted on its storefront.
    - Quotes are excerpts of reviews on that profile, word for word.
    - "Antojos" are the things its reviewers name, each with the reviewer's own
-     word for it. Not a menu: no prices, nothing the business hasn't shown.
+     words for it. Not a menu: no prices, nothing the business hasn't shown.
    - Facebook and Instagram: the business's own pages.
 
-   The look: a cake atelier after dark. Deep plum (the lettering on its sign),
-   lilac (its walls), caramel (its oval sign) on warm cream. One typeface with
-   character, Fraunces, soft and a little wonky in italic; Figtree for reading.
-   Arches and ovals throughout, like the sign over its door.
-   The signature: the name set huge in cream on plum, and the swirl cake in a
-   tall arch with a caramel seal turning slowly against it. */
+   The idea: caramel and frosting. The page is iced like one of its cakes.
+   A glossy caramel band runs across the top and drips down; the drips run
+   longer as you scroll (the signature), and drip again over the reviews.
+   Piped pearl borders, rosettes and scalloped frosting edges between
+   sections. Lilac from its storefront, caramel from its oval sign, plum from
+   its lettering, fuchsia and gold from its cakes.
+   Type: Shrikhand (plump, glossy, sweet) for display, Fredoka (soft and
+   rounded) for reading. Its cakes sit under glass cake domes. */
 import { Image } from 'astro:assets';
 import Demo from '../../layouts/Demo.astro';
 import fachada from './_assets/photo-1.jpg';
@@ -28,8 +29,6 @@ import hojas from './_assets/photo-3.jpg';
 import pinceladas from './_assets/photo-4.jpg';
 import fucsia from './_assets/photo-5.jpg';
 import remolino from './_assets/photo-6.jpg';
-import frauncesUrl from './_assets/fonts/fraunces.woff2?url';
-import frauncesItalicUrl from './_assets/fonts/fraunces-italic.woff2?url';
 
 const phone = '(787) 473-1043';
 const tel = 'tel:+17874731043';
@@ -40,258 +39,320 @@ const instagram = 'https://www.instagram.com/dolcekaramellacakes/';
 
 /* Hours as Google lists them. `day` is JavaScript's getDay(): 0 is Sunday. */
 const hours = [
-  { day: 2, name: 'Martes', open: true },
-  { day: 3, name: 'Miércoles', open: true },
-  { day: 4, name: 'Jueves', open: true },
-  { day: 5, name: 'Viernes', open: true },
-  { day: 6, name: 'Sábado', open: true },
-  { day: 0, name: 'Domingo', open: false },
-  { day: 1, name: 'Lunes', open: false },
+  { day: 2, name: 'Martes', short: 'Mar', open: true },
+  { day: 3, name: 'Miércoles', short: 'Mié', open: true },
+  { day: 4, name: 'Jueves', short: 'Jue', open: true },
+  { day: 5, name: 'Viernes', short: 'Vie', open: true },
+  { day: 6, name: 'Sábado', short: 'Sáb', open: true },
+  { day: 0, name: 'Domingo', short: 'Dom', open: false },
+  { day: 1, name: 'Lunes', short: 'Lun', open: false },
 ];
 
-/* The cakes, as the business photographed them. Captions describe what's in the photo. */
-const plates = [
+/* The caramel drips: where each hangs (% across), how thick (px), how long
+   it starts (b) and how much further it runs as you scroll (x), both as a
+   share of the drip's full run. `w` marks drips shown only on wide screens. */
+const drips = [
+  { l: 3, w: 15, b: 0.16, x: 0.34 },
+  { l: 9, w: 9, b: 0.06, x: 0.1, wide: true },
+  { l: 14, w: 20, b: 0.3, x: 0.62 },
+  { l: 22, w: 11, b: 0.1, x: 0.2 },
+  { l: 29, w: 13, b: 0.08, x: 0.14, wide: true },
+  { l: 35, w: 17, b: 0.2, x: 0.44 },
+  { l: 44, w: 10, b: 0.07, x: 0.12 },
+  { l: 51, w: 22, b: 0.36, x: 0.64, wide: true },
+  { l: 57, w: 14, b: 0.14, x: 0.3 },
+  { l: 66, w: 19, b: 0.26, x: 0.56 },
+  { l: 73, w: 9, b: 0.06, x: 0.1, wide: true },
+  { l: 79, w: 12, b: 0.12, x: 0.22 },
+  { l: 87, w: 18, b: 0.22, x: 0.5 },
+  { l: 95, w: 11, b: 0.09, x: 0.16 },
+];
+
+/* The cakes under glass. Captions describe what's in the photo. */
+const vitrina = [
   {
     src: fucsia,
-    n: '01',
-    caption: 'Fucsia, rosetas y confeti dorado',
-    alt: 'Bizcocho fucsia de crema con textura en franjas, una corona de rosetas con perlas doradas y confeti dorado en la base.',
-    pos: '50% 45%',
-  },
-  {
-    src: hojas,
-    n: '02',
-    caption: 'Blanco, hojas verdes y filos de oro',
-    alt: 'Bizcocho blanco de crema peinada con hojas verdes pintadas con espátula, filos dorados y perlas doradas.',
-    pos: '50% 40%',
+    name: 'Fucsia y oro',
+    note: 'Rosetas, perlas y confeti dorado',
+    alt: 'Bizcocho fucsia de crema con textura en franjas, una corona de rosetas con perlas doradas en el tope y confeti dorado en la base.',
+    pos: '50% 60%',
   },
   {
     src: pinceladas,
-    n: '03',
-    caption: 'Pinceladas en rosa con perlas',
-    alt: 'Bizcocho blanco con pinceladas de crema en tonos de rosa y vino alrededor de la base, con perlas doradas y rosadas.',
-    pos: '50% 50%',
+    name: 'Pinceladas en rosa',
+    note: 'Crema peinada y perlitas',
+    alt: 'Bizcocho blanco de crema peinada con pinceladas en tonos de rosa y vino alrededor de la base, con perlas doradas y rosadas.',
+    pos: '50% 62%',
+  },
+  {
+    src: hojas,
+    name: 'Hojas con filo de oro',
+    note: 'Verde, blanco y dorado',
+    alt: 'Bizcocho blanco de crema peinada con hojas verdes pintadas con espátula, filos dorados y perlas doradas.',
+    pos: '50% 58%',
   },
 ];
 
-/* What reviewers name, and the word they used for it. */
+/* What reviewers name, and their words for it. */
 const antojos = [
-  { item: 'Bizcocho de cumpleaños', word: 'a todos nos encantó' },
-  { item: 'Flan de queso', word: 'a otro nivel' },
-  { item: 'Bolitas de coco', word: 'las mejores' },
-  { item: 'Dulces de calabaza', word: 'super rico' },
-  { item: 'Coquito de calabaza', word: 'a otro nivel de rico' },
-  { item: 'Café pumpkin spice', word: 'de la casa' },
-  { item: 'Café', word: 'exquisito' },
-  { item: 'Tortilla española', word: 'entre otras delicias' },
+  { item: 'Bizcocho de cumpleaños', word: '“a todos nos encantó”', tone: 'a' },
+  { item: 'Flan de queso', word: '“a otro nivel”', tone: 'b' },
+  { item: 'Bolitas de coco', word: '“las mejores”', tone: 'c' },
+  { item: 'Coquito de calabaza', word: '“a otro nivel de rico”', tone: 'a' },
+  { item: 'Dulces de calabaza', word: '“super rico”', tone: 'c' },
+  { item: 'Café pumpkin spice', word: '“de la casa”', tone: 'b' },
+  { item: 'Tortilla española', word: '“entre otras delicias”', tone: 'a' },
 ];
-
-/* The seal's text, set on a circle. */
-const seal = '5.0 en Google · 61 reseñas · Trujillo Alto · ';
 ---
 <Demo
   business="Dolce Karamella"
-  description="Repostería en Trujillo Alto: bizcochos para tus celebraciones, dulces y café. Martes a sábado, 9 a. m. a 6 p. m."
+  description="Dolce Karamella, cake & pastry shop en Trujillo Alto: bizcochos para celebrar, dulces y café. Martes a sábado, 9 a. m. a 6 p. m."
   lang="es"
-  brand="#2a1236"
+  brand="#4a1d6b"
 >
   <Fragment slot="head">
     <script is:inline>document.documentElement.classList.add('dk-js');</script>
-    <link rel="preload" href={frauncesUrl} as="font" type="font/woff2" crossorigin />
-    <link rel="preload" href={frauncesItalicUrl} as="font" type="font/woff2" crossorigin />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400..700&family=Shrikhand&display=swap"
+    />
   </Fragment>
 
+  <!-- Shapes used more than once: a piped rosette, seen from above. -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <symbol id="dk-rosette" viewBox="0 0 100 100">
+        <g fill="none" stroke-linecap="round">
+          <path stroke="var(--ro-shadow, rgba(46,15,69,.28))" stroke-width="9" d="M50 52 m-5 0 a5 5 0 1 1 10 0 a10 10 0 1 1 -20 0 a15 15 0 1 1 30 0 a20 20 0 1 1 -40 0 a25 25 0 1 1 50 0 a30 30 0 1 1 -60 0" transform="translate(2 3)" />
+          <path stroke="var(--ro-body, #f08cbd)" stroke-width="9" d="M50 52 m-5 0 a5 5 0 1 1 10 0 a10 10 0 1 1 -20 0 a15 15 0 1 1 30 0 a20 20 0 1 1 -40 0 a25 25 0 1 1 50 0 a30 30 0 1 1 -60 0" />
+          <path stroke="rgba(255,255,255,.55)" stroke-width="2.2" d="M50 52 m-5 0 a5 5 0 1 1 10 0 a10 10 0 1 1 -20 0 a15 15 0 1 1 30 0 a20 20 0 1 1 -40 0 a25 25 0 1 1 50 0 a30 30 0 1 1 -60 0" transform="translate(-1.5 -2)" />
+        </g>
+        <circle fill="var(--ro-pearl, #e2b54a)" cx="50" cy="50" r="6" />
+        <circle cx="48" cy="48" r="2" fill="#fff" opacity="0.9" />
+      </symbol>
+    </defs>
+  </svg>
+
   <div class="dk">
-    <!-- Top bar -->
-    <div class="bar">
-      <a class="mark" href="#inicio" aria-label="Dolce Karamella, inicio">
-        <svg viewBox="0 0 120 64" aria-hidden="true">
-          <ellipse cx="60" cy="32" rx="57" ry="29" />
-          <text x="60" y="41" text-anchor="middle">DK</text>
-        </svg>
-      </a>
-      <a class="bar-call" href={tel}>Llamar <span aria-hidden="true">→</span></a>
-    </div>
+    <!-- The caramel, poured across the top -->
+    <header class="top" data-top>
+      <div class="band">
+        <a class="mark" href="#inicio">Dolce Karamella</a>
+        <a class="top-call" href={tel}>Llamar</a>
+      </div>
+      <div class="drips" aria-hidden="true" data-drips>
+        {drips.map((d) => (
+          <span
+            class={`drip${d.wide ? ' drip-wide' : ''}`}
+            style={`--l:${d.l}%;--w:${d.w}px;--b:${d.b};--x:${d.x}`}
+          ><i></i></span>
+        ))}
+      </div>
+    </header>
 
     <main id="inicio">
       <!-- Hero -->
-      <header class="hero">
-        <p class="eyebrow up"><span class="rule" aria-hidden="true"></span>Repostería · Trujillo Alto</p>
-
-        <h1 class="name">
-          <span class="line"><span class="in">Dolce</span></span>
-          <span class="line line-2"><span class="in">Karamella</span></span>
-        </h1>
-
-        <div class="hero-grid">
-          <div class="hero-copy">
-            <p class="lede up" style="--d: 3">
-              Bizcochos para celebrar, dulces y café, en una <em>joya escondida</em> de Trujillo Alto.
-            </p>
-            <p class="score up" style="--d: 4">
-              <span class="score-n">5.0</span>
-              <span class="score-stars" aria-hidden="true">★★★★★</span>
-              <span class="score-t">61 reseñas en Google</span>
-            </p>
-            <div class="actions up" style="--d: 5">
-              <a class="btn btn-solid" href={tel}>Llamar</a>
-              <a class="btn btn-line" href={maps} target="_blank" rel="noopener">Cómo llegar</a>
-            </div>
-            <p class="status up" style="--d: 6" data-status>Martes a sábado · 9:00&nbsp;a.&nbsp;m. – 6:00&nbsp;p.&nbsp;m.</p>
+      <section class="hero" aria-labelledby="dk-name">
+        <div class="hero-copy">
+          <p class="kicker">Cake &amp; Pastry Shop · Trujillo Alto</p>
+          <h1 class="name" id="dk-name">
+            <span class="n1">Dolce</span>
+            <span class="n2">Karamella</span>
+          </h1>
+          <p class="lede">
+            Bizcochos que dan gusto mirar y más gusto comer. Dulces, café y un rincón lila para quedarse un rato.
+          </p>
+          <div class="actions">
+            <a class="btn btn-plum" href={tel}>Llamar</a>
+            <a class="btn btn-cream" href={maps} target="_blank" rel="noopener">Cómo llegar</a>
           </div>
+          <p class="status">Martes a sábado · 9:00&nbsp;a.&nbsp;m. a 6:00&nbsp;p.&nbsp;m.</p>
+        </div>
 
-          <figure class="arch">
-            <div class="arch-frame">
-              <Image
-                src={remolino}
-                width={900}
-                widths={[360, 560, 900]}
-                sizes="(min-width: 64rem) 30rem, 78vw"
-                alt="Bizcocho de Dolce Karamella con un remolino de crema rosa, turquesa y dorado en el tope y pinceladas en los lados."
-                loading="eager"
-                fetchpriority="high"
-              />
-            </div>
-            <svg class="seal" viewBox="0 0 200 200" aria-hidden="true">
-              <defs>
-                <path id="dk-ring" d="M100,100 m-74,0 a74,74 0 1,1 148,0 a74,74 0 1,1 -148,0" />
-              </defs>
-              <circle cx="100" cy="100" r="98" class="seal-disc" />
-              <g class="seal-turn">
-                <text><textPath href="#dk-ring" textLength="462">{seal}</textPath></text>
-              </g>
-              <text x="100" y="118" text-anchor="middle" class="seal-star">★</text>
+        <figure class="hero-cake">
+          <div class="plate">
+            <Image
+              src={remolino}
+              width={900}
+              widths={[380, 600, 900]}
+              sizes="(min-width: 64rem) 34rem, 86vw"
+              alt="Bizcocho de Dolce Karamella con un remolino de crema rosa, turquesa y dorado en el tope y pinceladas de crema en los lados."
+              loading="eager"
+              fetchpriority="high"
+            />
+            <svg class="pearls" viewBox="0 0 100 100" aria-hidden="true">
+              <circle class="pearls-shadow" cx="50.4" cy="50.8" r="47.6" pathLength="100" />
+              <circle class="pearls-body" cx="50" cy="50" r="47.6" pathLength="100" />
+              <circle class="pearls-shine" cx="49.6" cy="49.5" r="47.6" pathLength="100" />
             </svg>
-            <figcaption>El remolino, en rosa, turquesa y oro.</figcaption>
-          </figure>
-        </div>
-      </header>
-
-      <!-- 01 La colección -->
-      <section class="coleccion" aria-labelledby="col-h">
-        <div class="head">
-          <p class="num" data-r>01 <span>La colección</span></p>
-          <h2 id="col-h" data-r>Bellos por fuera, <em>diferentes</em> por dentro.</h2>
-          <p class="sub" data-r>Para cumpleaños, regalos y sorpresas. Llama y cuéntale tu idea.</p>
-        </div>
-
-        <div class="plates">
-          {plates.map((p, i) => (
-            <figure class={`plate plate-${i + 1}`} data-r>
-              <div class="plate-frame">
-                <Image
-                  src={p.src}
-                  width={820}
-                  widths={[320, 520, 820]}
-                  sizes={i === 0 ? '(min-width: 64rem) 34rem, 100vw' : '(min-width: 64rem) 24rem, 68vw'}
-                  alt={p.alt}
-                  loading="lazy"
-                  style={`object-position: ${p.pos}`}
-                />
-              </div>
-              <figcaption><span>Nº {p.n}</span>{p.caption}</figcaption>
-            </figure>
-          ))}
-        </div>
+          </div>
+          <p class="sticker" aria-label="5.0 de 5 en Google, 61 reseñas">
+            <span class="st-n">5.0</span>
+            <span class="st-s" aria-hidden="true">★★★★★</span>
+            <span class="st-t">61 reseñas<br />en Google</span>
+          </p>
+          <svg class="ro ro-1" aria-hidden="true"><use href="#dk-rosette" /></svg>
+          <svg class="ro ro-2" aria-hidden="true"><use href="#dk-rosette" /></svg>
+        </figure>
       </section>
 
-      <!-- Cupcakes, edge to edge -->
-      <figure class="band">
-        <Image
-          src={cupcakes}
-          width={1600}
-          widths={[480, 900, 1600]}
-          sizes="100vw"
-          alt="Una bandeja llena de mini cupcakes de chocolate, cada uno con una flor de crema rosa pálido y una perlita blanca."
-          loading="lazy"
-        />
-        <figcaption>Nº 04 · Mini cupcakes de chocolate con flor de crema</figcaption>
-      </figure>
+      <!-- La vitrina -->
+      <section class="vitrina" aria-labelledby="vit-h">
+        <div class="piping" aria-hidden="true"></div>
+        <div class="wrap">
+          <div class="sec-head">
+            <p class="kicker kicker-plum" data-r>La vitrina</p>
+            <h2 id="vit-h" data-r>Bellos por fuera, <span class="c">diferentes</span> por dentro.</h2>
+            <p class="sub" data-r>Para cumpleaños, regalos y sorpresas. Llama, cuéntale tu idea y celebra con uno de estos.</p>
+          </div>
 
-      <!-- 02 Antojos -->
-      <section class="antojos" aria-labelledby="ant-h">
-        <div class="card" data-r>
-          <svg class="card-mark" viewBox="0 0 120 64" aria-hidden="true">
-            <ellipse cx="60" cy="32" rx="57" ry="29" />
-            <text x="60" y="41" text-anchor="middle">DK</text>
-          </svg>
-          <p class="num num-c">02 <span>Antojos</span></p>
-          <h2 id="ant-h">Lo que piden <em>sus clientes</em></h2>
-          <p class="card-note">Cada uno, con la palabra que usaron en Google.</p>
-          <ul class="carta">
-            {antojos.map((a) => (
-              <li>
-                <span class="it">{a.item}</span>
-                <span class="dots" aria-hidden="true"></span>
-                <span class="wd">“{a.word}”</span>
+          <ul class="domes">
+            {vitrina.map((v, i) => (
+              <li class={`dome-item dome-${i + 1}`} data-r>
+                <figure>
+                  <div class="dome">
+                    <span class="knob" aria-hidden="true"></span>
+                    <div class="glass">
+                      <Image
+                        src={v.src}
+                        width={760}
+                        widths={[340, 520, 760]}
+                        sizes="(min-width: 64rem) 22rem, 84vw"
+                        alt={v.alt}
+                        loading="lazy"
+                        style={`object-position: ${v.pos}`}
+                      />
+                      <span class="shine" aria-hidden="true"></span>
+                    </div>
+                    <span class="stand" aria-hidden="true"></span>
+                  </div>
+                  <figcaption>
+                    <span class="cap-name">{v.name}</span>
+                    <span class="cap-note">{v.note}</span>
+                  </figcaption>
+                </figure>
               </li>
             ))}
           </ul>
-          <p class="card-foot">¿Qué hay hoy? <a href={tel}>Llama y pregunta</a>.</p>
+
+          <figure class="tray" data-r>
+            <div class="tray-frame">
+              <Image
+                src={cupcakes}
+                width={1400}
+                widths={[480, 900, 1400]}
+                sizes="(min-width: 64rem) 64rem, 92vw"
+                alt="Una bandeja llena de mini cupcakes de chocolate, cada uno con una flor de crema rosa pálido y una perlita blanca."
+                loading="lazy"
+              />
+            </div>
+            <figcaption><span class="cap-name">Mini cupcakes de chocolate</span> con su flor de crema y su perlita.</figcaption>
+          </figure>
         </div>
       </section>
 
-      <!-- 03 Reseñas -->
+      <!-- Antojos -->
+      <section class="antojos" aria-labelledby="ant-h">
+        <div class="scallop scallop-top" aria-hidden="true"></div>
+        <div class="wrap">
+          <p class="kicker kicker-cream" data-r>Antojos</p>
+          <h2 id="ant-h" data-r>Lo que piden <span class="c">una y otra vez</span></h2>
+          <p class="sub sub-cream" data-r>Cada uno, con las palabras de sus clientes en Google.</p>
+          <ul class="candies">
+            {antojos.map((a) => (
+              <li class={`candy candy-${a.tone}`} data-r>
+                <span class="it">{a.item}</span>
+                <span class="wd">{a.word}</span>
+              </li>
+            ))}
+          </ul>
+          <p class="ant-foot" data-r>¿Qué hay hoy en la vitrina? <a href={tel}>Llama y pregunta</a></p>
+        </div>
+        <div class="scallop scallop-bottom" aria-hidden="true"></div>
+      </section>
+
+      <!-- Reseñas, under a second pour of caramel -->
       <section class="voces" aria-labelledby="voc-h">
-        <p class="num" data-r>03 <span>Reseñas</span></p>
-        <h2 id="voc-h" class="sr">Lo que dicen en Google</h2>
-        <figure class="pull" data-r>
-          <blockquote>
-            <p><span class="q" aria-hidden="true">“</span>Bueno de sabor <em>diferente a otros bizcochos,</em> recomendamos a un 200%”</p>
-          </blockquote>
-          <figcaption>Melissa M. · Reseña en Google</figcaption>
-        </figure>
-        <div class="minor">
-          <figure data-r>
-            <blockquote><p>“Pedí una de sus delicias para un regalo […] mi entrega fue puntual. La decoración muy bella.”</p></blockquote>
-            <figcaption>Jary R. · Reseña en Google</figcaption>
+        <div class="band band-thin" aria-hidden="true"></div>
+        <div class="drips drips-2" aria-hidden="true" data-drips-2>
+          {drips.filter((_, i) => i % 2 === 0).map((d) => (
+            <span class="drip" style={`--l:${d.l + 2}%;--w:${d.w}px;--b:${d.b * 0.7};--x:${d.x * 0.9}`}><i></i></span>
+          ))}
+        </div>
+        <div class="wrap">
+          <p class="kicker kicker-plum" data-r>5.0 en Google · 61 reseñas</p>
+          <h2 id="voc-h" class="sr">Lo que dicen en Google</h2>
+          <figure class="pull" data-r>
+            <p class="big" aria-hidden="true">200%</p>
+            <blockquote>
+              <p>“Me realizó un bizcocho para el cumpleaños de mi hijo y a todos nos encantó, bueno de sabor diferente a otros bizcochos, recomendamos a un 200%”</p>
+            </blockquote>
+            <figcaption>Melissa M. · Reseña en Google</figcaption>
           </figure>
-          <figure data-r>
-            <blockquote><p>“Mi esposa me recomendó y me llevó a esta joya escondida.”</p></blockquote>
-            <figcaption>José S. · Reseña en Google</figcaption>
-          </figure>
+          <div class="minor">
+            <figure data-r>
+              <blockquote><p>“Pedí una de sus delicias para un regalo desdé los U.S […] La decoración muy bella, el sabor, la calidad y el servició excelente.”</p></blockquote>
+              <figcaption>Jary R. · Reseña en Google</figcaption>
+            </figure>
+            <figure data-r>
+              <blockquote><p>“Flan de queso a otro Nivel y las bolitas de Coco las mejores.”</p></blockquote>
+              <figcaption>Cariris M. · Reseña en Google</figcaption>
+            </figure>
+            <figure data-r>
+              <blockquote><p>“Mi esposa me recomendó y me llevó a esta joya escondida.”</p></blockquote>
+              <figcaption>José S. · Reseña en Google</figcaption>
+            </figure>
+          </div>
         </div>
       </section>
 
-      <!-- 04 Visítanos -->
+      <!-- Visítanos -->
       <section class="visita" aria-labelledby="vis-h">
-        <div class="visita-grid">
+        <div class="piping piping-lila" aria-hidden="true"></div>
+        <div class="wrap visita-grid">
           <figure class="fachada" data-r>
             <div class="fachada-frame">
               <Image
                 src={fachada}
                 width={1200}
                 widths={[480, 800, 1200]}
-                sizes="(min-width: 64rem) 36rem, 100vw"
-                alt="El local de Dolce Karamella: un edificio lila con su letrero ovalado color caramelo y estacionamiento al frente, entre palmas."
+                sizes="(min-width: 64rem) 34rem, 92vw"
+                alt="El local de Dolce Karamella: un edificio lila con su letrero ovalado color caramelo, entre palmas."
                 loading="lazy"
               />
             </div>
-            <figcaption>Busca el letrero ovalado sobre la pared lila.</figcaption>
+            <figcaption>Busca la casita lila con el letrero ovalado.</figcaption>
           </figure>
 
           <div class="visita-text">
-            <p class="num" data-r>04 <span>Visítanos</span></p>
-            <h2 id="vis-h" data-r>La casita <em>lila</em></h2>
+            <p class="kicker kicker-plum" data-r>Visítanos</p>
+            <h2 id="vis-h" data-r>La casita <span class="c">lila</span></h2>
             <address data-r>
               H-18 Av. AA<br />
               Trujillo Alto, PR 00976
             </address>
-            <a class="btn btn-solid" href={maps} target="_blank" rel="noopener" data-r>Abrir en Google Maps</a>
+            <a class="btn btn-plum" href={maps} target="_blank" rel="noopener" data-r>Abrir en Google Maps</a>
 
-            <div class="horario" data-r>
-              <p class="now" data-now hidden></p>
-              <table>
-                <caption class="sr">Horario de Dolce Karamella</caption>
-                <tbody>
-                  {hours.map((h) => (
-                    <tr data-day={h.day} class={h.open ? '' : 'off'}>
-                      <th scope="row">{h.name}</th>
-                      <td>{h.open ? '9:00 a. m. – 6:00 p. m.' : 'Cerrado'}</td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
+            <div class="velas" data-r>
+              <h3 class="velas-t">Horario</h3>
+              <p class="velas-sub">Una vela por día: encendida, abierto.</p>
+              <ul class="candles" aria-label="Horario de Dolce Karamella">
+                {hours.map((h) => (
+                  <li class={`candle ${h.open ? 'lit' : 'out'}`} data-day={h.day}>
+                    <span class="flame" aria-hidden="true"></span>
+                    <span class="wax" aria-hidden="true"></span>
+                    <span class="c-day" aria-hidden="true">{h.short}</span>
+                    <span class="c-hrs" aria-hidden="true">{h.open ? '9 a 6' : 'cerrado'}</span>
+                    <span class="sr">{h.name}: {h.open ? '9:00 a. m. a 6:00 p. m.' : 'cerrado'}</span>
+                  </li>
+                ))}
+              </ul>
+              <p class="velas-sum" aria-hidden="true">
+                <span><b>Martes a sábado</b> 9:00&nbsp;a.&nbsp;m. a 6:00&nbsp;p.&nbsp;m.</span>
+                <span><b>Domingo y lunes</b> cerrado</span>
+              </p>
             </div>
           </div>
         </div>
@@ -299,12 +360,14 @@ const seal = '5.0 en Google · 61 reseñas · Trujillo Alto · ';
 
       <!-- Final call -->
       <section class="cierre" aria-labelledby="cie-h">
-        <p class="num num-light" data-r>Pedidos</p>
-        <h2 id="cie-h" data-r>¿Qué <em>celebramos?</em></h2>
+        <div class="scallop scallop-plum" aria-hidden="true"></div>
+        <svg class="ro ro-3" aria-hidden="true"><use href="#dk-rosette" /></svg>
+        <p class="kicker kicker-caramel" data-r>Pedidos</p>
+        <h2 id="cie-h" data-r>¿Qué <span class="c">celebramos?</span></h2>
         <a class="phone" href={tel} data-r>{phone}</a>
         <div class="actions" data-r>
-          <a class="btn btn-cream" href={tel}>Llamar ahora</a>
-          <a class="btn btn-line-light" href={maps} target="_blank" rel="noopener">Cómo llegar</a>
+          <a class="btn btn-caramel" href={tel}>Llamar ahora</a>
+          <a class="btn btn-ghost" href={maps} target="_blank" rel="noopener">Cómo llegar</a>
         </div>
         <p class="social" data-r>
           <a href={instagram} target="_blank" rel="noopener">Instagram</a>
@@ -322,38 +385,34 @@ const seal = '5.0 en Google · 61 reseñas · Trujillo Alto · ';
 </Demo>
 
 <script>
-  /* Today's row and "open now", on Puerto Rico's clock. */
-  const parts = new Intl.DateTimeFormat('en-US', {
-    timeZone: 'America/Puerto_Rico',
-    weekday: 'short',
-    hour: 'numeric',
-    minute: 'numeric',
-    hourCycle: 'h23',
-  }).formatToParts(new Date());
-  const get = (t: string) => parts.find((p) => p.type === t)?.value ?? '';
-  const day = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].indexOf(get('weekday'));
-  const mins = Number(get('hour')) * 60 + Number(get('minute'));
-  const openDay = day >= 2 && day <= 6;
-  const open = openDay && mins >= 9 * 60 && mins < 18 * 60;
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  const row = document.querySelector(`.horario tr[data-day="${day}"]`);
-  if (row) row.classList.add('is-today');
+  /* Today's candle, on Puerto Rico's clock. */
+  const wd = new Intl.DateTimeFormat('en-US', { timeZone: 'America/Puerto_Rico', weekday: 'short' }).format(new Date());
+  const day = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].indexOf(wd);
+  document.querySelector(`.candle[data-day="${day}"]`)?.classList.add('is-today');
 
-  let line: string;
-  if (open) line = 'Abierto ahora · hasta las 6:00 p. m.';
-  else if (openDay && mins < 9 * 60) line = 'Abre hoy a las 9:00 a. m.';
-  else {
-    const next = day === 6 || day === 0 ? 'el martes' : day === 1 ? 'mañana, martes,' : 'mañana';
-    line = `Cerrado ahora · abre ${next} a las 9:00 a. m.`;
-  }
-  for (const el of document.querySelectorAll<HTMLElement>('[data-status], [data-now]')) {
-    el.textContent = line;
-    el.hidden = false;
-    el.classList.toggle('is-open', open);
+  /* The signature: the caramel runs further down as you scroll. */
+  const drips = document.querySelector<HTMLElement>('[data-drips]');
+  if (drips && !reduce) {
+    let raf = 0;
+    const pour = () => {
+      raf = 0;
+      const p = Math.min(1, Math.max(0, window.scrollY / (window.innerHeight * 0.9)));
+      drips.style.setProperty('--p', p.toFixed(3));
+    };
+    pour();
+    window.addEventListener(
+      'scroll',
+      () => {
+        if (!raf) raf = requestAnimationFrame(pour);
+      },
+      { passive: true },
+    );
   }
 
-  /* Reveals as things come into view. */
-  const els = document.querySelectorAll('[data-r]');
+  /* Reveals as things come into view; the second pour runs when the reviews arrive. */
+  const els = document.querySelectorAll('[data-r], [data-drips-2]');
   if ('IntersectionObserver' in window) {
     const io = new IntersectionObserver(
       (entries) => {
@@ -364,7 +423,7 @@ const seal = '5.0 en Google · 61 reseñas · Trujillo Alto · ';
           }
         }
       },
-      { rootMargin: '0px 0px -10% 0px' },
+      { rootMargin: '0px 0px -12% 0px' },
     );
     els.forEach((el) => io.observe(el));
   } else {
@@ -392,492 +451,699 @@ const seal = '5.0 en Google · 61 reseñas · Trujillo Alto · ';
 </script>
 
 <style is:global>
-  @font-face {
-    font-family: 'DK Fraunces';
-    src: url('./_assets/fonts/fraunces.woff2') format('woff2');
-    font-weight: 100 900;
-    font-style: normal;
-    font-display: swap;
-  }
-  @font-face {
-    font-family: 'DK Fraunces';
-    src: url('./_assets/fonts/fraunces-italic.woff2') format('woff2');
-    font-weight: 100 900;
-    font-style: italic;
-    font-display: swap;
-  }
-  @font-face {
-    font-family: 'DK Figtree';
-    src: url('./_assets/fonts/figtree.woff2') format('woff2');
-    font-weight: 300 900;
-    font-display: swap;
-  }
+  @property --pour { syntax: '<number>'; inherits: true; initial-value: 1; }
+  @property --p { syntax: '<number>'; inherits: true; initial-value: 0.25; }
 
   :root {
-    --ink: #2a1236;        /* the plum of its sign's lettering */
-    --plum: #45205a;
-    --paper: #f8f2ea;      /* warm cream */
-    --lila: #e6dcef;       /* its walls */
-    --lila-deep: #cdbbe0;
-    --caramel: #d29c55;    /* its oval sign */
-    --caramel-ink: #85531a;
-    --muted: #5e4a6a;
-    --serif: 'DK Fraunces', 'Iowan Old Style', Georgia, serif;
-    --sans: 'DK Figtree', system-ui, -apple-system, 'Segoe UI', sans-serif;
-    --pad: clamp(1.25rem, 6vw, 5rem);
-    --ease: cubic-bezier(0.16, 1, 0.3, 1);
+    --plum: #4a1d6b;        /* the lettering on its sign */
+    --plum-deep: #2e0f45;
+    --lila: #d9cdf0;        /* its walls */
+    --lila-soft: #ece5f8;
+    --lila-deep: #b7a3df;
+    --cream: #fff8ef;       /* the frosting */
+    --caramel: #d9913c;     /* its oval sign, poured */
+    --caramel-lt: #f4c27c;
+    --caramel-dk: #9a5414;
+    --caramel-ink: #7d420c;
+    --fucsia: #b8236d;      /* the fuchsia cake, deepened for text */
+    --pink: #f08cbd;
+    --teal: #19a3a0;        /* the swirl cake */
+    --gold: #e2b54a;
+    --ink: #2e0f45;
+    --muted: #5f4777;
+    --display: 'Shrikhand', 'Cooper Black', Georgia, serif;
+    --round: 'Fredoka', ui-rounded, 'Arial Rounded MT Bold', system-ui, sans-serif;
+    --pad: clamp(1.25rem, 5.5vw, 4rem);
+    --ease: cubic-bezier(0.22, 1, 0.36, 1);
+    --bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
   }
 
   *, *::before, *::after { box-sizing: border-box; }
   html { -webkit-text-size-adjust: 100%; }
   body {
     margin: 0;
-    background: var(--ink);
+    background: var(--plum-deep);
     color: var(--ink);
-    font-family: var(--sans);
+    font-family: var(--round);
     font-size: 1.0625rem;
-    line-height: 1.6;
+    font-weight: 400;
+    line-height: 1.55;
   }
-  .dk { overflow-x: clip; background: var(--paper); }
+  .dk { position: relative; overflow-x: clip; background: var(--lila); }
   .dk img { display: block; max-width: 100%; height: auto; }
   .dk h1, .dk h2, .dk p, .dk figure, .dk blockquote, .dk ul { margin: 0; }
+  .dk ul { padding: 0; list-style: none; }
   .dk a { color: inherit; }
-  .dk :focus-visible, .demo-footer :focus-visible {
-    outline: 2px solid var(--caramel);
-    outline-offset: 4px;
-    border-radius: 4px;
-  }
-  .dk ::selection { background: var(--caramel); color: var(--ink); }
+  .dk :focus-visible, .demo-footer :focus-visible { outline: 3px solid var(--fucsia); outline-offset: 3px; border-radius: 6px; }
+  .dk ::selection { background: var(--caramel-lt); color: var(--ink); }
   .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .wrap { position: relative; z-index: 2; max-width: 74rem; margin: 0 auto; padding: 0 var(--pad); }
 
+  /* Type */
   .dk h2 {
-    font-family: var(--serif);
-    font-weight: 380;
-    font-variation-settings: 'SOFT' 100, 'opsz' 144;
-    font-size: clamp(2.5rem, 11vw, 5.25rem);
-    line-height: 0.98;
-    letter-spacing: -0.03em;
+    font-family: var(--display);
+    font-weight: 400;
+    font-size: clamp(2.35rem, 10.5vw, 4.6rem);
+    line-height: 1.02;
+    letter-spacing: -0.01em;
+    color: var(--plum);
     text-wrap: balance;
   }
-  .dk h2 em, .lede em {
-    font-style: italic;
-    font-weight: 500;
-    font-variation-settings: 'SOFT' 100, 'WONK' 1, 'opsz' 144;
+  .dk h2 .c, .lede .c {
+    background: linear-gradient(180deg, #f6c27a 5%, #df8f33 48%, #a95c16 92%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    filter: drop-shadow(0 0.04em 0 var(--plum-deep));
+    padding: 0 0.06em;
   }
-  .num {
-    display: flex;
-    align-items: baseline;
-    gap: 0.75rem;
-    margin-bottom: 1.25rem !important;
-    font-family: var(--serif);
-    font-style: italic;
-    font-size: 1rem;
-    color: var(--caramel-ink);
+  .kicker {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 0.9rem !important;
+    padding: 0.35rem 0.9rem 0.3rem;
+    border-radius: 999px;
+    background: var(--cream);
+    color: var(--plum);
+    font-weight: 600;
+    font-size: 0.875rem;
+    letter-spacing: 0.04em;
+    box-shadow: 0 2px 0 rgba(46, 15, 69, 0.18);
   }
-  .num span {
-    font-family: var(--sans);
-    font-style: normal;
-    font-size: 0.75rem;
-    font-weight: 700;
-    letter-spacing: 0.22em;
-    text-transform: uppercase;
-    color: var(--ink);
+  .kicker::before {
+    content: '';
+    width: 0.6rem;
+    height: 0.6rem;
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 35%, #fff 0 18%, var(--caramel) 45%, var(--caramel-dk) 100%);
   }
-  .num::after { content: ''; flex: 1; max-width: 6rem; height: 1px; background: currentColor; opacity: 0.5; align-self: center; }
+  .kicker-cream { background: var(--cream); }
+  .kicker-caramel { background: var(--caramel-lt); color: var(--plum-deep); }
+  .sub { margin-top: 1rem !important; max-width: 34ch; font-size: 1.125rem; color: var(--muted); }
 
-  /* Buttons */
+  /* Buttons: frosted pills */
   .btn {
     display: inline-flex;
     align-items: center;
     justify-content: center;
     min-height: 3.25rem;
-    padding: 0.75rem 1.5rem;
+    padding: 0.7rem 1.5rem;
     border-radius: 999px;
-    font-family: var(--sans);
-    font-size: 1rem;
-    font-weight: 700;
-    letter-spacing: 0.01em;
+    font-family: var(--round);
+    font-size: 1.0625rem;
+    font-weight: 600;
     text-decoration: none;
     white-space: nowrap;
-    transition: background-color 0.3s, color 0.3s, transform 0.4s var(--ease);
+    transition: transform 0.35s var(--bounce), box-shadow 0.35s var(--ease);
   }
-  .btn:active { transform: scale(0.97); }
-  .dk .btn-solid { background: var(--caramel); color: var(--ink); }
-  .dk .btn-line { box-shadow: inset 0 0 0 1px rgba(248, 242, 234, 0.55); color: var(--paper); }
-  .dk .btn-cream { background: var(--paper); color: var(--ink); }
-  .dk .btn-line-light { box-shadow: inset 0 0 0 1px rgba(248, 242, 234, 0.55); color: var(--paper); }
+  .btn:active { transform: translateY(2px) scale(0.98); }
+  .dk .btn-plum { background: var(--plum); color: var(--cream); box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.18), 0 4px 0 var(--plum-deep); }
+  .dk .btn-cream { background: var(--cream); color: var(--plum); box-shadow: inset 0 0 0 2px var(--plum), 0 4px 0 var(--plum); }
+  .dk .btn-caramel {
+    background: linear-gradient(180deg, #f7c985, #df9640 55%, #c67a27);
+    color: var(--plum-deep);
+    box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.5), 0 4px 0 #7a3f0c;
+  }
+  .dk .btn-ghost { color: var(--cream); box-shadow: inset 0 0 0 2px rgba(255, 248, 239, 0.7); }
   @media (hover: hover) {
-    .dk .btn-solid:hover { background: #e2b273; }
-    .dk .btn-line:hover, .dk .btn-line-light:hover { background: rgba(248, 242, 234, 0.1); }
+    .btn:hover { transform: translateY(-2px); }
   }
 
-  /* Top bar */
-  .bar {
-    position: absolute;
-    z-index: 5;
-    top: 0;
-    left: 0;
-    right: 0;
+  /* ---------- The caramel ---------- */
+  .top { position: absolute; z-index: 1; top: 0; left: 0; right: 0; }
+  .band {
+    position: relative;
+    z-index: 2;
+    height: 4rem;
     display: flex;
-    justify-content: space-between;
     align-items: center;
-    padding: 1rem var(--pad);
-    color: var(--paper);
+    justify-content: space-between;
+    padding: 0 var(--pad);
+    background:
+      linear-gradient(180deg, rgba(255, 240, 210, 0.75) 0 6%, transparent 22%),
+      linear-gradient(180deg, #f3bb6c 0%, #e2994a 40%, #c97a2a 78%, #a85d17 100%);
+    box-shadow: inset 0 -2px 0 rgba(122, 63, 12, 0.35);
   }
-  .mark { display: block; width: 4.25rem; min-height: 44px; display: flex; align-items: center; }
-  .mark svg, .card-mark { width: 100%; height: auto; overflow: visible; }
-  .mark ellipse, .card-mark ellipse { fill: none; stroke: var(--caramel); stroke-width: 1.5; }
-  .mark text, .card-mark text {
-    font-family: var(--serif);
-    font-style: italic;
-    font-weight: 500;
-    font-size: 28px;
-    fill: currentColor;
-    letter-spacing: -0.02em;
+  .band::after {
+    /* the shine on the caramel */
+    content: '';
+    position: absolute;
+    left: 6%;
+    right: 40%;
+    top: 0.55rem;
+    height: 0.35rem;
+    border-radius: 999px;
+    background: linear-gradient(90deg, transparent, rgba(255, 250, 235, 0.85) 20%, rgba(255, 250, 235, 0.3) 80%, transparent);
+    filter: blur(1px);
   }
-  .bar-call {
+  .mark {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    font-family: var(--display);
+    font-size: 1.3rem;
+    color: var(--plum-deep);
+    text-decoration: none;
+    text-shadow: 0 1px 0 rgba(255, 236, 200, 0.7);
+  }
+  .top-call {
+    position: relative;
+    z-index: 1;
     display: inline-flex;
     align-items: center;
-    gap: 0.4rem;
     min-height: 44px;
-    padding: 0 0.25rem;
-    font-size: 0.8125rem;
-    font-weight: 700;
-    letter-spacing: 0.18em;
-    text-transform: uppercase;
+    padding: 0 1.1rem;
+    border-radius: 999px;
+    background: var(--plum);
+    color: var(--cream) !important;
+    font-weight: 600;
     text-decoration: none;
+    box-shadow: 0 3px 0 var(--plum-deep);
   }
+  .drips {
+    --H: min(64vh, 34rem);
+    --p: 0.25;
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: calc(4rem - 3px);
+    height: 0;
+    pointer-events: none;
+  }
+  .drip {
+    --W: calc(var(--w) * var(--dw, 1));
+    --s: calc(var(--pour) * (var(--b) + var(--p) * var(--x)));
+    --r: calc(var(--W) * 0.55);
+    position: absolute;
+    top: 0;
+    left: var(--l);
+    width: var(--W);
+    height: var(--H);
+  }
+  .drip::before {
+    /* the curve where the drip leaves the band */
+    content: '';
+    position: absolute;
+    top: 0;
+    left: calc(-1 * var(--r));
+    width: calc(var(--W) + 2 * var(--r));
+    height: var(--r);
+    background:
+      radial-gradient(circle var(--r) at 0 100%, transparent 96%, #a85d17 100%) left / 50% 100% no-repeat,
+      radial-gradient(circle var(--r) at 100% 100%, transparent 96%, #a85d17 100%) right / 50% 100% no-repeat;
+  }
+  .drip::after {
+    /* the stem */
+    content: '';
+    position: absolute;
+    inset: 0;
+    transform-origin: 50% 0;
+    transform: scaleY(var(--s));
+    clip-path: polygon(0 0, 100% 0, 88% 100%, 12% 100%);
+    background: linear-gradient(90deg, #8f4b10 0%, #c47424 22%, #eba552 40%, #ffe3b4 47%, #f0b05f 54%, #c97a28 78%, #874610 100%);
+  }
+  .drip i {
+    /* the round drop at the end */
+    position: absolute;
+    left: 50%;
+    top: calc(var(--H) - var(--W) * 1.05);
+    width: calc(var(--W) * 1.22);
+    height: calc(var(--W) * 1.4);
+    margin-left: calc(var(--W) * -0.61);
+    border-radius: 50% 50% 50% 50% / 46% 46% 54% 54%;
+    background: radial-gradient(circle at 36% 34%, #fff1d6 0 10%, #f2b35f 26%, #cf7f2c 62%, #8f4b10 100%);
+    transform: translateY(calc((var(--s) - 1) * var(--H)));
+  }
+  .dk-js .drips[data-drips] .drip { animation: dk-pour 1.6s var(--ease) both; }
+  .dk-js .drips[data-drips] .drip:nth-child(3n) { animation-delay: 0.12s; }
+  .dk-js .drips[data-drips] .drip:nth-child(3n + 1) { animation-delay: 0.24s; }
+  @keyframes dk-pour { from { --pour: 0; } to { --pour: 1; } }
 
-  /* Hero */
+  /* ---------- Hero ---------- */
   .hero {
     position: relative;
-    padding: 6rem var(--pad) 4.5rem;
+    padding: 9.25rem var(--pad) 5.5rem;
     background:
-      radial-gradient(90% 50% at 85% 75%, rgba(205, 187, 224, 0.16), transparent 70%),
-      var(--ink);
-    color: var(--paper);
+      radial-gradient(60% 40% at 88% 70%, rgba(240, 140, 189, 0.35), transparent 70%),
+      radial-gradient(70% 45% at 0% 100%, rgba(255, 248, 239, 0.7), transparent 70%),
+      var(--lila);
   }
-  .eyebrow {
-    display: flex;
-    align-items: center;
-    gap: 0.75rem;
-    font-size: 0.75rem;
-    font-weight: 700;
-    letter-spacing: 0.24em;
-    text-transform: uppercase;
-    color: var(--lila-deep);
-  }
-  .rule { width: 2rem; height: 1px; background: var(--caramel); }
+  .hero-copy, .hero-cake { position: relative; z-index: 2; }
+  .hero .kicker { background: var(--cream); }
   .name {
-    margin-top: 1.25rem !important;
-    font-family: var(--serif);
-    font-weight: 300;
-    line-height: 0.86;
-    letter-spacing: -0.045em;
-    font-variation-settings: 'SOFT' 100, 'opsz' 144;
-  }
-  .line { display: block; overflow: hidden; padding-bottom: 0.08em; }
-  .line .in { display: block; }
-  .name .line:first-child { font-size: clamp(4.5rem, 24vw, 11rem); }
-  .line-2 {
-    font-style: italic;
+    font-family: var(--display);
     font-weight: 400;
-    font-variation-settings: 'SOFT' 100, 'WONK' 1, 'opsz' 144;
-    font-size: clamp(3.6rem, 19.5vw, 9.5rem);
-    color: var(--caramel);
-    margin-top: -0.04em;
-    padding-left: 0.35em;
-    letter-spacing: -0.035em;
+    line-height: 0.92;
+    letter-spacing: -0.01em;
   }
-  .hero-grid { display: grid; gap: 3rem; margin-top: 1.75rem; }
+  .name span { display: block; }
+  .n1 {
+    font-size: clamp(4.4rem, 23vw, 9.5rem);
+    color: var(--plum);
+    text-shadow: 0 0.045em 0 var(--cream), 0 0.09em 0 rgba(46, 15, 69, 0.18);
+  }
+  .n2 {
+    font-size: clamp(3rem, 15.4vw, 7.6rem);
+    margin-top: -0.02em;
+    padding: 0 0.08em 0.1em 0;
+    background: linear-gradient(180deg, #fbd59c 0%, #eba24d 38%, #c8761f 70%, #9a5414 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    filter: drop-shadow(0 0.035em 0 var(--plum-deep)) drop-shadow(0 0.07em 0 rgba(46, 15, 69, 0.25));
+  }
   .lede {
-    max-width: 24ch;
-    font-family: var(--serif);
-    font-weight: 350;
-    font-variation-settings: 'SOFT' 100, 'opsz' 36;
-    font-size: clamp(1.3rem, 5.4vw, 1.75rem);
-    line-height: 1.3;
-    color: var(--paper);
+    margin-top: 1.25rem !important;
+    max-width: 28ch;
+    font-size: clamp(1.15rem, 4.8vw, 1.4rem);
+    line-height: 1.4;
+    font-weight: 500;
+    color: var(--plum-deep);
   }
-  .lede em { color: var(--lila-deep); }
-  .score {
+  .hero .actions { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; margin-top: 1.5rem; max-width: 26rem; }
+  .status { margin-top: 1rem !important; font-size: 0.975rem; font-weight: 500; color: var(--muted); }
+
+  .hero-cake { width: min(88%, 34rem); margin: 3.25rem auto 0 !important; }
+  .plate { position: relative; aspect-ratio: 1; }
+  .plate img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 50% 44%;
+    border-radius: 50%;
+    transform: scale(0.94);
+    box-shadow: 0 1.5rem 3rem -1.25rem rgba(46, 15, 69, 0.55);
+  }
+  .pearls { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+  .pearls circle { fill: none; stroke-linecap: round; stroke-dasharray: 0 2.5; }
+  .pearls-shadow { stroke: rgba(46, 15, 69, 0.35); stroke-width: 4.2; }
+  .pearls-body { stroke: var(--cream); stroke-width: 4; }
+  .pearls-shine { stroke: #fff; stroke-width: 1.3; }
+  .sticker {
+    position: absolute;
+    right: -0.75rem;
+    bottom: -0.25rem;
+    display: grid;
+    justify-items: center;
+    align-content: center;
+    width: 7.6rem;
+    height: 7.6rem;
+    border-radius: 50%;
+    background:
+      radial-gradient(circle at 34% 30%, rgba(255, 255, 255, 0.55), transparent 40%),
+      radial-gradient(circle, var(--fucsia) 0 60%, #9c1c5b 100%);
+    color: var(--cream);
+    text-align: center;
+    transform: rotate(-10deg);
+    box-shadow: 0 0 0 4px var(--cream), 0 10px 22px -8px rgba(46, 15, 69, 0.6);
+  }
+  .st-n { font-family: var(--display); font-size: 2.1rem; line-height: 1; }
+  .st-s { font-size: 0.7rem; letter-spacing: 0.08em; color: #ffd98a; }
+  .st-t { font-size: 0.78rem; line-height: 1.15; font-weight: 600; margin-top: 0.15rem; }
+  .ro { position: absolute; overflow: visible; }
+  .ro-1 { width: 4.5rem; height: 4.5rem; left: -1.25rem; top: 8%; }
+  .ro-2 { width: 3rem; height: 3rem; left: 10%; bottom: -0.5rem; }
+  .ro-2 { --ro-body: var(--cream); }
+
+  /* Hero entrance (only with JS) */
+  .dk-js .hero-copy > * { animation: dk-up 0.9s var(--ease) both; }
+  .dk-js .hero-copy > :nth-child(2) { animation-delay: 0.15s; }
+  .dk-js .hero-copy > :nth-child(3) { animation-delay: 0.3s; }
+  .dk-js .hero-copy > :nth-child(4) { animation-delay: 0.4s; }
+  .dk-js .hero-copy > :nth-child(5) { animation-delay: 0.5s; }
+  .dk-js .plate { animation: dk-plop 1.1s 0.35s var(--bounce) both; }
+  .dk-js .sticker { animation: dk-stick 0.8s 1.05s var(--bounce) both; }
+  .dk-js .ro-1, .dk-js .ro-2 { animation: dk-plop 0.9s 1.2s var(--bounce) both; }
+
+  /* ---------- Piping and frosting edges ---------- */
+  .piping {
+    position: absolute;
+    z-index: 3;
+    left: 0;
+    right: 0;
+    top: -14px;
+    height: 28px;
+    background:
+      radial-gradient(circle at 50% 42%, #fff 0 14%, transparent 15%) 0 0 / 26px 28px repeat-x,
+      radial-gradient(circle at 50% 50%, var(--cream) 0 46%, #e7dbf4 58%, transparent 61%) 0 0 / 26px 28px repeat-x,
+      radial-gradient(circle at 50% 58%, rgba(46, 15, 69, 0.25) 0 52%, transparent 60%) 0 0 / 26px 28px repeat-x;
+  }
+  .scallop { position: absolute; left: 0; right: 0; height: 26px; z-index: 3; }
+  .scallop-top {
+    top: -25px;
+    background: radial-gradient(circle at 50% 100%, var(--fucsia) 0 64%, transparent 66%) 0 0 / 40px 26px repeat-x;
+  }
+  .scallop-bottom {
+    bottom: -25px;
+    background: radial-gradient(circle at 50% 0, var(--fucsia) 0 64%, transparent 66%) 20px 0 / 40px 26px repeat-x;
+  }
+  .scallop-plum {
+    top: -25px;
+    background: radial-gradient(circle at 50% 100%, var(--plum-deep) 0 64%, transparent 66%) 0 0 / 40px 26px repeat-x;
+  }
+
+  /* ---------- La vitrina ---------- */
+  .vitrina {
+    position: relative;
+    padding: 5rem 0 5.5rem;
+    background:
+      radial-gradient(circle at 20% 10%, rgba(217, 205, 240, 0.5), transparent 40%),
+      var(--cream);
+  }
+  .sec-head { max-width: 40rem; }
+  .domes { display: grid; gap: 3.25rem; margin-top: 3rem !important; }
+  .dome-item figure { display: grid; justify-items: center; }
+  .dome { position: relative; width: min(100%, 22rem); }
+  .knob {
+    position: absolute;
+    z-index: 2;
+    left: 50%;
+    top: -1.1rem;
+    width: 2.2rem;
+    height: 1.6rem;
+    margin-left: -1.1rem;
+    border-radius: 50% 50% 40% 40%;
+    background: radial-gradient(circle at 35% 30%, #fff 0 15%, #e9e1f5 40%, #b7a3df 100%);
+    box-shadow: 0 2px 0 rgba(46, 15, 69, 0.2);
+  }
+  .glass {
+    position: relative;
+    overflow: hidden;
+    aspect-ratio: 4 / 4.6;
+    border-radius: 50% 50% 0.75rem 0.75rem / 38% 38% 0.75rem 0.75rem;
+    background: var(--lila-soft);
+    box-shadow:
+      inset 0 0 0 3px rgba(255, 255, 255, 0.85),
+      0 0 0 3px rgba(183, 163, 223, 0.9),
+      0 1.25rem 2rem -1rem rgba(46, 15, 69, 0.45);
+  }
+  .glass img { width: 100%; height: 100%; object-fit: cover; transition: transform 1.2s var(--ease); }
+  .shine {
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background:
+      linear-gradient(105deg, transparent 12%, rgba(255, 255, 255, 0.55) 15%, rgba(255, 255, 255, 0.1) 22%, transparent 26%),
+      radial-gradient(120% 70% at 50% 0%, rgba(255, 255, 255, 0.25), transparent 50%);
+    pointer-events: none;
+  }
+  .stand {
+    display: block;
+    position: relative;
+    height: 2.4rem;
+    margin: -0.35rem -1.25rem 0;
+  }
+  .stand::before {
+    /* the plate */
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    height: 0.9rem;
+    border-radius: 999px;
+    background: linear-gradient(180deg, #fff, #e6dcf3);
+    box-shadow: 0 3px 0 var(--lila-deep);
+  }
+  .stand::after {
+    /* the foot */
+    content: '';
+    position: absolute;
+    left: 50%;
+    top: 0.9rem;
+    width: 4.5rem;
+    height: 1.5rem;
+    margin-left: -2.25rem;
+    clip-path: polygon(32% 0, 68% 0, 100% 100%, 0 100%);
+    background: linear-gradient(90deg, #cbbbe6, #fff 45%, #cbbbe6);
+  }
+  @media (hover: hover) { .dome-item:hover .glass img { transform: scale(1.05); } }
+  .dome-item figcaption { margin-top: 0.9rem; text-align: center; }
+  .cap-name { display: block; font-family: var(--display); font-size: 1.45rem; line-height: 1.15; color: var(--plum); }
+  .cap-note { display: block; margin-top: 0.15rem; color: var(--muted); font-weight: 500; }
+  .dome-2 .dome { transform: rotate(1.5deg); }
+  .dome-3 .dome { transform: rotate(-1.5deg); }
+
+  .tray { margin-top: 4rem !important; }
+  .tray-frame {
+    position: relative;
+    overflow: hidden;
+    border-radius: 2rem;
+    box-shadow: 0 0 0 6px var(--cream), 0 0 0 9px var(--pink), 0 1.5rem 2.5rem -1.25rem rgba(46, 15, 69, 0.5);
+  }
+  .tray-frame img { width: 100%; height: clamp(15rem, 62vw, 30rem); object-fit: cover; object-position: 50% 40%; }
+  .tray figcaption { margin-top: 1.1rem; text-align: center; font-weight: 500; color: var(--muted); }
+  .tray .cap-name { display: inline; font-size: 1.2rem; }
+
+  /* ---------- Antojos ---------- */
+  .antojos {
+    position: relative;
+    padding: 5rem 0 5.25rem;
+    color: var(--cream);
+    background:
+      radial-gradient(circle at 12% 18%, var(--gold) 0 3px, transparent 4px) 0 0 / 120px 110px,
+      radial-gradient(circle at 70% 60%, #ffd1e6 0 2.5px, transparent 3.5px) 0 0 / 90px 130px,
+      radial-gradient(circle at 40% 85%, var(--gold) 0 2px, transparent 3px) 0 0 / 70px 90px,
+      radial-gradient(circle at 85% 25%, #9ee6e3 0 2.5px, transparent 3.5px) 0 0 / 110px 80px,
+      var(--fucsia);
+  }
+  .antojos h2 { color: var(--cream); text-shadow: 0 0.05em 0 #7a1446; }
+  .antojos h2 .c { text-shadow: none; background-image: linear-gradient(180deg, #fff1d2 10%, #ffd08a 55%, #f0a94f 95%); filter: drop-shadow(0 0.05em 0 #6a1040); }
+  .sub-cream { color: #ffe3f0; }
+  .candies {
     display: flex;
     flex-wrap: wrap;
-    align-items: baseline;
-    gap: 0.25rem 0.75rem;
-    margin-top: 1.5rem !important;
-    padding-top: 1.1rem;
-    border-top: 1px solid rgba(248, 242, 234, 0.18);
+    gap: 0.9rem 0.75rem;
+    margin-top: 2.25rem !important;
   }
-  .score-n { font-family: var(--serif); font-size: 2rem; line-height: 1; font-weight: 400; }
-  .score-stars { color: var(--caramel); letter-spacing: 0.12em; font-size: 0.95rem; }
-  .score-t { font-size: 0.9375rem; color: #d9cde3; }
-  .hero .actions { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; margin-top: 1.5rem; max-width: 26rem; }
-  .status { margin-top: 1rem !important; font-size: 0.9375rem; color: #d9cde3; }
-  .status.is-open, .now.is-open { color: #c9f0d6; }
-  .status.is-open::before, .now.is-open::before {
-    content: '';
-    display: inline-block;
-    width: 0.5rem;
-    height: 0.5rem;
-    margin-right: 0.55rem;
-    border-radius: 50%;
-    background: #7be0a3;
-    vertical-align: 0.1em;
-  }
-
-  .arch { position: relative; width: min(84%, 30rem); margin-left: auto !important; }
-  .arch-frame {
-    overflow: hidden;
-    border-radius: 999px 999px 0.5rem 0.5rem;
-    aspect-ratio: 4 / 5;
-    box-shadow: 0 0 0 1px rgba(210, 156, 85, 0.6), 0 0 0 8px var(--ink), 0 0 0 9px rgba(210, 156, 85, 0.35);
-  }
-  .arch-frame img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 55%; transform: scale(1.04); }
-  .seal {
-    position: absolute;
-    left: -2.75rem;
-    bottom: 2.5rem;
-    width: 7.5rem;
-    height: 7.5rem;
-    overflow: visible;
-  }
-  .seal-disc { fill: var(--caramel); }
-  .seal text {
-    font-family: var(--sans);
-    font-size: 15.5px;
-    font-weight: 700;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    fill: var(--ink);
-  }
-  .seal .seal-star { font-size: 44px; letter-spacing: 0; font-family: var(--serif); }
-  .seal-turn { transform-origin: 100px 100px; }
-  .arch figcaption {
-    margin-top: 1rem;
-    font-family: var(--serif);
-    font-style: italic;
-    font-size: 0.95rem;
-    color: #cdbfd8;
-    text-align: right;
-  }
-
-  /* Hero entrance (only with JS, so the page reads fine without it) */
-  .dk-js .name .in { animation: dk-line 1.2s var(--ease) both; }
-  .dk-js .name .line-2 .in { animation-delay: 0.12s; }
-  .dk-js .up { animation: dk-up 1s calc(0.25s + var(--d, 0) * 0.08s) var(--ease) both; }
-  .dk-js .arch-frame { animation: dk-arch 1.6s 0.3s var(--ease) both; }
-  .dk-js .arch-frame img { animation: dk-zoom 2.4s 0.3s var(--ease) both; }
-  .dk-js .seal { animation: dk-up 1s 0.9s var(--ease) both; }
-  .dk-js .seal-turn { animation: dk-spin 40s linear infinite; }
-
-  /* 01 Colección */
-  .coleccion { padding: clamp(5rem, 16vw, 10rem) var(--pad) clamp(3rem, 10vw, 6rem); }
-  .head { max-width: 40rem; }
-  .sub { margin-top: 1.25rem !important; max-width: 30ch; font-size: 1.125rem; color: var(--muted); }
-  .plates { display: grid; grid-template-columns: repeat(12, 1fr); row-gap: 1rem; margin-top: 3.5rem; }
-  .plate figcaption {
-    display: flex;
-    gap: 0.6rem;
-    align-items: baseline;
-    margin-top: 0.85rem;
-    font-family: var(--serif);
-    font-style: italic;
-    font-size: 1.0625rem;
-    line-height: 1.3;
-  }
-  .plate figcaption span {
-    flex: none;
-    font-family: var(--sans);
-    font-style: normal;
-    font-size: 0.7rem;
-    font-weight: 700;
-    letter-spacing: 0.2em;
-    color: var(--caramel-ink);
-  }
-  .plate-frame { overflow: hidden; background: var(--lila); }
-  .plate-frame img { width: 100%; height: 100%; object-fit: cover; transition: transform 1.4s var(--ease); }
-  @media (hover: hover) { .plate:hover .plate-frame img { transform: scale(1.04); } }
-  .plate-1 { grid-column: 1 / -1; }
-  .plate-1 .plate-frame { aspect-ratio: 4 / 5; border-radius: 999px 999px 0 0; }
-  .plate-2 { grid-column: 4 / -1; margin-top: 2.5rem; }
-  .plate-2 .plate-frame { aspect-ratio: 1; border-radius: 50%; }
-  .plate-3 { grid-column: 1 / 10; margin-top: 2.5rem; }
-  .plate-3 .plate-frame { aspect-ratio: 5 / 4; border-radius: 0.5rem; }
-
-  .band { position: relative; }
-  .band img { width: 100%; height: clamp(16rem, 70vw, 34rem); object-fit: cover; object-position: 50% 40%; }
-  .band figcaption {
-    padding: 0.85rem var(--pad) 0;
-    font-family: var(--serif);
-    font-style: italic;
-    font-size: 0.95rem;
-    color: var(--muted);
-  }
-
-  /* 02 Antojos: a printed card */
-  .antojos { padding: clamp(4rem, 12vw, 8rem) var(--pad); }
-  .card {
-    position: relative;
-    max-width: 40rem;
-    margin: 0 auto;
-    padding: 3rem clamp(1.25rem, 5vw, 3.5rem) 2.5rem;
-    background: #fffaf3;
-    border: 1px solid rgba(42, 18, 54, 0.75);
-    outline: 1px solid rgba(42, 18, 54, 0.35);
-    outline-offset: -8px;
-    text-align: center;
-  }
-  .card-mark { display: block; width: 4.5rem; margin: 0 auto 1.5rem; color: var(--ink); }
-  .num-c { justify-content: center; }
-  .num-c::after { display: none; }
-  .card h2 { font-size: clamp(2.2rem, 9.5vw, 3.6rem); }
-  .card-note { margin-top: 0.75rem !important; font-size: 0.95rem; color: var(--muted); }
-  .carta { list-style: none; padding: 0; margin-top: 2.25rem !important; text-align: left; }
-  .carta li {
+  .candy {
     display: grid;
-    grid-template-columns: auto 1fr auto;
-    align-items: baseline;
-    gap: 0.5rem;
-    padding: 0.8rem 0;
-    border-top: 1px solid rgba(42, 18, 54, 0.12);
+    padding: 0.85rem 1.25rem 0.8rem;
+    border-radius: 1.75rem;
+    background: var(--cream);
+    color: var(--plum);
+    box-shadow: inset 0 -4px 0 rgba(183, 163, 223, 0.6), 0 5px 0 #7a1446;
+    max-width: 100%;
   }
-  .carta li:last-child { border-bottom: 1px solid rgba(42, 18, 54, 0.12); }
-  .it {
-    font-family: var(--serif);
-    font-style: italic;
-    font-weight: 450;
-    font-variation-settings: 'SOFT' 100, 'WONK' 1, 'opsz' 36;
-    font-size: clamp(1.2rem, 5vw, 1.5rem);
-    line-height: 1.2;
-  }
-  .dots { height: 1px; border-bottom: 2px dotted rgba(42, 18, 54, 0.35); transform: translateY(-0.25em); min-width: 1rem; }
-  @media (max-width: 35.99rem) {
-    .carta li { grid-template-columns: 1fr auto; row-gap: 0.2rem; }
-    .carta .it { grid-column: 1 / -1; }
-  }
-  .wd { max-width: 12rem; font-size: 0.875rem; line-height: 1.3; color: var(--caramel-ink); text-align: right; font-weight: 600; }
-  .card-foot { margin-top: 1.75rem !important; font-size: 0.95rem; color: var(--muted); }
-  .card-foot a { color: var(--ink); font-weight: 700; text-underline-offset: 4px; text-decoration-color: var(--caramel); display: inline-block; padding: 0.6rem 0; }
+  .candy:nth-child(odd) { transform: rotate(-1.5deg); }
+  .candy:nth-child(even) { transform: rotate(1.2deg); }
+  .candy-b { background: #fde3c2; box-shadow: inset 0 -4px 0 rgba(217, 145, 60, 0.45), 0 5px 0 #7a1446; }
+  .candy-c { background: #e9e1f8; }
+  .it { font-family: var(--display); font-size: 1.3rem; line-height: 1.15; }
+  .wd { font-weight: 600; font-size: 0.95rem; color: var(--caramel-ink); }
+  .ant-foot { margin-top: 2.25rem !important; font-size: 1.1rem; font-weight: 500; }
+  .ant-foot a { display: inline-block; padding: 0.5rem 0; font-weight: 700; text-decoration-thickness: 2px; text-underline-offset: 5px; text-decoration-color: var(--gold); }
 
-  /* 03 Voces */
-  .voces { padding: clamp(4rem, 12vw, 8rem) var(--pad); background: var(--lila); }
-  .pull blockquote p {
+  /* ---------- Voces ---------- */
+  .voces {
     position: relative;
-    font-family: var(--serif);
-    font-weight: 330;
-    font-variation-settings: 'SOFT' 100, 'opsz' 144;
-    font-size: clamp(2.3rem, 10.5vw, 5.5rem);
-    line-height: 1.02;
-    letter-spacing: -0.03em;
-    max-width: 16ch;
-    text-wrap: balance;
+    padding: 0 0 5.5rem;
+    background: var(--cream);
   }
-  .pull em { font-style: italic; font-weight: 450; font-variation-settings: 'SOFT' 100, 'WONK' 1, 'opsz' 144; color: var(--plum); }
-  .q {
-    display: block;
-    height: 0.5em;
-    font-size: 1.6em;
-    line-height: 1;
-    font-style: italic;
-    color: var(--caramel-ink);
+  .band-thin { height: 2.2rem; }
+  .drips-2 { top: calc(2.2rem - 3px); --H: 19rem; --p: 1; z-index: 1; }
+  .dk-js .drips-2 { --p: 0; transition: --p 2.4s var(--ease); }
+  .dk-js .drips-2.is-in { --p: 1; }
+  .voces .wrap { padding-top: 6.5rem; }
+  .pull { position: relative; margin-top: 0.5rem !important; }
+  .big {
+    font-family: var(--display);
+    font-size: clamp(5rem, 27vw, 15rem);
+    line-height: 0.9;
+    background: linear-gradient(180deg, #fbd59c 0%, #eba24d 38%, #c8761f 70%, #9a5414 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    filter: drop-shadow(0 0.03em 0 var(--plum-deep));
+    margin-left: -0.04em !important;
   }
-  .pull figcaption, .minor figcaption {
-    margin-top: 1.5rem;
-    font-size: 0.75rem;
-    font-weight: 700;
-    letter-spacing: 0.2em;
-    text-transform: uppercase;
-    color: var(--muted);
+  .pull blockquote p {
+    margin-top: 0.75rem;
+    max-width: 30ch;
+    font-size: clamp(1.35rem, 5.4vw, 2rem);
+    line-height: 1.32;
+    font-weight: 500;
+    color: var(--plum-deep);
   }
-  .minor { display: grid; gap: 2rem; margin-top: 3.5rem; }
-  .minor figure { padding-top: 1.25rem; border-top: 1px solid rgba(42, 18, 54, 0.25); }
-  .minor blockquote p {
-    font-family: var(--serif);
-    font-weight: 380;
-    font-variation-settings: 'SOFT' 100, 'opsz' 30;
-    font-size: 1.3rem;
-    line-height: 1.35;
+  .pull figcaption, .minor figcaption { margin-top: 1rem; font-size: 0.9rem; font-weight: 600; color: var(--muted); }
+  .minor { display: grid; gap: 1.25rem; margin-top: 3rem; }
+  .minor figure {
+    padding: 1.4rem 1.4rem 1.2rem;
+    border-radius: 1.5rem;
+    background: var(--lila-soft);
+    box-shadow: inset 0 -4px 0 rgba(183, 163, 223, 0.55);
   }
-  .minor figcaption { margin-top: 0.9rem; }
+  .minor blockquote p { font-size: 1.1rem; line-height: 1.45; color: var(--plum-deep); }
+  .minor figcaption { margin-top: 0.6rem; }
 
-  /* 04 Visita */
-  .visita { padding: clamp(4rem, 12vw, 8rem) var(--pad); }
-  .visita-grid { display: grid; gap: 3rem; max-width: 76rem; margin: 0 auto; }
-  .fachada-frame { overflow: hidden; aspect-ratio: 4 / 3; background: var(--lila); box-shadow: 0 0 0 10px var(--lila), 0 0 0 11px rgba(42, 18, 54, 0.25); margin: 11px; }
+  /* ---------- Visita ---------- */
+  .visita {
+    position: relative;
+    padding: 5.5rem 0 6rem;
+    background: var(--lila);
+  }
+  .piping-lila { top: -14px; }
+  .visita-grid { display: grid; gap: 3rem; }
+  .fachada-frame {
+    overflow: hidden;
+    aspect-ratio: 4 / 3;
+    border-radius: 999px;
+    box-shadow: 0 0 0 6px var(--caramel-lt), 0 0 0 9px var(--caramel-dk), 0 1.5rem 2.5rem -1.25rem rgba(46, 15, 69, 0.5);
+  }
   .fachada-frame img {
     width: 100%;
     height: 100%;
     object-fit: cover;
-    object-position: 30% 34%;
-    transform: scale(1.5);
-    transform-origin: 24% 34%;
+    object-position: 30% 36%;
+    transform: scale(1.75);
+    transform-origin: 30% 37%;
   }
-  .fachada figcaption { margin-top: 0.85rem; font-family: var(--serif); font-style: italic; font-size: 0.95rem; color: var(--muted); }
+  .fachada figcaption { margin-top: 1.1rem; text-align: center; font-weight: 500; color: var(--muted); }
   .visita address {
-    margin-top: 1.5rem;
+    margin-top: 0.5rem;
     font-style: normal;
-    font-family: var(--serif);
-    font-weight: 380;
-    font-variation-settings: 'SOFT' 100, 'opsz' 36;
-    font-size: 1.6rem;
-    line-height: 1.25;
+    font-size: 1.45rem;
+    line-height: 1.3;
+    font-weight: 600;
+    color: var(--plum-deep);
   }
-  .visita .btn { margin-top: 1.5rem; }
-  .horario { margin-top: 3rem; }
-  .now { font-weight: 700; margin-bottom: 0.75rem !important; color: var(--ink); }
-  .now.is-open { color: #146b3a; }
-  .now.is-open::before { background: #1d8a4d; }
-  .horario table { width: 100%; border-collapse: collapse; font-size: 1rem; }
-  .horario th, .horario td { padding: 0.8rem 0; border-top: 1px solid rgba(42, 18, 54, 0.14); }
-  .horario tr:last-child th, .horario tr:last-child td { border-bottom: 1px solid rgba(42, 18, 54, 0.14); }
-  .horario th { text-align: left; font-weight: 600; }
-  .horario td { text-align: right; font-variant-numeric: tabular-nums; }
-  .horario tr.off td { color: var(--muted); font-style: italic; }
-  .horario tr.is-today th, .horario tr.is-today td { font-weight: 800; }
-  .horario tr.is-today th::after {
-    content: 'hoy';
-    margin-left: 0.6rem;
-    padding: 0.15rem 0.55rem;
-    border-radius: 999px;
-    background: var(--caramel);
-    color: var(--ink);
-    font-size: 0.7rem;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    vertical-align: 0.15em;
-  }
-
-  /* Cierre */
-  .cierre {
-    padding: clamp(5rem, 16vw, 10rem) var(--pad);
-    background: var(--ink);
-    color: var(--paper);
+  .visita .btn { margin-top: 1.4rem; }
+  /* Hours: a cake with a candle per day */
+  .velas {
+    margin-top: 2.5rem;
+    padding: 1.5rem 1rem 1.25rem;
+    border-radius: 1.75rem;
+    background: var(--cream);
+    box-shadow: 0 6px 0 var(--lila-deep);
     text-align: center;
-    display: grid;
-    justify-items: center;
   }
-  .num-light { color: var(--caramel); }
-  .num-light::after { display: none; }
-  .cierre h2 { font-size: clamp(3rem, 15vw, 8rem); }
-  .cierre h2 em { color: var(--caramel); }
+  .velas-t { margin: 0; font-family: var(--display); font-weight: 400; font-size: 1.9rem; line-height: 1.1; color: var(--plum); }
+  .velas-sub { margin-top: 0.2rem !important; font-size: 0.95rem; font-weight: 500; color: var(--muted); }
+  .candles {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    margin: 1.25rem 0 0 !important;
+    padding: 0 0.4rem 0.9rem !important;
+  }
+  .candles::before {
+    /* the cake */
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 4.6rem;
+    border-radius: 0.6rem 0.6rem 1.1rem 1.1rem;
+    background:
+      radial-gradient(circle at 50% 0, var(--cream) 0 62%, transparent 64%) 0 -2px / 22px 16px repeat-x,
+      linear-gradient(180deg, #c42a78, var(--fucsia) 40%, #9c1c5b);
+    box-shadow: 0 6px 0 #e6dcf3, 0 8px 0 var(--lila-deep);
+  }
+  .candle { position: relative; z-index: 1; display: grid; justify-items: center; }
+  .flame {
+    width: 0.8rem;
+    height: 1.35rem;
+    margin-bottom: 0.15rem;
+    border-radius: 50% 50% 50% 50% / 62% 62% 38% 38%;
+    background: radial-gradient(circle at 50% 72%, #fffbe6 0 18%, #ffd35a 42%, #ff9a2e 78%, #f2731c 100%);
+    box-shadow: 0 0 14px 5px rgba(255, 190, 80, 0.5);
+    transform-origin: 50% 90%;
+  }
+  .out .flame {
+    /* a wisp of smoke where the flame was */
+    width: 0.5rem;
+    background: none;
+    box-shadow: none;
+    border: 2px solid rgba(95, 71, 119, 0.35);
+    border-width: 0 0 0 2px;
+    border-radius: 60% 0 0 60%;
+    transform: rotate(14deg);
+  }
+  .wax {
+    position: relative;
+    width: 0.95rem;
+    height: 4.4rem;
+    border-radius: 0.3rem 0.3rem 0 0;
+    background: repeating-linear-gradient(-40deg, #fff 0 6px, var(--pink) 6px 12px);
+    box-shadow: inset -3px 0 0 rgba(46, 15, 69, 0.12);
+  }
+  .wax::before { content: ''; position: absolute; left: 50%; top: -0.4rem; width: 2px; height: 0.45rem; margin-left: -1px; background: var(--plum-deep); }
+  .candle:nth-child(3n + 2) .wax { background: repeating-linear-gradient(-40deg, #fff 0 6px, #7fd3d0 6px 12px); }
+  .candle:nth-child(3n) .wax { background: repeating-linear-gradient(-40deg, #fff 0 6px, var(--caramel-lt) 6px 12px); }
+  .out .wax { height: 3.6rem; margin-top: 0.8rem; filter: saturate(0.25); opacity: 0.85; }
+  .c-day {
+    margin-top: 0.9rem;
+    padding: 0.05rem 0.3rem;
+    border-radius: 999px;
+    font-family: var(--display);
+    font-size: 1.05rem;
+    line-height: 1.2;
+    color: var(--cream);
+  }
+  .c-hrs { font-size: 0.72rem; font-weight: 600; line-height: 1.2; color: #ffe3f0; white-space: nowrap; }
+  .out .c-hrs { font-size: 0.6rem; letter-spacing: -0.01em; color: #ffd0e6; }
+  @media (max-width: 30rem) { .c-day { font-size: 0.9rem; padding: 0.05rem 0.2rem; } .candles { padding: 0 0.1rem 0.9rem !important; } }
+  .candle.is-today .c-day { background: var(--caramel-lt); color: var(--plum-deep); }
+  .candle.is-today::before {
+    content: 'hoy';
+    position: absolute;
+    top: -1.5rem;
+    padding: 0 0.4rem;
+    border-radius: 999px;
+    background: var(--plum);
+    color: var(--cream);
+    font-size: 0.7rem;
+    font-weight: 600;
+  }
+  .velas-sum { display: grid; gap: 0.15rem; margin-top: 1.4rem !important; font-size: 1rem; font-weight: 500; color: var(--plum-deep); }
+  .velas-sum b { font-weight: 700; margin-right: 0.35rem; }
+  .dk-js .velas.is-in .lit .flame { animation: dk-flicker 1.8s ease-in-out infinite alternate, dk-light 0.6s var(--bounce) both; }
+  .dk-js .velas.is-in .lit:nth-child(2) .flame { animation-delay: -0.4s, 0.15s; }
+  .dk-js .velas.is-in .lit:nth-child(3) .flame { animation-delay: -0.9s, 0.3s; }
+  .dk-js .velas.is-in .lit:nth-child(4) .flame { animation-delay: -1.3s, 0.45s; }
+  .dk-js .velas.is-in .lit:nth-child(5) .flame { animation-delay: -0.6s, 0.6s; }
+  @keyframes dk-flicker {
+    0% { transform: rotate(-4deg) scaleY(1); }
+    50% { transform: rotate(3deg) scaleY(1.08); }
+    100% { transform: rotate(-2deg) scaleY(0.94); }
+  }
+  @keyframes dk-light { from { opacity: 0; scale: 0.2; } to { opacity: 1; scale: 1; } }
+
+  /* ---------- Cierre ---------- */
+  .cierre {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: center;
+    padding: 5.5rem var(--pad) 6rem;
+    background:
+      radial-gradient(60% 50% at 50% 0%, rgba(184, 35, 109, 0.35), transparent 70%),
+      var(--plum-deep);
+    color: var(--cream);
+    text-align: center;
+  }
+  .cierre h2 { color: var(--cream); font-size: clamp(2.6rem, 12.4vw, 7rem); }
+  .cierre h2 .c { filter: drop-shadow(0 0.04em 0 #12051d); }
   .phone {
-    margin-top: 1.75rem;
-    font-family: var(--serif);
-    font-weight: 300;
-    font-variation-settings: 'SOFT' 100, 'opsz' 72;
-    font-size: clamp(2.1rem, 10vw, 4.5rem);
-    letter-spacing: -0.02em;
+    margin-top: 1.5rem;
+    font-family: var(--display);
+    font-size: clamp(1.8rem, 8.6vw, 3.6rem);
+    line-height: 1.2;
     text-decoration: none;
     white-space: nowrap;
-    border-bottom: 1px solid rgba(210, 156, 85, 0.6);
-    line-height: 1.2;
+    color: var(--caramel-lt) !important;
   }
-  .cierre .actions { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; width: 100%; max-width: 26rem; margin-top: 2.25rem; }
-  .social { margin-top: 2rem !important; display: flex; gap: 0.5rem; align-items: center; font-weight: 600; color: #d9cde3; }
+  .cierre .actions { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; width: 100%; max-width: 26rem; margin-top: 2rem; }
+  .social { margin-top: 1.75rem !important; display: flex; gap: 0.5rem; align-items: center; font-weight: 600; color: #e6d9f2; }
   .social a { display: inline-block; padding: 0.7rem 0.4rem; text-underline-offset: 4px; }
+  .ro-3 { width: 4rem; height: 4rem; right: 8%; top: 2.5rem; }
+  .ro-3 { --ro-shadow: rgba(0,0,0,.4); }
 
-  /* Dock (phone) */
+  /* ---------- Dock (phone) ---------- */
   .dock {
     position: fixed;
     z-index: 20;
@@ -886,14 +1152,13 @@ const seal = '5.0 en Google · 61 reseñas · Trujillo Alto · ';
     bottom: calc(0.75rem + env(safe-area-inset-bottom));
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: 0.35rem;
-    padding: 0.35rem;
+    gap: 0.4rem;
+    padding: 0.4rem;
     border-radius: 999px;
-    background: rgba(42, 18, 54, 0.92);
-    backdrop-filter: blur(10px);
-    box-shadow: 0 18px 40px -16px rgba(20, 6, 30, 0.8);
-    transform: translateY(160%);
-    transition: transform 0.5s var(--ease);
+    background: linear-gradient(180deg, #f3bb6c, #d48633);
+    box-shadow: inset 0 2px 0 rgba(255, 245, 220, 0.6), 0 6px 0 #8f4b10, 0 18px 30px -12px rgba(46, 15, 69, 0.6);
+    transform: translateY(170%);
+    transition: transform 0.55s var(--bounce);
   }
   .dock.is-on { transform: none; }
   .dock a {
@@ -902,19 +1167,19 @@ const seal = '5.0 en Google · 61 reseñas · Trujillo Alto · ';
     justify-content: center;
     min-height: 3rem;
     border-radius: 999px;
-    font-weight: 700;
+    font-weight: 600;
     text-decoration: none;
-    color: var(--paper);
+    color: var(--plum-deep);
   }
-  .dock a:first-child { background: var(--caramel); color: var(--ink); }
+  .dock a:first-child { background: var(--plum); color: var(--cream); }
 
   /* Footer from the Demo layout, in this Demo's colours */
   .demo-footer {
-    padding: 2.5rem var(--pad) 6.5rem;
-    background: #1d0b26;
-    color: #d6c8e0;
-    font-family: var(--sans);
-    font-size: 0.8125rem;
+    padding: 2.5rem var(--pad) 7rem;
+    background: #1f0930;
+    color: #ddd0ea;
+    font-family: var(--round);
+    font-size: 0.875rem;
     line-height: 1.6;
     text-align: center;
   }
@@ -923,63 +1188,69 @@ const seal = '5.0 en Google · 61 reseñas · Trujillo Alto · ';
   .demo-footer a { color: inherit; }
 
   /* Scroll reveals (only with JS) */
-  .dk-js [data-r] { opacity: 0; transform: translateY(28px); transition: opacity 1s var(--ease), transform 1.1s var(--ease); }
+  .dk-js [data-r] { opacity: 0; transform: translateY(26px) scale(0.98); transition: opacity 0.9s var(--ease), transform 1s var(--bounce); }
   .dk-js [data-r].is-in { opacity: 1; transform: none; }
-  .dk-js .plate[data-r] .plate-frame { clip-path: inset(18% 0 0 0); transition: clip-path 1.4s var(--ease); }
-  .dk-js .plate[data-r].is-in .plate-frame { clip-path: inset(0 0 0 0); }
+  .dk-js .candy[data-r].is-in:nth-child(odd) { transform: rotate(-1.5deg); }
+  .dk-js .candy[data-r].is-in:nth-child(even) { transform: rotate(1.2deg); }
+  .dk-js .candy[data-r]:nth-child(2) { transition-delay: 0.06s; }
+  .dk-js .candy[data-r]:nth-child(3) { transition-delay: 0.12s; }
+  .dk-js .candy[data-r]:nth-child(4) { transition-delay: 0.18s; }
+  .dk-js .candy[data-r]:nth-child(5) { transition-delay: 0.24s; }
+  .dk-js .candy[data-r]:nth-child(6) { transition-delay: 0.3s; }
+  .dk-js .candy[data-r]:nth-child(7) { transition-delay: 0.36s; }
 
-  @keyframes dk-line { from { transform: translateY(105%); } to { transform: none; } }
   @keyframes dk-up { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
-  @keyframes dk-arch { from { clip-path: inset(100% 0 0 0 round 999px 999px 0 0); } to { clip-path: inset(0 0 0 0 round 999px 999px 0 0); } }
-  @keyframes dk-zoom { from { transform: scale(1.2); } to { transform: scale(1.04); } }
-  @keyframes dk-spin { to { transform: rotate(360deg); } }
+  @keyframes dk-plop { from { opacity: 0; transform: scale(0.6) rotate(-8deg); } to { opacity: 1; transform: none; } }
+  @keyframes dk-stick { from { opacity: 0; transform: rotate(-40deg) scale(0.4); } to { opacity: 1; transform: rotate(-10deg); } }
 
   /* Wider screens */
+  @media (max-width: 47.99rem) {
+    .drip-wide { display: none; }
+  }
   @media (min-width: 48rem) {
-    .minor { grid-template-columns: 1fr 1fr; gap: 3rem; max-width: 60rem; }
+    .band { height: 4.5rem; }
+    .drips { top: calc(4.5rem - 3px); }
+    .mark { font-size: 1.6rem; }
+    .minor { grid-template-columns: repeat(3, 1fr); }
     .dock { display: none; }
     .demo-footer { padding-bottom: 2.5rem; }
-    .seal { width: 9.5rem; height: 9.5rem; left: -4rem; }
+    .domes { grid-template-columns: repeat(3, 1fr); gap: 2rem; }
+    .dome-2 { margin-top: 3rem; }
   }
   @media (min-width: 64rem) {
     .hero {
       display: grid;
-      grid-template-columns: 7fr 5fr;
-      grid-template-rows: auto auto 1fr;
-      column-gap: 5rem;
-      padding: 8rem max(var(--pad), calc((100vw - 80rem) / 2)) 6rem;
-      min-height: min(100svh, 60rem);
+      grid-template-columns: 1.1fr 1fr;
+      align-items: center;
+      column-gap: 3rem;
+      min-height: min(100svh, 56rem);
+      padding: 9rem max(var(--pad), calc((100vw - 76rem) / 2)) 6rem;
     }
-    .hero .eyebrow { grid-column: 1; grid-row: 1; }
-    .name { grid-column: 1; grid-row: 2; }
-    .name .line:first-child { font-size: clamp(6rem, 10vw, 10rem); }
-    .line-2 { font-size: clamp(5rem, 8.6vw, 8.5rem); }
-    .hero-grid { display: contents; }
-    .hero-copy { grid-column: 1; grid-row: 3; margin-top: 2.5rem; }
-    .arch { grid-column: 2; grid-row: 1 / 4; align-self: center; width: 100%; margin: 0 !important; }
-
-    .coleccion { max-width: 84rem; margin: 0 auto; }
-    .head { display: grid; grid-template-columns: 1fr 1fr; column-gap: 4rem; max-width: none; align-items: end; }
-    .head .num { grid-column: 1 / -1; }
-    .head .sub { margin-top: 0 !important; justify-self: end; }
-    .plates { column-gap: 2rem; margin-top: 5rem; }
-    .plate-1 { grid-column: 1 / 6; grid-row: 1 / 3; }
-    .plate-2 { grid-column: 7 / 11; margin-top: 6rem; }
-    .plate-3 { grid-column: 8 / 13; margin-top: 3rem; }
-    .band img { height: 36rem; }
-
-    .voces { padding-left: max(var(--pad), calc((100vw - 76rem) / 2)); padding-right: max(var(--pad), calc((100vw - 76rem) / 2)); }
-    .minor { margin-left: auto; }
-    .pull blockquote p { max-width: 20ch; }
-
-    .visita-grid { grid-template-columns: 5fr 6fr; gap: 6rem; align-items: center; }
-    .fachada { max-width: 30rem; }
+    .n1 { font-size: clamp(6rem, 9.5vw, 9.5rem); }
+    .n2 { font-size: clamp(4.6rem, 7.4vw, 7.6rem); }
+    .hero-cake { width: 100%; margin: 0 !important; }
+    .sticker { width: 9rem; height: 9rem; right: 0; }
+    .st-n { font-size: 2.6rem; }
+    .sec-head { display: grid; grid-template-columns: 1.3fr 1fr; column-gap: 3rem; max-width: none; align-items: end; }
+    .sec-head .kicker { grid-column: 1 / -1; justify-self: start; }
+    .sec-head .sub { margin-top: 0 !important; }
+    .domes { margin-top: 4rem !important; }
+    .pull blockquote p { max-width: 36ch; }
+    .drips { --dw: 1.6; }
+    .visita-grid { grid-template-columns: 1fr 1fr; gap: 5rem; align-items: center; }
+    .antojos .wrap { text-align: center; }
+    .antojos .sub { margin-left: auto; margin-right: auto; }
+    .candies { justify-content: center; max-width: 60rem; margin-left: auto !important; margin-right: auto !important; }
   }
 
   @media (prefers-reduced-motion: reduce) {
-    html { scroll-behavior: auto; }
-    .dk-js .name .in, .dk-js .up, .dk-js .arch-frame, .dk-js .arch-frame img, .dk-js .seal, .dk-js .seal-turn { animation: none !important; }
-    .dk-js [data-r], .dk-js .plate[data-r] .plate-frame { opacity: 1; transform: none; clip-path: none; transition: none; }
-    .btn, .plate-frame img, .dock { transition: none; }
+    .drips[data-drips] { --p: 1 !important; }
+    .dk-js .drips[data-drips] .drip, .dk-js .hero-copy > *, .dk-js .plate, .dk-js .sticker, .dk-js .ro-1, .dk-js .ro-2 { animation: none !important; }
+    .dk-js .drips-2 { --p: 1; transition: none; }
+    .dk-js [data-r] { opacity: 1; transform: none; transition: none; }
+    .dk-js .candy[data-r]:nth-child(odd) { transform: rotate(-1.5deg); }
+    .dk-js .candy[data-r]:nth-child(even) { transform: rotate(1.2deg); }
+    .btn, .glass img, .dock { transition: none; }
+    .dk-js .velas .flame { animation: none !important; }
   }
 </style>

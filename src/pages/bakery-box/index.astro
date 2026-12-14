@@ -9,18 +9,22 @@
      address (plus code 9X8R+MGG, Trujillo Alto 00976), phone, hours, the
      4.9 rating over 83 reviews, and the review text quoted or named below.
    - Its own photos on that profile: the cúpula dessert, the espresso with
-     macarons, and the storefront (its square sign under "Plaza San Miguel").
+     macarons, and the storefront (its square sign under "Plaza San Miguel",
+     over yellow doors).
    - Facebook and Instagram: @bakeryboxpr.
-   Not known, so left out: a menu with prices, ordering, WhatsApp, the street
-   name. The dishes on "la carta" are the ones its reviewers name, and the page
-   says so.
+   Not known, so left out: a menu with prices, online ordering, WhatsApp, the
+   street name. The dishes on "Contenido" are the ones its reviewers name, and
+   the page says so.
 
-   The look is its sign: a white box, a thin navy square drawn inside it, and
-   the name set low and left in a Didone. Bodoni Moda for display, Jost for
-   reading; navy ink on gallery white, with the yellow of its doors (and of the
-   cúpula) as the only accent. Everything sits in squares and hairlines.
-   The signature: the sign itself, built in type, its inner square drawing on
-   as the page opens, and the same box closing the page around the phone. */
+   The idea: unboxing. The hero is a pastry box, tied with navy baker's
+   twine, with its sign printed on the front (a white square, a thin navy
+   square inside, the name low and left). On load the twine comes undone, the
+   lid lifts, and the cúpula rises out of the box (the signature). Every
+   section after is a box of its own, tied with the same twine and labelled
+   like a parcel: CONTENIDO, PARA, DE, MANÉJESE CON CARIÑO.
+   Colour: the navy of its sign, box white, and the yellow of its doors.
+   Type: Yeseva One (a plump Didone, kin to the letters on its sign) for
+   display; Jost, in tracked capitals, for the box labels and reading. */
 import { Image } from 'astro:assets';
 import Demo from '../../layouts/Demo.astro';
 import fachada from './_assets/photo-1.jpg';
@@ -37,7 +41,6 @@ const instagram = 'https://www.instagram.com/bakeryboxpr/';
 /* What its reviewers name on Google. Not a menu: the page says so. */
 const carta = [
   {
-    n: 'I',
     title: 'Dulce',
     items: [
       'Cheesecake',
@@ -50,11 +53,10 @@ const carta = [
     ],
   },
   {
-    n: 'II',
     title: 'Salado',
     items: ['Sopa de tomate', 'Sopa de calabaza', 'Sopa de viandas', 'Sándwich de pavo en pan ciabatta', 'Tortilla española'],
   },
-  { n: 'III', title: 'En la taza', items: ['Café', 'Chocolate caliente'] },
+  { title: 'En la taza', items: ['Café', 'Chocolate caliente'] },
 ];
 
 /* Short excerpts of Google reviews, word for word. */
@@ -74,7 +76,20 @@ const hours = [
   { day: 0, name: 'Domingo', time: 'Cerrado' },
   { day: 1, name: 'Lunes', time: 'Cerrado' },
 ];
-const nb = (t: string) => t.replace(/ (?=[ap]\. m\.)/g, ' ').replace(/(\. )(?=m\.)/g, '. ');
+/* A drawn pastry for each open day (the ones its reviewers name); closed days get an empty paper cup. */
+const pastries: Record<number, { name: string; svg: string }> = {
+  2: { name: 'cúpula', svg: '<ellipse cx="40" cy="50" rx="29" ry="5" fill="#d9b44a"/><path d="M14 49 A26 26 0 0 1 66 49 Z" fill="#f2da5a"/><path d="M22 40 A19 19 0 0 1 33 28" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" opacity=".75"/><path d="M28 24 C38 8 56 7 64 13 C53 15 42 20 28 24 Z" fill="#5a2a16"/>' },
+  3: { name: 'macaron', svg: '<ellipse cx="40" cy="50" rx="24" ry="4" fill="#17203a" opacity=".12"/><rect x="16" y="16" width="48" height="13" rx="6.5" fill="#f2a7a0"/><rect x="18" y="28" width="44" height="7" rx="3.5" fill="#fff4e0"/><rect x="16" y="34" width="48" height="13" rx="6.5" fill="#ee968e"/><path d="M22 20 H40" stroke="#fff" stroke-width="2.5" stroke-linecap="round" opacity=".6"/>' },
+  4: { name: 'cinnamon roll', svg: '<circle cx="40" cy="31" r="22" fill="#c98a4b"/><path d="M40 31 m-3 0 a3 3 0 1 1 6 0 a7 7 0 1 1 -14 0 a11 11 0 1 1 22 0 a15 15 0 1 1 -30 0 a19 19 0 1 1 38 0" fill="none" stroke="#8a4f1f" stroke-width="2.4"/><path d="M23 22 C29 31 35 17 41 26 C47 35 53 21 59 30" stroke="#fffaf0" stroke-width="3.6" fill="none" stroke-linecap="round"/>' },
+  5: { name: 'tarta de frutas', svg: '<circle cx="40" cy="31" r="23" fill="#d9a35a"/><circle cx="40" cy="31" r="18" fill="#fff3c9"/><circle cx="33" cy="24" r="5" fill="#d63c4a"/><circle cx="47" cy="25" r="5.5" fill="#7bbf4a"/><circle cx="47" cy="25" r="2" fill="#f4f8d8"/><circle cx="40" cy="36" r="5" fill="#d63c4a"/><circle cx="30" cy="36" r="3.2" fill="#3b3f8f"/><circle cx="50" cy="37" r="3.2" fill="#3b3f8f"/><circle cx="41" cy="27" r="2.6" fill="#3b3f8f"/>' },
+  6: { name: 'cheesecake', svg: '<ellipse cx="40" cy="50" rx="28" ry="4" fill="#17203a" opacity=".12"/><path d="M12 47 H66 V41 H12 Z" fill="#b97a3c"/><path d="M12 41 H66 V22 L12 31 Z" fill="#fbefd0"/><path d="M12 31 L66 22 V17 L12 27 Z" fill="#c8324a"/><path d="M20 36 H58" stroke="#efdcae" stroke-width="1.5"/>' },
+};
+
+const nb = (t: string) => t.replace(/ (?=[ap]\. m\.)/g, '\u00a0').replace(/\. (?=m\.)/g, '.\u00a0');
+
+/* The bow: two loops and two tails of striped twine. */
+const bow = `<svg viewBox="0 0 120 84" aria-hidden="true"><defs><pattern id="PID" patternUnits="userSpaceOnUse" width="7" height="7" patternTransform="rotate(40)"><rect width="7" height="7" fill="#fdfcf8"/><rect width="3.5" height="7" fill="#17203a"/></pattern></defs><g fill="none" stroke="url(#PID)" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"><path d="M60 40 C42 14 10 14 14 34 C18 52 46 48 60 40"/><path d="M60 40 C78 14 110 14 106 34 C102 52 74 48 60 40"/><path d="M58 43 C52 58 44 70 30 80"/><path d="M62 43 C68 58 78 68 92 78"/></g><g fill="none" stroke="#17203a" stroke-width="1" opacity=".55"><path d="M60 40 C42 14 10 14 14 34 C18 52 46 48 60 40"/><path d="M60 40 C78 14 110 14 106 34 C102 52 74 48 60 40"/></g><rect x="52" y="33" width="16" height="15" rx="5" fill="#17203a"/><rect x="55" y="36" width="5" height="3" rx="1.5" fill="#fdfcf8" opacity=".6"/></svg>`;
+const bowSvg = (id: string) => bow.replaceAll('PID', `bb-tw-${id}`);
 ---
 <Demo
   business="Bakery Box"
@@ -88,112 +103,157 @@ const nb = (t: string) => t.replace(/ (?=[ap]\. m\.)/g, ' ').replace(/(\. )(?=m
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..600&family=Jost:wght@400;500;600&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600;700&family=Yeseva+One&display=swap"
     />
   </Fragment>
 
   <div class="bb">
     <div class="top">
-      <p>Trujillo Alto, PR</p>
+      <p><span class="top-sq" aria-hidden="true"></span>Bakery Box <span class="top-town">· Trujillo Alto, PR</span></p>
       <a href={tel}>Llamar</a>
     </div>
 
     <main>
-      <!-- The sign, built in type -->
+      <!-- The box -->
       <header class="hero">
-        <div class="hero-sign">
-          <h1 class="sign" aria-label="Bakery Box">
-            <svg class="sign-line" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
-              <rect x="0.5" y="0.5" width="99" height="99" pathLength="400" />
-            </svg>
-            <span class="sign-word" aria-hidden="true">Bakery</span>
-            <span class="sign-word" aria-hidden="true">Box</span>
-          </h1>
+        <p class="stamp">Pastelería &amp; café</p>
+
+        <div class="scene" data-scene>
+          <div class="cube">
+            <div class="face f-back" aria-hidden="true"><span>Bakery Box</span></div>
+            <div class="face f-left" aria-hidden="true"></div>
+
+            <figure class="treat">
+              <Image
+                src={cupula}
+                alt="Postre en forma de cúpula amarilla brillante, con una hoja de chocolate encima y borde de coco rallado, sobre mármol."
+                widths={[360, 560, 800]}
+                sizes="(min-width: 64rem) 20rem, 60vw"
+                loading="eager"
+                fetchpriority="high"
+              />
+            </figure>
+
+            <div class="face f-right" aria-hidden="true"><i class="tw tw-v"></i></div>
+            <div class="face f-front">
+              <span class="sign-line" aria-hidden="true"></span>
+              <h1 class="sign-name"><span>Bakery</span> <span>Box</span></h1>
+              <i class="tw tw-v tw-front" aria-hidden="true"></i>
+            </div>
+
+            <div class="hinge" aria-hidden="true">
+              <div class="lid">
+                <div class="lid-out">
+                  <i class="tw tw-h"></i>
+                  <i class="tw tw-v"></i>
+                  <span class="lid-bow" set:html={bowSvg('lid')}></span>
+                </div>
+                <div class="lid-in"><span>¡Que lo disfrutes!</span></div>
+              </div>
+            </div>
+          </div>
+
+          <p class="seal" aria-label="4.9 de 5 en Google, 83 reseñas">
+            <span class="seal-n">4.9</span>
+            <span class="seal-s" aria-hidden="true">★★★★★</span>
+            <span class="seal-t">83 reseñas</span>
+          </p>
         </div>
 
         <div class="hero-copy">
-          <p class="kind">Pastelería &amp; café</p>
-          <p class="lede">Postres de vitrina, sopas y café en un rincón que se siente <em>como en casa.</em></p>
-          <p class="score">
-            <span class="score-n">4.9</span>
-            <span class="score-s" aria-hidden="true">★</span>
-            <span class="score-t">83 reseñas en Google</span>
-          </p>
+          <p class="tagline">Algo rico en <span class="u">cada caja.</span></p>
+          <p class="lede">Postres de vitrina, sopas, sándwiches y café en Trujillo Alto. Para quedarte en un rincón acogedor, o para llevar bien empacado.</p>
           <div class="actions">
             <a class="btn btn-ink" href={tel}>Llamar</a>
-            <a class="btn btn-line" href={maps} target="_blank" rel="noopener">Cómo llegar</a>
+            <a class="btn btn-white" href={maps} target="_blank" rel="noopener">Cómo llegar</a>
           </div>
-          <p class="status" data-status>Martes a viernes, 8:00&nbsp;a.&nbsp;m. – 4:00&nbsp;p.&nbsp;m. · Sábado desde las 9:00&nbsp;a.&nbsp;m.</p>
+          <p class="status">Martes a viernes, 8:00&nbsp;a.&nbsp;m. – 4:00&nbsp;p.&nbsp;m. · Sábado desde las 9:00&nbsp;a.&nbsp;m.</p>
         </div>
-
-        <figure class="hero-photo">
-          <div class="sun" aria-hidden="true"></div>
-          <div class="frame">
-            <Image
-              src={cupula}
-              alt="Postre en forma de cúpula amarilla brillante, con una hoja de chocolate encima y borde de coco rallado, sobre mármol."
-              widths={[420, 640, 900, 1200]}
-              sizes="(min-width: 64rem) 30rem, 82vw"
-              loading="eager"
-              fetchpriority="high"
-            />
-          </div>
-          <figcaption><span>Fig. 1</span> La cúpula, con hoja de chocolate y coco.</figcaption>
-        </figure>
       </header>
 
-      <!-- 01 La carta -->
-      <section class="carta-sec" aria-labelledby="carta-h">
+      <!-- Box 1: Contenido -->
+      <section class="sec sec-carta" aria-labelledby="carta-h">
         <div class="wrap">
-          <p class="label" data-r><span class="sq">01</span> La carta</p>
-          <h2 id="carta-h" class="statement" data-r>
-            Postres en amplia variedad, sopas, sándwiches en <em>pan ciabatta hecho en el lugar,</em> y café.
-          </h2>
+          <article class="parcel" data-r>
+            <i class="tw tw-h" aria-hidden="true"></i>
+            <i class="tw tw-v" aria-hidden="true"></i>
+            <span class="p-bow" set:html={bowSvg('c')}></span>
+            <span class="tag" aria-hidden="true">Nº 01</span>
 
-          <div class="carta-grid">
-            <figure class="cafe" data-r>
-              <div class="frame frame-sq">
-                <Image
-                  src={cafe}
-                  alt="Un espresso con crema en taza de cristal sobre platillo negro y, detrás, tres macarons (café, vainilla y rosa) en un plato gris."
-                  widths={[360, 560, 800]}
-                  sizes="(min-width: 64rem) 26rem, 86vw"
-                  loading="lazy"
-                />
-              </div>
-              <figcaption><span>Fig. 2</span> Espresso y macarons.</figcaption>
-            </figure>
-
-            <div class="menu" data-r>
-              <p class="menu-top">Según sus clientes en Google</p>
-              {carta.map((g) => (
-                <div class="menu-group">
-                  <h3><span>{g.n}</span>{g.title}</h3>
-                  <ul>
-                    {g.items.map((it) => <li>{it}</li>)}
-                  </ul>
+            <div class="parcel-body carta-grid">
+              <div>
+                <p class="field"><span>Contenido</span>Según sus clientes en Google</p>
+                <h2 id="carta-h">Postres en <em>amplia variedad,</em> y algo más.</h2>
+                <div class="menu">
+                  {carta.map((g) => (
+                    <div class="menu-group">
+                      <h3>{g.title}</h3>
+                      <ul>
+                        {g.items.map((it) => <li>{it}</li>)}
+                      </ul>
+                    </div>
+                  ))}
                 </div>
-              ))}
-              <p class="menu-foot">¿Qué hay hoy en la vitrina? <a href={tel}>Llama y pregunta.</a></p>
+                <p class="menu-foot">¿Qué hay hoy en la vitrina? <a href={tel}>Llama y pregunta</a></p>
+              </div>
+
+              <figure class="cafe">
+                <div class="photo">
+                  <Image
+                    src={cafe}
+                    alt="Un espresso con crema en taza de cristal sobre platillo negro y, detrás, tres macarons (café, vainilla y rosa) en un plato gris."
+                    widths={[360, 560, 800]}
+                    sizes="(min-width: 64rem) 24rem, 80vw"
+                    loading="lazy"
+                  />
+                </div>
+                <figcaption>Espresso y macarons.</figcaption>
+              </figure>
             </div>
-          </div>
+          </article>
         </div>
       </section>
 
-      <!-- 02 Reseñas -->
+      <!-- Box 2: Para regalar -->
+      <section class="sec sec-regalo" aria-labelledby="regalo-h">
+        <div class="wrap">
+          <article class="parcel parcel-yellow" data-r>
+            <i class="tw tw-h" aria-hidden="true"></i>
+            <i class="tw tw-v" aria-hidden="true"></i>
+            <span class="p-bow" set:html={bowSvg('r')}></span>
+            <span class="tag" aria-hidden="true">Nº 02</span>
+
+            <div class="parcel-body">
+              <div class="slip">
+                <p class="slip-row"><span>Para</span>alguien especial, o para ti</p>
+                <p class="slip-row"><span>De</span>Bakery Box, Trujillo Alto</p>
+                <p class="slip-row"><span>Nota</span>Manéjese con cariño</p>
+              </div>
+              <h2 id="regalo-h">Bien <em>empacado,</em> para sorprender.</h2>
+              <figure class="gift-quote">
+                <blockquote>
+                  <p>“Tanto en la presentación de lo servido en el lugar, como en el empaque para llevar son unos profesionales.”</p>
+                </blockquote>
+                <figcaption>José S. · Reseña en Google, de su sorpresa de San Valentín</figcaption>
+              </figure>
+              <a class="btn btn-ink" href={tel}>Llama y pregunta qué hay para llevar</a>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- Reseñas: tags tied on twine -->
       <section class="voces" aria-labelledby="voces-h">
         <div class="wrap">
-          <p class="label label-light" data-r><span class="sq">02</span> Reseñas · 4.9 de 5</p>
-          <h2 id="voces-h" class="sr">Lo que dicen en Google</h2>
-          <figure class="pull" data-r>
-            <blockquote>
-              <p>“Cinco estrellas <em>no es suficiente.</em>”</p>
-            </blockquote>
-            <figcaption>José S. · Reseña en Google</figcaption>
-          </figure>
-          <ul class="quotes">
+          <p class="field field-light"><span>Reseñas</span>4.9 de 5 · 83 en Google</p>
+          <h2 id="voces-h" class="pull">“Cinco estrellas <em>no es suficiente.</em>”</h2>
+          <p class="pull-who">José S. · Reseña en Google</p>
+
+          <div class="line" aria-hidden="true"><i class="tw tw-h"></i></div>
+          <ul class="tags">
             {quotes.map((q) => (
-              <li data-r>
+              <li class="qtag" data-r>
+                <span class="qtag-hole" aria-hidden="true"></span>
                 <blockquote><p>“{q.text}”</p></blockquote>
                 <p class="who">{q.who} · Reseña en Google</p>
               </li>
@@ -202,68 +262,109 @@ const nb = (t: string) => t.replace(/ (?=[ap]\. m\.)/g, ' ').replace(/(\. )(?=m
         </div>
       </section>
 
-      <!-- 03 Horario + 04 Dónde -->
-      <section class="visita" aria-labelledby="hor-h">
-        <div class="wrap visita-grid">
-          <div class="horario">
-            <p class="label" data-r><span class="sq">03</span> Horario</p>
-            <h2 id="hor-h" data-r>Martes a sábado, <em>hasta las cuatro.</em></h2>
-            <p class="now" data-now hidden></p>
-            <table data-r>
-              <caption class="sr">Horario de Bakery Box</caption>
-              <tbody>
-                {hours.map((h) => (
-                  <tr data-day={h.day} data-open={h.open ?? ''} data-close={h.close ?? ''} class={h.open === undefined ? 'off' : ''}>
-                    <th scope="row">{h.name}</th>
-                    <td>{nb(h.time)}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
+      <!-- Box 3: Dónde y cuándo, as a shipping label -->
+      <section class="sec sec-visita" aria-labelledby="hor-h">
+        <div class="wrap">
+          <article class="parcel" data-r>
+            <i class="tw tw-h" aria-hidden="true"></i>
+            <i class="tw tw-v" aria-hidden="true"></i>
+            <span class="p-bow" set:html={bowSvg('v')}></span>
+            <span class="tag" aria-hidden="true">Nº 03</span>
 
-          <div class="donde">
-            <p class="label" data-r><span class="sq">04</span> Dónde</p>
-            <figure class="fachada" data-r>
-              <div class="frame">
-                <Image
-                  src={fachada}
-                  alt="El letrero de Bakery Box: una caja blanca con un cuadrado azul marino y el nombre adentro, bajo el rótulo de Plaza San Miguel y sobre puertas amarillas."
-                  widths={[400, 640, 900]}
-                  sizes="(min-width: 64rem) 28rem, 86vw"
-                  loading="lazy"
-                />
+            <div class="parcel-body visita-grid">
+              <div>
+                <p class="field"><span>Entregar en</span>Plaza San Miguel</p>
+                <h2 id="hor-h">Busca la caja sobre las <em>puertas amarillas.</em></h2>
+                <figure class="fachada">
+                  <div class="photo">
+                    <Image
+                      src={fachada}
+                      alt="El letrero de Bakery Box: una caja blanca con un cuadrado azul marino y el nombre adentro, bajo el rótulo de Plaza San Miguel y sobre puertas amarillas."
+                      widths={[400, 640, 900]}
+                      sizes="(min-width: 64rem) 26rem, 80vw"
+                      loading="lazy"
+                    />
+                  </div>
+                </figure>
               </div>
-              <figcaption><span>Fig. 3</span> Busca la caja bajo el rótulo de Plaza San Miguel.</figcaption>
-            </figure>
-            <address data-r>
-              Plaza San Miguel<br />
-              9X8R+MGG, Trujillo Alto<br />
-              Puerto Rico 00976
-            </address>
-            <a class="btn btn-line" href={maps} target="_blank" rel="noopener" data-r>Abrir en Google Maps</a>
-          </div>
+
+              <div class="side">
+              <div class="label">
+                <div class="label-row label-head">
+                  <span>Bakery Box</span>
+                  <span class="label-code" aria-hidden="true">PR&nbsp;00976</span>
+                </div>
+                <address class="label-row">
+                  <span class="k">Dirección</span>
+                  Plaza San Miguel<br />9X8R+MGG, Trujillo Alto<br />Puerto Rico 00976
+                </address>
+                <div class="label-row label-foot">
+                  <a class="btn btn-ink" href={maps} target="_blank" rel="noopener">Abrir en Google Maps</a>
+                  <span class="bars" aria-hidden="true"></span>
+                </div>
+              </div>
+              <div class="pbox">
+                <div class="pbox-head">
+                  <h3>Horario</h3>
+                  <p>Una caja, siete días. Los vacíos: cerrado.</p>
+                </div>
+                <ul class="cells" aria-label="Horario de Bakery Box">
+                  {hours.map((h) => (
+                    <li class={`cell${h.open === undefined ? ' empty' : ''}`} data-day={h.day}>
+                      <span class="cup" aria-hidden="true">
+                        {h.open !== undefined && <svg viewBox="0 0 80 60" set:html={pastries[h.day].svg} />}
+                        {h.open === undefined && <span class="crumbs"></span>}
+                      </span>
+                      <span class="c-day">{h.name}</span>
+                      {h.open === undefined ? (
+                        <span class="c-hrs">Cerrado</span>
+                      ) : (
+                        <span class="c-hrs"><span>{nb(h.time.split(' – ')[0])} –</span> <span>{nb(h.time.split(' – ')[1])}</span></span>
+                      )}
+                    </li>
+                  ))}
+                  <li class="cell cell-stamp" aria-hidden="true">
+                    <span class="stamp-in">
+                      <b>Bakery Box</b>
+                      <span>Abre</span>
+                      <span>mar–vie</span>
+                      <span>8 a 4</span>
+                      <span>sáb 9 a 4</span>
+                    </span>
+                  </li>
+                </ul>
+              </div>
+              </div>
+            </div>
+
+          </article>
         </div>
       </section>
 
-      <!-- The box again, around the phone -->
+      <!-- The last box -->
       <section class="cierre" aria-labelledby="cierre-h">
         <div class="wrap">
-          <div class="sign sign-end" data-r>
-            <span class="sign-inner" aria-hidden="true"></span>
-            <h2 id="cierre-h">¿Antojo de <em>algo rico?</em></h2>
-            <a class="phone" href={tel}>{phone}</a>
-          </div>
-          <div class="actions actions-end" data-r>
-            <a class="btn btn-ink" href={tel}>Llamar ahora</a>
-            <a class="btn btn-line" href={maps} target="_blank" rel="noopener">Cómo llegar</a>
-          </div>
-          <p class="social" data-r>
-            <a href={instagram} target="_blank" rel="noopener">Instagram</a>
-            <span aria-hidden="true">/</span>
-            <a href={facebook} target="_blank" rel="noopener">Facebook</a>
-            <span class="handle">@bakeryboxpr</span>
-          </p>
+          <article class="parcel parcel-end" data-r>
+            <i class="tw tw-h" aria-hidden="true"></i>
+            <i class="tw tw-v" aria-hidden="true"></i>
+            <span class="p-bow" set:html={bowSvg('e')}></span>
+            <span class="tag" aria-hidden="true">Nº 04</span>
+            <div class="parcel-body">
+              <p class="field"><span>Pedidos</span>Por teléfono</p>
+              <h2 id="cierre-h">¿Antojo de <em>algo rico?</em></h2>
+              <a class="phone" href={tel}>{phone}</a>
+              <div class="actions actions-end">
+                <a class="btn btn-ink" href={tel}>Llamar ahora</a>
+                <a class="btn btn-white" href={maps} target="_blank" rel="noopener">Cómo llegar</a>
+              </div>
+              <p class="social">
+                <a href={instagram} target="_blank" rel="noopener">Instagram</a>
+                <span aria-hidden="true">/</span>
+                <a href={facebook} target="_blank" rel="noopener">Facebook</a>
+                <span class="handle">@bakeryboxpr</span>
+              </p>
+            </div>
+          </article>
         </div>
       </section>
     </main>
@@ -276,39 +377,23 @@ const nb = (t: string) => t.replace(/ (?=[ap]\. m\.)/g, ' ').replace(/(\. )(?=m
 </Demo>
 
 <script>
-  /* Today's row in the hours, and whether it's open now, on Puerto Rico's clock. */
-  const parts = Object.fromEntries(
-    new Intl.DateTimeFormat('en-US', {
-      timeZone: 'America/Puerto_Rico',
-      weekday: 'short',
-      hour: 'numeric',
-      minute: 'numeric',
-      hourCycle: 'h23',
-    })
-      .formatToParts(new Date())
-      .map((p) => [p.type, p.value]),
-  );
-  const day = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].indexOf(parts.weekday);
-  const now = Number(parts.hour) + Number(parts.minute) / 60;
-  const row = document.querySelector<HTMLTableRowElement>(`.horario tr[data-day="${day}"]`);
-  if (row) {
-    row.classList.add('is-today');
-    const open = row.dataset.open ? Number(row.dataset.open) : null;
-    const close = row.dataset.close ? Number(row.dataset.close) : null;
-    let text = day === 1 ? 'Hoy está cerrado. Abre mañana, martes, a las 8:00 a. m.' : 'Hoy está cerrado. Abre el martes a las 8:00 a. m.';
-    let isOpen = false;
-    if (open !== null && close !== null) {
-      if (now >= open && now < close) {
-        text = 'Abierto ahora, hasta las 4:00 p. m.';
-        isOpen = true;
-      } else if (now < open) text = `Hoy abre a las ${open}:00 a. m.`;
-      else text = day === 6 ? 'Ya cerró por hoy. Abre el martes a las 8:00 a. m.' : 'Ya cerró por hoy. Abre mañana temprano.';
-    }
-    for (const el of document.querySelectorAll<HTMLElement>('[data-status], [data-now]')) {
-      el.textContent = text;
-      el.hidden = false;
-      el.classList.toggle('is-open', isOpen);
-    }
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* Today's compartment, on Puerto Rico's clock. */
+  const wd = new Intl.DateTimeFormat('en-US', { timeZone: 'America/Puerto_Rico', weekday: 'short' }).format(new Date());
+  const day = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].indexOf(wd);
+  document.querySelector(`.cell[data-day="${day}"]`)?.classList.add('is-today');
+
+  /* The signature runs on load (CSS). Scrolling lifts the cúpula a little further out of the box. */
+  const scene = document.querySelector<HTMLElement>('[data-scene]');
+  if (scene && !reduce) {
+    let raf = 0;
+    const lift = () => {
+      raf = 0;
+      const p = Math.min(1, Math.max(0, window.scrollY / (window.innerHeight * 0.7)));
+      scene.style.setProperty('--lift', p.toFixed(3));
+    };
+    window.addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(lift); }, { passive: true });
   }
 
   /* Reveals. Nothing hides if this script never runs. */
@@ -349,361 +434,612 @@ const nb = (t: string) => t.replace(/ (?=[ap]\. m\.)/g, ' ').replace(/(\. )(?=m
 </script>
 
 <style is:global>
-  /* Bakery Box's look, and only Bakery Box's. */
+  @property --open { syntax: '<angle>'; inherits: true; initial-value: 118deg; }
+  @property --rise { syntax: '<number>'; inherits: true; initial-value: 1; }
+  @property --tie { syntax: '<number>'; inherits: true; initial-value: 0; }
+
   :root {
-    --ink: #17203a;        /* the navy of its sign */
-    --ink-2: #3d4660;
-    --paper: #f6f4ef;      /* gallery white */
-    --white: #fdfcf9;
-    --sun: #f3cd3f;        /* its doors, and the cúpula */
-    --line: rgba(23, 32, 58, 0.16);
-    --serif: 'Bodoni Moda', 'Didot', 'Bodoni 72', Georgia, serif;
+    --navy: #17203a;       /* the navy of its sign */
+    --navy-2: #2a3558;
+    --white: #fdfcf8;      /* the box */
+    --paper: #f1eee6;
+    --yellow: #f4c22f;     /* its doors */
+    --yellow-2: #fbe39a;
+    --sky: #d7e9f6;        /* the plaza's pale blue */
+    --muted: #4a5370;
+    --display: 'Yeseva One', 'Didot', Georgia, serif;
     --sans: 'Jost', 'Futura', 'Avenir Next', system-ui, sans-serif;
-    --pad: clamp(1.25rem, 6vw, 4rem);
+    --pad: clamp(1.25rem, 5.5vw, 4rem);
     --ease: cubic-bezier(0.22, 1, 0.36, 1);
+    --bounce: cubic-bezier(0.34, 1.5, 0.64, 1);
+    --stripes: repeating-linear-gradient(-50deg, var(--navy) 0 3.5px, var(--white) 3.5px 7px);
   }
 
   *, *::before, *::after { box-sizing: border-box; }
   html { -webkit-text-size-adjust: 100%; }
   body {
     margin: 0;
-    background: var(--ink);
-    color: var(--ink);
+    background: var(--navy);
+    color: var(--navy);
     font-family: var(--sans);
     font-size: 1.0625rem;
-    line-height: 1.6;
+    line-height: 1.55;
   }
   .bb { overflow-x: clip; background: var(--paper); }
   .bb img { display: block; max-width: 100%; height: auto; }
   .bb h1, .bb h2, .bb h3, .bb p, .bb figure, .bb blockquote, .bb ul { margin: 0; }
+  .bb ul { padding: 0; list-style: none; }
   .bb a { color: inherit; }
-  .bb :focus-visible, .demo-footer :focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; box-shadow: 0 0 0 6px var(--sun); }
-  .bb ::selection { background: var(--sun); color: var(--ink); }
+  .bb :focus-visible, .demo-footer :focus-visible { outline: 3px solid var(--navy); outline-offset: 3px; box-shadow: 0 0 0 6px var(--yellow); }
+  .bb ::selection { background: var(--yellow); color: var(--navy); }
   .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-  .wrap { max-width: 76rem; margin: 0 auto; padding: 0 var(--pad); }
+  .wrap { max-width: 72rem; margin: 0 auto; padding: 0 var(--pad); }
 
   .bb h2 {
-    font-family: var(--serif);
+    font-family: var(--display);
     font-weight: 400;
-    font-size: clamp(2.3rem, 10vw, 4.75rem);
-    line-height: 1.02;
-    letter-spacing: -0.02em;
+    font-size: clamp(2.1rem, 9.6vw, 4.2rem);
+    line-height: 1.05;
+    letter-spacing: -0.01em;
     text-wrap: balance;
   }
-  .bb h2 em, .lede em { font-style: italic; }
+  .bb h2 em, .tagline .u {
+    font-style: normal;
+    background: linear-gradient(transparent 62%, var(--yellow) 62% 92%, transparent 92%);
+    padding: 0 0.06em;
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
+  }
 
-  /* Section label: a number in a little box, like the sign */
-  .label {
+  /* Box-label fields: a tracked capital key, then the value */
+  .field {
     display: flex;
-    align-items: center;
-    gap: 0.75rem;
-    margin-bottom: 1.75rem !important;
-    font-size: 0.75rem;
-    font-weight: 600;
-    letter-spacing: 0.24em;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.35rem 0.75rem;
+    margin-bottom: 1rem !important;
+    padding-bottom: 0.6rem;
+    border-bottom: 2px solid var(--navy);
+    font-size: 0.95rem;
+    font-weight: 500;
+  }
+  .field span, .slip-row span, .label .k {
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.22em;
     text-transform: uppercase;
   }
-  .sq {
-    display: inline-grid;
-    place-items: center;
-    width: 2.1rem;
-    height: 2.1rem;
-    border: 1px solid currentColor;
-    font-family: var(--serif);
-    font-size: 0.85rem;
-    letter-spacing: 0;
-  }
+  .field span { padding: 0.15rem 0.5rem; background: var(--navy); color: var(--white); }
+  .field-light { border-color: rgba(253, 252, 248, 0.6); color: var(--white); }
+  .field-light span { background: var(--yellow); color: var(--navy); }
 
-  /* Buttons: square, quiet, exact */
+  /* Twine */
+  .tw { position: absolute; display: block; background: var(--stripes); box-shadow: 0 1px 0 rgba(23, 32, 58, 0.25); }
+  .tw-h { left: 0; right: 0; height: 6px; }
+  .tw-v { top: 0; bottom: 0; width: 6px; background: repeating-linear-gradient(-40deg, var(--navy) 0 3.5px, var(--white) 3.5px 7px); }
+
+  /* Buttons */
   .btn {
     display: inline-flex;
     align-items: center;
     justify-content: center;
     min-height: 3.25rem;
-    padding: 0.75rem 1.4rem;
+    padding: 0.7rem 1.4rem;
+    border: 2px solid var(--navy);
     font-family: var(--sans);
     font-size: 0.875rem;
-    font-weight: 600;
+    font-weight: 700;
     letter-spacing: 0.14em;
     text-transform: uppercase;
     text-decoration: none;
-    white-space: nowrap;
-    border: 1px solid var(--ink);
-    transition: background-color 0.3s, color 0.3s, box-shadow 0.4s var(--ease);
+    text-align: center;
+    transition: transform 0.3s var(--ease), box-shadow 0.3s var(--ease);
   }
-  .bb .btn-ink { background: var(--ink); color: var(--white); }
-  .bb .btn-line { background: transparent; color: var(--ink); }
-  @media (hover: hover) {
-    .bb .btn-ink:hover { box-shadow: 6px 6px 0 var(--sun); }
-    .bb .btn-line:hover { background: var(--ink); color: var(--white); }
-  }
-  .actions { display: grid; grid-template-columns: 1fr 1fr; gap: 0.6rem; margin-top: 1.75rem; max-width: 26rem; }
+  .bb .btn-ink { background: var(--navy); color: var(--white); box-shadow: 4px 4px 0 var(--yellow-2); }
+  .bb .btn-white { background: var(--white); color: var(--navy); box-shadow: 4px 4px 0 var(--navy); }
+  .bb .btn-yellow { background: var(--yellow); color: var(--navy); border-color: var(--yellow); }
+  .bb .btn-ghost { color: var(--white); border-color: rgba(253, 252, 248, 0.7); }
+  .btn:active { transform: translate(2px, 2px); box-shadow: none !important; }
+  @media (hover: hover) { .btn:hover { transform: translate(-2px, -2px); } }
 
-  /* Top line */
+  /* Top bar */
   .top {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding: 0.75rem var(--pad);
-    border-bottom: 1px solid var(--line);
-    font-size: 0.7rem;
-    font-weight: 600;
-    letter-spacing: 0.22em;
-    text-transform: uppercase;
-  }
-  .top a { display: inline-flex; align-items: center; min-height: 44px; padding-left: 1rem; text-decoration: none; border-left: 1px solid var(--line); }
-
-  /* Hero */
-  .hero {
-    display: grid;
-    gap: 2.25rem;
-    max-width: 76rem;
-    margin: 0 auto;
-    padding: 1.75rem var(--pad) 5rem;
-  }
-  .hero-sign { padding: 0; }
-  .sign {
-    position: relative;
-    display: flex;
-    flex-direction: column;
-    justify-content: flex-end;
-    width: 100%;
-    max-width: 34rem;
-    aspect-ratio: 1;
-    container-type: inline-size;
-    padding: 0 0 22% 22%;
-    background: var(--white);
-    box-shadow: 0 1px 0 rgba(23, 32, 58, 0.08), 0 30px 60px -40px rgba(23, 32, 58, 0.45);
-    font-family: var(--serif);
-    font-weight: 400;
-    line-height: 0.95;
-    letter-spacing: -0.005em;
-  }
-  .sign-word { display: block; font-size: 17cqi; }
-  @supports not (font-size: 1cqi) { .sign-word { font-size: clamp(3.2rem, 15vw, 5.6rem); } }
-  .sign-word + .sign-word { margin-top: 0.02em; }
-  .sign-line { position: absolute; inset: 12%; width: 76%; height: 76%; overflow: visible; }
-  .sign-line rect { fill: none; stroke: var(--ink); stroke-width: 0.75; stroke-dasharray: 400; stroke-dashoffset: 0; }
-
-  .kind {
+    padding: 0.35rem var(--pad);
+    background: var(--navy);
+    color: var(--white);
     font-size: 0.75rem;
-    font-weight: 600;
-    letter-spacing: 0.24em;
-    text-transform: uppercase;
-    color: var(--ink-2);
-  }
-  .lede {
-    margin-top: 0.9rem !important;
-    max-width: 22ch;
-    font-family: var(--serif);
-    font-size: clamp(1.55rem, 6.6vw, 2.35rem);
-    line-height: 1.15;
-    letter-spacing: -0.01em;
-  }
-  .score {
-    display: flex;
-    align-items: baseline;
-    flex-wrap: wrap;
-    gap: 0.25rem 0.6rem;
-    margin-top: 1.5rem !important;
-    padding-top: 1.25rem;
-    border-top: 1px solid var(--line);
-  }
-  .score-n { font-family: var(--serif); font-size: 2.1rem; line-height: 1; }
-  .score-s { color: #a77c00; font-size: 1.1rem; }
-  .score-t { font-size: 0.9375rem; color: var(--ink-2); }
-  .status { margin-top: 1rem !important; font-size: 0.9rem; color: var(--ink-2); }
-  .status.is-open, .now.is-open { color: #12663a; font-weight: 600; }
-  .status.is-open::before, .now.is-open::before {
-    content: '';
-    display: inline-block;
-    width: 0.5rem;
-    height: 0.5rem;
-    margin-right: 0.5rem;
-    background: #1f8a4c;
-  }
-
-  .hero-photo { position: relative; width: 88%; margin-left: auto !important; }
-  .sun { position: absolute; z-index: 0; top: -1.25rem; right: -1.25rem; width: 62%; aspect-ratio: 1; background: var(--sun); }
-  .frame { position: relative; z-index: 1; overflow: hidden; background: #e8e6e1; }
-  .frame img { width: 100%; height: 100%; object-fit: cover; }
-  .hero-photo .frame { aspect-ratio: 4 / 5; }
-  .hero-photo .frame img { object-position: 50% 45%; }
-  figcaption {
-    display: flex;
-    gap: 0.6rem;
-    align-items: baseline;
-    margin-top: 0.85rem;
-    font-family: var(--serif);
-    font-style: italic;
-    font-size: 0.95rem;
-    line-height: 1.35;
-    color: var(--ink-2);
-  }
-  figcaption span {
-    flex: none;
-    font-family: var(--sans);
-    font-style: normal;
-    font-size: 0.68rem;
     font-weight: 600;
     letter-spacing: 0.2em;
     text-transform: uppercase;
-    color: var(--ink);
   }
+  .top p { display: flex; align-items: center; gap: 0.6rem; }
+  .top-town { color: #b9c0d6; }
+  @media (max-width: 29.99rem) { .top-town { display: none; } }
+  .top-sq { width: 0.8rem; height: 0.8rem; border: 1.5px solid var(--yellow); }
+  .top a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 0.25rem; text-decoration: none; color: var(--yellow); }
 
-  /* Hero entrance (JS only) */
-  .bb-js .sign-line rect { animation: bb-draw 1.8s 0.2s var(--ease) both; }
-  .bb-js .sign-word { animation: bb-rise 1.1s var(--ease) both; }
-  .bb-js .sign-word:first-of-type { animation-delay: 0.7s; }
-  .bb-js .sign-word:last-of-type { animation-delay: 0.85s; }
-  .bb-js .hero-copy > * { animation: bb-rise 1s var(--ease) both; }
-  .bb-js .hero-copy > :nth-child(2) { animation-delay: 0.9s; }
-  .bb-js .hero-copy > :nth-child(3) { animation-delay: 1s; }
-  .bb-js .hero-copy > :nth-child(4) { animation-delay: 1.1s; }
-  .bb-js .hero-copy > :nth-child(5) { animation-delay: 1.2s; }
-  .bb-js .sun { animation: bb-sun 1.4s 0.6s var(--ease) both; }
-  .bb-js .hero-photo .frame { animation: bb-wipe 1.4s 0.4s var(--ease) both; }
-
-  /* 01 La carta */
-  .carta-sec { padding: clamp(5rem, 14vw, 9rem) 0; background: var(--white); border-top: 1px solid var(--line); }
-  .statement { max-width: 20ch; font-size: clamp(2rem, 8.4vw, 4.25rem) !important; }
-  .carta-grid { display: grid; gap: 3.5rem; margin-top: 3.5rem; }
-  .frame-sq { aspect-ratio: 1; outline: 1px solid var(--ink); outline-offset: -14px; }
-  .frame-sq img { object-position: 40% 50%; }
-  .menu {
-    padding: 2.5rem 1.25rem 2rem;
-    border: 1px solid var(--ink);
-    outline: 1px solid var(--ink);
-    outline-offset: -7px;
+  /* ---------- Hero: the box ---------- */
+  .hero {
+    position: relative;
+    padding: 1.75rem var(--pad) 4rem;
+    background:
+      radial-gradient(60% 45% at 50% 38%, rgba(255, 248, 220, 0.75), transparent 70%),
+      linear-gradient(90deg, rgba(23, 32, 58, 0.07) 0 3px, transparent 3px) 0 0 / 33.33% 100%,
+      var(--yellow);
     text-align: center;
   }
-  .menu-top {
-    font-size: 0.7rem;
-    font-weight: 600;
+  .stamp {
+    display: inline-block;
+    padding: 0.35rem 0.9rem;
+    border: 2px solid var(--navy);
+    outline: 1px solid var(--navy);
+    outline-offset: 3px;
+    font-size: 0.78rem;
+    font-weight: 700;
     letter-spacing: 0.24em;
     text-transform: uppercase;
-    color: var(--ink-2);
+    transform: rotate(-2deg);
+    background: rgba(253, 252, 248, 0.5);
   }
-  .menu-group { margin-top: 2.25rem; }
+
+  .scene {
+    --W: min(60vw, 22rem);
+    --H: calc(var(--W) * 0.74);
+    --D: calc(var(--W) * 0.72);
+    --lift: 0;
+    position: relative;
+    width: var(--W);
+    height: calc(var(--H) * 2.25);
+    margin: 2.75rem auto 0;
+    perspective: calc(var(--W) * 6);
+    perspective-origin: 50% -30%;
+  }
+  .cube {
+    position: absolute;
+    left: 0;
+    bottom: calc(var(--H) * 0.34);
+    width: var(--W);
+    height: var(--H);
+    transform-style: preserve-3d;
+    transform: rotateX(-20deg) rotateY(-24deg);
+  }
+  .face { position: absolute; top: 0; left: 0; }
+  .f-front {
+    width: var(--W);
+    height: var(--H);
+    transform: translateZ(calc(var(--D) / 2));
+    background: linear-gradient(180deg, #fff, #f6f4ee);
+    box-shadow: inset 0 0 0 1px rgba(23, 32, 58, 0.18);
+    text-align: left;
+  }
+  .sign-line { position: absolute; inset: 11%; border: 2.5px solid var(--navy); }
+  .sign-name {
+    position: absolute;
+    left: 24%;
+    bottom: 22%;
+    font-family: var(--display);
+    font-weight: 400;
+    font-size: calc(var(--W) * 0.118);
+    line-height: 1.02;
+    letter-spacing: 0.02em;
+    color: var(--navy);
+  }
+  .sign-name span { display: block; }
+  .tw-front { left: 80%; }
+  .f-back {
+    width: var(--W);
+    height: var(--H);
+    transform: rotateY(180deg) translateZ(calc(var(--D) / 2));
+    background: linear-gradient(180deg, #c9cfdc, #e6e8ee 70%);
+  }
+  .f-back span { display: none; }
+  .f-left, .f-right {
+    width: var(--D);
+    height: var(--H);
+    left: calc((var(--W) - var(--D)) / 2);
+  }
+  .f-right {
+    transform: rotateY(90deg) translateZ(calc(var(--W) / 2));
+    background: linear-gradient(180deg, #e4e7ee, #cfd4df);
+    box-shadow: inset 0 0 0 1px rgba(23, 32, 58, 0.15);
+  }
+  .f-right .tw-v { left: calc(50% - 3px); }
+  .f-left { transform: rotateY(-90deg) translateZ(calc(var(--W) / 2)); background: #dfe2ea; }
+  .hinge {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: var(--W);
+    height: 0;
+    transform-style: preserve-3d;
+    transform: translateZ(calc(var(--D) / -2));
+  }
+  .lid {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: var(--W);
+    height: var(--D);
+    transform-origin: 50% 0;
+    transform-style: preserve-3d;
+    transform: rotateX(calc(90deg + var(--open)));
+  }
+  .lid-out, .lid-in { position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+  .lid-out { background: linear-gradient(180deg, #f3f2ee, #fff); box-shadow: inset 0 0 0 1px rgba(23, 32, 58, 0.2); }
+  .lid-out .tw-h { top: calc(50% - 3px); }
+  .lid-out .tw-v { left: 80%; }
+  .lid-out .tw, .f-front .tw, .f-right .tw { opacity: var(--tie); }
+  .lid-bow {
+    position: absolute;
+    left: calc(80% + 3px);
+    top: 50%;
+    width: 42%;
+    transform: translate(-50%, -48%) scale(var(--tie));
+    opacity: var(--tie);
+  }
+  .lid-bow svg, .p-bow svg { display: block; width: 100%; height: auto; overflow: visible; }
+  .lid-in {
+    transform: rotateX(180deg);
+    display: grid;
+    place-items: center;
+    background: linear-gradient(0deg, #dfe3ec, #f7f6f2);
+    box-shadow: inset 0 0 0 1px rgba(23, 32, 58, 0.2);
+  }
+  .lid-in span {
+    font-family: var(--display);
+    font-size: calc(var(--W) * 0.075);
+    color: var(--navy);
+    transform: scaleY(-1) rotate(180deg) scaleX(-1);
+  }
+  .treat {
+    position: absolute;
+    left: 14%;
+    width: 72%;
+    top: 2%;
+    transform: translateY(calc(var(--rise) * var(--H) * -0.72 - var(--lift) * var(--H) * 0.1)) rotate(calc((1 - var(--rise)) * 6deg - 2deg));
+  }
+  .treat img {
+    width: 100%;
+    aspect-ratio: 1;
+    object-fit: cover;
+    object-position: 50% 52%;
+    border: 5px solid var(--white);
+    border-radius: 50% 50% 0.4rem 0.4rem / 46% 46% 0.4rem 0.4rem;
+    box-shadow: 0 0.75rem 1.5rem -0.6rem rgba(23, 32, 58, 0.5);
+  }
+  .seal {
+    position: absolute;
+    z-index: 3;
+    right: -2.4rem;
+    bottom: 12%;
+    display: grid;
+    place-content: center;
+    justify-items: center;
+    width: 5.8rem;
+    height: 5.8rem;
+    border-radius: 50%;
+    background: var(--navy);
+    color: var(--white);
+    box-shadow: 0 0 0 3px var(--yellow), 0 0 0 5px var(--navy);
+    transform: rotate(-12deg);
+  }
+  .seal::before { content: ''; position: absolute; inset: 5px; border-radius: 50%; border: 1.5px dashed rgba(253, 252, 248, 0.6); }
+  .seal-n { font-family: var(--display); font-size: 1.7rem; line-height: 1; }
+  .seal-s { font-size: 0.55rem; letter-spacing: 0.06em; color: var(--yellow); }
+  .seal-t { font-size: 0.62rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; }
+
+  .hero-copy { max-width: 34rem; margin: 0 auto; }
+  .tagline {
+    margin-top: 0.5rem !important;
+    font-family: var(--display);
+    font-size: clamp(2rem, 9vw, 3.4rem);
+    line-height: 1.05;
+  }
+  .tagline .u { background: linear-gradient(transparent 62%, var(--white) 62% 92%, transparent 92%); }
+  .lede { margin-top: 0.9rem !important; font-size: 1.075rem; line-height: 1.5; font-weight: 500; }
+  .hero .btn { padding-left: 0.6rem; padding-right: 0.6rem; letter-spacing: 0.1em; white-space: nowrap; }
+  .hero .actions { display: grid; grid-template-columns: 1fr 1fr; gap: 0.9rem; margin: 1.5rem auto 0; max-width: 26rem; }
+  .status { margin-top: 1rem !important; font-size: 0.95rem; font-weight: 500; color: var(--navy); }
+
+  /* The unboxing (JS on, motion allowed): untie, lift the lid, the cúpula rises */
+  .bb-js .hero .scene { animation: bb-unbox 2.4s 0.3s both; }
+  .bb-js .seal { animation: bb-stick 0.7s 2.3s var(--bounce) both; }
+  @keyframes bb-unbox {
+    0% { --tie: 1; --open: 0deg; --rise: 0; animation-timing-function: ease-in; }
+    18% { --tie: 1; --open: 0deg; --rise: 0; animation-timing-function: ease-in; }
+    30% { --tie: 0; --open: 0deg; --rise: 0; animation-timing-function: cubic-bezier(0.3, 1.25, 0.5, 1); }
+    68% { --tie: 0; --open: 118deg; --rise: 0.05; animation-timing-function: cubic-bezier(0.25, 1.35, 0.5, 1); }
+    100% { --tie: 0; --open: 118deg; --rise: 1; }
+  }
+  @keyframes bb-stick { from { opacity: 0; transform: rotate(-60deg) scale(0.3); } to { opacity: 1; transform: rotate(-12deg); } }
+
+  /* ---------- Parcels ---------- */
+  .sec { padding: 4.5rem 0 1rem; }
+  .sec-carta { padding-top: 5rem; }
+  .parcel {
+    position: relative;
+    padding: 4.25rem 3.4rem 2rem 1.25rem;
+    background: var(--white);
+    border: 3px solid var(--navy);
+    box-shadow: 8px 8px 0 var(--navy);
+  }
+  .parcel::before {
+    content: '';
+    position: absolute;
+    inset: 7px;
+    border: 1.5px solid var(--navy);
+    pointer-events: none;
+  }
+  .parcel > .tw-h { top: 2rem; }
+  .parcel > .tw-v { left: auto; right: 1.75rem; }
+  .p-bow {
+    position: absolute;
+    z-index: 2;
+    right: calc(1.75rem + 3px);
+    top: calc(2rem + 3px);
+    width: 4.8rem;
+    transform: translate(50%, -48%);
+  }
+  .tag {
+    position: absolute;
+    z-index: 1;
+    right: 2.1rem;
+    top: 3.3rem;
+    padding: 0.85rem 0.6rem 0.4rem;
+    min-width: 3.6rem;
+    background: var(--yellow);
+    color: var(--navy);
+    font-family: var(--display);
+    font-size: 1rem;
+    text-align: center;
+    clip-path: polygon(50% 0, 100% 18%, 100% 100%, 0 100%, 0 18%);
+    transform: rotate(9deg);
+    transform-origin: 50% 0;
+  }
+  .tag::before { content: ''; position: absolute; left: 50%; top: 0.35rem; width: 0.4rem; height: 0.4rem; margin-left: -0.2rem; border-radius: 50%; background: var(--navy); }
+  .parcel-yellow { background: var(--yellow-2); }
+  .parcel-yellow .tag { background: var(--white); }
+  .parcel-body { position: relative; }
+  .parcel h2 { margin-top: 0.25rem !important; }
+  .parcel .field, .parcel .slip { margin-right: 2.4rem; }
+
+  /* Contenido */
+  .menu { margin-top: 1.75rem; display: grid; gap: 1.5rem; }
   .menu-group h3 {
     display: flex;
     align-items: center;
-    justify-content: center;
-    gap: 0.75rem;
-    font-family: var(--sans);
+    gap: 0.6rem;
+    margin: 0 0 0.6rem;
     font-size: 0.75rem;
-    font-weight: 600;
-    letter-spacing: 0.26em;
-    text-transform: uppercase;
-  }
-  .menu-group h3::before, .menu-group h3::after { content: ''; width: 2.25rem; height: 1px; background: var(--ink); opacity: 0.5; }
-  .menu-group h3 span { font-family: var(--serif); font-size: 0.95rem; letter-spacing: 0; text-transform: none; font-style: italic; }
-  .menu ul { list-style: none; padding: 0; margin-top: 1rem; }
-  .menu li {
-    font-family: var(--serif);
-    font-style: italic;
-    font-size: clamp(1.3rem, 5.6vw, 1.6rem);
-    line-height: 1.25;
-    padding: 0.28rem 0;
-    text-wrap: balance;
-  }
-  .menu-group + .menu-group::before {
-    content: '';
-    display: block;
-    width: 0.4rem;
-    height: 0.4rem;
-    margin: 0 auto 2.25rem;
-    background: var(--sun);
-    outline: 1px solid rgba(23, 32, 58, 0.6);
-    transform: rotate(45deg);
-  }
-  .menu-foot { margin-top: 2.25rem !important; padding-top: 1.5rem; border-top: 1px solid var(--line); font-size: 0.95rem; color: var(--ink-2); }
-  .menu-foot a { display: inline-block; padding: 0.4rem 0; color: var(--ink); font-weight: 600; text-underline-offset: 4px; text-decoration-color: var(--sun); text-decoration-thickness: 2px; }
-
-  /* 02 Voces */
-  .voces { padding: clamp(5rem, 14vw, 9rem) 0; background: var(--ink); color: var(--white); }
-  .label-light .sq { color: var(--sun); }
-  .pull blockquote p {
-    font-family: var(--serif);
-    font-weight: 400;
-    font-size: clamp(3rem, 15vw, 8.5rem);
-    line-height: 0.95;
-    letter-spacing: -0.035em;
-    max-width: 11ch;
-  }
-  .pull em { font-style: italic; color: var(--sun); }
-  .pull figcaption, .who {
-    display: block;
-    margin-top: 1.75rem;
-    font-family: var(--sans);
-    font-style: normal;
-    font-size: 0.72rem;
-    font-weight: 600;
+    font-weight: 700;
     letter-spacing: 0.22em;
     text-transform: uppercase;
-    color: #c9cedb;
   }
-  .quotes { list-style: none; padding: 0; margin-top: 4rem !important; display: grid; gap: 0; border-top: 1px solid rgba(253, 252, 249, 0.2); }
-  .quotes li { padding: 1.75rem 0; border-bottom: 1px solid rgba(253, 252, 249, 0.2); }
-  .quotes blockquote p { font-family: var(--serif); font-size: clamp(1.3rem, 5.4vw, 1.6rem); line-height: 1.3; }
-  .bb .who { margin-top: 1rem; }
-
-  /* 03 Horario + 04 Dónde */
-  .visita { padding: clamp(5rem, 14vw, 9rem) 0; }
-  .visita-grid { display: grid; gap: 5rem; }
-  .horario h2 { font-size: clamp(2.3rem, 10vw, 4rem); max-width: 12ch; }
-  .now { margin-top: 1.5rem !important; font-weight: 500; }
-  .horario table { width: 100%; margin-top: 1.5rem; border-collapse: collapse; font-size: 1rem; }
-  .horario th, .horario td { padding: 0.85rem 0; border-top: 1px solid var(--line); }
-  .horario tr:last-child th, .horario tr:last-child td { border-bottom: 1px solid var(--line); }
-  .horario th { text-align: left; font-weight: 500; }
-  .horario td { text-align: right; font-variant-numeric: tabular-nums; }
-  .horario tr.off td { font-family: var(--serif); font-style: italic; color: var(--ink-2); }
-  .horario tr.is-today th, .horario tr.is-today td { font-weight: 600; }
-  .horario tr.is-today th::before {
-    content: '';
-    display: inline-block;
-    width: 0.6rem;
-    height: 0.6rem;
-    margin-right: 0.6rem;
-    background: var(--sun);
-    outline: 1px solid var(--ink);
-    vertical-align: 0.05em;
-  }
-  .fachada .frame { aspect-ratio: 4 / 5; }
-  .fachada .frame img { object-position: 40% 55%; }
-  .donde address {
-    margin-top: 2rem;
-    font-style: normal;
-    font-family: var(--serif);
-    font-size: 1.45rem;
-    line-height: 1.3;
-  }
-  .donde .btn { margin-top: 1.5rem; }
-
-  /* Cierre: the box again */
-  .cierre { padding: clamp(4rem, 12vw, 8rem) 0 clamp(5rem, 14vw, 9rem); background: var(--paper); border-top: 1px solid var(--line); }
-  .sign-end { max-width: 40rem; margin: 0 auto; padding: 0 0 16% 16%; aspect-ratio: auto; min-height: 0; padding-top: 22%; }
-  .sign-inner { position: absolute; inset: 8%; border: 1.5px solid var(--ink); pointer-events: none; }
-  .sign-end h2 { position: relative; font-size: clamp(2rem, 9vw, 3.75rem); max-width: 10ch; }
-  .phone {
+  .menu-group h3::after { content: ''; flex: 1; height: 0; border-top: 2px dashed rgba(23, 32, 58, 0.35); }
+  .menu-group li {
     position: relative;
+    padding: 0.32rem 0 0.32rem 1.9rem;
+    font-size: 1.08rem;
+    font-weight: 500;
+    line-height: 1.35;
+  }
+  .menu-group li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0.42rem;
+    width: 1.05rem;
+    height: 1.05rem;
+    border: 2px solid var(--navy);
+    background: var(--yellow-2) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3 8.5l3.2 3.2L13 4.5' fill='none' stroke='%2317203a' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 85% no-repeat;
+  }
+  .menu-foot { margin-top: 1.75rem !important; font-weight: 500; }
+  .menu-foot a { display: inline-block; padding: 0.4rem 0; font-weight: 700; text-decoration-thickness: 3px; text-underline-offset: 4px; text-decoration-color: var(--yellow); }
+  .cafe { margin-top: 2rem; }
+  .photo { border: 3px solid var(--navy); padding: 6px; background: var(--white); }
+  .photo img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; }
+  .cafe figcaption, .fachada figcaption { margin-top: 0.6rem; font-size: 0.75rem; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; }
+
+  /* Para regalar */
+  .slip { border: 2px solid var(--navy); background: var(--white); margin-bottom: 1.5rem; max-width: 30rem; }
+  .slip-row { display: grid; grid-template-columns: 3.6rem 1fr; align-items: baseline; gap: 0.75rem; padding: 0.55rem 0.8rem; font-weight: 500; }
+  .slip-row + .slip-row { border-top: 1.5px dashed rgba(23, 32, 58, 0.4); }
+  .gift-quote { margin-top: 1.5rem; padding-left: 1rem; border-left: 4px solid var(--navy); max-width: 36rem; }
+  .gift-quote p { font-size: 1.2rem; line-height: 1.45; font-weight: 500; }
+  .gift-quote figcaption { margin-top: 0.6rem; font-size: 0.8rem; font-weight: 600; color: var(--muted); }
+  .sec-regalo .btn { margin-top: 1.75rem; white-space: normal; }
+
+  /* ---------- Reseñas ---------- */
+  .voces {
+    margin-top: 4.5rem;
+    padding: 4.5rem 0 4.5rem;
+    background:
+      radial-gradient(circle at 1px 1px, rgba(253, 252, 248, 0.08) 1px, transparent 1.5px) 0 0 / 18px 18px,
+      var(--navy);
+    color: var(--white);
+  }
+  .pull { margin-top: 1.5rem !important; font-size: clamp(2.5rem, 12vw, 5.5rem) !important; }
+  .pull em { background: none !important; color: var(--yellow); }
+  .pull-who { margin-top: 0.9rem !important; font-size: 0.8rem; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; color: #c9cfe0; }
+  .line { position: relative; height: 6px; margin: 3rem calc(-1 * var(--pad)) 0; }
+  .line .tw { top: 0; }
+  .tags { display: grid; gap: 1.5rem; margin-top: -3px !important; }
+  .qtag {
+    position: relative;
+    margin-top: 2.25rem;
+    padding: 2.4rem 1.25rem 1.2rem;
+    background: var(--white);
+    color: var(--navy);
+    clip-path: polygon(1.4rem 0, calc(100% - 1.4rem) 0, 100% 1.4rem, 100% 100%, 0 100%, 0 1.4rem);
+  }
+  .qtag:nth-child(odd) { transform: rotate(-1.2deg); }
+  .qtag:nth-child(even) { transform: rotate(1.4deg); }
+  .qtag-hole {
+    position: absolute;
+    left: 50%;
+    top: 0.85rem;
+    width: 0.8rem;
+    height: 0.8rem;
+    margin-left: -0.4rem;
+    border-radius: 50%;
+    background: var(--navy);
+    box-shadow: 0 0 0 3px var(--yellow);
+  }
+  .tags li::before {
+    content: '';
+    position: absolute;
+    left: calc(50% - 1px);
+    top: -2.25rem;
+    height: 2.65rem;
+    width: 2px;
+    background: var(--white);
+  }
+  .tags li { clip-path: none; }
+  .qtag blockquote p { font-size: 1.1rem; line-height: 1.45; font-weight: 500; }
+  .who { margin-top: 0.75rem !important; font-size: 0.75rem; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: var(--muted); }
+
+  /* ---------- Visita: the shipping label ---------- */
+  .sec-visita { padding: 4.5rem 0 4.5rem; background: var(--sky); }
+  .sec-visita .parcel { background: var(--white); }
+  .fachada { margin-top: 1.5rem; }
+  .fachada .photo img { aspect-ratio: 1; object-position: 50% 62%; }
+  .label { margin-top: 2rem; border: 3px solid var(--navy); background: var(--white); }
+  .label-row { padding: 0.9rem 1rem; }
+  .label-row + .label-row { border-top: 3px solid var(--navy); }
+  .label-head { display: flex; justify-content: space-between; align-items: center; background: var(--navy); color: var(--white); font-family: var(--display); font-size: 1.35rem; }
+  .label-code { font-family: var(--sans); font-size: 0.75rem; font-weight: 700; letter-spacing: 0.18em; color: var(--yellow); }
+  .label address { font-style: normal; font-size: 1.2rem; font-weight: 500; line-height: 1.4; }
+  .label .k { display: block; margin-bottom: 0.4rem; color: var(--muted); }
+  .label-foot { display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; }
+  .label-foot .btn { flex: 1 1 auto; }
+  .bars {
+    flex: 0 0 5.5rem;
+    height: 2.6rem;
+    background: repeating-linear-gradient(90deg, var(--navy) 0 2px, transparent 2px 4px, var(--navy) 4px 7px, transparent 7px 9px, var(--navy) 9px 10px, transparent 10px 13px);
+  }
+
+  /* Hours: a pastry box seen from above, one compartment per day */
+  .pbox { margin-top: 2.5rem; }
+  .pbox-head {
+    display: inline-grid;
+    margin-left: 1rem;
+    padding: 0.5rem 1rem 0.6rem;
+    background: var(--navy);
+    color: var(--white);
+  }
+  .pbox-head h3 { margin: 0; font-family: var(--display); font-weight: 400; font-size: 1.5rem; line-height: 1.1; }
+  .pbox-head p { font-size: 0.85rem; font-weight: 500; color: #d3d8e6; }
+  .cells {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 4px;
+    padding: 4px !important;
+    border: 8px solid var(--navy);
+    background: var(--navy);
+    box-shadow: inset 0 0 0 2px var(--white), 6px 6px 0 var(--yellow);
+  }
+  .cell {
+    position: relative;
+    display: grid;
+    justify-items: center;
+    align-content: start;
+    padding: 0.8rem 0.4rem 0.9rem;
+    background:
+      linear-gradient(180deg, rgba(23, 32, 58, 0.08), transparent 0.6rem),
+      var(--white);
+    text-align: center;
+  }
+  .cup {
+    display: grid;
+    place-items: center;
+    width: 5.4rem;
+    height: 5.4rem;
+    border-radius: 50%;
+    background:
+      radial-gradient(circle, #fff 0 56%, transparent 57%),
+      repeating-conic-gradient(#e4e1d7 0 7deg, #f8f6f0 7deg 14deg);
+    box-shadow: 0 2px 0 rgba(23, 32, 58, 0.15);
+  }
+  .cup svg { width: 4.6rem; height: auto; overflow: visible; }
+  .crumbs {
+    width: 2.4rem;
+    height: 1.4rem;
+    background:
+      radial-gradient(circle at 20% 30%, #d9a35a 0 2px, transparent 2.5px),
+      radial-gradient(circle at 70% 20%, #c98a4b 0 1.5px, transparent 2px),
+      radial-gradient(circle at 50% 80%, #d9a35a 0 2.5px, transparent 3px),
+      radial-gradient(circle at 85% 70%, #b97a3c 0 1.5px, transparent 2px);
+  }
+  .c-day { margin-top: 0.55rem; font-family: var(--display); font-size: 1.2rem; line-height: 1.15; }
+  .c-hrs { margin-top: 0.15rem; font-size: 0.92rem; font-weight: 500; line-height: 1.3; font-variant-numeric: tabular-nums; }
+  .c-hrs > span { display: block; white-space: nowrap; }
+  .empty { background: repeating-linear-gradient(-45deg, #f1eee6 0 8px, #f8f6f0 8px 16px); }
+  .empty .c-hrs { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; color: var(--muted); }
+  .cell.is-today { background: var(--yellow); }
+  .cell.is-today::after {
+    content: 'Hoy';
+    position: absolute;
+    top: 0.5rem;
+    right: 0.45rem;
+    padding: 0.1rem 0.4rem;
+    border: 2px solid var(--navy);
+    font-size: 0.65rem;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    transform: rotate(8deg);
+  }
+  .cell-stamp { place-content: center; background: var(--sky); }
+  .stamp-in {
+    display: grid;
+    gap: 0.1rem;
+    padding: 0.6rem 0.7rem;
+    border: 2.5px solid var(--navy);
+    outline: 1px solid var(--navy);
+    outline-offset: 3px;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    transform: rotate(-5deg);
+  }
+  .stamp-in b { font-family: var(--display); font-weight: 400; font-size: 1.1rem; letter-spacing: 0; text-transform: none; }
+  .bb-js .pbox .cup svg { transform: translateY(-18px) scale(0.6); opacity: 0; transition: transform 0.7s var(--bounce), opacity 0.4s; }
+  .bb-js .parcel.in .pbox .cup svg { transform: none; opacity: 1; }
+  .bb-js .parcel.in .cell:nth-child(2) .cup svg { transition-delay: 0.1s; }
+  .bb-js .parcel.in .cell:nth-child(3) .cup svg { transition-delay: 0.2s; }
+  .bb-js .parcel.in .cell:nth-child(4) .cup svg { transition-delay: 0.3s; }
+  .bb-js .parcel.in .cell:nth-child(5) .cup svg { transition-delay: 0.4s; }
+  @media (min-width: 48rem) and (max-width: 63.99rem) { .cells { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+
+  /* ---------- Cierre ---------- */
+  .cierre {
+    padding: 4.5rem 0 5rem;
+    background: var(--navy);
+    color: var(--white);
+  }
+  .cierre h2 { font-size: clamp(2.5rem, 11vw, 5.5rem); }
+  .parcel-end { color: var(--navy); box-shadow: 8px 8px 0 var(--yellow); max-width: 52rem; margin: 0 auto; }
+  .phone {
     display: inline-block;
     margin-top: 1.25rem;
-    font-family: var(--serif);
-    font-size: clamp(1.75rem, 8.4vw, 3.25rem);
-    letter-spacing: -0.01em;
-    white-space: nowrap;
+    font-family: var(--display);
+    font-size: clamp(2rem, 9.6vw, 3.5rem);
+    line-height: 1.2;
     text-decoration: none;
-    align-self: flex-start;
-    background: linear-gradient(var(--sun), var(--sun)) 0 100% / 100% 0.14em no-repeat;
+    white-space: nowrap;
+    border-bottom: 4px solid var(--yellow);
   }
-  .actions-end { margin: 2rem auto 0; }
-  .social { margin-top: 2rem !important; display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 0.25rem 0.6rem; font-size: 0.8rem; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; }
-  .social a { display: inline-block; padding: 0.7rem 0.2rem; text-decoration: none; border-bottom: 1px solid var(--ink); padding-bottom: 0.2rem; }
-  .handle { flex-basis: 100%; text-align: center; font-family: var(--serif); font-style: italic; font-size: 1.05rem; letter-spacing: 0; text-transform: none; font-weight: 400; color: var(--ink-2); }
+  .actions-end { display: grid; grid-template-columns: 1fr 1fr; gap: 0.9rem; max-width: 26rem; margin-top: 2rem; }
+  .actions-end .btn { padding-left: 0.5rem; padding-right: 0.5rem; letter-spacing: 0.08em; white-space: nowrap; }
+  .social { margin-top: 1.75rem !important; display: flex; flex-wrap: wrap; gap: 0.5rem 0.75rem; align-items: center; font-weight: 600; }
+  .social a { display: inline-block; padding: 0.6rem 0.2rem; text-underline-offset: 4px; }
+  .handle { color: var(--muted); }
 
-  /* Dock (phone) */
+  /* ---------- Dock (phone) ---------- */
   .dock {
     position: fixed;
     z-index: 20;
@@ -712,9 +1048,11 @@ const nb = (t: string) => t.replace(/ (?=[ap]\. m\.)/g, ' ').replace(/(\. )(?=m
     bottom: calc(0.75rem + env(safe-area-inset-bottom));
     display: grid;
     grid-template-columns: 1fr 1fr;
+    gap: 0.4rem;
+    padding: 0.4rem;
     background: var(--white);
-    border: 1px solid var(--ink);
-    box-shadow: 5px 5px 0 var(--sun);
+    border: 2.5px solid var(--navy);
+    box-shadow: 5px 5px 0 var(--navy);
     transform: translateY(170%);
     transition: transform 0.5s var(--ease);
   }
@@ -723,61 +1061,89 @@ const nb = (t: string) => t.replace(/ (?=[ap]\. m\.)/g, ' ').replace(/(\. )(?=m
     display: flex;
     align-items: center;
     justify-content: center;
-    min-height: 3.25rem;
+    min-height: 3rem;
     font-size: 0.85rem;
-    font-weight: 600;
-    letter-spacing: 0.16em;
+    font-weight: 700;
+    letter-spacing: 0.14em;
     text-transform: uppercase;
     text-decoration: none;
+    color: var(--navy);
   }
-  .dock a:first-child { background: var(--ink); color: var(--white); }
+  .dock a:first-child { background: var(--navy); color: var(--white); }
 
-  /* Footer from the Demo layout */
-  .demo-footer { padding: 2.5rem var(--pad) 6.5rem; background: var(--ink); color: #d5d9e3; font-family: var(--sans); font-size: 0.8rem; line-height: 1.6; text-align: center; }
+  /* Footer from the Demo layout, in this Demo's colours */
+  .demo-footer {
+    padding: 2.5rem var(--pad) 7rem;
+    background: #0f1528;
+    color: #d0d5e3;
+    font-family: var(--sans);
+    font-size: 0.875rem;
+    line-height: 1.6;
+    text-align: center;
+  }
   .demo-footer p { margin: 0 auto; max-width: 40rem; }
   .demo-footer p + p { margin-top: 0.75rem; }
   .demo-footer a { color: inherit; }
 
-  /* Reveals (JS only) */
-  .bb-js [data-r] { opacity: 0; transform: translateY(24px); transition: opacity 1s var(--ease), transform 1.1s var(--ease); }
-  .bb-js [data-r].in { opacity: 1; transform: none; }
+  /* Reveals (only with JS): parcels drop onto the table, tags swing in */
+  .bb-js .parcel[data-r] { opacity: 0; transform: translateY(-36px) rotate(-1.5deg); transition: opacity 0.6s var(--ease), transform 0.9s var(--bounce); }
+  .bb-js .parcel[data-r].in { opacity: 1; transform: none; }
+  .bb-js .parcel[data-r] .p-bow { transform: translate(50%, -48%) scale(0.2); transition: transform 0.8s 0.45s var(--bounce); }
+  .bb-js .parcel[data-r].in .p-bow { transform: translate(50%, -48%); }
+  .bb-js .qtag[data-r] { opacity: 0; transform: rotate(-14deg) translateY(-12px); transform-origin: 50% -2.25rem; transition: opacity 0.6s var(--ease), transform 1.1s var(--bounce); }
+  .bb-js .qtag[data-r].in { opacity: 1; transform: rotate(-1.2deg); }
+  .bb-js .qtag[data-r].in:nth-child(even) { transform: rotate(1.4deg); }
+  .bb-js .qtag[data-r]:nth-child(2) { transition-delay: 0.12s; }
+  .bb-js .qtag[data-r]:nth-child(3) { transition-delay: 0.24s; }
 
-  @keyframes bb-draw { from { stroke-dashoffset: 400; } to { stroke-dashoffset: 0; } }
-  @keyframes bb-rise { from { opacity: 0; transform: translateY(0.6em); } to { opacity: 1; transform: none; } }
-  @keyframes bb-sun { from { opacity: 0; transform: translate(-1.25rem, 1.25rem); } to { opacity: 1; transform: none; } }
-  @keyframes bb-wipe { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(0 0 0 0); } }
-
+  /* Wider screens */
   @media (min-width: 48rem) {
-    .quotes { grid-template-columns: repeat(3, 1fr); gap: 2.5rem; border-top: 0; }
-    .quotes li { border-bottom: 0; border-top: 1px solid rgba(253, 252, 249, 0.25); }
     .dock { display: none; }
     .demo-footer { padding-bottom: 2.5rem; }
-    .menu { padding: 3rem 2.5rem 2.5rem; }
+    .parcel { padding: 5rem 4.5rem 3rem 3rem; }
+    .parcel > .tw-h { top: 2.25rem; }
+    .parcel > .tw-v { right: 2rem; }
+    .p-bow { right: calc(2rem + 3px); top: calc(2.25rem + 3px); width: 7rem; }
+    .tag { right: 2.6rem; top: 3.9rem; font-size: 1.15rem; }
+    .menu { grid-template-columns: 1fr 1fr; column-gap: 2rem; }
+    .menu-group:first-child { grid-row: span 2; }
+    .tags { grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
   }
   @media (min-width: 64rem) {
     .hero {
+      display: grid;
       grid-template-columns: 1fr 1fr;
       grid-template-rows: auto 1fr;
-      column-gap: 6rem;
-      row-gap: 2.5rem;
-      padding-top: 3rem;
-      padding-bottom: 7rem;
+      align-items: center;
+      column-gap: 3rem;
+      min-height: min(calc(100svh - 3rem), 54rem);
+      padding: 3rem max(var(--pad), calc((100vw - 72rem) / 2)) 4rem;
+      text-align: left;
     }
-    .hero-sign { grid-column: 1; grid-row: 1; }
-    .hero-sign .sign { max-width: 25rem; }
-    .hero-copy { grid-column: 1; grid-row: 2; }
-    .lede { font-size: 2.1rem; max-width: 24ch; }
-    .hero-photo { grid-column: 2; grid-row: 1 / 3; align-self: start; width: 100%; max-width: 32rem; margin: 3rem 0 0 auto !important; }
-    .carta-grid { grid-template-columns: 5fr 6fr; gap: 5rem; align-items: start; }
-    .cafe { position: sticky; top: 2rem; }
-    .visita-grid { grid-template-columns: 1fr 1fr; gap: 7rem; }
-    .fachada { max-width: 26rem; }
-    .sign-end { padding-left: 14%; }
+    .stamp { grid-column: 1; grid-row: 1; justify-self: start; align-self: end; }
+    .hero-copy { grid-column: 1; grid-row: 2; align-self: start; margin: 1rem 0 0; }
+    .scene { grid-column: 2; grid-row: 1 / 3; --W: 22rem; margin: 0 auto; }
+    .tagline { font-size: clamp(3.2rem, 5vw, 4.6rem); }
+    .lede { font-size: 1.2rem; max-width: 30rem; }
+    .hero .actions { margin-left: 0; }
+    .carta-grid { display: grid; grid-template-columns: 1.4fr 1fr; gap: 3.5rem; align-items: end; }
+    .cafe { margin-top: 0; }
+    .sec-regalo .parcel-body { display: grid; grid-template-columns: 1fr 1fr; column-gap: 3rem; align-items: start; }
+    .sec-regalo .slip { grid-column: 2; grid-row: 1 / 4; margin-top: 4.5rem; transform: rotate(2deg); }
+    .sec-regalo h2, .sec-regalo .gift-quote, .sec-regalo .btn { grid-column: 1; }
+    .sec-regalo .btn { justify-self: start; }
+    .visita-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 3.5rem; align-items: start; }
+    .label { margin-top: 0; }
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .bb-js .sign-line rect, .bb-js .sign-word, .bb-js .hero-copy > *, .bb-js .sun, .bb-js .hero-photo .frame { animation: none !important; }
-    .bb-js [data-r] { opacity: 1; transform: none; transition: none; }
+    .bb-js .hero .scene, .bb-js .seal { animation: none !important; }
+    .bb-js .parcel[data-r], .bb-js .qtag[data-r] { opacity: 1; transition: none; }
+    .bb-js .parcel[data-r] { transform: none; }
+    .bb-js .parcel[data-r] .p-bow { transform: translate(50%, -48%); transition: none; }
+    .bb-js .qtag[data-r] { transform: rotate(-1.2deg); }
+    .bb-js .qtag[data-r]:nth-child(even) { transform: rotate(1.4deg); }
     .btn, .dock { transition: none; }
+    .bb-js .pbox .cup svg { transform: none; opacity: 1; transition: none; }
   }
 </style>
