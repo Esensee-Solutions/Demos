@@ -1,0 +1,941 @@
+---
+/* The Demo for Dolce Karamella: https://demo.esensee.app/dolce-karamella/
+
+   Everything this Demo needs lives in this folder: its page, its styles (the
+   <style> below), its photos and its typefaces in _assets/. Deleting the
+   folder takes the Demo down.
+
+   Where each fact comes from (all public):
+   - Its Google Business Profile: name, address, phone, hours, the 5,0 rating
+     and its 61 reviews, the Maps link, and the six photos in _assets/ (posted
+     by the business itself).
+   - The reviews quoted are on that profile, shortened, with the reviewer's
+     first name. Two spelling slips are fixed ("desde", "servicio").
+   - The "antojos" are the things reviewers name in those reviews, shown as
+     what reviewers mention, not as a menu: no prices, no flavours, no list of
+     products the business hasn't published here.
+   - Facebook and Instagram: the business's own pages.
+   No WhatsApp: the business doesn't publish one. No logo file: the look takes
+   its colours from the storefront (photo-1): lilac walls, the caramel oval
+   sign, plum script lettering.
+
+   The look: a repostería on a lilac street. The name is set on a caramel oval
+   like the sign over its door. The signature: a ribbon of buttercream piped
+   in a spiral around the hero cake, the same spiral its cakes wear on top,
+   turning slowly like a decorator's turntable, with gold pearls dropped on it.
+   Typefaces (Fraunces, Yellowtail, Figtree) are served from this site. */
+import { Image } from 'astro:assets';
+import Demo from '../../layouts/Demo.astro';
+import fachada from './_assets/photo-1.jpg';
+import cupcakes from './_assets/photo-2.jpg';
+import hojas from './_assets/photo-3.jpg';
+import rosa from './_assets/photo-4.jpg';
+import fucsia from './_assets/photo-5.jpg';
+import espiral from './_assets/photo-6.jpg';
+import frauncesUrl from './_assets/fonts/fraunces.woff2?url';
+import yellowtailUrl from './_assets/fonts/yellowtail.woff2?url';
+
+const phone = '(787) 473-1043';
+const tel = 'tel:+17874731043';
+const maps =
+  'https://maps.google.com/?cid=12319848930014908244&g_mp=CiVnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLkdldFBsYWNlEAIYBCAA';
+const facebook = 'https://www.facebook.com/dolcekaramellacakes/';
+const instagram = 'https://www.instagram.com/dolcekaramellacakes/';
+
+/* Hours as Google lists them. `day` is JavaScript's getDay(): 0 is Sunday. */
+const hours = [
+  { day: 2, name: 'Martes', open: true },
+  { day: 3, name: 'Miércoles', open: true },
+  { day: 4, name: 'Jueves', open: true },
+  { day: 5, name: 'Viernes', open: true },
+  { day: 6, name: 'Sábado', open: true },
+  { day: 0, name: 'Domingo', open: false },
+  { day: 1, name: 'Lunes', open: false },
+];
+
+/* What reviewers name, in their words. */
+const antojos = [
+  'Bizcochos de cumpleaños',
+  'Flan de queso',
+  'Bolitas de coco',
+  'Dulces de calabaza',
+  'Coquito de calabaza',
+  'Café pumpkin spice',
+  'Tortilla española',
+];
+
+const quotes = [
+  {
+    text: 'Me realizó un bizcocho para el cumpleaños de mi hijo y a todos nos encantó, bueno de sabor diferente a otros bizcochos.',
+    who: 'Melissa',
+  },
+  {
+    text: 'Pedí una de sus delicias para un regalo desde los U.S… La decoración muy bella, el sabor, la calidad y el servicio excelente.',
+    who: 'Jary',
+  },
+  {
+    text: 'Un buen ambiente. La dueña super amable. Flan de queso a otro nivel y las bolitas de coco las mejores.',
+    who: 'Cariris',
+  },
+];
+
+const gallery = [
+  { src: fucsia, alt: 'Bizcocho fucsia con rosetas de crema, perlas doradas y confeti dorado.' },
+  { src: hojas, alt: 'Bizcocho blanco con hojas verdes pintadas con espátula y filos dorados.' },
+  { src: cupcakes, alt: 'Bandeja de mini cupcakes de chocolate con crema rosada en forma de flor.' },
+  { src: rosa, alt: 'Bizcocho blanco con pinceladas en tonos de rosa y perlas doradas y rosadas.' },
+];
+
+/* The piped spiral around the hero cake: an Archimedean spiral in a 400×400
+   box, from just outside the photo to the edge, three and a half turns. */
+const spiral = (() => {
+  const turns = 3.5;
+  const steps = 420;
+  const r0 = 158;
+  const r1 = 196;
+  const pts: string[] = [];
+  for (let i = 0; i <= steps; i++) {
+    const t = i / steps;
+    const a = t * turns * Math.PI * 2 - Math.PI / 2;
+    const r = r0 + (r1 - r0) * t;
+    pts.push(`${(200 + r * Math.cos(a)).toFixed(1)},${(200 + r * Math.sin(a)).toFixed(1)}`);
+  }
+  return 'M' + pts.join(' L');
+})();
+/* Gold pearls placed along the spiral. */
+const pearls = [0.12, 0.27, 0.41, 0.58, 0.7, 0.86, 0.95].map((t, i) => {
+  const a = t * 3.5 * Math.PI * 2 - Math.PI / 2;
+  const r = 158 + 38 * t;
+  return { x: +(200 + r * Math.cos(a)).toFixed(1), y: +(200 + r * Math.sin(a)).toFixed(1), d: i };
+});
+---
+<Demo
+  business="Dolce Karamella"
+  description="Repostería en Trujillo Alto: bizcochos para tus celebraciones, dulces y café. Martes a sábado, 9 a. m. a 6 p. m."
+  lang="es"
+  brand="#3b1d5a"
+>
+  <Fragment slot="head">
+    <link rel="preload" href={frauncesUrl} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={yellowtailUrl} as="font" type="font/woff2" crossorigin />
+  </Fragment>
+
+  <main class="dk">
+    <!-- 1. Hero -->
+    <header class="hero">
+      <p class="eyebrow" data-in style="--d: 0">Repostería · Trujillo Alto</p>
+
+      <div class="cake" data-in style="--d: 1">
+        <svg class="ribbon" viewBox="0 0 400 400" aria-hidden="true">
+          <g class="turn">
+            <path class="pipe pipe-shadow" d={spiral} pathLength="1" />
+            <path class="pipe" d={spiral} pathLength="1" />
+            {pearls.map((p) => (
+              <circle class="pearl" cx={p.x} cy={p.y} r="6.5" style={`--p: ${p.d}`} />
+            ))}
+          </g>
+        </svg>
+        <Image
+          class="cake-photo"
+          src={espiral}
+          width={760}
+          widths={[320, 520, 760]}
+          sizes="(min-width: 60rem) 28rem, 72vw"
+          alt="Bizcocho de Dolce Karamella con un remolino de crema rosa, turquesa y dorado en el tope."
+          loading="eager"
+          fetchpriority="high"
+        />
+      </div>
+
+      <h1 class="name" data-in style="--d: 2">
+        <span class="oval" aria-hidden="true"></span>
+        <span class="dolce">Dolce</span>
+        <span class="karamella">Karamella</span>
+      </h1>
+
+      <p class="promise" data-in style="--d: 3">
+        Bizcochos bellos por fuera y con un sabor <em>diferente</em> por dentro.
+      </p>
+
+      <p class="stars" data-in style="--d: 4">
+        <span class="star-row" aria-hidden="true">★★★★★</span>
+        <span>5,0 · 61 reseñas en Google</span>
+      </p>
+
+      <div class="actions" data-in style="--d: 5">
+        <a class="btn btn-call" href={tel}>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.46.57 3.6a1 1 0 0 1-.25 1z"/></svg>
+          Llamar
+        </a>
+        <a class="btn btn-go" href={maps} target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>
+          Cómo llegar
+        </a>
+      </div>
+
+      <p class="today" data-in style="--d: 6" data-status>
+        Martes a sábado · 9:00&nbsp;a.&nbsp;m. – 6:00&nbsp;p.&nbsp;m.
+      </p>
+    </header>
+
+    <!-- 2. What people come for -->
+    <section class="antojos" aria-labelledby="antojos-h">
+      <p class="kicker" data-r>Lo que más mencionan sus clientes</p>
+      <h2 id="antojos-h" data-r>¿A qué vienes <span class="script">hoy?</span></h2>
+      <ul class="chips">
+        {antojos.map((a, i) => <li data-r style={`--i: ${i}`}>{a}</li>)}
+      </ul>
+      <p class="fine" data-r>Según las reseñas en Google. Llama para saber qué hay hoy.</p>
+    </section>
+
+    <!-- 3. Gallery -->
+    <section class="galeria" aria-labelledby="galeria-h">
+      <div class="galeria-head">
+        <p class="kicker" data-r>Hechos en Trujillo Alto</p>
+        <h2 id="galeria-h" data-r>Para cada <span class="script">celebración</span></h2>
+        <p class="lede" data-r>¿Cumpleaños, un regalo, una sorpresa? Llama y cuéntale tu idea.</p>
+      </div>
+      <div class="grid">
+        {gallery.map((g, i) => (
+          <figure class={`tile tile-${i + 1}`} data-r>
+            <Image
+              src={g.src}
+              width={720}
+              widths={[300, 480, 720]}
+              sizes="(min-width: 60rem) 22rem, 46vw"
+              alt={g.alt}
+              loading="lazy"
+            />
+          </figure>
+        ))}
+      </div>
+      <p class="more" data-r>
+        Más bizcochos en{' '}<a href={instagram} target="_blank" rel="noopener">Instagram</a>{' '}y{' '}<a href={facebook} target="_blank" rel="noopener">Facebook</a>.
+      </p>
+    </section>
+
+    <!-- 4. What people love -->
+    <section class="resenas" aria-labelledby="resenas-h">
+      <p class="kicker" data-r>5,0 en Google · 61 reseñas</p>
+      <h2 id="resenas-h" data-r>Lo dicen <span class="script">ellos</span></h2>
+      <div class="quotes">
+        {quotes.map((q) => (
+          <figure class="quote" data-r>
+            <blockquote><p>{q.text}</p></blockquote>
+            <figcaption><strong>{q.who}</strong>, en Google</figcaption>
+          </figure>
+        ))}
+      </div>
+    </section>
+
+    <!-- 5. Hours -->
+    <section class="horario" aria-labelledby="horario-h">
+      <div class="horario-card" data-r>
+        <h2 id="horario-h">Horario</h2>
+        <p class="now" data-now hidden></p>
+        <table>
+          <tbody>
+            {hours.map((h) => (
+              <tr data-day={h.day}>
+                <th scope="row">{h.name}</th>
+                <td>{h.open ? '9:00\u00a0a.\u00a0m. – 6:00\u00a0p.\u00a0m.' : 'Cerrado'}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 6. Where -->
+    <section class="donde" aria-labelledby="donde-h">
+      <figure class="fachada" data-r>
+        <Image
+          src={fachada}
+          width={1000}
+          widths={[400, 700, 1000]}
+          sizes="(min-width: 60rem) 34rem, 100vw"
+          alt="La fachada de Dolce Karamella: edificio lila con el letrero ovalado dorado y estacionamiento al frente."
+          loading="lazy"
+        />
+      </figure>
+      <div class="donde-text">
+        <p class="kicker" data-r>Dónde estamos</p>
+        <h2 id="donde-h" data-r>Busca la casita <span class="script">lila</span></h2>
+        <address data-r>
+          H-18 Av. AA<br />
+          Trujillo Alto, PR 00976
+        </address>
+        <p class="hint" data-r>Con el letrero dorado al frente.</p>
+        <a class="btn btn-go btn-dark" href={maps} target="_blank" rel="noopener" data-r>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>
+          Abrir en Google Maps
+        </a>
+      </div>
+    </section>
+
+    <!-- 7. Final call -->
+    <section class="cta" aria-labelledby="cta-h">
+      <p class="cta-script" aria-hidden="true" data-r>¡Qué rico!</p>
+      <h2 id="cta-h" data-r>Tu próxima celebración empieza con una llamada.</h2>
+      <a class="phone-big" href={tel} data-r>{phone}</a>
+      <div class="actions" data-r>
+        <a class="btn btn-call" href={tel}>Llamar ahora</a>
+        <a class="btn btn-go btn-light" href={maps} target="_blank" rel="noopener">Cómo llegar</a>
+      </div>
+      <p class="socials" data-r>
+        <a href={instagram} target="_blank" rel="noopener">Instagram</a>
+        <span aria-hidden="true">·</span>
+        <a href={facebook} target="_blank" rel="noopener">Facebook</a>
+      </p>
+    </section>
+  </main>
+
+  <nav class="dock" aria-label="Contacto rápido" data-dock>
+    <a href={tel}>Llamar</a>
+    <a href={maps} target="_blank" rel="noopener">Cómo llegar</a>
+  </nav>
+</Demo>
+
+<script>
+  /* Today's row in the hours, and "open now", in Puerto Rico time. */
+  const parts = new Intl.DateTimeFormat('en-US', {
+    timeZone: 'America/Puerto_Rico',
+    weekday: 'short',
+    hour: 'numeric',
+    minute: 'numeric',
+    hour12: false,
+  }).formatToParts(new Date());
+  const get = (t: string) => parts.find((p) => p.type === t)?.value ?? '';
+  const day = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].indexOf(get('weekday'));
+  const mins = (Number(get('hour')) % 24) * 60 + Number(get('minute'));
+  const openDay = day >= 2 && day <= 6;
+  const open = openDay && mins >= 9 * 60 && mins < 18 * 60;
+
+  const row = document.querySelector(`tr[data-day="${day}"]`);
+  if (row) {
+    row.classList.add('is-today');
+    const th = row.querySelector('th');
+    if (th) th.insertAdjacentHTML('beforeend', ' <span class="hoy">hoy</span>');
+  }
+
+  let line = '';
+  const nb = (t: string) => t.replace(/ (?=[ap]\. m\.|m\.)/g, '\u00a0');
+  if (open) line = 'Abierto ahora · hasta las 6:00 p. m.';
+  else if (openDay && mins < 9 * 60) line = 'Abre hoy a las 9:00 a. m.';
+  else {
+    const next = day === 6 || day === 0 ? 'el martes' : day === 1 ? 'mañana martes' : 'mañana';
+    line = `Cerrado · abre ${next} a las 9:00 a. m.`;
+  }
+  line = nb(line);
+  const now = document.querySelector<HTMLElement>('[data-now]');
+  if (now) {
+    now.textContent = line;
+    now.hidden = false;
+    now.classList.toggle('is-open', open);
+  }
+  const status = document.querySelector<HTMLElement>('[data-status]');
+  if (status) {
+    status.textContent = line;
+    status.classList.toggle('is-open', open);
+  }
+
+  /* Reveals as sections come into view. */
+  const els = document.querySelectorAll('[data-r]');
+  if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    document.documentElement.classList.add('dk-reveal');
+    const io = new IntersectionObserver(
+      (entries) => {
+        for (const e of entries) {
+          if (e.isIntersecting) {
+            e.target.classList.add('is-in');
+            io.unobserve(e.target);
+          }
+        }
+      },
+      { rootMargin: '0px 0px -8% 0px' },
+    );
+    els.forEach((el) => io.observe(el));
+  }
+
+  /* The call dock shows once the hero's buttons are off screen, and hides at the footer. */
+  const dock = document.querySelector<HTMLElement>('[data-dock]');
+  const heroActions = document.querySelector('.hero .actions');
+  const footer = document.querySelector('.demo-footer');
+  if (dock && heroActions && 'IntersectionObserver' in window) {
+    let pastHero = false;
+    let atFooter = false;
+    const sync = () => dock.classList.toggle('is-on', pastHero && !atFooter);
+    new IntersectionObserver(([e]) => {
+      pastHero = !e.isIntersecting && e.boundingClientRect.top < 0;
+      sync();
+    }).observe(heroActions);
+    if (footer)
+      new IntersectionObserver(([e]) => {
+        atFooter = e.isIntersecting;
+        sync();
+      }).observe(footer);
+  }
+</script>
+
+<style is:global>
+  @font-face {
+    font-family: 'DK Fraunces';
+    src: url('./_assets/fonts/fraunces.woff2') format('woff2');
+    font-weight: 100 900;
+    font-style: normal;
+    font-display: swap;
+  }
+  @font-face {
+    font-family: 'DK Fraunces';
+    src: url('./_assets/fonts/fraunces-italic.woff2') format('woff2');
+    font-weight: 100 900;
+    font-style: italic;
+    font-display: swap;
+  }
+  @font-face {
+    font-family: 'DK Yellowtail';
+    src: url('./_assets/fonts/yellowtail.woff2') format('woff2');
+    font-weight: 400;
+    font-display: swap;
+  }
+  @font-face {
+    font-family: 'DK Figtree';
+    src: url('./_assets/fonts/figtree.woff2') format('woff2');
+    font-weight: 300 900;
+    font-display: swap;
+  }
+
+  :root {
+    --plum: #3b1d5a;
+    --plum-2: #5a3380;
+    --lila: #d9caf0;
+    --lila-2: #e9e0f7;
+    --lila-3: #f5f0fc;
+    --crema: #fdf8f1;
+    --caramelo: #d1a05a;
+    --caramelo-2: #e7c68f;
+    --caramelo-ink: #7d4f12;
+    --rosa: #b8166f;
+    --rosa-soft: #f6c9de;
+    --menta: #2aa79b;
+    --serif: 'DK Fraunces', Georgia, serif;
+    --script: 'DK Yellowtail', 'Brush Script MT', cursive;
+    --sans: 'DK Figtree', system-ui, -apple-system, sans-serif;
+    --pad: clamp(1.25rem, 5vw, 4rem);
+    --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+
+  *,
+  *::before,
+  *::after { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--crema);
+    color: var(--plum);
+    font-family: var(--sans);
+    font-size: 1.0625rem;
+    line-height: 1.55;
+    overflow-x: clip;
+  }
+  .dk img { display: block; max-width: 100%; height: auto; }
+  .dk h1, .dk h2, .dk p, .dk figure, .dk blockquote, .dk ul { margin: 0; }
+  .dk a { color: inherit; }
+  .dk :focus-visible, .dock :focus-visible, .demo-footer :focus-visible {
+    outline: 3px solid var(--rosa);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+  .dk ::selection { background: var(--caramelo-2); color: var(--plum); }
+
+  .dk section { padding: clamp(4rem, 12vw, 8rem) var(--pad); }
+  .dk h2 {
+    font-family: var(--serif);
+    font-style: italic;
+    font-weight: 800;
+    font-variation-settings: 'SOFT' 100, 'opsz' 96;
+    font-size: clamp(2.4rem, 10vw, 4.75rem);
+    line-height: 1;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+  }
+  .script {
+    font-family: var(--script);
+    font-style: normal;
+    font-weight: 400;
+    color: var(--rosa);
+    font-size: 1.15em;
+    letter-spacing: 0;
+  }
+  .kicker {
+    font-size: 0.8125rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--caramelo-ink);
+    margin-bottom: 0.9rem !important;
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+  }
+  .kicker::before {
+    content: '';
+    width: 0.6rem;
+    height: 0.6rem;
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 30%, #fff3d6, var(--caramelo) 55%, #9a6a24);
+    flex: none;
+  }
+
+  /* Buttons */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.55rem;
+    min-height: 3.5rem;
+    padding: 0.8rem 1rem;
+    white-space: nowrap;
+    border-radius: 999px;
+    font-family: var(--sans);
+    font-weight: 800;
+    font-size: 1.0625rem;
+    text-decoration: none;
+    transition: transform 0.35s var(--ease), box-shadow 0.35s var(--ease), background-color 0.25s;
+  }
+  .btn svg { width: 1.25rem; height: 1.25rem; fill: currentColor; flex: none; }
+  .dk .btn-call { background: var(--plum); color: #fff; box-shadow: 0 10px 24px -10px rgba(59, 29, 90, 0.7); }
+  .dk .btn-go { background: var(--caramelo-2); color: var(--plum); box-shadow: inset 0 0 0 2px var(--plum); }
+  .dk .btn-dark { background: var(--plum); color: #fff; box-shadow: none; }
+  .dk .btn-light { background: transparent; color: #fff; box-shadow: inset 0 0 0 2px #fff; }
+  @media (hover: hover) {
+    .btn:hover { transform: translateY(-2px); }
+  }
+  .btn:active { transform: scale(0.97); }
+
+  /* 1. Hero */
+  .hero {
+    position: relative;
+    display: grid;
+    justify-items: center;
+    text-align: center;
+    padding: 1.5rem var(--pad) 3.5rem;
+    background:
+      radial-gradient(120% 60% at 50% 0%, var(--lila-3) 0%, transparent 60%),
+      var(--lila);
+    overflow: hidden;
+    isolation: isolate;
+  }
+  .hero::after {
+    /* a scalloped edge, like piped trim, into the cream below */
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -1px;
+    height: 22px;
+    background: radial-gradient(circle at 50% 100%, var(--crema) 10px, transparent 10.5px) 0 0 / 28px 22px repeat-x;
+    z-index: 1;
+  }
+  .eyebrow {
+    font-weight: 700;
+    font-size: 0.8125rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--plum);
+  }
+  .cake {
+    position: relative;
+    width: min(78vw, 22rem);
+    aspect-ratio: 1;
+    margin: 1rem 0 0.25rem;
+  }
+  .cake-photo {
+    position: absolute;
+    inset: 11%;
+    width: 78% !important;
+    height: 78% !important;
+    object-fit: cover;
+    object-position: 50% 45%;
+    border-radius: 50%;
+    box-shadow: 0 0 0 6px #fff, 0 24px 50px -20px rgba(59, 29, 90, 0.55);
+  }
+  .ribbon { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+  .turn { transform-origin: 200px 200px; animation: dk-turn 80s linear infinite; }
+  .pipe {
+    fill: none;
+    stroke: #fff;
+    stroke-width: 7;
+    stroke-linecap: round;
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+    animation: dk-pipe 2.6s 0.5s var(--ease) forwards;
+  }
+  .pipe-shadow { stroke: var(--plum-2); stroke-width: 11; opacity: 0.18; transform: translateY(2px); }
+  .pearl {
+    fill: var(--caramelo);
+    stroke: #fff7e6;
+    stroke-width: 2;
+    transform-box: fill-box;
+    transform-origin: center;
+    transform: scale(0);
+    animation: dk-pearl 0.6s calc(1.4s + var(--p) * 0.16s) cubic-bezier(0.3, 1.6, 0.5, 1) forwards;
+  }
+
+  .name {
+    position: relative;
+    display: grid;
+    justify-items: center;
+    margin: -0.5rem 0 0;
+    padding: 1.1rem 2.2rem 1.4rem;
+    line-height: 0.85;
+    font-weight: 400;
+    isolation: isolate;
+  }
+  .oval {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: 50%;
+    background: linear-gradient(160deg, var(--caramelo-2), var(--caramelo) 70%);
+    box-shadow: 0 0 0 3px var(--crema), 0 0 0 5px var(--caramelo), 0 18px 30px -18px rgba(59, 29, 90, 0.6);
+    transform: rotate(-3deg);
+  }
+  .dolce {
+    font-family: var(--serif);
+    font-style: italic;
+    font-weight: 900;
+    font-variation-settings: 'SOFT' 100, 'WONK' 1, 'opsz' 144;
+    font-size: clamp(2.2rem, 11vw, 4.5rem);
+    letter-spacing: -0.02em;
+    transform: translateX(-18%);
+  }
+  .karamella {
+    font-family: var(--script);
+    font-size: clamp(3.4rem, 18vw, 7.5rem);
+    margin-top: -0.15em;
+    padding: 0 0.1em;
+  }
+  .promise {
+    margin-top: 1.6rem !important;
+    max-width: 22ch;
+    font-family: var(--serif);
+    font-weight: 500;
+    font-variation-settings: 'SOFT' 100, 'opsz' 40;
+    font-size: clamp(1.35rem, 5.6vw, 2rem);
+    line-height: 1.2;
+    text-wrap: balance;
+  }
+  .promise em { font-family: var(--script); font-style: normal; font-size: 1.2em; color: var(--rosa); }
+  .stars { margin-top: 0.9rem !important; font-weight: 700; font-size: 0.95rem; display: flex; gap: 0.5rem; align-items: center; flex-wrap: wrap; justify-content: center; }
+  .star-row { color: var(--caramelo-ink); letter-spacing: 0.1em; font-size: 1.05rem; }
+  .actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.75rem;
+    width: 100%;
+    max-width: 26rem;
+    margin-top: 1.6rem;
+  }
+  .today { margin-top: 1rem !important; font-size: 0.9375rem; font-weight: 600; }
+  .today.is-open::before, .now.is-open::before {
+    content: '';
+    display: inline-block;
+    width: 0.55rem;
+    height: 0.55rem;
+    margin-right: 0.45rem;
+    border-radius: 50%;
+    background: #138a4e;
+    vertical-align: 0.05em;
+    box-shadow: 0 0 0 3px rgba(19, 138, 78, 0.2);
+  }
+
+  /* Entrance for the hero */
+  [data-in] { animation: dk-rise 0.9s calc(var(--d) * 0.09s) var(--ease) both; }
+
+  /* 2. Antojos */
+  .antojos { text-align: center; display: grid; justify-items: center; }
+  .chips {
+    list-style: none;
+    padding: 0;
+    margin-top: 2rem !important;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.6rem;
+    max-width: 44rem;
+  }
+  .chips li {
+    padding: 0.6rem 1.1rem;
+    border-radius: 999px;
+    background: #fff;
+    box-shadow: inset 0 0 0 2px var(--lila), 0 6px 14px -10px rgba(59, 29, 90, 0.5);
+    font-weight: 700;
+    font-size: 1rem;
+  }
+  .chips li:nth-child(3n + 1) { background: var(--rosa-soft); box-shadow: none; }
+  .chips li:nth-child(3n + 2) { background: var(--lila-2); box-shadow: none; }
+  .fine { margin-top: 1.5rem !important; font-size: 0.9rem; color: #5b4a6e; }
+
+  /* 3. Gallery */
+  .galeria { background: var(--lila-3); }
+  .galeria-head { text-align: center; display: grid; justify-items: center; }
+  .lede { margin-top: 1rem !important; max-width: 30ch; font-size: 1.125rem; }
+  .grid {
+    margin: 2.5rem auto 0;
+    max-width: 64rem;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.75rem;
+  }
+  .tile {
+    overflow: hidden;
+    border-radius: 1.25rem;
+    background: #fff;
+    box-shadow: 0 16px 30px -22px rgba(59, 29, 90, 0.7);
+  }
+  .tile img { width: 100%; height: 100%; object-fit: cover; aspect-ratio: 1; transition: transform 0.8s var(--ease); }
+  .tile-1 { grid-column: span 2; border-radius: 1.75rem; }
+  .tile-1 img { aspect-ratio: 4 / 3; object-position: 50% 40%; }
+  .tile-2 { transform: rotate(-1.5deg); }
+  .tile-3 { transform: rotate(1.5deg); }
+  .tile-4 { grid-column: span 2; }
+  .tile-4 img { aspect-ratio: 16 / 10; object-position: 50% 55%; }
+  @media (hover: hover) {
+    .tile:hover img { transform: scale(1.04); }
+  }
+  .more { margin-top: 1.75rem !important; text-align: center; font-weight: 600; }
+  .more a { color: var(--rosa); font-weight: 800; text-underline-offset: 3px; }
+
+  /* 4. Reviews */
+  .resenas { text-align: center; }
+  .resenas .kicker { justify-content: center; }
+  .quotes {
+    margin: 2.5rem auto 0;
+    max-width: 68rem;
+    display: grid;
+    gap: 1.25rem;
+  }
+  .quote {
+    position: relative;
+    text-align: left;
+    padding: 2.4rem 1.5rem 1.5rem;
+    background: #fff;
+    border-radius: 1.5rem;
+    box-shadow: 0 0 0 2px var(--lila-2), 0 18px 34px -26px rgba(59, 29, 90, 0.8);
+  }
+  .quote::before {
+    content: '“';
+    position: absolute;
+    top: -0.35rem;
+    left: 1.1rem;
+    font-family: var(--serif);
+    font-style: italic;
+    font-weight: 900;
+    font-size: 4.5rem;
+    line-height: 1;
+    color: var(--rosa);
+  }
+  .quote blockquote p {
+    font-family: var(--serif);
+    font-weight: 500;
+    font-variation-settings: 'SOFT' 100, 'opsz' 30;
+    font-size: 1.2rem;
+    line-height: 1.4;
+  }
+  .quote figcaption { margin-top: 1rem; font-size: 0.95rem; color: #5b4a6e; }
+  .quote figcaption strong { color: var(--plum); }
+
+  /* 5. Hours */
+  .horario { padding-top: 0 !important; }
+  .horario-card {
+    max-width: 34rem;
+    margin: 0 auto;
+    padding: 2rem 1.5rem 1.25rem;
+    border-radius: 2rem;
+    background: var(--plum);
+    color: #fff;
+    box-shadow: 0 26px 50px -30px rgba(59, 29, 90, 0.9);
+  }
+  .horario-card h2 { text-align: center; color: #fff; }
+  .now { margin-top: 0.75rem !important; text-align: center; font-weight: 700; color: var(--caramelo-2); }
+  .now.is-open { color: #bff0d3; }
+  .now.is-open::before { background: #6ee7a6; box-shadow: 0 0 0 3px rgba(110, 231, 166, 0.25); }
+  .horario table { width: 100%; margin-top: 1.25rem; border-collapse: collapse; font-size: 1.0625rem; }
+  .horario th, .horario td { padding: 0.8rem 0.75rem; border-top: 1px solid rgba(255, 255, 255, 0.14); }
+  .horario th { text-align: left; font-weight: 600; }
+  .horario td { text-align: right; font-variant-numeric: tabular-nums; color: #e9e0f7; }
+  .horario tr:first-child th, .horario tr:first-child td { border-top: 0; }
+  .horario tr.is-today th, .horario tr.is-today td {
+    background: var(--caramelo-2);
+    color: var(--plum);
+    font-weight: 800;
+    border-top-color: transparent;
+  }
+  .horario tr.is-today th { border-radius: 999px 0 0 999px; }
+  .horario tr.is-today td { border-radius: 0 999px 999px 0; }
+  .horario tr.is-today + tr th, .horario tr.is-today + tr td { border-top-color: transparent; }
+  .hoy { font-family: var(--script); font-weight: 400; font-size: 1.35em; color: var(--rosa); margin-left: 0.2rem; line-height: 0; }
+
+  /* 6. Where */
+  .donde { display: grid; gap: 2rem; align-items: center; max-width: 72rem; margin: 0 auto; }
+  .fachada {
+    overflow: hidden;
+    border-radius: 2rem;
+    box-shadow: 0 0 0 6px #fff, 0 24px 44px -26px rgba(59, 29, 90, 0.8);
+  }
+  .fachada img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; object-position: 30% 38%; transform: scale(1.35); transform-origin: 30% 38%; }
+  .donde address {
+    margin-top: 1.25rem;
+    font-style: normal;
+    font-family: var(--serif);
+    font-weight: 600;
+    font-variation-settings: 'SOFT' 100, 'opsz' 40;
+    font-size: 1.5rem;
+    line-height: 1.3;
+  }
+  .hint { margin-top: 0.5rem !important; color: #5b4a6e; }
+  .donde .btn { margin-top: 1.5rem; }
+
+  /* 7. Final call */
+  .dk .cta {
+    position: relative;
+    text-align: center;
+    display: grid;
+    justify-items: center;
+    background:
+      radial-gradient(80% 60% at 50% 0%, rgba(209, 160, 90, 0.25), transparent 70%),
+      var(--plum);
+    color: #fff;
+    overflow: hidden;
+  }
+  .cta-script {
+    font-family: var(--script);
+    font-size: clamp(2.5rem, 12vw, 5rem);
+    color: var(--caramelo-2);
+    transform: rotate(-4deg);
+    line-height: 1;
+  }
+  .cta h2 { margin-top: 0.5rem !important; max-width: 16ch; }
+  .phone-big {
+    margin-top: 1.5rem;
+    font-family: var(--serif);
+    font-weight: 700;
+    font-variation-settings: 'SOFT' 100, 'opsz' 72;
+    font-size: clamp(1.9rem, 9vw, 3.25rem);
+    text-decoration: none;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+  .cta .btn-call { background: var(--caramelo-2); color: var(--plum); box-shadow: none; }
+  .cta .actions { max-width: 28rem; }
+  .socials { margin-top: 1.75rem !important; display: flex; gap: 0.75rem; justify-content: center; font-weight: 700; }
+  .socials a { text-underline-offset: 3px; color: var(--caramelo-2); }
+
+  /* Call dock (phone) */
+  .dock {
+    position: fixed;
+    left: 0.75rem;
+    right: 0.75rem;
+    bottom: calc(0.75rem + env(safe-area-inset-bottom));
+    z-index: 20;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.4rem;
+    padding: 0.4rem;
+    border-radius: 999px;
+    background: rgba(59, 29, 90, 0.94);
+    backdrop-filter: blur(8px);
+    box-shadow: 0 16px 34px -12px rgba(30, 10, 50, 0.7);
+    transform: translateY(150%);
+    transition: transform 0.45s var(--ease);
+    font-family: var(--sans);
+  }
+  .dock.is-on { transform: none; }
+  .dock a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 3rem;
+    border-radius: 999px;
+    font-weight: 800;
+    text-decoration: none;
+    color: #fff;
+  }
+  .dock a:first-child { background: var(--caramelo-2); color: var(--plum); }
+
+  /* Footer: the Demo note and the Credit, in this Demo's colours */
+  .demo-footer {
+    padding: 2rem var(--pad) 6rem;
+    background: #2a1342;
+    color: #ddd0ee;
+    font-family: var(--sans);
+    font-size: 0.8125rem;
+    line-height: 1.6;
+    text-align: center;
+  }
+  .demo-footer p { margin: 0 auto; max-width: 40rem; }
+  .demo-footer p + p { margin-top: 0.75rem; }
+  .demo-footer a { color: inherit; }
+
+  /* Reveals */
+  .dk-reveal [data-r] { opacity: 0; transform: translateY(22px); transition: opacity 0.8s var(--ease), transform 0.8s var(--ease); }
+  .dk-reveal .chips [data-r] { transition-delay: calc(var(--i, 0) * 60ms); }
+  .dk-reveal [data-r].is-in { opacity: 1; transform: none; }
+  .dk-reveal .tile-2[data-r].is-in { transform: rotate(-1.5deg); }
+  .dk-reveal .tile-3[data-r].is-in { transform: rotate(1.5deg); }
+
+  @keyframes dk-rise { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+  @keyframes dk-pipe { to { stroke-dashoffset: 0; } }
+  @keyframes dk-pearl { to { transform: scale(1); } }
+  @keyframes dk-turn { to { transform: rotate(360deg); } }
+
+  /* Larger screens */
+  @media (min-width: 48rem) {
+    .quotes { grid-template-columns: repeat(3, 1fr); }
+    .grid { grid-template-columns: repeat(4, 1fr); gap: 1rem; }
+    .tile-1 { grid-column: span 2; grid-row: span 2; }
+    .tile-1 img { aspect-ratio: auto; height: 100%; }
+    .tile-4 { grid-column: span 2; }
+    .dock { display: none; }
+    .demo-footer { padding-bottom: 2rem; }
+  }
+  @media (min-width: 60rem) {
+    .hero {
+      grid-template-columns: 1.05fr 1fr;
+      grid-template-areas:
+        'eyebrow cake'
+        'name cake'
+        'promise cake'
+        'stars cake'
+        'actions cake'
+        'today cake';
+      grid-template-rows: repeat(6, auto);
+      justify-items: start;
+      text-align: left;
+      column-gap: 3rem;
+      padding: 4rem max(var(--pad), calc((100vw - 74rem) / 2)) 5rem;
+      min-height: min(100svh, 50rem);
+      align-content: center;
+      align-items: start;
+    }
+    .hero .eyebrow { grid-area: eyebrow; }
+    .cake { grid-area: cake; grid-row: 1 / -1; width: min(40vw, 32rem); align-self: center; justify-self: center; margin: 0; }
+    .hero .name { grid-area: name; margin: 1.25rem 0 0 -1rem; }
+    .hero .promise { grid-area: promise; max-width: 20ch; font-size: clamp(1.75rem, 2.6vw, 2.4rem); }
+    .hero .stars { grid-area: stars; justify-content: flex-start; }
+    .hero .actions { grid-area: actions; }
+    .hero .today { grid-area: today; }
+    .karamella { font-size: clamp(5rem, 8.5vw, 8.5rem); }
+    .dolce { font-size: clamp(3rem, 4.8vw, 5rem); }
+    .donde { grid-template-columns: 1.1fr 1fr; gap: 4rem; padding-left: var(--pad); padding-right: var(--pad); }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    [data-in], .turn, .pipe, .pearl { animation: none !important; }
+    .pipe { stroke-dashoffset: 0; }
+    .pearl { transform: none; }
+    .btn, .tile img, .dock { transition: none; }
+  }
+</style>

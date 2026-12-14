@@ -1,0 +1,411 @@
+---
+/* The Demo for San Juan Plumbing: https://demo.esensee.app/san-juan-plumbing/
+
+   Everything this Demo needs lives in this folder: its page and its styles (the
+   <style> below). Deleting the folder takes the Demo down.
+
+   What is known (all public): its name, that it is a plumber in San Juan,
+   Puerto Rico, its phone (787-634-8992), its Facebook page, and three services:
+   destapes, calentadores and detección electrónica.
+   Left out for lack of facts: reviews (it has no Google profile), photos and a
+   logo (none gathered), hours, a street address (so no "Cómo llegar"), and
+   WhatsApp. Nothing here claims speed, prices, years or emergencies.
+
+   The look: copper pipe on deep water. The name is set tall and industrial
+   (Big Shoulders Display), the text warm and plain (Figtree). The signature:
+   a copper pipe runs under the name and drips, one drop at a time, onto the
+   call button; the same pipe runs down the services, a fitting at each one. */
+import Demo from '../../layouts/Demo.astro';
+
+const phone = '787-634-8992';
+const tel = 'tel:+17876348992';
+const facebook = 'https://www.facebook.com/SanJuanPlumbing/';
+
+const services = [
+  { name: 'Destapes', line: 'Cuando el agua no baja.', icon: 'drain' },
+  { name: 'Calentadores', line: 'Cuando el agua no calienta.', icon: 'heater' },
+  { name: 'Detección electrónica', line: 'Para el problema que no se ve.', icon: 'signal' },
+];
+---
+<Demo
+  business="San Juan Plumbing"
+  description="Plomería en San Juan, Puerto Rico: destapes, calentadores y detección electrónica. Llama al 787-634-8992."
+  lang="es"
+  brand="#0a2230"
+>
+  <Fragment slot="head">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;900&family=Figtree:wght@400;600;800&display=swap">
+  </Fragment>
+
+  <header class="sj-bar">
+    <span class="sj-bar__name">San Juan <b>Plumbing</b></span>
+    <a class="sj-bar__call" href={tel}>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>
+      Llamar
+    </a>
+  </header>
+
+  <main class="sj">
+    <section class="sj-hero" aria-labelledby="sj-title">
+      <p class="sj-kicker">Plomería · San Juan, Puerto Rico</p>
+      <h1 id="sj-title" class="sj-title">
+        <span class="sj-title__a">San Juan</span>
+        <span class="sj-title__b">Plumbing</span>
+      </h1>
+
+      <!-- The signature: a copper pipe under the name, ending in a spout that drips. -->
+      <div class="sj-pipe" aria-hidden="true">
+        <svg viewBox="0 0 400 120" class="sj-pipe__svg">
+          <path class="sj-pipe__run" pathLength="1" d="M0 30 H350 Q372 30 372 52 V96" />
+          <rect class="sj-pipe__joint" x="120" y="19" width="14" height="22" rx="3" />
+          <rect class="sj-pipe__joint" x="262" y="19" width="14" height="22" rx="3" />
+          <rect class="sj-pipe__mouth" x="358" y="92" width="28" height="12" rx="3" />
+        </svg>
+        <span class="sj-drop"></span>
+      </div>
+
+      <p class="sj-lede">¿Algo tapado?<br>¿Sin agua caliente?<br><strong>Llama.</strong></p>
+
+      <div class="sj-actions">
+        <a class="sj-btn sj-btn--call" href={tel}>
+          <span class="sj-btn__label">Llamar</span>
+          <span class="sj-btn__num">{phone}</span>
+        </a>
+        <a class="sj-btn sj-btn--fb" href={facebook} target="_blank" rel="noopener">
+          Ver en Facebook
+        </a>
+      </div>
+
+      <svg class="sj-wave" viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M0 40 C 240 0 480 80 720 40 S 1200 0 1440 40 V80 H0 Z" />
+      </svg>
+    </section>
+
+    <section class="sj-services" aria-labelledby="sj-services-title">
+      <p class="sj-eyebrow">Lo que arreglamos</p>
+      <h2 id="sj-services-title" class="sj-h2">Tres servicios.<br>Una llamada.</h2>
+
+      <ol class="sj-list">
+        {services.map((s, i) => (
+          <li class="sj-item reveal" style={`--i:${i}`}>
+            <span class="sj-item__fit" aria-hidden="true"></span>
+            <span class="sj-item__icon" aria-hidden="true">
+              {s.icon === 'drain' && (
+                <svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="17" /><path d="M17 17h14M14 24h20M17 31h14" /></svg>
+              )}
+              {s.icon === 'heater' && (
+                <svg viewBox="0 0 48 48"><rect x="12" y="5" width="24" height="36" rx="10" /><path d="M18 41v3M30 41v3M24 17c-4 5 4 7 0 13" /></svg>
+              )}
+              {s.icon === 'signal' && (
+                <svg viewBox="0 0 48 48"><circle cx="24" cy="30" r="3" /><path d="M16 22a11 11 0 0 1 16 0M10 16a19 19 0 0 1 28 0M24 33v10" /></svg>
+              )}
+            </span>
+            <span class="sj-item__text">
+              <span class="sj-item__num">0{i + 1}</span>
+              <h3 class="sj-item__name">{s.name}</h3>
+              <p class="sj-item__line">{s.line}</p>
+            </span>
+          </li>
+        ))}
+      </ol>
+    </section>
+
+    <section class="sj-call" aria-labelledby="sj-call-title">
+      <p class="sj-eyebrow sj-eyebrow--light reveal">San Juan, Puerto Rico</p>
+      <h2 id="sj-call-title" class="sj-call__title reveal">Un plomero<br>a una llamada.</h2>
+      <a class="sj-call__num reveal" href={tel} aria-label={`Llamar al ${phone}`}>
+        <span>787</span><span>634</span><span>8992</span>
+      </a>
+      <p class="sj-call__fb reveal">
+        También en <a href={facebook} target="_blank" rel="noopener">Facebook</a>.
+      </p>
+    </section>
+  </main>
+
+  <a class="sj-dock" href={tel}>
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>
+    Llamar · {phone}
+  </a>
+</Demo>
+
+<script>
+  /* Entrance reveals: shown as they scroll in. Without this script, or with
+     reduced motion, everything is simply shown. */
+  const items = document.querySelectorAll('.reveal');
+  const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!still && 'IntersectionObserver' in window) {
+    document.documentElement.classList.add('sj-js');
+    const io = new IntersectionObserver((entries) => {
+      for (const e of entries) {
+        if (e.isIntersecting) {
+          e.target.classList.add('is-in');
+          io.unobserve(e.target);
+        }
+      }
+    }, { rootMargin: '0px 0px -10% 0px' });
+    items.forEach((el) => io.observe(el));
+  }
+</script>
+
+<style is:global>
+  /* This Demo's look, and only this Demo's. */
+  :root {
+    --sj-deep: #0a2230;
+    --sj-deep-2: #10344a;
+    --sj-cream: #f5ecdd;
+    --sj-copper: #e07b39;
+    --sj-copper-dark: #a24d17;
+    --sj-water: #7fd3ea;
+    --sj-ink: #0a2230;
+    --sj-display: 'Big Shoulders Display', 'Arial Narrow', Impact, sans-serif;
+    --sj-text: 'Figtree', system-ui, sans-serif;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--sj-deep);
+    color: var(--sj-cream);
+    font-family: var(--sj-text);
+    font-size: 1.0625rem;
+    line-height: 1.5;
+    overflow-x: hidden;
+    padding-bottom: 76px; /* room for the call dock on phones */
+  }
+  a { color: inherit; }
+  a:focus-visible { outline: 3px solid var(--sj-water); outline-offset: 3px; border-radius: 6px; }
+
+  /* Top bar */
+  .sj-bar {
+    position: sticky; top: 0; z-index: 10;
+    display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+    padding: .7rem clamp(1rem, 4vw, 2.5rem);
+    background: rgba(10, 34, 48, .92);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid rgba(245, 236, 221, .08);
+  }
+  .sj-bar__name {
+    font-family: var(--sj-display); font-weight: 900; font-size: 1.35rem;
+    text-transform: uppercase; letter-spacing: .02em;
+  }
+  .sj-bar__name b { color: var(--sj-copper); }
+  .sj-bar__call {
+    display: inline-flex; align-items: center; gap: .45rem;
+    padding: .5rem 1rem; border-radius: 999px;
+    background: var(--sj-copper); color: var(--sj-ink);
+    font-weight: 800; text-decoration: none; font-size: .95rem;
+  }
+  .sj-bar__call svg, .sj-dock svg { width: 1.05em; height: 1.05em; fill: currentColor; }
+
+  /* Hero */
+  .sj-hero {
+    position: relative;
+    padding: clamp(2.5rem, 8vw, 6rem) clamp(1.25rem, 6vw, 5rem) clamp(5rem, 10vw, 8rem);
+    background:
+      radial-gradient(120% 70% at 85% 0%, rgba(127, 211, 234, .14), transparent 60%),
+      radial-gradient(80% 60% at 0% 100%, rgba(224, 123, 57, .12), transparent 60%),
+      var(--sj-deep);
+    overflow: hidden;
+  }
+  .sj-kicker {
+    margin: 0 0 1rem;
+    font-weight: 600; font-size: .85rem; letter-spacing: .16em; text-transform: uppercase;
+    color: var(--sj-water);
+  }
+  .sj-title {
+    margin: 0;
+    font-family: var(--sj-display); font-weight: 900; text-transform: uppercase;
+    line-height: .84; letter-spacing: -.005em;
+  }
+  .sj-title span { display: block; }
+  .sj-title__a { font-size: clamp(4.6rem, 25vw, 13rem); color: var(--sj-cream); }
+  .sj-title__b { font-size: clamp(3.4rem, 18.4vw, 9.6rem); color: var(--sj-copper); }
+
+  .sj-pipe {
+    position: relative;
+    width: min(100%, 560px);
+    aspect-ratio: 400 / 120;
+    margin-top: .6rem;
+  }
+  .sj-pipe__svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+  .sj-pipe__run {
+    fill: none; stroke: var(--sj-copper); stroke-width: 12; stroke-linecap: butt;
+    stroke-dasharray: 1; stroke-dashoffset: 0;
+    animation: sj-lay 1.4s cubic-bezier(.6, 0, .2, 1) .2s both;
+  }
+  .sj-pipe__joint, .sj-pipe__mouth { fill: #f19a5c; animation: sj-fade .4s ease 1.2s both; }
+  .sj-drop {
+    position: absolute; right: 7%; top: 87%;
+    width: 14px; height: 18px; margin-right: -7px;
+    background: var(--sj-water);
+    border-radius: 50% 50% 50% 50% / 62% 62% 38% 38%;
+    transform-origin: top center;
+    opacity: 0;
+    animation: sj-drip 3.2s cubic-bezier(.55, 0, 1, .45) 1.8s infinite;
+  }
+  @keyframes sj-lay { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+  @keyframes sj-fade { from { opacity: 0; } to { opacity: 1; } }
+  @keyframes sj-drip {
+    0%   { opacity: 0; transform: translateY(0) scale(.2, .3); }
+    20%  { opacity: 1; transform: translateY(0) scale(1, 1); }
+    35%  { opacity: 1; transform: translateY(0) scale(.9, 1.15); }
+    70%  { opacity: 1; transform: translateY(clamp(120px, 32vw, 190px)) scale(.85, 1.2); }
+    74%, 100% { opacity: 0; transform: translateY(clamp(120px, 32vw, 190px)) scale(1.6, .2); }
+  }
+
+  .sj-lede {
+    margin: 1.2rem 0 1.8rem;
+    font-size: clamp(1.45rem, 5.4vw, 2.2rem); line-height: 1.2; font-weight: 600;
+    max-width: 22ch;
+  }
+  .sj-lede strong { color: var(--sj-copper); font-weight: 800; }
+
+  .sj-actions { display: flex; flex-wrap: wrap; gap: .8rem; position: relative; z-index: 1; }
+  .sj-btn {
+    display: inline-flex; flex-direction: column; justify-content: center;
+    min-height: 64px; padding: .8rem 1.6rem; border-radius: 18px;
+    text-decoration: none; font-weight: 800;
+    transition: transform .2s ease, box-shadow .2s ease;
+  }
+  .sj-btn:hover { transform: translateY(-2px); }
+  .sj-btn--call {
+    flex: 1 1 15rem; max-width: 26rem;
+    background: var(--sj-copper); color: var(--sj-ink);
+    box-shadow: 0 10px 0 -2px #8a3f12, 0 18px 40px -10px rgba(224, 123, 57, .55);
+  }
+  .sj-btn__label { font-size: .85rem; letter-spacing: .14em; text-transform: uppercase; }
+  .sj-btn__num { font-family: var(--sj-display); font-size: 2.1rem; line-height: 1; font-weight: 900; letter-spacing: .02em; }
+  .sj-btn--fb {
+    flex: 0 1 auto; align-items: center;
+    border: 2px solid rgba(245, 236, 221, .35); color: var(--sj-cream);
+  }
+  .sj-btn--fb:hover { border-color: var(--sj-cream); }
+
+  .sj-wave { position: absolute; left: 0; bottom: -1px; width: 100%; height: 60px; }
+  .sj-wave path { fill: var(--sj-cream); }
+
+  /* Services */
+  .sj-services {
+    background: var(--sj-cream); color: var(--sj-ink);
+    padding: clamp(2.5rem, 7vw, 5rem) clamp(1.25rem, 6vw, 5rem) clamp(3rem, 8vw, 6rem);
+  }
+  .sj-eyebrow {
+    margin: 0 0 .6rem;
+    font-weight: 800; font-size: .85rem; letter-spacing: .16em; text-transform: uppercase;
+    color: var(--sj-copper-dark);
+  }
+  .sj-eyebrow--light { color: var(--sj-water); }
+  .sj-h2 {
+    margin: 0 0 2.2rem;
+    font-family: var(--sj-display); font-weight: 900; text-transform: uppercase;
+    font-size: clamp(2.6rem, 11vw, 5rem); line-height: .92;
+  }
+  .sj-list {
+    list-style: none; margin: 0; padding: 0 0 0 1.6rem;
+    position: relative; display: grid; gap: 1.1rem;
+    max-width: 1100px;
+  }
+  /* The copper pipe the services hang from. */
+  .sj-list::before {
+    content: ''; position: absolute; left: 0; top: .5rem; bottom: .5rem; width: 10px;
+    border-radius: 5px;
+    background: linear-gradient(90deg, #a24d17, #f19a5c 45%, #c4612a);
+  }
+  .sj-item {
+    position: relative;
+    display: grid; grid-template-columns: auto 1fr; gap: 1.1rem; align-items: center;
+    padding: 1.3rem 1.3rem 1.3rem 1.1rem;
+    background: #fffaf1; border-radius: 20px;
+    box-shadow: 0 1px 0 rgba(10, 34, 48, .08), 0 14px 30px -18px rgba(10, 34, 48, .35);
+  }
+  .sj-item__fit {
+    position: absolute; left: calc(-1.6rem - 4px); top: 50%;
+    width: 18px; height: 26px; margin-top: -13px; border-radius: 4px;
+    background: #8a3f12;
+  }
+  .sj-item__fit::after {
+    content: ''; position: absolute; left: 18px; top: 9px; width: calc(1.6rem - 14px); height: 8px;
+    background: #c4612a;
+  }
+  .sj-item__icon {
+    display: grid; place-items: center;
+    width: 64px; height: 64px; border-radius: 18px;
+    background: var(--sj-deep); color: var(--sj-water);
+  }
+  .sj-item__icon svg { width: 36px; height: 36px; fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+  .sj-item__num { font-family: var(--sj-display); font-weight: 700; color: var(--sj-copper-dark); font-size: 1rem; letter-spacing: .1em; }
+  .sj-item__name {
+    margin: .1rem 0 .2rem;
+    font-family: var(--sj-display); font-weight: 900; text-transform: uppercase;
+    font-size: clamp(1.7rem, 7vw, 2.4rem); line-height: 1;
+  }
+  .sj-item__line { margin: 0; color: #2c4a5a; }
+
+  @media (min-width: 900px) {
+    .sj-list { grid-template-columns: repeat(3, 1fr); padding: 1.8rem 0 0; gap: 1.4rem; }
+    .sj-list::before { left: 0; right: 0; top: 0; bottom: auto; width: auto; height: 10px;
+      background: linear-gradient(180deg, #a24d17, #f19a5c 45%, #c4612a); }
+    .sj-item { grid-template-columns: 1fr; align-items: start; align-content: start; padding: 1.8rem; }
+    .sj-item__fit { left: 50%; top: -1.8rem; margin: 0 0 0 -13px; width: 26px; height: 18px; }
+    .sj-item__fit::after { left: 9px; top: 18px; width: 8px; height: calc(1.8rem - 14px); }
+  }
+
+  /* Final call */
+  .sj-call {
+    padding: clamp(3.5rem, 10vw, 7rem) clamp(1.25rem, 6vw, 5rem);
+    background:
+      radial-gradient(90% 80% at 100% 100%, rgba(127, 211, 234, .12), transparent 60%),
+      var(--sj-deep-2);
+    text-align: center;
+  }
+  .sj-call__title {
+    margin: 0 0 1.6rem;
+    font-family: var(--sj-display); font-weight: 900; text-transform: uppercase;
+    font-size: clamp(2.8rem, 12vw, 6rem); line-height: .9;
+  }
+  .sj-call__num {
+    display: inline-flex; flex-wrap: wrap; justify-content: center; gap: .1em .3em;
+    padding: .9rem 1.4rem; border-radius: 22px;
+    background: var(--sj-copper); color: var(--sj-ink); text-decoration: none;
+    font-family: var(--sj-display); font-weight: 900;
+    font-size: clamp(2.6rem, 13vw, 5.5rem); line-height: 1;
+    box-shadow: 0 10px 0 -2px #8a3f12;
+  }
+  .sj-call__fb { margin: 1.8rem 0 0; }
+  .sj-call__fb a { color: var(--sj-water); font-weight: 600; }
+
+  /* Call dock: phone only */
+  .sj-dock {
+    position: fixed; left: 12px; right: 12px; bottom: max(12px, env(safe-area-inset-bottom)); z-index: 20;
+    display: flex; align-items: center; justify-content: center; gap: .55rem;
+    min-height: 54px; border-radius: 16px;
+    background: var(--sj-copper); color: var(--sj-ink);
+    font-weight: 800; font-size: 1.1rem; text-decoration: none;
+    box-shadow: 0 12px 30px -8px rgba(0, 0, 0, .55);
+  }
+  @media (min-width: 720px) {
+    .sj-dock { display: none; }
+    body { padding-bottom: 0; }
+  }
+
+  /* The Demo layout's footer: kept, set in this page's colors. */
+  .demo-footer {
+    padding: 2rem clamp(1.25rem, 6vw, 5rem) 2.4rem;
+    background: var(--sj-deep); color: #c9d6dc;
+    font-size: .9rem; text-align: center;
+  }
+  .demo-footer p { margin: .4rem auto; max-width: 60ch; }
+  .demo-footer a { color: var(--sj-cream); }
+
+  /* Reveals */
+  .sj-js .reveal { opacity: 0; transform: translateY(24px); transition: opacity .7s ease, transform .7s cubic-bezier(.2, .7, .2, 1); transition-delay: calc(var(--i, 0) * 120ms); }
+  .sj-js .reveal.is-in { opacity: 1; transform: none; }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+    .sj-drop { opacity: 1; }
+  }
+</style>

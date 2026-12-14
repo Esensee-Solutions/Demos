@@ -1,0 +1,764 @@
+---
+/* The Demo for Panaderia El Punto La Gloria: https://demo.esensee.app/panaderia-el-punto-la-gloria/
+
+   Everything this Demo needs lives in this folder: its page and its styles
+   (the <style> below). Deleting the folder takes the Demo down.
+
+   Where each fact comes from (all public, its Google Business Profile):
+   name, address (Carr 181 Km 8, Trujillo Alto 00976), phone, hours, the 4.7
+   rating from 464 reviews, and the reviews quoted below. What people come for
+   (the pechuga de pavo asado and pernil sandwiches, pan, dulces) is what
+   reviewers wrote they bought; no menu or prices are published, so none here.
+   Facebook: facebook.com/panaderiaelpuntoenlagloria.
+   No photos: the business has none in its profile, so this Demo uses none
+   (CLAUDE.md, "Their photos, or none"). The look is all type and color.
+
+   The look: a bakery that opens before the sun. Night-dark crust brown, flour
+   cream and a warm gold, with one brick-red dot: "el punto". That dot is the
+   signature: it drops into the name like a ball of dough and settles, then
+   comes back as the pin on Carr. 181 and as the "abierto ahora" light. */
+import Demo from '../../layouts/Demo.astro';
+
+const business = 'Panaderia El Punto La Gloria';
+const phone = '(787) 761-0225';
+const tel = 'tel:+17877610225';
+const maps =
+  'https://maps.google.com/?cid=10410195174309640834&g_mp=CiVnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLkdldFBsYWNlEAIYBCAA';
+const facebook = 'https://www.facebook.com/panaderiaelpuntoenlagloria/';
+
+/* Hours as Google lists them. Day 0 is Sunday, like Date.getDay(). */
+const hours = [
+  { day: 1, name: 'Lunes', open: '5:00 a.m.', close: '9:00 p.m.' },
+  { day: 2, name: 'Martes', open: '5:00 a.m.', close: '9:00 p.m.' },
+  { day: 3, name: 'Miércoles', open: '5:00 a.m.', close: '9:00 p.m.' },
+  { day: 4, name: 'Jueves', open: '5:00 a.m.', close: '9:00 p.m.' },
+  { day: 5, name: 'Viernes', open: '5:00 a.m.', close: '9:00 p.m.' },
+  { day: 6, name: 'Sábado', open: '5:00 a.m.', close: '9:00 p.m.' },
+  { day: 0, name: 'Domingo', open: '6:00 a.m.', close: '9:00 p.m.' },
+];
+
+/* Real Google reviews, trimmed to one line each. First names only. */
+const quotes = [
+  {
+    text: 'Cuando me quiero comer un sandwich de pechuga de pavo asado bien hecho arranco para el punto… nunca fallan.',
+    name: 'Rosy',
+  },
+  { text: 'Excelente servicio, bastante rápidas, áreas limpias y la comida riquísima.', name: 'Leonor' },
+  { text: 'Definitivamente es un punto de reunión, todo lo que hacen es sabroso.', name: 'Rosa' },
+];
+---
+<Demo
+  business={business}
+  description="Panadería en la Carr. 181, Km 8, Trujillo Alto. Sándwiches de pavo asado, pan y dulces, todos los días desde temprano."
+  lang="es"
+  brand="#C2331B"
+>
+  <Fragment slot="head">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT@9..144,400..900,100&family=Figtree:wght@400..800&family=Yellowtail&display=swap"
+    >
+  </Fragment>
+
+  <main class="ep">
+    <!-- Hero -->
+    <header class="hero">
+      <div class="sun" aria-hidden="true"></div>
+      <p class="eyebrow rise" style="--d: 0">Panadería · Trujillo Alto</p>
+      <h1 class="name">
+        <span class="name-el rise" style="--d: 1">El</span>
+        <span class="name-punto rise" style="--d: 2">Punto<span class="dot" aria-hidden="true"></span></span>
+        <span class="name-gloria rise" style="--d: 4">La Gloria</span>
+      </h1>
+      <p class="promise rise" style="--d: 5">
+        El sándwich de pavo asado<br> que <em>nunca falla.</em>
+      </p>
+      <p class="sub rise" style="--d: 6">Pan, dulces y sándwiches, todos los días desde temprano.</p>
+
+      <p class="status rise" style="--d: 6" data-status hidden>
+        <span class="status-dot" aria-hidden="true"></span><span data-status-text></span>
+      </p>
+
+      <div class="actions rise" style="--d: 7">
+        <a class="btn btn-call" href={tel}>
+          <svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1l-2.3 2.2Z"/></svg>
+          Llamar
+        </a>
+        <a class="btn btn-go" href={maps} target="_blank" rel="noopener">
+          <svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22"><path fill="currentColor" d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7Zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5Z"/></svg>
+          Cómo llegar
+        </a>
+      </div>
+
+      <a class="rating rise" style="--d: 8" href="#dicen">
+        <span class="stars" aria-hidden="true">★★★★★</span>
+        <span><strong>4.7</strong> en Google · 464 reseñas</span>
+      </a>
+    </header>
+
+    <!-- What people come for -->
+    <section class="come" aria-labelledby="come-h">
+      <p class="kicker reveal">Lo que vienen a buscar</p>
+      <h2 id="come-h" class="reveal">Llegas por el pan.<br>Vuelves por el <span class="hl">pavo.</span></h2>
+
+      <div class="menu">
+        <article class="star-card reveal">
+          <p class="tag">El favorito</p>
+          <h3>Sándwich de pechuga de pavo asado</h3>
+          <p>Hay quien viene desde Carolina por él.</p>
+          <svg class="sandwich" aria-hidden="true" viewBox="0 0 200 110">
+            <path class="bread" d="M10 46c0-22 40-36 90-36s90 14 90 36c0 6-4 9-10 9H20c-6 0-10-3-10-9Z"/>
+            <path class="seed" d="M60 26l6 3M96 20l6 1M132 25l6 3M78 36l5 2M116 34l6 1"/>
+            <rect class="meat" x="16" y="62" width="168" height="14" rx="7"/>
+            <rect class="meat2" x="20" y="74" width="160" height="10" rx="5"/>
+            <path class="bread" d="M14 86h172c4 0 6 3 5 7-3 8-10 11-18 11H27c-8 0-15-3-18-11-1-4 1-7 5-7Z"/>
+          </svg>
+        </article>
+        <article class="mini reveal">
+          <h3>Sándwich de pernil</h3>
+          <p>«También sabe rico.»</p>
+        </article>
+        <article class="mini reveal">
+          <h3>Pan y dulces</h3>
+          <p>Desde las 5:00 de la mañana.</p>
+        </article>
+      </div>
+      <p class="menu-note reveal">¿Qué hay hoy? Llama y pregunta: <a href={tel}>{phone}</a></p>
+    </section>
+
+    <!-- Reviews -->
+    <section class="dicen" id="dicen" aria-labelledby="dicen-h">
+      <p class="kicker reveal">Lo que dicen</p>
+      <h2 id="dicen-h" class="reveal">Un punto<br>de reunión.</h2>
+      <div class="score reveal">
+        <span class="big">4.7</span>
+        <span class="score-txt"><span class="stars" aria-hidden="true">★★★★★</span>464 reseñas en Google</span>
+      </div>
+      <ul class="quotes">
+        {quotes.map((q) => (
+          <li class="reveal">
+            <blockquote><p>«{q.text}»</p></blockquote>
+            <p class="who">{q.name}, en Google</p>
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <!-- Hours -->
+    <section class="horario" aria-labelledby="horario-h">
+      <div class="horario-head">
+        <p class="kicker reveal">Horario</p>
+        <h2 id="horario-h" class="reveal">Abiertos antes<br>que el sol.</h2>
+        <p class="early reveal"><span class="five">5:00</span><span>a.m., de lunes a sábado.<br>Domingo desde las 6:00.</span></p>
+      </div>
+      <table class="hours reveal">
+        <caption class="sr">Horario de la semana</caption>
+        <tbody>
+          {hours.map((h) => (
+            <tr data-day={h.day}>
+              <th scope="row">{h.name}<span class="today-tag">Hoy</span></th>
+              <td>{h.open} – {h.close}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </section>
+
+    <!-- Where -->
+    <section class="donde" aria-labelledby="donde-h">
+      <p class="kicker reveal">Dónde estamos</p>
+      <h2 id="donde-h" class="reveal">Tu punto en<br>Trujillo Alto.</h2>
+
+      <div class="road reveal" aria-hidden="true">
+        <div class="shield"><span>PR</span><b>181</b></div>
+        <div class="line"><span class="pin"></span></div>
+        <div class="km"><span>KM</span><b>8</b></div>
+      </div>
+
+      <address class="addr reveal">
+        Carr. 181, Km 8<br>
+        Trujillo Alto, PR 00976
+      </address>
+      <div class="actions actions-light reveal">
+        <a class="btn btn-go-dark" href={maps} target="_blank" rel="noopener">Abrir en Google Maps</a>
+        <a class="btn btn-ghost" href={facebook} target="_blank" rel="noopener">Síguelos en Facebook</a>
+      </div>
+    </section>
+
+    <!-- Final call -->
+    <section class="final" aria-labelledby="final-h">
+      <h2 id="final-h" class="reveal">¿Antojo de<br>pavo asado?</h2>
+      <a class="phone reveal" href={tel}>{phone}</a>
+      <div class="actions reveal">
+        <a class="btn btn-call" href={tel}>Llamar ahora</a>
+        <a class="btn btn-go" href={maps} target="_blank" rel="noopener">Cómo llegar</a>
+      </div>
+    </section>
+  </main>
+
+  <!-- Call bar on phones, once the hero is gone -->
+  <nav class="bar" aria-label="Llamar o llegar" data-bar>
+    <a href={tel}>Llamar</a>
+    <a href={maps} target="_blank" rel="noopener">Cómo llegar</a>
+  </nav>
+</Demo>
+
+<script>
+  /* Today's row and "open now", in Puerto Rico's time. */
+  const OPEN = [6, 5, 5, 5, 5, 5, 5]; // opening hour by day, Sunday first
+  const CLOSE = 21;
+  const parts = new Intl.DateTimeFormat('en-US', {
+    timeZone: 'America/Puerto_Rico',
+    weekday: 'short',
+    hour: 'numeric',
+    minute: 'numeric',
+    hourCycle: 'h23',
+  }).formatToParts(new Date());
+  const get = (t: string) => parts.find((p) => p.type === t)?.value ?? '';
+  const day = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].indexOf(get('weekday'));
+  const now = Number(get('hour')) + Number(get('minute')) / 60;
+
+  document.querySelector(`tr[data-day="${day}"]`)?.classList.add('is-today');
+
+  const status = document.querySelector<HTMLElement>('[data-status]');
+  const text = document.querySelector('[data-status-text]');
+  if (status && text && day >= 0) {
+    const open = now >= OPEN[day] && now < CLOSE;
+    if (open) {
+      text.textContent = 'Abierto ahora · hasta las 9:00 p.m.';
+    } else {
+      const next = now >= CLOSE ? (day + 1) % 7 : day;
+      text.textContent = `Cerrado · abre ${now >= CLOSE ? 'mañana' : 'hoy'} a las ${OPEN[next]}:00 a.m.`;
+      status.classList.add('is-closed');
+    }
+    status.hidden = false;
+  }
+
+  /* Sections rise in as they scroll into view. */
+  const items = document.querySelectorAll('.reveal');
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver(
+      (entries) => {
+        for (const e of entries) {
+          if (e.isIntersecting) {
+            e.target.classList.add('in');
+            io.unobserve(e.target);
+          }
+        }
+      },
+      { rootMargin: '0px 0px -8% 0px' },
+    );
+    items.forEach((el) => io.observe(el));
+  } else {
+    items.forEach((el) => el.classList.add('in'));
+  }
+
+  /* The call bar shows once the hero's buttons are off screen. */
+  const bar = document.querySelector('[data-bar]');
+  const heroActions = document.querySelector('.hero .actions');
+  if (bar && heroActions && 'IntersectionObserver' in window) {
+    new IntersectionObserver(([e]) => bar.classList.toggle('show', !e.isIntersecting && e.boundingClientRect.top < 0)).observe(heroActions);
+  }
+</script>
+
+<style is:global>
+  /* This Demo's look, and only this Demo's. */
+  :root {
+    --night: #24120a;
+    --crust: #3d1f10;
+    --cream: #fbf3e4;
+    --flour: #f4e6cc;
+    --gold: #f2b24c;
+    --gold-deep: #8a5300;
+    --punto: #c2331b;
+    --ink: #2a160c;
+    --muted: #6b4a36;
+    --display: 'Fraunces', 'Georgia', serif;
+    --script: 'Yellowtail', 'Brush Script MT', cursive;
+    --sans: 'Figtree', system-ui, sans-serif;
+    --pad: clamp(1.25rem, 5vw, 3rem);
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; background: #24120a; }
+  body {
+    margin: 0;
+    background: var(--cream);
+    color: var(--ink);
+    font-family: var(--sans);
+    font-size: 1.0625rem;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: clip;
+  }
+  .ep h1, .ep h2, .ep h3, .ep p, .ep ul, .ep blockquote, .ep address { margin: 0; }
+  .ep a { color: inherit; }
+  .ep :focus-visible, .bar :focus-visible, .demo-footer :focus-visible {
+    outline: 3px solid var(--gold);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+  .ep section { padding: clamp(4rem, 12vw, 7.5rem) var(--pad); }
+  .ep h2 {
+    font-family: var(--display);
+    font-variation-settings: 'SOFT' 100, 'opsz' 144;
+    font-weight: 800;
+    font-size: clamp(2.6rem, 11vw, 5.25rem);
+    line-height: 0.98;
+    letter-spacing: -0.03em;
+    text-wrap: balance;
+  }
+  .kicker {
+    font-family: var(--script);
+    font-size: 1.75rem;
+    line-height: 1;
+    color: var(--punto);
+    margin-bottom: 0.75rem !important;
+  }
+
+  /* ---------- Hero ---------- */
+  .hero {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    min-height: min(100svh, 52rem);
+    padding: clamp(2.5rem, 8vw, 5rem) var(--pad) 3rem;
+    background:
+      radial-gradient(120% 70% at 50% 108%, #7a3a14 0%, transparent 60%),
+      linear-gradient(180deg, var(--night) 0%, var(--crust) 100%);
+    color: var(--cream);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  .sun {
+    position: absolute;
+    z-index: -1;
+    left: 50%;
+    bottom: -38vmin;
+    width: 80vmin;
+    height: 80vmin;
+    translate: -50% 0;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(242, 178, 76, 0.55) 0%, rgba(242, 178, 76, 0.12) 45%, transparent 70%);
+    animation: sunrise 2.4s 0.3s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  }
+  @keyframes sunrise { from { translate: -50% 30%; opacity: 0; } }
+
+  .eyebrow {
+    font-size: 0.8125rem;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+  }
+  .name {
+    font-family: var(--display);
+    font-variation-settings: 'SOFT' 100, 'opsz' 144;
+    font-weight: 900;
+    line-height: 0.82;
+    letter-spacing: -0.045em;
+    margin: 1.25rem 0 0 !important;
+    display: grid;
+  }
+  .name-el { font-size: clamp(2.75rem, 13vw, 6rem); font-weight: 500; font-style: italic; letter-spacing: -0.02em; color: var(--flour); }
+  .name-punto {
+    font-size: clamp(5.4rem, 30vw, 15rem);
+    position: relative;
+    width: fit-content;
+    padding-right: 0.32em;
+  }
+  .dot {
+    position: absolute;
+    right: 0.06em;
+    bottom: 0.05em;
+    width: 0.24em;
+    height: 0.24em;
+    border-radius: 50%;
+    background: var(--punto);
+    box-shadow: inset -0.02em -0.03em 0 rgba(0, 0, 0, 0.25), 0 0 0.25em rgba(194, 51, 27, 0.55);
+    transform-origin: 50% 100%;
+    animation: drop 1.1s 0.9s cubic-bezier(0.3, 0, 0.3, 1) both;
+  }
+  /* The dough-ball drop: falls in, squashes, bounces once, settles. */
+  @keyframes drop {
+    0% { transform: translateY(-3.2em) scale(0.9, 1.1); opacity: 0; }
+    35% { transform: translateY(0) scale(1.35, 0.6); opacity: 1; }
+    55% { transform: translateY(-0.5em) scale(0.92, 1.08); }
+    75% { transform: translateY(0) scale(1.12, 0.88); }
+    88% { transform: translateY(-0.06em) scale(0.98, 1.02); }
+    100% { transform: none; }
+  }
+  .name-gloria {
+    font-family: var(--script);
+    font-weight: 400;
+    font-size: clamp(3.1rem, 15vw, 7.5rem);
+    letter-spacing: 0;
+    line-height: 1;
+    color: var(--gold);
+    margin-top: -0.12em;
+    padding-left: 0.12em;
+    rotate: -4deg;
+    width: fit-content;
+  }
+  .promise {
+    font-family: var(--display);
+    font-variation-settings: 'SOFT' 100, 'opsz' 48;
+    font-weight: 500;
+    font-size: clamp(1.5rem, 6.4vw, 2.4rem);
+    line-height: 1.12;
+    letter-spacing: -0.015em;
+    margin-top: 1.75rem !important;
+    text-wrap: balance;
+  }
+  .promise em { color: var(--gold); font-style: italic; }
+  .sub { color: #e9d9be; margin-top: 0.6rem !important; max-width: 30rem; }
+
+  .status {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    margin-top: 1.25rem !important;
+    padding: 0.45rem 0.9rem 0.45rem 0.75rem;
+    width: fit-content;
+    border-radius: 999px;
+    background: rgba(251, 243, 228, 0.1);
+    border: 1px solid rgba(251, 243, 228, 0.2);
+    font-size: 0.9375rem;
+    font-weight: 600;
+  }
+  .status[hidden] { display: none; }
+  .status-dot { width: 0.6rem; height: 0.6rem; border-radius: 50%; background: #5fd17a; box-shadow: 0 0 0 0 rgba(95, 209, 122, 0.6); animation: pulse 2s infinite; }
+  .status.is-closed .status-dot { background: var(--punto); animation: none; }
+  @keyframes pulse { 70% { box-shadow: 0 0 0 0.55rem rgba(95, 209, 122, 0); } 100% { box-shadow: 0 0 0 0 rgba(95, 209, 122, 0); } }
+
+  .actions { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; margin-top: 1.75rem; max-width: 30rem; }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 3.6rem;
+    padding: 0.9rem 1.1rem;
+    border-radius: 999px;
+    font-weight: 800;
+    font-size: 1.0625rem;
+    text-decoration: none;
+    text-align: center;
+    line-height: 1.15;
+    transition: transform 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
+  }
+  .btn:hover { transform: translateY(-2px); }
+  .btn:active { transform: translateY(1px); }
+  .ep .btn-call { background: var(--punto); color: #fff; box-shadow: 0 0.5rem 1.5rem rgba(194, 51, 27, 0.4); }
+  .ep .btn-go { background: var(--cream); color: var(--ink); }
+  .ep .btn-go-dark { background: var(--ink); color: var(--cream); }
+  .ep .btn-ghost { border: 2px solid var(--ink); color: var(--ink); }
+
+  .rating {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.25rem 0.6rem;
+    margin-top: 1.5rem;
+    font-size: 0.9375rem;
+    color: #e9d9be;
+    text-decoration: none;
+    width: fit-content;
+  }
+  .rating strong { color: var(--cream); font-size: 1.0625rem; }
+  .stars { color: var(--gold); letter-spacing: 0.1em; }
+
+  /* ---------- What people come for ---------- */
+  .come { background: var(--cream); }
+  .hl { color: var(--punto); }
+  .menu { display: grid; gap: 1rem; margin-top: 2.25rem; }
+  .star-card {
+    position: relative;
+    overflow: hidden;
+    padding: 1.75rem 1.5rem 0;
+    border-radius: 1.75rem;
+    background: var(--crust);
+    color: var(--cream);
+  }
+  .tag {
+    display: inline-block;
+    padding: 0.3rem 0.75rem;
+    border-radius: 999px;
+    background: var(--gold);
+    color: var(--ink);
+    font-size: 0.75rem;
+    font-weight: 800;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+  .ep h3 {
+    font-family: var(--display);
+    font-variation-settings: 'SOFT' 100, 'opsz' 72;
+    font-weight: 700;
+    font-size: 1.6rem;
+    line-height: 1.08;
+    letter-spacing: -0.02em;
+  }
+  .star-card h3 { font-size: clamp(2rem, 8.5vw, 2.75rem); margin-top: 0.9rem !important; }
+  .star-card p:not(.tag) { margin-top: 0.75rem !important; color: #ecdcc2; max-width: 26rem; }
+  .sandwich { display: block; width: min(100%, 22rem); margin: 1.5rem auto -0.5rem; }
+  .sandwich .bread { fill: #d98b3a; }
+  .sandwich .seed { stroke: #fbe7c4; stroke-width: 3; stroke-linecap: round; }
+  .sandwich .meat { fill: #f1c9a5; }
+  .sandwich .meat2 { fill: #e2a87e; }
+  .mini {
+    padding: 1.4rem 1.5rem;
+    border-radius: 1.5rem;
+    background: var(--flour);
+    border: 1px solid #e8d3ae;
+  }
+  .mini p { color: var(--muted); margin-top: 0.35rem !important; }
+  .menu-note { margin-top: 1.5rem !important; color: var(--muted); }
+  .menu-note a { color: var(--punto); font-weight: 800; white-space: nowrap; }
+
+  /* ---------- Reviews ---------- */
+  .dicen { background: var(--punto); color: #fff; }
+  .dicen .kicker { color: var(--gold); }
+  .score { display: flex; align-items: center; gap: 1rem; margin-top: 1.75rem; }
+  .score .big {
+    font-family: var(--display);
+    font-variation-settings: 'SOFT' 100, 'opsz' 144;
+    font-weight: 900;
+    font-size: 4.5rem;
+    line-height: 0.9;
+    letter-spacing: -0.04em;
+  }
+  .score-txt { display: grid; font-weight: 600; line-height: 1.3; }
+  .dicen .stars { color: #ffd27a; font-size: 1.15rem; }
+  .quotes { list-style: none; padding: 0; display: grid; gap: 1rem; margin-top: 2rem !important; }
+  .quotes li {
+    padding: 1.5rem;
+    border-radius: 1.5rem;
+    background: #fff8ec;
+    color: var(--ink);
+  }
+  .quotes li:nth-child(2) { rotate: 0.8deg; }
+  .quotes li:nth-child(3) { rotate: -0.6deg; }
+  .quotes blockquote p {
+    font-family: var(--display);
+    font-variation-settings: 'SOFT' 100, 'opsz' 36;
+    font-size: 1.3rem;
+    font-weight: 500;
+    line-height: 1.3;
+    letter-spacing: -0.01em;
+  }
+  .who { margin-top: 0.85rem !important; font-weight: 700; font-size: 0.9375rem; color: #9c2814; }
+
+  /* ---------- Hours ---------- */
+  .horario { background: var(--night); color: var(--cream); }
+  .horario .kicker { color: var(--gold); }
+  .early { display: flex; align-items: center; gap: 0.9rem; margin-top: 1.75rem !important; color: #e9d9be; line-height: 1.35; }
+  .five {
+    font-family: var(--display);
+    font-variation-settings: 'SOFT' 100, 'opsz' 144;
+    font-weight: 900;
+    font-size: 4rem;
+    line-height: 1;
+    letter-spacing: -0.04em;
+    color: var(--gold);
+  }
+  .hours { width: 100%; max-width: 32rem; border-collapse: collapse; margin-top: 2rem; font-size: 1.0625rem; }
+  .hours th, .hours td { padding: 0.95rem 0.25rem; border-bottom: 1px solid rgba(251, 243, 228, 0.14); }
+  .hours th { text-align: left; font-weight: 600; }
+  .hours td { text-align: right; font-variant-numeric: tabular-nums; color: #e9d9be; }
+  .today-tag { display: none; }
+  .hours tr.is-today th, .hours tr.is-today td { color: var(--ink); font-weight: 800; border-bottom-color: transparent; }
+  .hours tr.is-today { background: var(--gold); }
+  .hours tr.is-today th { border-radius: 0.75rem 0 0 0.75rem; padding-left: 0.9rem; }
+  .hours tr.is-today td { border-radius: 0 0.75rem 0.75rem 0; padding-right: 0.9rem; }
+  .hours tr.is-today .today-tag {
+    display: inline-block;
+    margin-left: 0.5rem;
+    padding: 0.1rem 0.5rem;
+    border-radius: 999px;
+    background: var(--ink);
+    color: var(--gold);
+    font-size: 0.6875rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    vertical-align: 0.15em;
+  }
+
+  /* ---------- Where ---------- */
+  .donde { background: var(--flour); }
+  .road { display: flex; align-items: center; gap: 0.75rem; margin-top: 2.25rem; max-width: 30rem; }
+  .shield {
+    display: grid;
+    place-items: center;
+    width: 5.25rem;
+    height: 5.75rem;
+    flex: none;
+    background: #1f4f9c;
+    color: #fff;
+    border: 3px solid #fff;
+    outline: 2px solid #1f4f9c;
+    border-radius: 0.6rem 0.6rem 50% 50% / 0.6rem 0.6rem 38% 38%;
+    line-height: 1;
+    padding-bottom: 0.5rem;
+  }
+  .shield span { font-size: 0.8rem; font-weight: 800; letter-spacing: 0.1em; padding-top: 0.45rem; }
+  .shield b { font-size: 1.9rem; font-weight: 800; letter-spacing: -0.02em; }
+  .line { position: relative; flex: 1; height: 0.5rem; border-radius: 1rem; background: repeating-linear-gradient(90deg, var(--ink) 0 1.1rem, transparent 1.1rem 1.8rem); }
+  .pin {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 1.9rem;
+    height: 1.9rem;
+    translate: -50% -50%;
+    border-radius: 50%;
+    background: var(--punto);
+    border: 4px solid var(--flour);
+    box-shadow: 0 0 0 0 rgba(194, 51, 27, 0.5);
+    animation: ping 2.4s 1s infinite;
+  }
+  @keyframes ping { 0% { box-shadow: 0 0 0 0 rgba(194, 51, 27, 0.5); } 70%, 100% { box-shadow: 0 0 0 1.1rem rgba(194, 51, 27, 0); } }
+  .km {
+    display: grid;
+    place-items: center;
+    width: 4rem;
+    height: 5.75rem;
+    flex: none;
+    background: #fff;
+    color: var(--ink);
+    border: 3px solid var(--ink);
+    border-radius: 0.5rem;
+    line-height: 1;
+    align-content: center;
+    gap: 0.2rem;
+  }
+  .km span { font-size: 0.8rem; font-weight: 800; letter-spacing: 0.1em; }
+  .km b { font-family: var(--display); font-size: 2.4rem; font-weight: 900; }
+  .addr {
+    margin-top: 2rem !important;
+    font-style: normal;
+    font-family: var(--display);
+    font-variation-settings: 'SOFT' 100, 'opsz' 48;
+    font-size: clamp(1.5rem, 6vw, 2rem);
+    font-weight: 600;
+    line-height: 1.2;
+    letter-spacing: -0.015em;
+  }
+  .actions-light { grid-template-columns: 1fr; }
+
+  /* ---------- Final ---------- */
+  .final {
+    background:
+      radial-gradient(90% 60% at 50% 0%, rgba(242, 178, 76, 0.25), transparent 70%),
+      var(--crust);
+    color: var(--cream);
+    text-align: center;
+  }
+  .final h2 { font-size: clamp(2.8rem, 13vw, 6rem); }
+  .phone {
+    display: inline-block;
+    margin-top: 1.25rem;
+    font-family: var(--display);
+    font-variation-settings: 'SOFT' 100, 'opsz' 72;
+    font-weight: 700;
+    font-size: clamp(1.75rem, 8vw, 3rem);
+    letter-spacing: -0.02em;
+    color: var(--gold) !important;
+    text-decoration: none;
+    font-variant-numeric: tabular-nums;
+  }
+  .final .actions { margin-inline: auto; }
+
+  /* ---------- Call bar ---------- */
+  .bar {
+    position: fixed;
+    z-index: 10;
+    left: 0.75rem;
+    right: 0.75rem;
+    bottom: calc(0.75rem + env(safe-area-inset-bottom));
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.5rem;
+    padding: 0.5rem;
+    border-radius: 999px;
+    background: rgba(36, 18, 10, 0.92);
+    backdrop-filter: blur(8px);
+    box-shadow: 0 0.75rem 2rem rgba(0, 0, 0, 0.3);
+    translate: 0 150%;
+    transition: translate 0.35s cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+  .bar.show { translate: 0 0; }
+  .bar a {
+    display: grid;
+    place-items: center;
+    min-height: 3rem;
+    border-radius: 999px;
+    font-weight: 800;
+    text-decoration: none;
+    color: var(--ink);
+    background: var(--cream);
+  }
+  .bar a:first-child { background: var(--punto); color: #fff; }
+
+  /* ---------- Footer (from the Demo layout) ---------- */
+  .demo-footer {
+    padding: 2rem var(--pad) 6rem;
+    background: var(--night);
+    color: #d9c7aa;
+    font-family: var(--sans);
+    font-size: 0.8125rem;
+    line-height: 1.6;
+    text-align: center;
+  }
+  .demo-footer p { margin: 0 auto; max-width: 40rem; }
+  .demo-footer p + p { margin-top: 0.75rem; }
+  .demo-footer a { color: inherit; }
+
+  /* ---------- Motion ---------- */
+  .rise { animation: rise 0.8s calc(var(--d, 0) * 0.09s + 0.1s) cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+  .name-gloria.rise { animation-name: rise-tilt; }
+  @keyframes rise { from { opacity: 0; transform: translateY(1.25rem); } }
+  @keyframes rise-tilt { from { opacity: 0; transform: translateY(1.25rem) rotate(4deg); } }
+  .reveal { opacity: 0; transform: translateY(1.5rem); transition: opacity 0.7s ease, transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1); }
+  .reveal.in { opacity: 1; transform: none; }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .rise, .dot, .sun, .status-dot, .pin { animation: none !important; }
+    .reveal { opacity: 1; transform: none; transition: none; }
+    .btn, .bar { transition: none; }
+  }
+  @media (scripting: none) {
+    .reveal { opacity: 1; transform: none; }
+  }
+
+  /* ---------- Wider screens ---------- */
+  @media (min-width: 48rem) {
+    .menu { grid-template-columns: 1.4fr 1fr; grid-template-rows: auto auto; }
+    .star-card { grid-row: span 2; }
+    .quotes { grid-template-columns: repeat(3, 1fr); }
+    .actions-light { grid-template-columns: 1fr 1fr; }
+  }
+  @media (min-width: 64rem) {
+    .ep section, .hero { padding-inline: max(var(--pad), calc((100vw - 72rem) / 2)); }
+    .hero { display: grid; grid-template-columns: 1.15fr 1fr; column-gap: 4rem; align-content: center; }
+    .hero > * { grid-column: 1; }
+    .hero .promise { grid-column: 2; grid-row: 2; align-self: end; margin-top: 0 !important; }
+    .hero .eyebrow { grid-column: 1 / -1; }
+    .hero .sub, .hero .status, .hero .actions, .hero .rating { grid-column: 2; }
+    .hero .name { grid-row: 2 / span 5; }
+    .sun { left: 30%; bottom: -30vmin; width: 70vmin; height: 70vmin; }
+    .horario { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center; }
+    .hours { margin-top: 0; }
+    .donde { display: grid; grid-template-columns: 1fr 1fr; column-gap: 4rem; }
+    .donde .kicker, .donde h2 { grid-column: 1; }
+    .donde .road { grid-column: 2; grid-row: 1 / span 2; align-self: end; margin: 0; }
+    .donde .addr, .donde .actions { grid-column: 1; }
+    .bar { display: none; }
+    .demo-footer { padding-bottom: 2rem; }
+  }
+</style>
