@@ -1,0 +1,719 @@
+---
+/* The Demo for Dos Bocas Bakery: https://demo.esensee.app/dos-bocas-bakery/
+
+   Everything this Demo needs lives in this folder: its page, its styles (the
+   <style> below) and its photos in _assets/ (from its Google Business Profile,
+   posted by the business). Deleting the folder takes the Demo down.
+
+   The look comes from its own photos: glazed-dough gold, toasted crust brown,
+   powdered-sugar cream. Its signature: the hero photo is a round pan that
+   takes two bites ("dos bocas") when the page opens. */
+import { Image } from 'astro:assets';
+import Demo from '../../layouts/Demo.astro';
+import vitrina from './_assets/photo-1.jpg';
+import costillas from './_assets/photo-2.jpg';
+import bandeja from './_assets/photo-3.jpg';
+import dulces from './_assets/photo-4.jpg';
+import arroz from './_assets/photo-5.jpg';
+import mostrador from './_assets/photo-6.jpg';
+
+const phone = '(787) 400-5228';
+const tel = 'tel:+17874005228';
+const maps =
+  'https://maps.google.com/?cid=13695154027656394483&g_mp=CiVnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLkdldFBsYWNlEAIYBCAA';
+const instagram = 'https://www.instagram.com/2bocasbakery/';
+
+/* Hours as Google lists them. day: 0 = domingo (as JS counts). Minutes from midnight. */
+const hours = [
+  { name: 'Lunes', day: 1, open: 300, close: 1260 },
+  { name: 'Martes', day: 2, open: 300, close: 1260 },
+  { name: 'Miércoles', day: 3, open: 300, close: 1260 },
+  { name: 'Jueves', day: 4, open: 300, close: 1260 },
+  { name: 'Viernes', day: 5, open: 300, close: 1260 },
+  { name: 'Sábado', day: 6, open: 300, close: 1260 },
+  { name: 'Domingo', day: 0, open: 360, close: 1260 },
+];
+const clock = (m: number) => {
+  const h = Math.floor(m / 60);
+  const mm = String(m % 60).padStart(2, '0');
+  return `${h > 12 ? h - 12 : h}:${mm} ${h < 12 ? 'a.m.' : 'p.m.'}`;
+};
+
+/* Two bites out of the round photo, each a cluster of three circles on the
+   rim. --s1 and --s2 grow from 0 to 1 when the page opens. */
+const bite = (angle: number, s: string) =>
+  [-13, 0, 13]
+    .map((step, i) => {
+      const a = ((angle + step) * Math.PI) / 180;
+      const x = (50 + 52 * Math.cos(a)).toFixed(2);
+      const y = (50 + 52 * Math.sin(a)).toFixed(2);
+      const r = i === 1 ? 0.135 : 0.11;
+      return `radial-gradient(circle calc(var(${s}) * ${r} * var(--d)) at ${x}% ${y}%, #0000 96%, #000 100%)`;
+    })
+    .join(', ');
+const biteMask = `${bite(-48, '--s1')}, ${bite(-8, '--s2')}`;
+
+const quotes = [
+  {
+    text: 'Donde se comen los mejores quesitos de la vida y el mejor pan, tanto de agua como el sobao.',
+    who: 'Carmen Iris',
+  },
+  {
+    text: 'Un excelente servicio, y rápido […] el café y los sandwiches exquisitos.',
+    who: 'Ginn',
+  },
+  {
+    text: 'Le doy 10 en calidad de servicio al cliente, 10 limpieza, todo fresco y amabilidad.',
+    who: 'Magaly',
+  },
+];
+
+const loved = ['Quesitos', 'Pan de agua', 'Pan sobao', 'Café', 'Sandwiches'];
+---
+<Demo
+  business="Dos Bocas Bakery"
+  description="Panadería en la Carr. 181 de Trujillo Alto: quesitos, pan de agua y sobao, café y sandwiches. Abierta todos los días desde temprano."
+  lang="es"
+  brand="#7a3b12"
+>
+  <Fragment slot="head">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Shrikhand&display=swap"
+    >
+    <script is:inline>document.documentElement.classList.add('js');</script>
+  </Fragment>
+
+  <main class="db">
+    <header class="db-top">
+      <p class="db-kicker">Panadería · Trujillo Alto</p>
+      <p class="db-status" data-status>Todos los días desde temprano</p>
+    </header>
+
+    <section class="db-hero" aria-labelledby="db-name">
+      <div class="db-hero-text">
+        <h1 id="db-name" class="db-name">
+          <span class="db-name-big">Dos Bocas</span>
+          <span class="db-name-small">Bakery</span>
+        </h1>
+        <p class="db-promise">
+          Quesitos, pan de agua y sobao.
+          <span>Todo fresco, rápido y con amabilidad.</span>
+        </p>
+        <div class="db-actions">
+          <a class="db-btn db-btn-main" href={tel}>
+            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6.6 10.8a15.2 15.2 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>
+            Llamar
+            <small>{phone}</small>
+          </a>
+          <a class="db-btn db-btn-alt" href={maps} target="_blank" rel="noopener">
+            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2a7 7 0 0 0-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>
+            Cómo llegar
+            <small>Carr. 181</small>
+          </a>
+        </div>
+        <p class="db-rating">
+          <span class="db-stars" aria-hidden="true">★★★★<span>★</span></span>
+          <strong>4.4</strong> · 403 reseñas en Google
+        </p>
+      </div>
+
+      <div class="db-hero-art">
+        <div class="db-bun" style={`--bite: ${biteMask}`}>
+          <Image
+            src={vitrina}
+            alt="Mesa de la panadería llena de donas azucaradas, rellenas y glaseadas"
+            widths={[420, 640, 900]}
+            width={900}
+            sizes="(min-width: 900px) 460px, 84vw"
+            loading="eager"
+            fetchpriority="high"
+            class="db-bun-img"
+          />
+        </div>
+        <p class="db-sticker" aria-hidden="true"><span>Lun a sáb</span><b>5</b><span>a.m.</span></p>
+      </div>
+    </section>
+
+    <section class="db-loved" aria-labelledby="db-loved-title">
+      <div class="db-wrap">
+        <h2 id="db-loved-title" class="db-loved-title reveal">Lo que vienen a buscar</h2>
+        <ul class="db-loved-list">
+          {loved.map((item, i) => <li class="reveal" style={`--i: ${i}`}>{item}</li>)}
+        </ul>
+        <p class="db-loved-note reveal">Lo que más celebran sus clientes en Google.</p>
+      </div>
+    </section>
+
+    <section class="db-quotes db-wrap" aria-labelledby="db-quotes-title">
+      <h2 id="db-quotes-title" class="db-h2 reveal">Lo dice la gente</h2>
+      <div class="db-quote-list">
+        {quotes.map((q, i) => (
+          <figure class="db-quote reveal" style={`--i: ${i}`}>
+            <span class="db-quote-mark" aria-hidden="true">“</span>
+            <blockquote><p>{q.text}</p></blockquote>
+            <figcaption><b>{q.who}</b>, en Google <span aria-label="5 estrellas">★★★★★</span></figcaption>
+          </figure>
+        ))}
+      </div>
+    </section>
+
+    <section class="db-photos db-wrap" aria-labelledby="db-photos-title">
+      <h2 id="db-photos-title" class="db-h2 reveal">De la vitrina</h2>
+      <div class="db-grid">
+        <Image src={dulces} alt="Rollos de canela con manzana y glaseado en la vitrina" widths={[400, 700]} width={700} sizes="(min-width: 900px) 520px, 92vw" class="db-shot db-shot-wide reveal" />
+        <Image src={mostrador} alt="Arroz amarillo y guiso de carne servidos en el mostrador caliente" widths={[400, 700]} width={700} sizes="(min-width: 900px) 520px, 92vw" class="db-shot db-shot-wide reveal" />
+        <Image src={costillas} alt="Dos costillares glaseados en su bandeja" widths={[300, 500]} width={500} sizes="(min-width: 900px) 340px, 45vw" class="db-shot reveal" />
+        <Image src={bandeja} alt="Bandeja redonda de sandwiches enrollados en pan de colores" widths={[300, 500]} width={500} sizes="(min-width: 900px) 340px, 45vw" class="db-shot reveal" />
+        <Image src={arroz} alt="Bandeja de arroz blanco con pimientos en el mostrador" widths={[300, 500]} width={500} sizes="(min-width: 900px) 340px, 45vw" class="db-shot db-shot-tall reveal" />
+      </div>
+    </section>
+
+    <section class="db-hours-wrap" aria-labelledby="db-hours-title">
+      <div class="db-wrap db-hours-in">
+        <div class="db-hours-head reveal">
+          <h2 id="db-hours-title" class="db-h2">Horario</h2>
+          <p class="db-big-time">5<small>a.m.</small></p>
+          <p>Abren a las 5 de la mañana de lunes a sábado, y a las 6 los domingos. Todos los días hasta las 9 de la noche.</p>
+        </div>
+        <table class="db-hours reveal">
+          <caption class="sr-only">Horario de Dos Bocas Bakery</caption>
+          <tbody>
+            {hours.map((h) => (
+              <tr data-day={h.day} data-open={h.open} data-close={h.close}>
+                <th scope="row">{h.name} <span class="db-today">Hoy</span></th>
+                <td>{clock(h.open)} – {clock(h.close)}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="db-where db-wrap" aria-labelledby="db-where-title">
+      <div class="db-where-card reveal">
+        <h2 id="db-where-title" class="db-h2">Dónde estamos</h2>
+        <address>
+          Carr. 181<br>
+          Trujillo Alto, 00976<br>
+          Puerto Rico
+        </address>
+        <div class="db-where-links">
+          <a class="db-btn db-btn-main" href={maps} target="_blank" rel="noopener">Abrir en Google Maps</a>
+          <a class="db-link" href={instagram} target="_blank" rel="noopener">@2bocasbakery en Instagram</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="db-final" aria-labelledby="db-final-title">
+      <div class="db-wrap">
+        <h2 id="db-final-title" class="db-final-title reveal">¿Se te antojó?</h2>
+        <p class="reveal">Llama o pasa por la Carr. 181, en Trujillo Alto.</p>
+        <div class="db-actions db-actions-center reveal">
+          <a class="db-btn db-btn-gold" href={tel}>Llamar · {phone}</a>
+          <a class="db-btn db-btn-ghost" href={maps} target="_blank" rel="noopener">Cómo llegar</a>
+        </div>
+      </div>
+    </section>
+  </main>
+</Demo>
+
+<script>
+  /* Today's row and "open now", in Puerto Rico's time. */
+  const parts = new Intl.DateTimeFormat('en-US', {
+    timeZone: 'America/Puerto_Rico',
+    weekday: 'short',
+    hour: 'numeric',
+    minute: 'numeric',
+    hourCycle: 'h23',
+  }).formatToParts(new Date());
+  const get = (type: string) => parts.find((p) => p.type === type)?.value ?? '';
+  const day = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].indexOf(get('weekday'));
+  const now = (Number(get('hour')) % 24) * 60 + Number(get('minute'));
+
+  const rows = [...document.querySelectorAll<HTMLTableRowElement>('.db-hours tr')];
+  const row = (d: number) => rows.find((r) => Number(r.dataset.day) === d);
+  const hr = (m: number) => {
+    const h = Math.floor(m / 60);
+    return `${h > 12 ? h - 12 : h} ${h < 12 ? 'a.m.' : 'p.m.'}`;
+  };
+
+  const today = row(day);
+  const status = document.querySelector<HTMLElement>('[data-status]');
+  if (today && status) {
+    today.classList.add('is-today');
+    const open = Number(today.dataset.open);
+    const close = Number(today.dataset.close);
+    if (now >= open && now < close) {
+      status.textContent = `Abierto ahora · hasta las ${hr(close)}`;
+      status.classList.add('is-open');
+    } else if (now < open) {
+      status.textContent = `Cerrado · abre hoy a las ${hr(open)}`;
+    } else {
+      const next = row((day + 1) % 7);
+      status.textContent = `Cerrado · abre mañana a las ${hr(Number(next?.dataset.open))}`;
+    }
+  }
+
+  /* Entrance reveals. */
+  const items = document.querySelectorAll('.reveal');
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver(
+      (entries) => {
+        for (const e of entries) {
+          if (e.isIntersecting) {
+            e.target.classList.add('is-in');
+            io.unobserve(e.target);
+          }
+        }
+      },
+      { rootMargin: '0px 0px -8% 0px' },
+    );
+    items.forEach((el) => io.observe(el));
+  } else {
+    items.forEach((el) => el.classList.add('is-in'));
+  }
+</script>
+
+<style is:global>
+  /* Dos Bocas Bakery's look, and only this Demo's. */
+  @property --s1 { syntax: '<number>'; inherits: false; initial-value: 1; }
+  @property --s2 { syntax: '<number>'; inherits: false; initial-value: 1; }
+
+  :root {
+    --cream: #fbf3e4;
+    --sugar: #fffaf1;
+    --crust: #7a3b12;
+    --cocoa: #2b160a;
+    --gold: #eeaa45;
+    --glaze: #f6d79a;
+    --pepper: #b3261e;
+    --ink: #2b160a;
+    --muted: #6b4a33;
+    --display: 'Shrikhand', 'Georgia', serif;
+    --body: 'Bricolage Grotesque', system-ui, sans-serif;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--cream);
+    color: var(--ink);
+    font-family: var(--body);
+    font-size: 1.0625rem;
+    line-height: 1.5;
+    overflow-x: clip;
+  }
+
+  .sr-only {
+    position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+    overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+  }
+
+  .db a { color: inherit; }
+  .db :focus-visible { outline: 3px solid var(--pepper); outline-offset: 3px; border-radius: 6px; }
+
+  .db-wrap { width: min(100% - 2.5rem, 1120px); margin-inline: auto; }
+
+  .db-h2 {
+    font-family: var(--display);
+    font-weight: 400;
+    font-size: clamp(2.1rem, 8vw, 3.2rem);
+    line-height: 1.05;
+    color: var(--crust);
+    margin: 0 0 1.25rem;
+  }
+
+  /* Top line */
+  .db-top {
+    width: min(100% - 2.5rem, 1120px);
+    margin: 0 auto;
+    padding: 1.1rem 0 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: .5rem 1rem;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .db-kicker {
+    margin: 0;
+    font-weight: 700;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    font-size: .78rem;
+    color: var(--crust);
+  }
+  .db-status {
+    margin: 0;
+    font-size: .85rem;
+    font-weight: 600;
+    padding: .3rem .8rem .3rem .7rem;
+    border-radius: 999px;
+    background: var(--sugar);
+    border: 1px solid #e7d3b4;
+    color: var(--muted);
+    display: inline-flex;
+    align-items: center;
+    gap: .45rem;
+  }
+  .db-status::before {
+    content: '';
+    width: .55rem; height: .55rem; border-radius: 50%;
+    background: #a08670;
+  }
+  .db-status.is-open { color: #1f5d2e; }
+  .db-status.is-open::before { background: #2f9a4a; box-shadow: 0 0 0 3px #2f9a4a33; }
+
+  /* Hero */
+  .db-hero {
+    width: min(100% - 2.5rem, 1120px);
+    margin: 0 auto;
+    padding: 1.75rem 0 3.5rem;
+    display: grid;
+    gap: 2.25rem;
+  }
+  .db-name { margin: 0; line-height: .9; }
+  .db-name-big {
+    display: block;
+    font-family: var(--display);
+    font-weight: 400;
+    font-size: clamp(3.9rem, 19vw, 7.6rem);
+    color: var(--crust);
+    letter-spacing: -.01em;
+    text-shadow: .045em .045em 0 var(--glaze);
+  }
+  .db-name-small {
+    display: block;
+    margin-top: .55rem;
+    font-family: var(--body);
+    font-weight: 800;
+    font-size: clamp(1.05rem, 4.6vw, 1.5rem);
+    letter-spacing: .62em;
+    text-transform: uppercase;
+    color: var(--ink);
+    padding-left: .2rem;
+  }
+  .db-promise {
+    margin: 1.4rem 0 0;
+    font-size: clamp(1.25rem, 5.2vw, 1.6rem);
+    line-height: 1.3;
+    font-weight: 700;
+    max-width: 26ch;
+  }
+  .db-promise span { display: block; font-weight: 450; color: var(--muted); font-size: .86em; margin-top: .3rem; }
+
+  .db-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: .75rem;
+    margin-top: 1.75rem;
+    max-width: 30rem;
+  }
+  .db-btn {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: .1rem;
+    min-height: 3.5rem;
+    padding: .8rem 1.1rem;
+    border-radius: 1.1rem;
+    font-weight: 800;
+    font-size: 1.1rem;
+    text-decoration: none;
+    text-align: center;
+    transition: transform .2s ease, box-shadow .2s ease, background-color .2s ease;
+  }
+  .db-btn svg { width: 1.35rem; height: 1.35rem; fill: currentColor; }
+  .db-btn small { font-size: .78rem; font-weight: 600; opacity: .85; }
+  .db-btn-main {
+    background: var(--crust);
+    color: var(--sugar) !important;
+    box-shadow: 0 .3rem 0 var(--cocoa);
+  }
+  .db-btn-alt {
+    background: var(--sugar);
+    color: var(--crust) !important;
+    border: 2px solid var(--crust);
+    box-shadow: 0 .3rem 0 var(--crust);
+  }
+  .db-btn:hover { transform: translateY(-2px); }
+  .db-btn:active { transform: translateY(2px); box-shadow: 0 .1rem 0 var(--cocoa); }
+
+  .db-rating { margin: 1.4rem 0 0; font-size: .95rem; color: var(--muted); }
+  .db-rating strong { color: var(--ink); }
+  .db-stars { color: #b86a0c; letter-spacing: .08em; margin-right: .35rem; }
+  .db-stars span { opacity: .45; }
+
+  /* The signature: a round "pan" that takes two bites */
+  .db-hero-art { position: relative; justify-self: center; }
+  .db-bun {
+    --d: min(84vw, 460px);
+    width: var(--d);
+    aspect-ratio: 1;
+    border-radius: 50%;
+    overflow: hidden;
+    background: var(--glaze);
+    -webkit-mask: var(--bite);
+    -webkit-mask-composite: source-in;
+    mask: var(--bite);
+    mask-composite: intersect;
+  }
+  .js .db-bun { animation: db-chomp1 .32s cubic-bezier(.3, 1.6, .5, 1) .9s both, db-chomp2 .32s cubic-bezier(.3, 1.6, .5, 1) 1.45s both; }
+  @keyframes db-chomp1 { from { --s1: 0.001; } to { --s1: 1; } }
+  @keyframes db-chomp2 { from { --s2: 0.001; } to { --s2: 1; } }
+  .db-bun-img { width: 100%; height: 100%; object-fit: cover; object-position: 42% 60%; display: block; }
+
+  .db-sticker {
+    position: absolute;
+    left: -.25rem;
+    bottom: .5rem;
+    width: 6.4rem;
+    height: 6.4rem;
+    margin: 0;
+    border-radius: 50%;
+    background: var(--pepper);
+    color: #fff;
+    display: grid;
+    place-content: center;
+    text-align: center;
+    line-height: 1;
+    rotate: -12deg;
+    box-shadow: 0 0 0 4px var(--cream), 0 10px 18px #2b160a40;
+    font-weight: 800;
+    font-size: .72rem;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+  }
+  .db-sticker b { font-family: var(--display); font-weight: 400; font-size: 2.6rem; line-height: .95; letter-spacing: 0; }
+  .js .db-sticker { animation: db-pop .5s cubic-bezier(.3, 1.7, .5, 1) 2s both; }
+  @keyframes db-pop { from { scale: 0; rotate: -60deg; } to { scale: 1; rotate: -12deg; } }
+
+  .js .db-hero-text > * { animation: db-rise .7s cubic-bezier(.2, .8, .2, 1) both; }
+  .js .db-hero-text > :nth-child(2) { animation-delay: .12s; }
+  .js .db-hero-text > :nth-child(3) { animation-delay: .22s; }
+  .js .db-hero-text > :nth-child(4) { animation-delay: .32s; }
+  .js .db-hero-art { animation: db-rise .8s cubic-bezier(.2, .8, .2, 1) .15s both; }
+  @keyframes db-rise { from { opacity: 0; translate: 0 18px; } to { opacity: 1; translate: 0 0; } }
+
+  /* What people come for: a dark band with a bitten (scalloped) top edge */
+  .db-loved {
+    --sc: 22px;
+    background: var(--cocoa);
+    color: var(--cream);
+    padding: 4rem 0 3.5rem;
+    -webkit-mask:
+      radial-gradient(var(--sc) at 50% 0, #0000 98%, #000) 50% 0 / calc(var(--sc) * 2) 51% repeat-x,
+      linear-gradient(#000 0 0) 0 100% / 100% 50% no-repeat;
+    mask:
+      radial-gradient(var(--sc) at 50% 0, #0000 98%, #000) 50% 0 / calc(var(--sc) * 2) 51% repeat-x,
+      linear-gradient(#000 0 0) 0 100% / 100% 50% no-repeat;
+  }
+  .db-loved-title {
+    margin: 0 0 1.5rem;
+    font-size: .82rem;
+    letter-spacing: .2em;
+    text-transform: uppercase;
+    font-weight: 800;
+    color: var(--glaze);
+  }
+  .db-loved-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: .1rem .9rem;
+    font-family: var(--display);
+    font-size: clamp(2.3rem, 11vw, 4.6rem);
+    line-height: 1.12;
+  }
+  .db-loved-list li { color: var(--gold); }
+  .db-loved-list li:nth-child(even) { color: var(--sugar); }
+  .db-loved-list li:not(:last-child)::after {
+    content: '·';
+    margin-left: .9rem;
+    color: #a0623a;
+  }
+  .db-loved-note { margin: 1.75rem 0 0; color: #e8d6bd; font-size: .95rem; }
+
+  /* Quotes */
+  .db-quotes { padding: 4.5rem 0 1rem; }
+  .db-quote-list { display: grid; gap: 1.25rem; }
+  .db-quote {
+    position: relative;
+    margin: 0;
+    padding: 1.6rem 1.4rem 1.3rem;
+    background: var(--sugar);
+    border-radius: 1.5rem;
+    border: 2px solid #ecd9bb;
+  }
+  .db-quote:nth-child(2) { background: var(--glaze); border-color: var(--glaze); }
+  .db-quote-mark {
+    position: absolute;
+    top: -.9rem;
+    left: 1.1rem;
+    font-family: var(--display);
+    font-size: 3.6rem;
+    line-height: 1;
+    color: var(--pepper);
+  }
+  .db-quote blockquote { margin: 0; }
+  .db-quote blockquote p { margin: 0; font-size: 1.2rem; line-height: 1.4; font-weight: 600; }
+  .db-quote figcaption { margin-top: 1rem; font-size: .92rem; color: var(--muted); }
+  .db-quote:nth-child(2) figcaption { color: #5a3a24; }
+  .db-quote figcaption b { color: var(--ink); }
+  .db-quote figcaption span { color: #a65c08; margin-left: .3rem; letter-spacing: .05em; }
+
+  /* Photos */
+  .db-photos { padding: 4rem 0 1rem; }
+  .db-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: .75rem;
+  }
+  .db-shot {
+    width: 100%;
+    height: 100%;
+    aspect-ratio: 1;
+    object-fit: cover;
+    border-radius: 1.25rem;
+    display: block;
+    background: var(--glaze);
+  }
+  .db-shot-wide { grid-column: span 2; aspect-ratio: 16 / 10; }
+  .db-shot-tall { grid-column: span 2; aspect-ratio: 16 / 10; }
+
+  /* Hours */
+  .db-hours-wrap { padding: 4rem 0; }
+  .db-hours-in { display: grid; gap: 2rem; }
+  .db-hours-head p { margin: 0; max-width: 34ch; color: var(--muted); }
+  .db-big-time {
+    font-family: var(--display);
+    color: var(--pepper) !important;
+    font-size: clamp(5.5rem, 30vw, 9rem);
+    line-height: .9;
+    margin: -.5rem 0 .75rem !important;
+  }
+  .db-big-time small { font-family: var(--body); font-weight: 800; font-size: .22em; margin-left: .3rem; color: var(--crust); letter-spacing: .05em; }
+  .db-hours {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0 .3rem;
+    font-size: 1.05rem;
+  }
+  .db-hours th, .db-hours td { padding: .75rem 1rem; text-align: left; background: var(--sugar); }
+  .db-hours th { font-weight: 700; border-radius: .9rem 0 0 .9rem; }
+  .db-hours td { text-align: right; border-radius: 0 .9rem .9rem 0; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .db-today { display: none; }
+  .db-hours tr.is-today th, .db-hours tr.is-today td { background: var(--crust); color: var(--sugar); }
+  .db-hours tr.is-today .db-today {
+    display: inline-block;
+    margin-left: .4rem;
+    padding: .05rem .5rem;
+    border-radius: 999px;
+    background: var(--gold);
+    color: var(--cocoa);
+    font-size: .72rem;
+    font-weight: 800;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    vertical-align: .1em;
+  }
+
+  /* Where */
+  .db-where { padding: 0 0 4rem; }
+  .db-where-card {
+    background: var(--glaze);
+    border-radius: 2rem;
+    padding: 2rem 1.5rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .db-where-card::after {
+    content: '181';
+    position: absolute;
+    right: -.4rem;
+    top: -2.4rem;
+    font-family: var(--display);
+    font-size: 9rem;
+    line-height: 1;
+    color: #7a3b121a;
+    pointer-events: none;
+  }
+  .db-where address { font-style: normal; font-size: 1.35rem; font-weight: 700; line-height: 1.35; position: relative; z-index: 1; }
+  .db-where-links { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.5rem; margin-top: 1.5rem; position: relative; z-index: 1; }
+  .db-link { font-weight: 700; text-underline-offset: .2em; color: var(--crust) !important; }
+
+  /* Final call */
+  .db-final {
+    background: var(--crust);
+    color: var(--sugar);
+    padding: 4.5rem 0 4.5rem;
+    text-align: center;
+  }
+  .db-final-title {
+    font-family: var(--display);
+    font-weight: 400;
+    font-size: clamp(2.8rem, 13vw, 5.5rem);
+    line-height: 1;
+    margin: 0 0 .75rem;
+    color: var(--glaze);
+  }
+  .db-final p { margin: 0; font-size: 1.15rem; }
+  .db-actions-center { margin-inline: auto; grid-template-columns: 1fr; }
+  .db-btn-gold { background: var(--gold); color: var(--cocoa) !important; box-shadow: 0 .3rem 0 var(--cocoa); }
+  .db-btn-ghost { border: 2px solid var(--glaze); color: var(--sugar) !important; }
+
+  /* The Demo layout's footer: give it this Demo's ground, keep it readable */
+  .demo-footer {
+    background: var(--cocoa);
+    color: #eadbc6;
+    padding: 2rem 1.25rem 2.5rem;
+    text-align: center;
+    font-size: .9rem;
+  }
+  .demo-footer a { color: var(--glaze); }
+
+  /* Reveals (only hidden when the script can show them) */
+  .js .reveal { opacity: 0; translate: 0 22px; transition: opacity .7s ease, translate .7s cubic-bezier(.2, .8, .2, 1); transition-delay: calc(var(--i, 0) * 80ms); }
+  .js .reveal.is-in { opacity: 1; translate: 0 0; }
+
+  @media (min-width: 560px) {
+    .db-actions-center { grid-template-columns: 1fr 1fr; }
+  }
+
+  @media (min-width: 900px) {
+    .db-hero {
+      grid-template-columns: 1.1fr 1fr;
+      align-items: center;
+      padding: 3rem 0 5rem;
+      min-height: min(88vh, 760px);
+    }
+    .db-sticker { width: 8rem; height: 8rem; font-size: .85rem; left: -1rem; }
+    .db-sticker b { font-size: 3.4rem; }
+    .db-loved { --sc: 30px; padding: 5.5rem 0 5rem; }
+    .db-quote-list { grid-template-columns: repeat(3, 1fr); align-items: start; }
+    .db-quote:nth-child(2) { margin-top: 2rem; }
+    .db-grid { grid-template-columns: repeat(6, 1fr); }
+    .db-shot-wide { grid-column: span 3; }
+    .db-shot { grid-column: span 2; }
+    .db-shot.db-shot-wide { grid-column: span 3; }
+    .db-shot.db-shot-tall { grid-column: span 2; aspect-ratio: 1; }
+    .db-hours-in { grid-template-columns: 1fr 1.1fr; align-items: center; gap: 4rem; }
+    .db-where-card { padding: 3rem; display: grid; grid-template-columns: 1fr auto; align-items: end; gap: 1rem 2rem; }
+    .db-where-card .db-h2 { grid-column: 1 / -1; }
+    .db-where-links { margin-top: 0; flex-direction: column; align-items: flex-end; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .js .db-bun, .js .db-sticker, .js .db-hero-text > *, .js .db-hero-art { animation: none; }
+    .js .reveal { opacity: 1; translate: none; transition: none; }
+    .db-btn { transition: none; }
+    .db-btn:hover, .db-btn:active { transform: none; }
+  }
+</style>

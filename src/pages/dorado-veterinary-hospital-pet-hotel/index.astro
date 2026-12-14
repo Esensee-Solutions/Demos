@@ -1,0 +1,560 @@
+---
+/* The Demo for Dorado Veterinary Hospital & Pet Hotel: https://demo.esensee.app/dorado-veterinary-hospital-pet-hotel/
+
+   Everything this Demo needs lives in this folder: its page, its styles (the
+   <style> below) and its photos and logo in _assets/.
+   Deleting the folder takes the Demo down.
+
+   Where each fact comes from: the business's Google Business Profile (name,
+   address, phone, hours, review text, photos). logo.png and grooming.jpg are
+   crops of photo-4.jpg, a post the business made itself; that post is also the
+   source for "Pet Grooming" and "Dirigido por la Dra. Sandra Viscal". */
+import { Image } from 'astro:assets';
+import Demo from '../../layouts/Demo.astro';
+import logo from './_assets/logo.png';
+import pup from './_assets/photo-3.jpg';
+import cat from './_assets/photo-6.jpg';
+import frenchie from './_assets/photo-2.jpg';
+import fluffy from './_assets/photo-1.jpg';
+import room from './_assets/photo-5.jpg';
+import groomed from './_assets/grooming.jpg';
+
+const tel = 'tel:+17877963546';
+const phone = '(787) 796-3546';
+const maps = 'https://maps.google.com/?cid=7965441267738192257&g_mp=CiVnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLkdldFBsYWNlEAIYBCAA';
+const facebook = 'https://www.facebook.com/p/Dorado-Veterinary-Hospital-Dorado-Pet-Hotel-100050537677062/';
+const instagram = 'https://www.instagram.com/doradovet/';
+
+/* Google lists Monday as "8:00–5:30": 8 in the morning to 5:30 in the afternoon. */
+const hours = [
+  { day: 1, name: 'Lunes', text: '8:00 a. m. – 5:30 p. m.' },
+  { day: 2, name: 'Martes', text: '8:00 a. m. – 6:00 p. m.' },
+  { day: 3, name: 'Miércoles', text: '8:00 a. m. – 6:00 p. m.' },
+  { day: 4, name: 'Jueves', text: '8:00 a. m. – 6:00 p. m.' },
+  { day: 5, name: 'Viernes', text: '8:00 a. m. – 6:00 p. m.' },
+  { day: 6, name: 'Sábado', text: '8:00 a. m. – 6:00 p. m.' },
+  { day: 0, name: 'Domingo', text: 'Cerrado' },
+];
+
+const quotes = [
+  {
+    text: 'Desde que llegamos, siempre nos reciben con mucho cariño, paciencia y profesionalismo. Se nota el amor y la dedicación que tienen por los animales.',
+    who: 'Braylin',
+  },
+  {
+    text: 'Servicio de hotel para mascotas es excelente. Envían fotos y videos de los perritos, atención de 1ra.',
+    who: 'Yaneris',
+  },
+  {
+    text: 'Muy agradecido con todo el equipo de DVH por el cariño, la atención y el excelente trato que le dieron a Loki.',
+    who: 'Alexis',
+  },
+];
+
+const paws = Array.from({ length: 9 });
+---
+<Demo
+  business="Dorado Veterinary Hospital & Pet Hotel"
+  description="Hospital veterinario, hotel para mascotas y grooming en Playa Sardinera, Dorado. Llama al (787) 796-3546."
+  lang="es"
+  brand="#B80F68"
+>
+  <Fragment slot="head">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Figtree:wght@400;500;600;700;800&family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,500..900,100,1;1,9..144,500..900,100,1&display=swap" rel="stylesheet">
+    <script is:inline>document.documentElement.classList.add('js');</script>
+  </Fragment>
+
+  <div class="dvh">
+    <header class="top">
+      <a class="logo" href="#inicio" aria-label="Dorado Veterinary Hospital, inicio">
+        <img src={logo.src} width={logo.width} height={logo.height} alt="Dorado Veterinary Hospital, dirigido por la Dra. Sandra Viscal">
+      </a>
+      <a class="top-call" href={tel}>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.58 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.24 1z"/></svg>
+        <span>Llamar</span>
+      </a>
+    </header>
+
+    <main id="inicio">
+      <!-- ───────── Hero ───────── -->
+      <section class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow">Playa Sardinera · Dorado, Puerto Rico</p>
+          <h1>
+            <span class="h-dorado">Dorado</span>
+            <span class="h-vet">Veterinary Hospital</span>
+            <span class="h-hotel"><em>&amp;</em> Pet Hotel</span>
+          </h1>
+          <p class="promise">
+            Aquí los reciben con <mark>cariño</mark>, <mark>paciencia</mark> y <mark>profesionalismo</mark>.
+          </p>
+          <p class="promise-src">Así lo cuentan sus clientes en Google.</p>
+
+          <div class="cta">
+            <a class="btn btn-call" href={tel}>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.58 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.24 1z"/></svg>
+              <span><small>Llamar</small>{phone}</span>
+            </a>
+            <a class="btn btn-map" href={maps} target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>
+              <span><small>Cómo llegar</small>Abrir en Google Maps</span>
+            </a>
+          </div>
+
+          <p class="today" data-today-chip>
+            <span class="dot" aria-hidden="true"></span>
+            <span data-today-text>Lunes a sábado desde las 8:00 a. m.</span>
+          </p>
+        </div>
+
+        <div class="hero-art">
+          <div class="blob" aria-hidden="true"></div>
+          <div class="arch">
+            <Image src={pup} alt="Cachorro de pastor alemán acostado en el piso, mirando a la cámara" widths={[360, 560, 760, 1000]} sizes="(min-width: 900px) 440px, 78vw" loading="eager" fetchpriority="high" quality={72} />
+          </div>
+          <div class="porthole">
+            <Image src={cat} alt="Gato blanco y negro junto a un peluche rosado" widths={[160, 260, 360]} sizes="(min-width: 900px) 170px, 30vw" loading="eager" quality={70} />
+          </div>
+          <svg class="stamp" viewBox="0 0 200 200" aria-hidden="true">
+            <defs><path id="dvh-ring" d="M100 100 m-74 0 a74 74 0 1 1 148 0 a74 74 0 1 1 -148 0"/></defs>
+            <circle cx="100" cy="100" r="98" class="stamp-bg"/>
+            <g class="stamp-spin">
+              <text><textPath href="#dvh-ring" textLength="456" lengthAdjust="spacing">HOSPITAL VETERINARIO • PET HOTEL • GROOMING •</textPath></text>
+            </g>
+            <g class="stamp-paw" transform="translate(100 104)">
+              <ellipse cx="0" cy="12" rx="19" ry="15"/>
+              <ellipse cx="-24" cy="-8" rx="8" ry="11" transform="rotate(-22 -24 -8)"/>
+              <ellipse cx="-9" cy="-22" rx="8" ry="11.5" transform="rotate(-7 -9 -22)"/>
+              <ellipse cx="9" cy="-22" rx="8" ry="11.5" transform="rotate(7 9 -22)"/>
+              <ellipse cx="24" cy="-8" rx="8" ry="11" transform="rotate(22 24 -8)"/>
+            </g>
+          </svg>
+        </div>
+      </section>
+
+      <!-- ───────── Signature: the paw trail ───────── -->
+      <div class="trail" aria-hidden="true" data-reveal>
+        {paws.map((_, i) => (
+          <svg viewBox="-34 -36 68 68" class={i % 2 ? 'paw paw-r' : 'paw paw-l'} style={`--i:${i}`}>
+            <ellipse cx="0" cy="12" rx="19" ry="15"/>
+            <ellipse cx="-24" cy="-8" rx="8" ry="11" transform="rotate(-22 -24 -8)"/>
+            <ellipse cx="-9" cy="-22" rx="8" ry="11.5" transform="rotate(-7 -9 -22)"/>
+            <ellipse cx="9" cy="-22" rx="8" ry="11.5" transform="rotate(7 9 -22)"/>
+            <ellipse cx="24" cy="-8" rx="8" ry="11" transform="rotate(22 24 -8)"/>
+          </svg>
+        ))}
+      </div>
+
+      <!-- ───────── What it does ───────── -->
+      <section class="does" aria-labelledby="does-h">
+        <p class="kicker" data-reveal>Bajo un mismo techo</p>
+        <h2 id="does-h" data-reveal>Lo cuidan, lo hospedan<br>y lo ponen <em>guapo</em>.</h2>
+
+        <div class="cards">
+          <article class="card card-vet" data-reveal>
+            <span class="num" aria-hidden="true">1</span>
+            <h3>Hospital veterinario</h3>
+            <p>Cuidados veterinarios en Dorado, dirigido por la Dra. Sandra Viscal.</p>
+          </article>
+
+          <article class="card card-hotel" data-reveal>
+            <span class="num" aria-hidden="true">2</span>
+            <h3>Pet Hotel</h3>
+            <p>Hotel para mascotas. Y mientras estás fuera, te tienen al tanto:</p>
+            <p class="note">«Envían fotos y videos de los perritos»</p>
+            <p class="note-src">Yaneris, en Google</p>
+          </article>
+
+          <article class="card card-groom" data-reveal>
+            <div class="card-photo">
+              <Image src={groomed} alt="Perrito blanco y gris con un lazo anaranjado, asomado desde una canasta verde" widths={[240, 400, 560]} sizes="(min-width: 900px) 300px, 40vw" loading="lazy" quality={70} />
+            </div>
+            <span class="num" aria-hidden="true">3</span>
+            <h3>Pet Grooming</h3>
+            <p>Sale con lazo y todo. Pregunta por teléfono.</p>
+          </article>
+        </div>
+
+        <a class="line-call" href={tel} data-reveal>Llama al <strong>{phone}</strong> <span aria-hidden="true">→</span></a>
+      </section>
+
+      <!-- ───────── What people love ───────── -->
+      <section class="love" aria-labelledby="love-h">
+        <div class="love-in">
+          <p class="kicker" data-reveal>Lo que dice la gente</p>
+          <h2 id="love-h" data-reveal>«Se nota el amor<br>por los animales».</h2>
+
+          <div class="quotes">
+            {quotes.map((q, i) => (
+              <figure class={`quote q${i + 1}`} data-reveal>
+                <blockquote><p>{q.text}</p></blockquote>
+                <figcaption><strong>{q.who}</strong> · en Google</figcaption>
+              </figure>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <!-- ───────── Photos ───────── -->
+      <section class="album" aria-labelledby="album-h">
+        <p class="kicker" data-reveal>Fotos del negocio</p>
+        <h2 id="album-h" data-reveal>Caritas que pasan<br>por <em>aquí</em>.</h2>
+
+        <div class="snaps">
+          <figure class="snap s1" data-reveal>
+            <Image src={fluffy} alt="Perrito peludo sentado con la lengua afuera frente a una pared azul" widths={[320, 520, 760]} sizes="(min-width: 900px) 360px, 60vw" loading="lazy" quality={70} />
+          </figure>
+          <figure class="snap s2" data-reveal>
+            <Image src={frenchie} alt="Cachorro bulldog francés gris asomado, mirando a la cámara" widths={[260, 420, 600]} sizes="(min-width: 900px) 280px, 44vw" loading="lazy" quality={70} />
+          </figure>
+          <figure class="snap s3" data-reveal>
+            <Image src={cat} alt="Gato blanco y negro parado junto a un peluche rosado" widths={[260, 420, 600]} sizes="(min-width: 900px) 280px, 44vw" loading="lazy" quality={70} />
+          </figure>
+          <figure class="snap s4" data-reveal>
+            <Image src={room} alt="Cuarto con jaulas claras, alfombra, peluches y un mural de colores" widths={[320, 520, 760]} sizes="(min-width: 900px) 360px, 60vw" loading="lazy" quality={70} />
+          </figure>
+        </div>
+
+        <p class="album-more" data-reveal>
+          Más fotos en{' '}<a href={instagram} target="_blank" rel="noopener">Instagram</a>{' '}y{' '}<a href={facebook} target="_blank" rel="noopener">Facebook</a>.
+        </p>
+      </section>
+
+      <!-- ───────── Hours and where ───────── -->
+      <section class="visit" aria-labelledby="visit-h">
+        <div class="visit-in">
+          <div class="hours" data-reveal>
+            <p class="kicker">Horario</p>
+            <h2 id="visit-h">¿Cuándo <em>paso</em>?</h2>
+            <table>
+              <tbody>
+                {hours.map((h) => (
+                  <tr data-day={h.day} class={h.text === 'Cerrado' ? 'closed' : undefined}>
+                    <th scope="row">{h.name}<span class="hoy" hidden> · hoy</span></th>
+                    <td>{h.text}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+
+          <div class="where" data-reveal>
+            <p class="kicker">Dónde</p>
+            <h2>En Playa Sardinera.</h2>
+            <address>
+              5 C. Marginal, Playa Sardinera<br>
+              Dorado, PR 00646
+            </address>
+            <a class="btn btn-map" href={maps} target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>
+              <span><small>Cómo llegar</small>Abrir en Google Maps</span>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- ───────── Final call ───────── -->
+      <section class="last" aria-labelledby="last-h">
+        <svg class="last-paw" viewBox="-34 -36 68 68" aria-hidden="true">
+          <ellipse cx="0" cy="12" rx="19" ry="15"/>
+          <ellipse cx="-24" cy="-8" rx="8" ry="11" transform="rotate(-22 -24 -8)"/>
+          <ellipse cx="-9" cy="-22" rx="8" ry="11.5" transform="rotate(-7 -9 -22)"/>
+          <ellipse cx="9" cy="-22" rx="8" ry="11.5" transform="rotate(7 9 -22)"/>
+          <ellipse cx="24" cy="-8" rx="8" ry="11" transform="rotate(22 24 -8)"/>
+        </svg>
+        <h2 id="last-h" data-reveal>¿Tu mascota<br>necesita <em>algo</em>?</h2>
+        <p data-reveal>Llama y pregunta. Hospital, hotel y grooming en Dorado.</p>
+        <div class="cta" data-reveal>
+          <a class="btn btn-call" href={tel}>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.58 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.24 1z"/></svg>
+            <span><small>Llamar</small>{phone}</span>
+          </a>
+          <a class="btn btn-ghost" href={maps} target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>
+            <span><small>Cómo llegar</small>Abrir en Google Maps</span>
+          </a>
+        </div>
+        <p class="social" data-reveal>
+          <a href={facebook} target="_blank" rel="noopener">Facebook</a>
+          <a href={instagram} target="_blank" rel="noopener">Instagram @doradovet</a>
+        </p>
+      </section>
+    </main>
+  </div>
+
+  <script is:inline>
+    (function () {
+      /* Today's row, by Puerto Rico's clock. */
+      try {
+        var names = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+        var wd = new Intl.DateTimeFormat('en-US', { timeZone: 'America/Puerto_Rico', weekday: 'short' }).format(new Date());
+        var row = document.querySelector('.dvh tr[data-day="' + names.indexOf(wd) + '"]');
+        if (row) {
+          row.classList.add('today-row');
+          row.querySelector('.hoy').hidden = false;
+          var chip = document.querySelector('[data-today-text]');
+          var text = row.querySelector('td').textContent;
+          chip.textContent = text === 'Cerrado' ? 'Hoy domingo: cerrado. Abre el lunes a las 8:00 a. m.' : 'Hoy: ' + text;
+          if (text === 'Cerrado') document.querySelector('[data-today-chip]').classList.add('is-closed');
+        }
+      } catch (e) {}
+
+      /* Entrance reveals. */
+      var items = document.querySelectorAll('.dvh [data-reveal]');
+      if (!('IntersectionObserver' in window)) {
+        items.forEach(function (el) { el.classList.add('in'); });
+        return;
+      }
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) { entry.target.classList.add('in'); io.unobserve(entry.target); }
+        });
+      }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
+      items.forEach(function (el) { io.observe(el); });
+    })();
+  </script>
+</Demo>
+
+<style is:global>
+  /* This Demo's look, and only this Demo's. Colors come from the business's
+     own logo: the magenta of "Dorado", the bird's blue, the cat's orange,
+     the dog's cream; the lime is the bed and the basket in its photos. */
+  :root {
+    --magenta: #B80F68;
+    --magenta-deep: #8E0A50;
+    --blue: #1D4AA3;
+    --navy: #14204A;
+    --orange: #F6921E;
+    --yellow: #FFD457;
+    --lime: #C3E84B;
+    --cream: #FFF3DC;
+    --paper: #FFFBF3;
+    --ink: #1B1A2E;
+    --soft: #4B4963;
+    --pad: clamp(1.25rem, 5vw, 3rem);
+    --display: 'Fraunces', 'Iowan Old Style', Georgia, serif;
+    --body: 'Figtree', system-ui, -apple-system, 'Segoe UI', sans-serif;
+    --hand: 'Caveat', 'Bradley Hand', cursive;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+  body { margin: 0; background: var(--cream); color: var(--ink); font-family: var(--body); font-size: 1.0625rem; line-height: 1.55; overflow-x: hidden; }
+  .dvh { overflow-x: clip; }
+  .dvh h1, .dvh h2, .dvh h3, .dvh p, .dvh figure, .dvh blockquote { margin: 0; }
+  .dvh img { display: block; max-width: 100%; height: auto; }
+  .dvh a { color: inherit; }
+  .dvh :focus-visible, .demo-footer :focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; border-radius: 6px; }
+
+  .dvh h2 { font-family: var(--display); font-variation-settings: 'SOFT' 100, 'WONK' 1; font-weight: 800; font-size: clamp(2.1rem, 8.6vw, 3.75rem); line-height: 1.02; letter-spacing: -0.025em; text-wrap: balance; }
+  .dvh h2 em { font-style: italic; color: var(--magenta); }
+  .kicker { font-family: var(--hand); font-weight: 700; font-size: 1.6rem; line-height: 1; color: var(--blue); margin-bottom: 0.6rem !important; transform: rotate(-2deg); transform-origin: left; display: inline-block; }
+
+  /* ── Top ── */
+  .top { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 0.9rem var(--pad) 0; max-width: 76rem; margin: 0 auto; }
+  .logo { display: block; background: #fff; border-radius: 14px; padding: 0.35rem 0.6rem; box-shadow: 0 2px 0 rgba(20, 32, 74, 0.12); }
+  .logo img { width: clamp(9.5rem, 44vw, 12.5rem); }
+  .top-call { display: inline-flex; align-items: center; gap: 0.45rem; min-height: 44px; padding: 0 1.05rem; border-radius: 999px; background: var(--navy); color: #fff !important; font-weight: 700; font-size: 0.9375rem; text-decoration: none; }
+  .top-call svg { width: 1.05rem; height: 1.05rem; fill: var(--yellow); }
+
+  /* ── Hero ── */
+  .hero { display: grid; gap: 2.25rem; padding: 1.75rem var(--pad) 1rem; max-width: 76rem; margin: 0 auto; }
+  .eyebrow { font-weight: 700; font-size: 0.8125rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--blue); }
+  .dvh h1 { margin-top: 0.7rem; font-family: var(--display); font-variation-settings: 'SOFT' 100, 'WONK' 1; line-height: 0.9; letter-spacing: -0.03em; }
+  .dvh h1 span { display: block; }
+  .h-dorado { font-weight: 900; font-size: clamp(5rem, 27vw, 10.5rem); color: var(--magenta); margin-left: -0.04em; }
+  .h-vet { font-weight: 700; font-size: clamp(1.95rem, 9.6vw, 3.9rem); color: var(--navy); margin-top: 0.12em; letter-spacing: -0.02em; }
+  .h-hotel { font-weight: 700; font-style: italic; font-size: clamp(1.95rem, 9.6vw, 3.9rem); color: var(--blue); margin-top: 0.06em; }
+  .h-hotel em { font-style: italic; font-weight: 500; color: var(--orange); -webkit-text-stroke: 0; padding-right: 0.06em; }
+  .promise { margin-top: 1.4rem !important; font-size: clamp(1.25rem, 5.4vw, 1.6rem); font-weight: 600; line-height: 1.3; max-width: 26rem; color: var(--ink); }
+  .promise mark { background: linear-gradient(transparent 58%, var(--yellow) 58%, var(--yellow) 92%, transparent 92%); color: inherit; padding: 0 0.08em; }
+  .promise-src { margin-top: 0.45rem !important; font-family: var(--hand); font-size: 1.35rem; line-height: 1.1; color: var(--soft); }
+
+  .cta { display: grid; gap: 0.75rem; margin-top: 1.5rem; max-width: 26rem; }
+  .btn { display: flex; align-items: center; gap: 0.9rem; min-height: 68px; padding: 0.7rem 1.25rem; border-radius: 20px; text-decoration: none; font-weight: 800; font-size: 1.1875rem; line-height: 1.15; border: 2.5px solid var(--navy); box-shadow: 0 5px 0 var(--navy); transition: transform 0.15s ease, box-shadow 0.15s ease; }
+  .btn:hover { transform: translateY(-2px); box-shadow: 0 7px 0 var(--navy); }
+  .btn:active { transform: translateY(4px); box-shadow: 0 1px 0 var(--navy); }
+  .btn svg { flex: none; width: 1.75rem; height: 1.75rem; fill: currentColor; }
+  .btn small { display: block; font-size: 0.75rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; opacity: 0.85; margin-bottom: 0.1rem; }
+  .btn-call { background: var(--orange); color: var(--navy) !important; }
+  .btn-map { background: #fff; color: var(--navy) !important; }
+  .btn-ghost { background: var(--blue); color: #fff !important; border-color: #fff; box-shadow: 0 5px 0 rgba(0, 0, 0, 0.35); }
+  .btn-ghost:hover { box-shadow: 0 7px 0 rgba(0, 0, 0, 0.35); }
+
+  .today { display: inline-flex; align-items: center; gap: 0.55rem; margin-top: 1.25rem !important; padding: 0.45rem 0.95rem 0.45rem 0.8rem; border-radius: 999px; background: #fff; font-weight: 700; font-size: 0.9375rem; color: var(--navy); }
+  .today .dot { width: 0.6rem; height: 0.6rem; border-radius: 50%; background: #1E9E57; box-shadow: 0 0 0 0 rgba(30, 158, 87, 0.5); animation: dvh-pulse 2.4s ease-out infinite; }
+  .today.is-closed .dot { background: var(--magenta); animation: none; }
+
+  .hero-art { position: relative; justify-self: center; width: min(78vw, 27.5rem); margin: 0.5rem 0 1.5rem; }
+  .blob { position: absolute; inset: -7% -9% -5% -9%; background: var(--yellow); border-radius: 58% 42% 55% 45% / 48% 56% 44% 52%; animation: dvh-blob 14s ease-in-out infinite alternate; }
+  .arch { position: relative; aspect-ratio: 4 / 5; border-radius: 999px 999px 28px 28px; overflow: hidden; border: 2.5px solid var(--navy); box-shadow: 9px 9px 0 var(--blue); background: var(--navy); }
+  .arch img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 62%; transform: scale(1.12); transform-origin: 50% 88%; animation: dvh-settle 1.4s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+  .porthole { position: absolute; left: -9%; bottom: -6%; width: 37%; aspect-ratio: 1; border-radius: 50%; overflow: hidden; border: 2.5px solid var(--navy); box-shadow: 5px 5px 0 var(--magenta); background: #fff; animation: dvh-pop 0.7s 0.5s cubic-bezier(0.3, 1.5, 0.5, 1) both; }
+  .porthole img { width: 100%; height: 100%; object-fit: cover; object-position: 30% 38%; }
+  .stamp { position: absolute; right: -9%; top: 3%; width: 34%; overflow: visible; filter: drop-shadow(4px 4px 0 var(--navy)); animation: dvh-pop 0.7s 0.7s cubic-bezier(0.3, 1.5, 0.5, 1) both; }
+  .stamp-bg { fill: var(--magenta); }
+  .stamp text { fill: #fff; font-family: var(--body); font-weight: 800; font-size: 17.5px; letter-spacing: 0.02em; }
+  .stamp-spin { transform-origin: 100px 100px; animation: dvh-spin 26s linear infinite; }
+  .stamp-paw { fill: var(--yellow); }
+
+  /* ── The paw trail ── */
+  .trail { display: flex; justify-content: space-between; align-items: center; gap: 0.25rem; max-width: 60rem; margin: 1.75rem auto 0; padding: 0 var(--pad); height: 5.5rem; }
+  .paw { flex: 0 1 2.6rem; width: 2.6rem; min-width: 0; fill: var(--magenta); opacity: 0.9; }
+  .paw-l { transform: translateY(-0.95rem) rotate(78deg); }
+  .paw-r { transform: translateY(0.95rem) rotate(102deg); }
+  .paw:nth-child(3n) { fill: var(--blue); }
+  .paw:nth-child(3n + 2) { fill: var(--orange); }
+
+  /* ── What it does ── */
+  .does { padding: 3rem var(--pad) 4rem; max-width: 76rem; margin: 0 auto; }
+  .cards { display: grid; gap: 1.5rem; margin-top: 2rem; }
+  .card { position: relative; padding: 1.6rem 1.4rem 1.7rem; border-radius: 26px; border: 2.5px solid var(--navy); box-shadow: 7px 7px 0 var(--navy); }
+  .card h3 { font-family: var(--display); font-variation-settings: 'SOFT' 100, 'WONK' 1; font-weight: 800; font-size: 1.85rem; line-height: 1.05; letter-spacing: -0.02em; }
+  .card p { margin-top: 0.6rem; font-size: 1.0625rem; font-weight: 500; }
+  .num { display: grid; place-items: center; width: 2.5rem; height: 2.5rem; margin-bottom: 0.9rem; border-radius: 50%; border: 2.5px solid currentColor; font-family: var(--display); font-weight: 800; font-size: 1.2rem; line-height: 1; }
+  .card-vet { background: var(--blue); color: #fff; }
+  .card-hotel { background: var(--paper); color: var(--ink); }
+  .card-hotel .num { color: var(--magenta); }
+  .card-groom { background: var(--lime); color: var(--navy); overflow: hidden; }
+  .note { font-family: var(--hand); font-weight: 700; font-size: 1.7rem !important; line-height: 1.1; color: var(--magenta-deep); transform: rotate(-1.5deg); margin-top: 0.85rem !important; }
+  .note-src { font-size: 0.875rem !important; font-weight: 700 !important; color: var(--soft); margin-top: 0.4rem !important; }
+  .card-groom { padding-right: 42%; min-height: 13.5rem; }
+  .card-photo { position: absolute; right: -2.5px; top: -2.5px; bottom: -2.5px; width: 40%; border-left: 2.5px solid var(--navy); }
+  .card-photo img { width: 100%; height: 100%; object-fit: cover; object-position: 45% 30%; }
+  .line-call { display: inline-block; margin-top: 2.25rem; font-size: 1.1875rem; font-weight: 600; text-decoration: none; border-bottom: 3px solid var(--orange); padding-bottom: 0.15rem; }
+  .line-call strong { font-weight: 800; white-space: nowrap; }
+
+  /* ── What people love ── */
+  .love { background: var(--magenta); color: #fff; border-radius: 40px 40px 0 0; }
+  .love-in { padding: 3.75rem var(--pad) 4.5rem; max-width: 76rem; margin: 0 auto; }
+  .love .kicker { color: var(--yellow); }
+  .love h2 { color: #fff; }
+  .quotes { display: grid; gap: 1.5rem; margin-top: 2.25rem; }
+  .quote { background: var(--paper); color: var(--ink); border-radius: 24px 24px 24px 6px; padding: 1.5rem 1.4rem 1.3rem; border: 2.5px solid var(--navy); box-shadow: 6px 6px 0 var(--navy); }
+  .quote blockquote p { font-family: var(--display); font-variation-settings: 'SOFT' 100, 'WONK' 0; font-weight: 500; font-size: 1.25rem; line-height: 1.32; }
+  .quote blockquote p::before { content: '“'; display: block; font-size: 3.4rem; line-height: 0.6; height: 1.35rem; color: var(--orange); font-weight: 900; }
+  .quote figcaption { margin-top: 1rem; font-size: 0.9375rem; color: var(--soft); }
+  .quote figcaption strong { color: var(--magenta); font-weight: 800; }
+  .q2 { border-radius: 24px 24px 6px 24px; }
+  .q2 blockquote p::before { color: var(--blue); }
+
+  /* ── Photos ── */
+  .album { background: var(--paper); padding: 4rem var(--pad) 4.25rem; }
+  .album > * { max-width: calc(76rem - 2 * var(--pad)); margin-left: auto; margin-right: auto; }
+  .album .kicker, .album h2 { display: block; }
+  .snaps { display: grid; grid-template-columns: repeat(12, 1fr); gap: 1.1rem 0.9rem; margin-top: 2.25rem; }
+  .snap { background: #fff; padding: 0.5rem 0.5rem 1.6rem; border-radius: 6px; box-shadow: 0 1px 2px rgba(20, 32, 74, 0.2), 0 12px 26px -10px rgba(20, 32, 74, 0.4); --tilt: 0deg; }
+  .snap img { width: 100%; height: 100%; object-fit: cover; border-radius: 3px; aspect-ratio: var(--ar, 1); }
+  .s1 { grid-column: 1 / 10; --tilt: -2.2deg; --ar: 4 / 3; }
+  .s2 { grid-column: 1 / 7; --tilt: 2.4deg; --ar: 3 / 4; margin-top: -0.4rem; }
+  .s3 { grid-column: 7 / 13; --tilt: -1.8deg; --ar: 3 / 4; margin-top: 1.2rem; }
+  .s3 img { object-position: 40% 40%; }
+  .s4 { grid-column: 4 / 13; --tilt: 1.6deg; --ar: 4 / 3; }
+  .album-more { margin-top: 2.5rem !important; font-size: 1.0625rem; font-weight: 500; }
+  .album-more a { font-weight: 800; color: var(--magenta); text-underline-offset: 0.2em; }
+
+  /* ── Hours and where ── */
+  .visit { background: var(--cream); }
+  .visit-in { display: grid; gap: 3.25rem; padding: 4rem var(--pad); max-width: 76rem; margin: 0 auto; }
+  .hours table { width: 100%; max-width: 30rem; margin-top: 1.5rem; border-collapse: separate; border-spacing: 0 0.35rem; font-size: 1.0625rem; }
+  .hours th, .hours td { padding: 0.7rem 0.9rem; text-align: left; background: #fff; }
+  .hours th { font-weight: 700; border-radius: 14px 0 0 14px; }
+  .hours td { text-align: right; border-radius: 0 14px 14px 0; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .hours .closed th, .hours .closed td { background: transparent; color: var(--soft); }
+  .hours .today-row th, .hours .today-row td { background: var(--navy); color: #fff; font-weight: 800; }
+  .hours .today-row .hoy { color: var(--yellow); }
+  .hours .closed.today-row th, .hours .closed.today-row td { background: var(--magenta); color: #fff; }
+  .where address { margin-top: 1.1rem; font-style: normal; font-size: 1.3rem; font-weight: 600; line-height: 1.4; }
+  .where .btn { margin-top: 1.5rem; max-width: 26rem; }
+
+  /* ── Final call ── */
+  .last { position: relative; overflow: hidden; background: var(--blue); color: #fff; padding: 4.5rem var(--pad) 4.5rem; border-radius: 40px 40px 0 0; text-align: left; }
+  .last > *:not(.last-paw) { position: relative; max-width: calc(76rem - 2 * var(--pad)); margin-left: auto; margin-right: auto; }
+  .last h2 { color: #fff; font-size: clamp(2.6rem, 11vw, 5rem); }
+  .last h2 em { color: var(--yellow); }
+  .last > p { margin-top: 1rem !important; font-size: 1.1875rem; font-weight: 500; }
+  .last .cta { max-width: calc(76rem - 2 * var(--pad)); }
+  .last .cta .btn { max-width: 26rem; }
+  .last .btn-call { border-color: var(--navy); box-shadow: 0 5px 0 var(--navy); }
+  .last-paw { position: absolute; right: -3.5rem; top: -2.5rem; width: 15rem; fill: rgba(255, 255, 255, 0.1); transform: rotate(24deg); }
+  .social { display: flex; flex-wrap: wrap; gap: 0.4rem 1.5rem; margin-top: 2.25rem !important; font-size: 1rem !important; font-weight: 700 !important; }
+  .social a { color: #fff; text-underline-offset: 0.25em; padding: 0.5rem 0; }
+
+  /* ── The layout's footer: the Demo note and the Credit, left readable ── */
+  .demo-footer { padding: 1.75rem var(--pad) 2.5rem; background: var(--navy); color: #D5DAEC; font-size: 0.8125rem; text-align: center; }
+  .demo-footer p { margin: 0 auto; max-width: 40rem; }
+  .demo-footer p + p { margin-top: 0.75rem; }
+  .demo-footer a { color: inherit; }
+
+  /* ── Motion ── */
+  @keyframes dvh-spin { to { transform: rotate(360deg); } }
+  @keyframes dvh-pop { from { opacity: 0; transform: scale(0.5) rotate(-18deg); } to { opacity: 1; transform: none; } }
+  @keyframes dvh-settle { from { transform: scale(1.26); } to { transform: scale(1.12); } }
+  @keyframes dvh-blob { to { border-radius: 44% 56% 42% 58% / 56% 44% 58% 42%; transform: rotate(7deg); } }
+  @keyframes dvh-pulse { 0% { box-shadow: 0 0 0 0 rgba(30, 158, 87, 0.5); } 70%, 100% { box-shadow: 0 0 0 0.55rem rgba(30, 158, 87, 0); } }
+  @keyframes dvh-rise { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+  @keyframes dvh-step { 0% { opacity: 0; scale: 0.3; } 60% { opacity: 1; scale: 1.18; } 100% { opacity: 0.9; scale: 1; } }
+
+  .hero-copy > * { animation: dvh-rise 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+  .hero-copy > :nth-child(2) { animation-delay: 0.08s; }
+  .hero-copy > :nth-child(3) { animation-delay: 0.2s; }
+  .hero-copy > :nth-child(4) { animation-delay: 0.26s; }
+  .hero-copy > :nth-child(5) { animation-delay: 0.34s; }
+  .hero-copy > :nth-child(6) { animation-delay: 0.42s; }
+
+  .js .dvh [data-reveal]:not(.trail) { opacity: 0; transform: translateY(22px) rotate(0deg); transition: opacity 0.7s ease, transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1); }
+  .js .dvh [data-reveal].in:not(.trail) { opacity: 1; transform: none; }
+  .js .dvh .kicker[data-reveal].in { transform: rotate(-2deg); }
+  .dvh .snap { transform: rotate(var(--tilt)); }
+  .js .dvh .snap[data-reveal] { transform: translateY(30px) rotate(calc(var(--tilt) * -3)) scale(0.94); }
+  .js .dvh .snap[data-reveal].in { transform: rotate(var(--tilt)); }
+  .js .dvh .quotes .quote:nth-child(2), .js .dvh .cards .card:nth-child(2) { transition-delay: 0.1s; }
+  .js .dvh .quotes .quote:nth-child(3), .js .dvh .cards .card:nth-child(3) { transition-delay: 0.2s; }
+  /* The trail: each print lands after the one before it. */
+  .js .dvh .trail .paw { opacity: 0; }
+  .js .dvh .trail.in .paw { animation: dvh-step 0.45s calc(var(--i) * 0.16s) ease-out both; }
+
+  @media (min-width: 640px) {
+    .cta { grid-template-columns: 1fr 1fr; max-width: 38rem; }
+    .last .cta { grid-template-columns: repeat(2, minmax(0, 19rem)); }
+    .quotes { grid-template-columns: repeat(3, 1fr); align-items: start; }
+    .q2 { margin-top: 2rem; }
+    .q3 { margin-top: 0.75rem; }
+    .cards { grid-template-columns: repeat(2, 1fr); }
+    .card-groom { grid-column: 1 / -1; }
+    .visit-in { grid-template-columns: 1.1fr 0.9fr; align-items: start; }
+    .snaps { gap: 1.5rem; }
+    .s1 { grid-column: 1 / 6; }
+    .s2 { grid-column: 6 / 9; margin-top: 2rem; }
+    .s3 { grid-column: 9 / 12; margin-top: -0.5rem; }
+    .s4 { grid-column: 4 / 9; margin-top: -1.5rem; }
+  }
+
+  @media (min-width: 900px) {
+    .hero { grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr); align-items: center; gap: 3rem; padding-top: 2.5rem; padding-bottom: 2rem; }
+    .h-dorado { font-size: clamp(8rem, 15.5vw, 12.5rem); }
+    .hero-art { width: min(100%, 26rem); justify-self: end; margin-right: 2.5rem; }
+    .cards { grid-template-columns: 1fr 1fr 1.25fr; }
+    .card-groom { grid-column: auto; }
+    .trail { height: 7rem; }
+    .paw { flex-basis: 3.2rem; width: 3.2rem; }
+    .love, .last { border-radius: 64px 64px 0 0; }
+    .snaps { align-items: center; gap: 2rem; margin-top: 3rem; }
+    .s1 { grid-column: 1 / 5; margin-top: 0; }
+    .s2 { grid-column: 5 / 7; margin-top: 2.5rem; }
+    .s3 { grid-column: 7 / 9; margin-top: -1.5rem; }
+    .s4 { grid-column: 9 / 13; margin-top: 1rem; }
+    .last-paw { width: 24rem; right: -3rem; top: -4rem; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .dvh *, .dvh *::before, .dvh *::after { animation: none !important; transition: none !important; }
+    .js .dvh [data-reveal]:not(.trail), .js .dvh [data-reveal].in:not(.trail) { opacity: 1; transform: none; }
+    .js .dvh .kicker[data-reveal] { transform: rotate(-2deg); }
+    .js .dvh .snap[data-reveal] { transform: rotate(var(--tilt)); }
+    .js .dvh .trail .paw { opacity: 0.9; }
+  }
+</style>
