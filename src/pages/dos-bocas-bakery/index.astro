@@ -5,11 +5,15 @@
    <style> below) and its photos in _assets/ (from its Google Business Profile,
    posted by the business). Deleting the folder takes the Demo down.
 
-   The look: a printed bakery journal. Fraunces (with its real italics) over
-   Manrope, on warm paper with espresso ink and one caramel accent taken from
-   the glaze in its own photos. The photos are "plates" (Lám.) with captions.
-   Its signature: the round tray of pan-de-colores sandwiches, cut as a circle,
-   turns slowly as you scroll past it, like a tray on the counter. */
+   The idea: "la mordida". Dos Bocas, two mouths: on this page everything has
+   a bite taken out of it. Photos, drawn breads, section edges, even the word
+   "Bocas". The bites are CSS masks (rings of overlapping circles, like teeth
+   marks). Its colours are bread crust and flour: golden crust, toasted brown,
+   flour cream with a dusting of white. Shrikhand, fat and cheeky like a
+   bakery sign, over Bricolage Grotesque.
+   Its signature: as each photo scrolls in, it gets bitten twice (dos bocas),
+   with a few crumbs flying off. With reduced motion or no script, the bites
+   are simply already there. */
 import { Image } from 'astro:assets';
 import Demo from '../../layouts/Demo.astro';
 import mesa from './_assets/photo-1.jpg';
@@ -41,56 +45,51 @@ const clock = (m: number) => {
   return `${h > 12 ? h - 12 : h}:${mm} ${h < 12 ? 'a.m.' : 'p.m.'}`;
 };
 
-const loved = ['Quesitos', 'Pan de agua', 'Pan sobao', 'Café', 'Sandwiches'];
-
-/* Real Google reviews, quoted as written (only trimmed). */
-const more = [
-  { text: 'Un excelente servicio, y rápido q es difícil de encontrar aquí en Puerto Rico, el café y los sandwiches exquisitos.', who: 'Ginn' },
-  { text: 'Buenos precios con comida riquisima.', who: 'Kidanny' },
-  { text: 'Le doy 10 en calidad de servicio al cliente, 10 limpieza, todo fresco y amabilidad.', who: 'Magaly' },
+/* Real Google reviews, quoted exactly as written. */
+const voices = [
+  { text: 'Un excelente servicio, y rápido q es difícil de encontrar aquí en Puerto Rico, el café y los sandwiches exquisitos, los baños y áreas de comer limpios.', who: 'Ginn' },
+  { text: 'Buenos precios con comida riquisima', who: 'Kidanny' },
+  { text: 'Son unicos son los mejores en calidad de servicio le doy 10 en calidad de servicio al cliente 10 limpieza todo fresco y amabilidad los mejores los recomiendo.', who: 'Magaly' },
 ];
 ---
 <Demo
   business="Dos Bocas Bakery"
   description="Panadería en la Carr. 181 de Trujillo Alto: quesitos, pan de agua y sobao, café y sandwiches. Abierta todos los días desde temprano."
   lang="es"
-  brand="#9c4a18"
+  brand="#8a4510"
 >
   <Fragment slot="head">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link
-      rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..700&family=Manrope:wght@400..800&display=swap"
-    >
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shrikhand&family=Bricolage+Grotesque:opsz,wght@12..96,400..800&display=swap">
     <script is:inline>document.documentElement.classList.add('js');</script>
   </Fragment>
 
   <main class="db">
-    <!-- Masthead -->
-    <header class="db-mast">
-      <a class="db-seal-mini" href="#db-top" aria-label="Dos Bocas Bakery, inicio">
-        <svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22.5" /><text x="24" y="31" text-anchor="middle">DB</text></svg>
+    <!-- Top bar -->
+    <div class="db-top">
+      <a class="db-mark" href="#db-top" aria-label="Dos Bocas Bakery, inicio">
+        <svg viewBox="0 0 48 48" aria-hidden="true">
+          <defs><mask id="db-mark-m"><rect width="48" height="48" fill="#fff" /><circle cx="46" cy="4" r="11" /><circle cx="35" cy="9" r="3.6" /><circle cx="39" cy="15.5" r="3.6" /><circle cx="44.5" cy="15" r="3.6" /></mask></defs>
+          <circle cx="24" cy="24" r="22" mask="url(#db-mark-m)" />
+          <text x="23" y="31" text-anchor="middle">2B</text>
+        </svg>
       </a>
-      <p class="db-status" data-status>Abre todos los días desde temprano</p>
-      <a class="db-mast-call" href={tel}>{phone}</a>
-    </header>
+      <a class="db-top-call" href={tel}>{phone}</a>
+    </div>
 
     <!-- Hero -->
-    <section class="db-hero" id="db-top" aria-labelledby="db-name" data-hero>
+    <section class="db-hero" id="db-top" aria-labelledby="db-name">
       <div class="db-hero-copy">
-        <p class="db-eyebrow db-in" style="--d:0">Panadería <span aria-hidden="true">·</span> Carr. 181 <span aria-hidden="true">·</span> Trujillo Alto</p>
+        <p class="db-kicker db-in" style="--d:0">Panadería · Carr. 181 · Trujillo Alto</p>
         <h1 id="db-name" class="db-name">
-          <span class="db-line"><span class="db-in" style="--d:1">Dos</span></span>
-          <span class="db-line"><em class="db-in" style="--d:2">Bocas</em></span>
-          <span class="db-line db-line-small"><span class="db-in" style="--d:3">Bakery</span></span>
+          <span class="db-name-dos db-in" style="--d:1">Dos</span>
+          <span class="db-name-bocas db-in" style="--d:2"><span class="db-bitten-word">Bocas</span></span>
+          <span class="db-name-bakery db-in" style="--d:3">Bakery</span>
         </h1>
-        <p class="db-lede db-in" style="--d:4">
-          Quesitos, pan de agua y sobao, café y sandwiches.
-          <span>Abiertos desde las cinco de la mañana.</span>
-        </p>
-        <div class="db-actions db-in" style="--d:5">
-          <a class="db-btn db-btn-ink" href={tel}>
+        <p class="db-lede db-in" style="--d:4">Quesitos, pan de agua y sobao, café y sandwiches. <b>Con una boca no basta.</b></p>
+        <div class="db-cta db-in" style="--d:5" data-hero-cta>
+          <a class="db-btn db-btn-toast" href={tel}>
             <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6.6 10.8a15.2 15.2 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>
             Llamar
           </a>
@@ -99,169 +98,207 @@ const more = [
             Cómo llegar
           </a>
         </div>
-        <p class="db-rating db-in" style="--d:6">
-          <b>4.4</b> <span class="db-star" aria-hidden="true">★</span>
-          <span class="db-rating-sep" aria-hidden="true"></span>
-          403 reseñas en Google
-        </p>
+        <p class="db-rating db-in" style="--d:6"><b>4.4</b> <span class="db-rating-stars" aria-hidden="true">★★★★</span> <span>403 reseñas en Google</span></p>
       </div>
 
       <figure class="db-hero-fig">
-        <div class="db-arch">
-          <Image
-            src={mesa}
-            alt="Mesa de la panadería con bandejas de donas azucaradas, donas rellenas de crema con glaseado y bolitas cubiertas de azúcar en polvo"
-            widths={[480, 760, 1100]}
-            width={1100}
-            sizes="(min-width: 960px) 40vw, 88vw"
-            loading="eager"
-            fetchpriority="high"
-            class="db-arch-img"
-          />
+        <div class="db-bite-box">
+          <div class="db-photo db-hero-photo db-bites-1 db-bite-anim" data-bite="hero">
+            <Image src={rollos} alt="Dos rollos de canela con manzana caramelizada encima y glaseado blanco, en un plato de la vitrina" widths={[480, 760, 1100]} width={1100} sizes="(min-width: 960px) 44vw, 92vw" loading="eager" fetchpriority="high" class="db-img" />
+          </div>
+          <span class="db-crumbs" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+          <span class="db-nam" aria-hidden="true">¡Ñam!</span>
         </div>
-        <svg class="db-seal" viewBox="0 0 200 200" aria-hidden="true">
-          <defs><path id="db-ring" d="M100 100m-74 0a74 74 0 1 1 148 0a74 74 0 1 1-148 0" /></defs>
-          <circle cx="100" cy="100" r="98" class="db-seal-bg" />
-          <g class="db-seal-spin">
-            <text><textPath href="#db-ring" startOffset="0" textLength="462" lengthAdjust="spacing">Panadería · Trujillo Alto · Desde las 5 a.m. ·</textPath></text>
-          </g>
-          <text x="100" y="118" text-anchor="middle" class="db-seal-mark">DB</text>
-        </svg>
-        <figcaption class="db-cap"><span>Lám. 01</span> La mesa de dulces: donas azucaradas, rellenas y glaseadas.</figcaption>
+        <figcaption>Rollos de canela con manzana. <span>Ya alguien le dio una mordida.</span></figcaption>
       </figure>
     </section>
 
-    <!-- What they come for: one slow line -->
-    <div class="db-marquee">
-      <p class="sr-only">Lo que más celebran sus clientes: quesitos, pan de agua, pan sobao, café y sandwiches.</p>
-      <div class="db-marquee-track" aria-hidden="true">
-        {[0, 1, 2].map(() => loved.map((w) => <span>{w}<i>✦</i></span>))}
-      </div>
-    </div>
+    <!-- The three they come for -->
+    <section class="db-gold db-edge-gold" aria-labelledby="db-tres-h">
+      <p class="db-chip reveal">Lo que más piden</p>
+      <h2 id="db-tres-h" class="db-h2 reveal">Los tres <span>de la casa.</span></h2>
 
-    <!-- 01: the quote -->
-    <section class="db-sec db-quote" aria-labelledby="db-q-title">
-      <p class="db-num reveal"><span>01</span> Lo que dicen</p>
-      <h2 id="db-q-title" class="sr-only">Lo que dicen sus clientes</h2>
-      <figure class="db-pull reveal">
+      <ul class="db-breads">
+        <li class="db-bread reveal">
+          <svg viewBox="0 0 220 150" aria-hidden="true">
+            <defs>
+              <linearGradient id="db-g-q" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f7c96a" /><stop offset=".55" stop-color="#e3993a" /><stop offset="1" stop-color="#b5631a" /></linearGradient>
+              <mask id="db-m-q"><rect width="220" height="150" fill="#fff" /><circle cx="208" cy="30" r="30" /><circle cx="196.8" cy="58.2" r="9" /><circle cx="184.4" cy="51.2" r="9" /><circle cx="178" cy="40.3" r="9" /><circle cx="205.4" cy="59.9" r="9" /></mask>
+            </defs>
+            <ellipse cx="112" cy="124" rx="92" ry="9" class="db-shadow" />
+            <g mask="url(#db-m-q)">
+              <path d="M24 74 Q24 42 58 40 H170 Q202 42 202 74 Q202 108 170 110 H58 Q24 108 24 74Z" fill="url(#db-g-q)" class="db-crust-line" />
+              <path d="M44 58 Q112 48 190 58 M40 92 Q112 102 192 90" class="db-layer" />
+              <path d="M62 46 L72 104 M94 44 L104 106 M126 44 L136 106 M158 46 L166 104" class="db-drizzle" />
+              <ellipse cx="32" cy="75" rx="13" ry="30" class="db-cream" />
+              <path d="M32 58 Q44 75 32 92 Q22 75 32 66" class="db-swirl" />
+              <path d="M74 52 Q112 44 150 50" class="db-shine" />
+            </g>
+            <g class="db-crumb-dots"><circle cx="208" cy="72" r="3" /><circle cx="216" cy="84" r="2" /><circle cx="198" cy="80" r="2.2" /></g>
+          </svg>
+          <h3>Quesitos</h3>
+          <p>Los «de la vida», según los clientes.</p>
+        </li>
+        <li class="db-bread reveal" style="--i:1">
+          <svg viewBox="0 0 220 150" aria-hidden="true">
+            <defs>
+              <linearGradient id="db-g-a" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#eeb65c" /><stop offset=".5" stop-color="#c97a26" /><stop offset="1" stop-color="#8f4a14" /></linearGradient>
+              <mask id="db-m-a"><rect width="220" height="150" fill="#fff" /><circle cx="10" cy="46" r="30" /><circle cx="38.9" cy="53.8" r="8.5" /><circle cx="33" cy="65.3" r="8.5" /><circle cx="22.7" cy="73.2" r="8.5" /><circle cx="12.6" cy="75.9" r="8.5" /></mask>
+            </defs>
+            <ellipse cx="110" cy="124" rx="96" ry="9" class="db-shadow" />
+            <g mask="url(#db-m-a)">
+              <path d="M16 90 Q14 56 64 50 Q110 43 156 50 Q206 56 204 90 Q202 112 160 114 H60 Q18 112 16 90Z" fill="url(#db-g-a)" class="db-crust-line" />
+              <path d="M48 78 Q62 64 80 63 M88 70 Q102 55 120 55 M128 68 Q142 54 160 55 M164 76 Q176 66 188 68" class="db-score" />
+              <path d="M60 58 Q100 50 140 54" class="db-shine" />
+              <g class="db-flour"><circle cx="70" cy="70" r="1.6" /><circle cx="110" cy="62" r="1.3" /><circle cx="150" cy="70" r="1.6" /><circle cx="128" cy="84" r="1.2" /><circle cx="86" cy="88" r="1.4" /></g>
+            </g>
+            <g class="db-crumb-dots"><circle cx="8" cy="88" r="2.6" /><circle cx="18" cy="96" r="2" /></g>
+          </svg>
+          <h3>Pan de agua</h3>
+          <p>El de todos los días.</p>
+        </li>
+        <li class="db-bread reveal" style="--i:2">
+          <svg viewBox="0 0 220 150" aria-hidden="true">
+            <defs>
+              <linearGradient id="db-g-s" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fadb92" /><stop offset=".55" stop-color="#e8ad5d" /><stop offset="1" stop-color="#c47d33" /></linearGradient>
+              <mask id="db-m-s"><rect width="220" height="150" fill="#fff" /><circle cx="196" cy="42" r="30" /><circle cx="190.8" cy="71.5" r="9" /><circle cx="177.7" cy="65" r="9" /><circle cx="168.8" cy="53.4" r="9" /><circle cx="198.6" cy="71.9" r="9" /></mask>
+            </defs>
+            <ellipse cx="110" cy="124" rx="90" ry="9" class="db-shadow" />
+            <g mask="url(#db-m-s)">
+              <path d="M26 110 Q20 54 110 44 Q200 54 194 110 Q194 118 186 118 H34 Q26 118 26 110Z" fill="url(#db-g-s)" class="db-crust-line" />
+              <path d="M60 74 Q110 60 160 74" class="db-score db-score-soft" />
+              <path d="M54 66 Q76 54 102 52" class="db-shine" />
+            </g>
+            <g class="db-crumb-dots"><circle cx="200" cy="96" r="2.8" /><circle cx="210" cy="84" r="2" /></g>
+          </svg>
+          <h3>Pan sobao</h3>
+          <p>El otro que todos piden.</p>
+        </li>
+      </ul>
+
+      <figure class="db-quote reveal">
         <blockquote>
-          <p>“Donde se comen los mejores <em>quesitos</em> de la vida y el mejor pan, tanto de agua como el sobao.”</p>
+          <p>“Donde se comen los mejores <em>quesitos</em> de la vida y el mejor pan, tanto de agua como el sobao”</p>
         </blockquote>
-        <figcaption>Carmen Iris <span aria-hidden="true">—</span> Reseña en Google <span class="db-stars" aria-label="5 de 5 estrellas">★★★★★</span></figcaption>
+        <figcaption>Carmen Iris · Reseña en Google <span class="db-stars" aria-label="5 de 5 estrellas">★★★★★</span></figcaption>
       </figure>
     </section>
 
-    <!-- 02: the showcase -->
-    <section class="db-sec db-vitrina" aria-labelledby="db-v-title">
-      <div class="db-sec-head">
-        <p class="db-num reveal"><span>02</span> La vitrina</p>
-        <h2 id="db-v-title" class="db-h2 reveal">Hecho para <em>antojar.</em></h2>
-      </div>
+    <!-- The showcase -->
+    <section class="db-sec db-vitrina" aria-labelledby="db-v-h">
+      <p class="db-chip reveal">La vitrina</p>
+      <h2 id="db-v-h" class="db-h2 reveal">Pa’ <span>antojarse.</span></h2>
+      <p class="db-sub reveal">Fotos de la panadería, tal como las publica. Las mordidas son nuestras.</p>
 
       <div class="db-plates">
-        <figure class="db-plate db-plate-rollos reveal">
-          <div class="db-frame">
-            <Image src={rollos} alt="Dos rollos de canela con manzana caramelizada encima y glaseado blanco, en un plato de la vitrina" widths={[420, 720, 1000]} width={1000} sizes="(min-width: 960px) 46vw, 90vw" class="db-img" />
+        <figure class="db-plate db-plate-mesa reveal">
+          <div class="db-bite-box">
+            <div class="db-photo db-bites-2 db-bite-anim">
+              <Image src={mesa} alt="Mesa de la panadería con bandejas de donas azucaradas, donas rellenas de crema con glaseado y bolitas cubiertas de azúcar en polvo" widths={[480, 800, 1200]} width={1200} sizes="(min-width: 960px) 58vw, 92vw" class="db-img" />
+            </div>
+            <span class="db-crumbs db-crumbs-l" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
           </div>
-          <figcaption class="db-cap"><span>Lám. 02</span> Rollos de canela con manzana y glaseado.</figcaption>
+          <figcaption>La mesa de dulces: donas azucaradas, rellenas y glaseadas.</figcaption>
         </figure>
 
         <figure class="db-plate db-plate-bandeja reveal">
-          <div class="db-round">
-            <Image src={bandeja} alt="Bandeja redonda vista desde arriba, llena de sandwichitos enrollados en pan de colores verde, rosado y azul, con una rosa de salami a un lado" widths={[420, 720]} width={720} sizes="(min-width: 960px) 30vw, 76vw" class="db-img db-spin" />
+          <div class="db-bite-box">
+            <div class="db-photo db-round db-bites-4 db-bite-anim">
+              <Image src={bandeja} alt="Bandeja redonda vista desde arriba, llena de sandwichitos enrollados en pan de colores verde, rosado y azul, con una rosa de salami a un lado" widths={[420, 720]} width={720} sizes="(min-width: 960px) 30vw, 80vw" class="db-img" />
+            </div>
           </div>
-          <figcaption class="db-cap"><span>Lám. 03</span> Bandeja de sandwichitos en pan de colores.</figcaption>
+          <figcaption>Bandeja de sandwichitos en pan de colores.</figcaption>
         </figure>
 
         <figure class="db-plate db-plate-costillas reveal">
-          <div class="db-frame db-frame-paper">
-            <Image src={costillas} alt="Dos costillares glaseados con salsa barbacoa en una bandeja de metal" widths={[400, 640]} width={640} sizes="(min-width: 960px) 26vw, 62vw" class="db-img" />
+          <div class="db-bite-box">
+            <div class="db-photo db-bites-3 db-bite-anim">
+              <Image src={costillas} alt="Dos costillares glaseados con salsa barbacoa en una bandeja de metal" widths={[400, 640]} width={640} sizes="(min-width: 960px) 30vw, 70vw" class="db-img" />
+            </div>
           </div>
-          <figcaption class="db-cap"><span>Lám. 04</span> Costillas glaseadas.</figcaption>
-        </figure>
-      </div>
-
-      <div class="db-counter">
-        <div class="db-counter-text reveal">
-          <p class="db-kick">Del mostrador caliente</p>
-          <p class="db-counter-lede">Arroz amarillo, arroz blanco y carne guisada, servidos en el mostrador.</p>
-        </div>
-        <figure class="db-plate db-plate-mostrador reveal">
-          <div class="db-frame">
-            <Image src={mostrador} alt="Mostrador caliente con carne guisada con cebolla, chuletas y una bandeja de arroz amarillo con cilantro" widths={[480, 800, 1200]} width={1200} sizes="(min-width: 960px) 52vw, 90vw" class="db-img" />
-          </div>
-          <figcaption class="db-cap"><span>Lám. 05</span> Carne guisada, chuletas y arroz amarillo.</figcaption>
-        </figure>
-        <figure class="db-plate db-plate-arroz reveal">
-          <div class="db-frame">
-            <Image src={arroz} alt="Bandeja de arroz blanco en el mostrador, decorada con una línea de pimientos rojos y verdes" widths={[360, 600]} width={600} sizes="(min-width: 960px) 22vw, 42vw" class="db-img" />
-          </div>
-          <figcaption class="db-cap"><span>Lám. 06</span> Arroz blanco.</figcaption>
+          <figcaption>Costillas glaseadas.</figcaption>
         </figure>
       </div>
     </section>
 
-    <!-- 03: more voices -->
-    <section class="db-sec db-voices" aria-labelledby="db-r-title">
-      <div class="db-sec-head">
-        <p class="db-num reveal"><span>03</span> Reseñas</p>
-        <h2 id="db-r-title" class="db-h2 reveal"><b>4.4</b> <em>de 5,</em> en 403 reseñas.</h2>
+    <!-- The hot counter -->
+    <section class="db-sec db-counter" aria-labelledby="db-c-h">
+      <div class="db-counter-copy">
+        <p class="db-chip reveal">Del mostrador caliente</p>
+        <h2 id="db-c-h" class="db-h2 reveal">También <span>almuerzo.</span></h2>
+        <p class="db-sub reveal">Arroz amarillo, arroz blanco, carne guisada y chuletas, servidos en el mostrador.</p>
       </div>
+      <figure class="db-plate db-plate-mostrador reveal">
+        <div class="db-bite-box">
+          <div class="db-photo db-bites-1 db-bite-anim">
+            <Image src={mostrador} alt="Mostrador caliente con carne guisada con cebolla, chuletas y una bandeja de arroz amarillo con cilantro" widths={[480, 800, 1200]} width={1200} sizes="(min-width: 960px) 50vw, 92vw" class="db-img" />
+          </div>
+        </div>
+        <figcaption>Carne guisada, chuletas y arroz amarillo.</figcaption>
+      </figure>
+      <figure class="db-plate db-plate-arroz reveal">
+        <div class="db-bite-box">
+          <div class="db-photo db-bites-3 db-bite-anim">
+            <Image src={arroz} alt="Bandeja de arroz blanco en el mostrador, decorada con una línea de pimientos rojos y verdes" widths={[360, 600]} width={600} sizes="(min-width: 960px) 22vw, 50vw" class="db-img" />
+          </div>
+        </div>
+        <figcaption>Arroz blanco.</figcaption>
+      </figure>
+    </section>
+
+    <!-- Reviews -->
+    <section class="db-sec db-voices" aria-labelledby="db-r-h">
+      <p class="db-chip reveal">Reseñas en Google</p>
+      <h2 id="db-r-h" class="db-h2 reveal"><b>4.4</b> <span>de 5,</span> en 403 reseñas.</h2>
       <ul class="db-voice-list">
-        {more.map((q, i) => (
-          <li class="reveal" style={`--i:${i}`}>
+        {voices.map((q, i) => (
+          <li class="db-voice reveal" style={`--i:${i}`}>
             <blockquote><p>“{q.text}”</p></blockquote>
-            <p class="db-who">{q.who} <span aria-hidden="true">—</span> Reseña en Google</p>
+            <p class="db-who">{q.who} <span class="db-stars" aria-label="5 de 5 estrellas">★★★★★</span></p>
           </li>
         ))}
       </ul>
     </section>
 
-    <!-- 04: hours -->
-    <section class="db-sec db-hours-sec" aria-labelledby="db-h-title">
+    <!-- Hours -->
+    <section class="db-sec db-hours-sec" aria-labelledby="db-h-h">
       <div class="db-hours-head">
-        <p class="db-num reveal"><span>04</span> Horario</p>
-        <h2 id="db-h-title" class="sr-only">Horario</h2>
-        <p class="db-five reveal" aria-hidden="true">5<span>:00</span><em>a.m.</em></p>
-        <p class="db-hours-lede reveal">De lunes a sábado abren a las 5:00 a.m.; el domingo, a las 6:00. Todos los días, hasta las 9:00 de la noche.</p>
-        <p class="db-status db-status-big reveal" data-status>Consulta el horario de hoy</p>
+        <p class="db-chip reveal">Horario</p>
+        <h2 id="db-h-h" class="db-five reveal"><span class="sr-only">Abren a las </span>5 <span>a.m.</span></h2>
+        <p class="db-hours-lede reveal">De lunes a sábado abren a las 5:00 a.m.; el domingo, a las 6:00. Todos los días, hasta las 9:00 de la noche. Pa’l desayuno de los que madrugan.</p>
       </div>
-      <table class="db-hours reveal">
-        <caption class="sr-only">Horario de Dos Bocas Bakery</caption>
-        <tbody>
-          {hours.map((h) => (
-            <tr data-day={h.day} data-open={h.open} data-close={h.close}>
-              <th scope="row">{h.name}<span class="db-today"> · hoy</span></th>
-              <td aria-hidden="true" class="db-dots"></td>
-              <td class="db-time">{clock(h.open)} – {clock(h.close)}</td>
-            </tr>
+      <div class="db-loaf reveal">
+        <p class="db-loaf-label" aria-hidden="true">Un pan de agua, <b>una rebanada por día</b></p>
+        <div class="db-heel db-heel-top" aria-hidden="true"></div>
+        <ul class="db-slices" aria-label="Horario de Dos Bocas Bakery">
+          {hours.map((h, i) => (
+            <li class:list={['db-slice', { 'db-slice-sun': h.day === 0 }]} data-day={h.day} style={`--i:${i}`}>
+              <span class="db-slice-day">{h.name}</span>
+              <span class="db-slice-time">{clock(h.open)} – {clock(h.close)}</span>
+              <b class="db-today">Hoy</b>
+            </li>
           ))}
-        </tbody>
-      </table>
-    </section>
-
-    <!-- 05: where -->
-    <section class="db-sec db-where" aria-labelledby="db-w-title">
-      <p class="db-num reveal"><span>05</span> Dónde</p>
-      <h2 id="db-w-title" class="db-where-road reveal">Carr. <em>181</em></h2>
-      <address class="reveal">Trujillo Alto, 00976<br>Puerto Rico</address>
-      <div class="db-where-links reveal">
-        <a class="db-btn db-btn-ink" href={maps} target="_blank" rel="noopener">Abrir en Google Maps</a>
-        <a class="db-ig" href={instagram} target="_blank" rel="noopener">@2bocasbakery en Instagram <span aria-hidden="true">↗</span></a>
+        </ul>
+        <div class="db-heel db-heel-end" aria-hidden="true"></div>
+        <p class="db-loaf-note" aria-hidden="true">El domingo, una horita más tarde: <b>a las 6</b>.</p>
       </div>
     </section>
 
     <!-- Last call -->
-    <section class="db-last" aria-labelledby="db-l-title">
-      <h2 id="db-l-title" class="reveal">¿Se te <em>antojó?</em></h2>
-      <p class="reveal">Llama o pasa por la Carr. 181, en Trujillo Alto.</p>
-      <div class="db-actions db-actions-last reveal">
-        <a class="db-btn db-btn-caramel" href={tel}>Llamar · {phone}</a>
+    <section class="db-last db-edge-toast" aria-labelledby="db-l-h">
+      <h2 id="db-l-h" class="db-last-h reveal">¿Una <span>mordidita?</span></h2>
+      <address class="db-where reveal">
+        <b>Carr. 181</b>
+        Trujillo Alto, 00976, Puerto Rico
+      </address>
+      <div class="db-cta db-cta-last reveal">
+        <a class="db-btn db-btn-butter" href={tel}>Llamar · {phone}</a>
         <a class="db-btn db-btn-ghost" href={maps} target="_blank" rel="noopener">Cómo llegar</a>
       </div>
+      <a class="db-ig reveal" href={instagram} target="_blank" rel="noopener">@2bocasbakery en Instagram <span aria-hidden="true">↗</span></a>
     </section>
 
-    <!-- Slim call bar on phones, once the hero is gone -->
+    <!-- Call bar on phones, once the hero's buttons are gone -->
     <nav class="db-bar" aria-label="Contacto rápido" data-bar>
       <a href={tel}>Llamar</a>
       <a href={maps} target="_blank" rel="noopener">Cómo llegar</a>
@@ -270,574 +307,567 @@ const more = [
 </Demo>
 
 <script>
-  /* Today's row and "open now", in Puerto Rico's time. */
-  const parts = new Intl.DateTimeFormat('en-US', {
-    timeZone: 'America/Puerto_Rico',
-    weekday: 'short',
-    hour: 'numeric',
-    minute: 'numeric',
-    hourCycle: 'h23',
-  }).formatToParts(new Date());
-  const get = (type: string) => parts.find((p) => p.type === type)?.value ?? '';
-  const day = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].indexOf(get('weekday'));
-  const now = (Number(get('hour')) % 24) * 60 + Number(get('minute'));
+  /* Today's slice, in Puerto Rico's time. */
+  const weekday = new Intl.DateTimeFormat('en-US', { timeZone: 'America/Puerto_Rico', weekday: 'short' }).format(new Date());
+  const day = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].indexOf(weekday);
+  document.querySelector(`.db-slice[data-day="${day}"]`)?.classList.add('is-today');
 
-  const rows = [...document.querySelectorAll<HTMLTableRowElement>('.db-hours tr')];
-  const row = (d: number) => rows.find((r) => Number(r.dataset.day) === d);
-  const hr = (m: number) => {
-    const h = Math.floor(m / 60);
-    return `${h > 12 ? h - 12 : h}:00 ${h < 12 ? 'a.m.' : 'p.m.'}`;
-  };
+  const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const bites = [...document.querySelectorAll<HTMLElement>('.db-bite-anim')];
+  const reveals = document.querySelectorAll('.reveal');
 
-  const today = row(day);
-  if (today) {
-    today.classList.add('is-today');
-    const open = Number(today.dataset.open);
-    const close = Number(today.dataset.close);
-    let text = '';
-    let isOpen = false;
-    if (now >= open && now < close) {
-      text = `Abierto ahora · hasta las ${hr(close)}`;
-      isOpen = true;
-    } else if (now < open) {
-      text = `Cerrado · abre hoy a las ${hr(open)}`;
-    } else {
-      text = `Cerrado · abre mañana a las ${hr(Number(row((day + 1) % 7)?.dataset.open))}`;
-    }
-    document.querySelectorAll<HTMLElement>('[data-status]').forEach((el) => {
-      el.textContent = text;
-      el.classList.toggle('is-open', isOpen);
-    });
+  if (still || !('IntersectionObserver' in window)) {
+    bites.forEach((el) => el.closest('.db-bite-box')?.classList.add('is-bitten'));
+    reveals.forEach((el) => el.classList.add('is-in'));
+  } else {
+    /* The signature: each photo gets bitten twice as it comes into view. */
+    document.documentElement.classList.add('db-biting');
+    const chomp = (el: Element) => el.closest('.db-bite-box')?.classList.add('is-bitten');
+    const hero = document.querySelector('[data-bite="hero"]');
+    if (hero) window.setTimeout(() => chomp(hero), 700);
+    const eat = new IntersectionObserver((entries) => {
+      for (const e of entries) {
+        if (!e.isIntersecting) continue;
+        chomp(e.target);
+        eat.unobserve(e.target);
+      }
+    }, { threshold: 0.45 });
+    bites.forEach((el) => { if (el !== hero) eat.observe(el); });
+
+    const seen = new IntersectionObserver((entries) => {
+      for (const e of entries) {
+        if (!e.isIntersecting) continue;
+        e.target.classList.add('is-in');
+        seen.unobserve(e.target);
+      }
+    }, { rootMargin: '0px 0px -8% 0px' });
+    reveals.forEach((el) => seen.observe(el));
   }
 
-  /* Entrance reveals. */
-  const items = document.querySelectorAll('.reveal');
-  if ('IntersectionObserver' in window) {
-    const io = new IntersectionObserver(
-      (entries) => {
-        for (const e of entries) {
-          if (e.isIntersecting) {
-            e.target.classList.add('is-in');
-            io.unobserve(e.target);
-          }
-        }
-      },
-      { rootMargin: '0px 0px -8% 0px' },
-    );
-    items.forEach((el) => io.observe(el));
-
-    /* The slim call bar shows once the hero's own buttons are out of view. */
-    const hero = document.querySelector('[data-hero] .db-actions');
-    const bar = document.querySelector<HTMLElement>('[data-bar]');
-    if (hero && bar) {
-      let past = false;
-      let atEnd = false;
-      const sync = () => bar.classList.toggle('is-on', past && !atEnd);
-      new IntersectionObserver(([e]) => {
-        past = !e.isIntersecting && e.boundingClientRect.top < 0;
-        sync();
-      }).observe(hero);
-      const last = document.querySelector('.db-last');
-      if (last) {
-        new IntersectionObserver(([e]) => {
-          atEnd = e.isIntersecting || e.boundingClientRect.top < 0;
-          sync();
-        }).observe(last);
-      }
-    }
-  } else {
-    items.forEach((el) => el.classList.add('is-in'));
+  /* The call bar shows once the hero's own buttons are out of view, and hides at the end. */
+  const cta = document.querySelector('[data-hero-cta]');
+  const bar = document.querySelector<HTMLElement>('[data-bar]');
+  const last = document.querySelector('.db-cta-last');
+  if (cta && bar && 'IntersectionObserver' in window) {
+    let past = false;
+    let atEnd = false;
+    const sync = () => bar.classList.toggle('is-on', past && !atEnd);
+    new IntersectionObserver(([e]) => { past = !e.isIntersecting && e.boundingClientRect.top < 0; sync(); }).observe(cta);
+    if (last) new IntersectionObserver(([e]) => { atEnd = e.isIntersecting || e.boundingClientRect.top < 0; sync(); }).observe(last);
   }
 </script>
 
 <style is:global>
   /* Dos Bocas Bakery's look, and only this Demo's. */
+  @property --b1 { syntax: '<number>'; inherits: false; initial-value: 1; }
+  @property --b2 { syntax: '<number>'; inherits: false; initial-value: 1; }
+
   .db {
-    --paper: #f4ecdf;
-    --paper-2: #ebe0cd;
-    --ink: #1e1511;
-    --muted: #5e4b3f;
-    --caramel: #9c4a18;
-    --glaze: #e2a45c;
-    --rule: #cdbba1;
-    --serif: 'Fraunces', 'Iowan Old Style', Georgia, serif;
-    --sans: 'Manrope', system-ui, -apple-system, 'Segoe UI', sans-serif;
+    --flour: #fbf3e4;
+    --flour-2: #f4e6cc;
+    --toast: #2a1609;
+    --crust: #8a4510;
+    --gold: #eaa43c;
+    --butter: #f6cf6a;
+    --muted: #5c3d24;
+    --display: 'Shrikhand', 'Georgia', serif;
+    --body: 'Bricolage Grotesque', system-ui, -apple-system, 'Segoe UI', sans-serif;
     --gut: clamp(1.25rem, 5.5vw, 4rem);
     --max: 76rem;
 
     overflow-x: clip;
-    background: var(--paper);
-    color: var(--ink);
-    font-family: var(--sans);
-    font-size: 1.0625rem;
-    line-height: 1.55;
+    background: var(--flour);
+    color: var(--toast);
+    font: 400 1.0625rem/1.55 var(--body);
   }
 
   *, *::before, *::after { box-sizing: border-box; }
   html { -webkit-text-size-adjust: 100%; }
-  body { margin: 0; background: #f4ecdf; -webkit-font-smoothing: antialiased; }
-
-  .db :where(h1, h2, h3, p, figure, blockquote, ul, address) { margin: 0; padding: 0; }
+  body { margin: 0; background: #2a1609; -webkit-font-smoothing: antialiased; }
+  .db :where(h1, h2, h3, p, ul, figure, blockquote, address, table) { margin: 0; padding: 0; }
   .db ul { list-style: none; }
   .db address { font-style: normal; }
   .db a { color: inherit; }
-  .db :focus-visible { outline: 2px solid var(--caramel); outline-offset: 4px; border-radius: 4px; }
   .db img { display: block; }
+  .db :focus-visible { outline: 3px solid var(--crust); outline-offset: 3px; border-radius: 6px; }
+  .db-last :focus-visible { outline-color: var(--butter); }
+  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
-  .sr-only {
-    position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
-    overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+  /* The bites (generated: rings of circles = teeth marks; --b1 / --b2 run 0 → 1) */
+  .db-bites-1 {
+    -webkit-mask-image: radial-gradient(circle calc(4.6rem * var(--b1)) at calc(100% + 0.6rem) calc(0% + -0.6rem), #0000 96%, #000 100%), radial-gradient(circle calc(0.78rem * var(--b1)) at calc(100% + 0.6rem + -0.48rem * var(--b1)) calc(0% + -0.6rem + 4.57rem * var(--b1)), #0000 96%, #000 100%), radial-gradient(circle calc(0.78rem * var(--b1)) at calc(100% + 0.6rem + -1.5rem * var(--b1)) calc(0% + -0.6rem + 4.35rem * var(--b1)), #0000 96%, #000 100%), radial-gradient(circle calc(0.78rem * var(--b1)) at calc(100% + 0.6rem + -2.44rem * var(--b1)) calc(0% + -0.6rem + 3.9rem * var(--b1)), #0000 96%, #000 100%), radial-gradient(circle calc(0.78rem * var(--b1)) at calc(100% + 0.6rem + -3.25rem * var(--b1)) calc(0% + -0.6rem + 3.25rem * var(--b1)), #0000 96%, #000 100%), radial-gradient(circle calc(0.78rem * var(--b1)) at calc(100% + 0.6rem + -3.9rem * var(--b1)) calc(0% + -0.6rem + 2.44rem * var(--b1)), #0000 96%, #000 100%), radial-gradient(circle calc(0.78rem * var(--b1)) at calc(100% + 0.6rem + -4.35rem * var(--b1)) calc(0% + -0.6rem + 1.5rem * var(--b1)), #0000 96%, #000 100%), radial-gradient(circle calc(0.78rem * var(--b1)) at calc(100% + 0.6rem + -4.57rem * var(--b1)) calc(0% + -0.6rem + 0.48rem * var(--b1)), #0000 96%, #000 100%), radial-gradient(circle calc(4.2rem * var(--b2)) at calc(0% + -0.6rem) calc(100% + 0.6rem), #0000 96%, #000 100%), radial-gradient(circle calc(0.74rem * var(--b2)) at calc(0% + -0.6rem + 4.18rem * var(--b2)) calc(100% + 0.6rem + -0.44rem * var(--b2)), #0000 96%, #000 100%), radial-gradient(circle calc(0.74rem * var(--b2)) at calc(0% + -0.6rem + 3.97rem * var(--b2)) calc(100% + 0.6rem + -1.37rem * var(--b2)), #0000 96%, #000 100%), radial-gradient(circle calc(0.74rem * var(--b2)) at calc(0% + -0.6rem + 3.56rem * var(--b2)) calc(100% + 0.6rem + -2.23rem * var(--b2)), #0000 96%, #000 100%), radial-gradient(circle calc(0.74rem * var(--b2)) at calc(0% + -0.6rem + 2.97rem * var(--b2)) calc(100% + 0.6rem + -2.97rem * var(--b2)), #0000 96%, #000 100%), radial-gradient(circle calc(0.74rem * var(--b2)) at calc(0% + -0.6rem + 2.23rem * var(--b2)) calc(100% + 0.6rem + -3.56rem * var(--b2)), #0000 96%, #000 100%), radial-gradient(circle calc(0.74rem * var(--b2)) at calc(0% + -0.6rem + 1.37rem * var(--b2)) calc(100% + 0.6rem + -3.97rem * var(--b2)), #0000 96%, #000 100%), radial-gradient(circle calc(0.74rem * var(--b2)) at calc(0% + -0.6rem + 0.44rem * var(--b2)) calc(100% + 0.6rem + -4.18rem * var(--b2)), #0000 96%, #000 100%);
+    mask-image: radial-gradient(circle calc(4.6rem * var(--b1)) at calc(100% + 0.6rem) calc(0% + -0.6rem), #0000 96%, #000 100%), radial-gradient(circle calc(0.78rem * var(--b1)) at calc(100% + 0.6rem + -0.48rem * var(--b1)) calc(0% + -0.6rem + 4.57rem * var(--b1)), #0000 96%, #000 100%), radial-gradient(circle calc(0.78rem * var(--b1)) at calc(100% + 0.6rem + -1.5rem * var(--b1)) calc(0% + -0.6rem + 4.35rem * var(--b1)), #0000 96%, #000 100%), radial-gradient(circle calc(0.78rem * var(--b1)) at calc(100% + 0.6rem + -2.44rem * var(--b1)) calc(0% + -0.6rem + 3.9rem * var(--b1)), #0000 96%, #000 100%), radial-gradient(circle calc(0.78rem * var(--b1)) at calc(100% + 0.6rem + -3.25rem * var(--b1)) calc(0% + -0.6rem + 3.25rem * var(--b1)), #0000 96%, #000 100%), radial-gradient(circle calc(0.78rem * var(--b1)) at calc(100% + 0.6rem + -3.9rem * var(--b1)) calc(0% + -0.6rem + 2.44rem * var(--b1)), #0000 96%, #000 100%), radial-gradient(circle calc(0.78rem * var(--b1)) at calc(100% + 0.6rem + -4.35rem * var(--b1)) calc(0% + -0.6rem + 1.5rem * var(--b1)), #0000 96%, #000 100%), radial-gradient(circle calc(0.78rem * var(--b1)) at calc(100% + 0.6rem + -4.57rem * var(--b1)) calc(0% + -0.6rem + 0.48rem * var(--b1)), #0000 96%, #000 100%), radial-gradient(circle calc(4.2rem * var(--b2)) at calc(0% + -0.6rem) calc(100% + 0.6rem), #0000 96%, #000 100%), radial-gradient(circle calc(0.74rem * var(--b2)) at calc(0% + -0.6rem + 4.18rem * var(--b2)) calc(100% + 0.6rem + -0.44rem * var(--b2)), #0000 96%, #000 100%), radial-gradient(circle calc(0.74rem * var(--b2)) at calc(0% + -0.6rem + 3.97rem * var(--b2)) calc(100% + 0.6rem + -1.37rem * var(--b2)), #0000 96%, #000 100%), radial-gradient(circle calc(0.74rem * var(--b2)) at calc(0% + -0.6rem + 3.56rem * var(--b2)) calc(100% + 0.6rem + -2.23rem * var(--b2)), #0000 96%, #000 100%), radial-gradient(circle calc(0.74rem * var(--b2)) at calc(0% + -0.6rem + 2.97rem * var(--b2)) calc(100% + 0.6rem + -2.97rem * var(--b2)), #0000 96%, #000 100%), radial-gradient(circle calc(0.74rem * var(--b2)) at calc(0% + -0.6rem + 2.23rem * var(--b2)) calc(100% + 0.6rem + -3.56rem * var(--b2)), #0000 96%, #000 100%), radial-gradient(circle calc(0.74rem * var(--b2)) at calc(0% + -0.6rem + 1.37rem * var(--b2)) calc(100% + 0.6rem + -3.97rem * var(--b2)), #0000 96%, #000 100%), radial-gradient(circle calc(0.74rem * var(--b2)) at calc(0% + -0.6rem + 0.44rem * var(--b2)) calc(100% + 0.6rem + -4.18rem * var(--b2)), #0000 96%, #000 100%);
+    -webkit-mask-composite: source-in;
+    mask-composite: intersect;
+  }
+  .db-bites-2 {
+    -webkit-mask-image: radial-gradient(circle calc(3.9rem * var(--b1)) at calc(100% + 1.4rem) calc(38% + 0rem), #0000 96%, #000 100%), radial-gradient(circle calc(0.72rem * var(--b1)) at calc(100% + 1.4rem + -2.18rem * var(--b1)) calc(38% + 0rem + 3.23rem * var(--b1)), #0000 96%, #000 100%), radial-gradient(circle calc(0.72rem * var(--b1)) at calc(100% + 1.4rem + -2.99rem * var(--b1)) calc(38% + 0rem + 2.51rem * var(--b1)), #0000 96%, #000 100%), radial-gradient(circle calc(0.72rem * var(--b1)) at calc(100% + 1.4rem + -3.56rem * var(--b1)) calc(38% + 0rem + 1.59rem * var(--b1)), #0000 96%, #000 100%), radial-gradient(circle calc(0.72rem * var(--b1)) at calc(100% + 1.4rem + -3.86rem * var(--b1)) calc(38% + 0rem + 0.54rem * var(--b1)), #0000 96%, #000 100%), radial-gradient(circle calc(0.72rem * var(--b1)) at calc(100% + 1.4rem + -3.86rem * var(--b1)) calc(38% + 0rem + -0.54rem * var(--b1)), #0000 96%, #000 100%), radial-gradient(circle calc(0.72rem * var(--b1)) at calc(100% + 1.4rem + -3.56rem * var(--b1)) calc(38% + 0rem + -1.59rem * var(--b1)), #0000 96%, #000 100%), radial-gradient(circle calc(0.72rem * var(--b1)) at calc(100% + 1.4rem + -2.99rem * var(--b1)) calc(38% + 0rem + -2.51rem * var(--b1)), #0000 96%, #000 100%), radial-gradient(circle calc(0.72rem * var(--b1)) at calc(100% + 1.4rem + -2.18rem * var(--b1)) calc(38% + 0rem + -3.23rem * var(--b1)), #0000 96%, #000 100%), radial-gradient(circle calc(4.4rem * var(--b2)) at calc(0% + -0.6rem) calc(0% + -0.6rem), #0000 96%, #000 100%), radial-gradient(circle calc(0.76rem * var(--b2)) at calc(0% + -0.6rem + 4.38rem * var(--b2)) calc(0% + -0.6rem + 0.46rem * var(--b2)), #0000 96%, #000 100%), radial-gradient(circle calc(0.76rem * var(--b2)) at calc(0% + -0.6rem + 4.16rem * var(--b2)) calc(0% + -0.6rem + 1.43rem * var(--b2)), #0000 96%, #000 100%), radial-gradient(circle calc(0.76rem * var(--b2)) at calc(0% + -0.6rem + 3.73rem * var(--b2)) calc(0% + -0.6rem + 2.33rem * var(--b2)), #0000 96%, #000 100%), radial-gradient(circle calc(0.76rem * var(--b2)) at calc(0% + -0.6rem + 3.11rem * var(--b2)) calc(0% + -0.6rem + 3.11rem * var(--b2)), #0000 96%, #000 100%), radial-gradient(circle calc(0.76rem * var(--b2)) at calc(0% + -0.6rem + 2.33rem * var(--b2)) calc(0% + -0.6rem + 3.73rem * var(--b2)), #0000 96%, #000 100%), radial-gradient(circle calc(0.76rem * var(--b2)) at calc(0% + -0.6rem + 1.43rem * var(--b2)) calc(0% + -0.6rem + 4.16rem * var(--b2)), #0000 96%, #000 100%), radial-gradient(circle calc(0.76rem * var(--b2)) at calc(0% + -0.6rem + 0.46rem * var(--b2)) calc(0% + -0.6rem + 4.38rem * var(--b2)), #0000 96%, #000 100%);
+    mask-image: radial-gradient(circle calc(3.9rem * var(--b1)) at calc(100% + 1.4rem) calc(38% + 0rem), #0000 96%, #000 100%), radial-gradient(circle calc(0.72rem * var(--b1)) at calc(100% + 1.4rem + -2.18rem * var(--b1)) calc(38% + 0rem + 3.23rem * var(--b1)), #0000 96%, #000 100%), radial-gradient(circle calc(0.72rem * var(--b1)) at calc(100% + 1.4rem + -2.99rem * var(--b1)) calc(38% + 0rem + 2.51rem * var(--b1)), #0000 96%, #000 100%), radial-gradient(circle calc(0.72rem * var(--b1)) at calc(100% + 1.4rem + -3.56rem * var(--b1)) calc(38% + 0rem + 1.59rem * var(--b1)), #0000 96%, #000 100%), radial-gradient(circle calc(0.72rem * var(--b1)) at calc(100% + 1.4rem + -3.86rem * var(--b1)) calc(38% + 0rem + 0.54rem * var(--b1)), #0000 96%, #000 100%), radial-gradient(circle calc(0.72rem * var(--b1)) at calc(100% + 1.4rem + -3.86rem * var(--b1)) calc(38% + 0rem + -0.54rem * var(--b1)), #0000 96%, #000 100%), radial-gradient(circle calc(0.72rem * var(--b1)) at calc(100% + 1.4rem + -3.56rem * var(--b1)) calc(38% + 0rem + -1.59rem * var(--b1)), #0000 96%, #000 100%), radial-gradient(circle calc(0.72rem * var(--b1)) at calc(100% + 1.4rem + -2.99rem * var(--b1)) calc(38% + 0rem + -2.51rem * var(--b1)), #0000 96%, #000 100%), radial-gradient(circle calc(0.72rem * var(--b1)) at calc(100% + 1.4rem + -2.18rem * var(--b1)) calc(38% + 0rem + -3.23rem * var(--b1)), #0000 96%, #000 100%), radial-gradient(circle calc(4.4rem * var(--b2)) at calc(0% + -0.6rem) calc(0% + -0.6rem), #0000 96%, #000 100%), radial-gradient(circle calc(0.76rem * var(--b2)) at calc(0% + -0.6rem + 4.38rem * var(--b2)) calc(0% + -0.6rem + 0.46rem * var(--b2)), #0000 96%, #000 100%), radial-gradient(circle calc(0.76rem * var(--b2)) at calc(0% + -0.6rem + 4.16rem * var(--b2)) calc(0% + -0.6rem + 1.43rem * var(--b2)), #0000 96%, #000 100%), radial-gradient(circle calc(0.76rem * var(--b2)) at calc(0% + -0.6rem + 3.73rem * var(--b2)) calc(0% + -0.6rem + 2.33rem * var(--b2)), #0000 96%, #000 100%), radial-gradient(circle calc(0.76rem * var(--b2)) at calc(0% + -0.6rem + 3.11rem * var(--b2)) calc(0% + -0.6rem + 3.11rem * var(--b2)), #0000 96%, #000 100%), radial-gradient(circle calc(0.76rem * var(--b2)) at calc(0% + -0.6rem + 2.33rem * var(--b2)) calc(0% + -0.6rem + 3.73rem * var(--b2)), #0000 96%, #000 100%), radial-gradient(circle calc(0.76rem * var(--b2)) at calc(0% + -0.6rem + 1.43rem * var(--b2)) calc(0% + -0.6rem + 4.16rem * var(--b2)), #0000 96%, #000 100%), radial-gradient(circle calc(0.76rem * var(--b2)) at calc(0% + -0.6rem + 0.46rem * var(--b2)) calc(0% + -0.6rem + 4.38rem * var(--b2)), #0000 96%, #000 100%);
+    -webkit-mask-composite: source-in;
+    mask-composite: intersect;
+  }
+  .db-bites-3 {
+    -webkit-mask-image: radial-gradient(circle calc(3.9rem * var(--b1)) at calc(0% + -1.4rem) calc(60% + 0rem), #0000 96%, #000 100%), radial-gradient(circle calc(0.72rem * var(--b1)) at calc(0% + -1.4rem + 2.18rem * var(--b1)) calc(60% + 0rem + -3.23rem * var(--b1)), #0000 96%, #000 100%), radial-gradient(circle calc(0.72rem * var(--b1)) at calc(0% + -1.4rem + 2.99rem * var(--b1)) calc(60% + 0rem + -2.51rem * var(--b1)), #0000 96%, #000 100%), radial-gradient(circle calc(0.72rem * var(--b1)) at calc(0% + -1.4rem + 3.56rem * var(--b1)) calc(60% + 0rem + -1.59rem * var(--b1)), #0000 96%, #000 100%), radial-gradient(circle calc(0.72rem * var(--b1)) at calc(0% + -1.4rem + 3.86rem * var(--b1)) calc(60% + 0rem + -0.54rem * var(--b1)), #0000 96%, #000 100%), radial-gradient(circle calc(0.72rem * var(--b1)) at calc(0% + -1.4rem + 3.86rem * var(--b1)) calc(60% + 0rem + 0.54rem * var(--b1)), #0000 96%, #000 100%), radial-gradient(circle calc(0.72rem * var(--b1)) at calc(0% + -1.4rem + 3.56rem * var(--b1)) calc(60% + 0rem + 1.59rem * var(--b1)), #0000 96%, #000 100%), radial-gradient(circle calc(0.72rem * var(--b1)) at calc(0% + -1.4rem + 2.99rem * var(--b1)) calc(60% + 0rem + 2.51rem * var(--b1)), #0000 96%, #000 100%), radial-gradient(circle calc(0.72rem * var(--b1)) at calc(0% + -1.4rem + 2.18rem * var(--b1)) calc(60% + 0rem + 3.23rem * var(--b1)), #0000 96%, #000 100%), radial-gradient(circle calc(4.6rem * var(--b2)) at calc(100% + 0.6rem) calc(0% + -0.6rem), #0000 96%, #000 100%), radial-gradient(circle calc(0.78rem * var(--b2)) at calc(100% + 0.6rem + -0.48rem * var(--b2)) calc(0% + -0.6rem + 4.57rem * var(--b2)), #0000 96%, #000 100%), radial-gradient(circle calc(0.78rem * var(--b2)) at calc(100% + 0.6rem + -1.5rem * var(--b2)) calc(0% + -0.6rem + 4.35rem * var(--b2)), #0000 96%, #000 100%), radial-gradient(circle calc(0.78rem * var(--b2)) at calc(100% + 0.6rem + -2.44rem * var(--b2)) calc(0% + -0.6rem + 3.9rem * var(--b2)), #0000 96%, #000 100%), radial-gradient(circle calc(0.78rem * var(--b2)) at calc(100% + 0.6rem + -3.25rem * var(--b2)) calc(0% + -0.6rem + 3.25rem * var(--b2)), #0000 96%, #000 100%), radial-gradient(circle calc(0.78rem * var(--b2)) at calc(100% + 0.6rem + -3.9rem * var(--b2)) calc(0% + -0.6rem + 2.44rem * var(--b2)), #0000 96%, #000 100%), radial-gradient(circle calc(0.78rem * var(--b2)) at calc(100% + 0.6rem + -4.35rem * var(--b2)) calc(0% + -0.6rem + 1.5rem * var(--b2)), #0000 96%, #000 100%), radial-gradient(circle calc(0.78rem * var(--b2)) at calc(100% + 0.6rem + -4.57rem * var(--b2)) calc(0% + -0.6rem + 0.48rem * var(--b2)), #0000 96%, #000 100%);
+    mask-image: radial-gradient(circle calc(3.9rem * var(--b1)) at calc(0% + -1.4rem) calc(60% + 0rem), #0000 96%, #000 100%), radial-gradient(circle calc(0.72rem * var(--b1)) at calc(0% + -1.4rem + 2.18rem * var(--b1)) calc(60% + 0rem + -3.23rem * var(--b1)), #0000 96%, #000 100%), radial-gradient(circle calc(0.72rem * var(--b1)) at calc(0% + -1.4rem + 2.99rem * var(--b1)) calc(60% + 0rem + -2.51rem * var(--b1)), #0000 96%, #000 100%), radial-gradient(circle calc(0.72rem * var(--b1)) at calc(0% + -1.4rem + 3.56rem * var(--b1)) calc(60% + 0rem + -1.59rem * var(--b1)), #0000 96%, #000 100%), radial-gradient(circle calc(0.72rem * var(--b1)) at calc(0% + -1.4rem + 3.86rem * var(--b1)) calc(60% + 0rem + -0.54rem * var(--b1)), #0000 96%, #000 100%), radial-gradient(circle calc(0.72rem * var(--b1)) at calc(0% + -1.4rem + 3.86rem * var(--b1)) calc(60% + 0rem + 0.54rem * var(--b1)), #0000 96%, #000 100%), radial-gradient(circle calc(0.72rem * var(--b1)) at calc(0% + -1.4rem + 3.56rem * var(--b1)) calc(60% + 0rem + 1.59rem * var(--b1)), #0000 96%, #000 100%), radial-gradient(circle calc(0.72rem * var(--b1)) at calc(0% + -1.4rem + 2.99rem * var(--b1)) calc(60% + 0rem + 2.51rem * var(--b1)), #0000 96%, #000 100%), radial-gradient(circle calc(0.72rem * var(--b1)) at calc(0% + -1.4rem + 2.18rem * var(--b1)) calc(60% + 0rem + 3.23rem * var(--b1)), #0000 96%, #000 100%), radial-gradient(circle calc(4.6rem * var(--b2)) at calc(100% + 0.6rem) calc(0% + -0.6rem), #0000 96%, #000 100%), radial-gradient(circle calc(0.78rem * var(--b2)) at calc(100% + 0.6rem + -0.48rem * var(--b2)) calc(0% + -0.6rem + 4.57rem * var(--b2)), #0000 96%, #000 100%), radial-gradient(circle calc(0.78rem * var(--b2)) at calc(100% + 0.6rem + -1.5rem * var(--b2)) calc(0% + -0.6rem + 4.35rem * var(--b2)), #0000 96%, #000 100%), radial-gradient(circle calc(0.78rem * var(--b2)) at calc(100% + 0.6rem + -2.44rem * var(--b2)) calc(0% + -0.6rem + 3.9rem * var(--b2)), #0000 96%, #000 100%), radial-gradient(circle calc(0.78rem * var(--b2)) at calc(100% + 0.6rem + -3.25rem * var(--b2)) calc(0% + -0.6rem + 3.25rem * var(--b2)), #0000 96%, #000 100%), radial-gradient(circle calc(0.78rem * var(--b2)) at calc(100% + 0.6rem + -3.9rem * var(--b2)) calc(0% + -0.6rem + 2.44rem * var(--b2)), #0000 96%, #000 100%), radial-gradient(circle calc(0.78rem * var(--b2)) at calc(100% + 0.6rem + -4.35rem * var(--b2)) calc(0% + -0.6rem + 1.5rem * var(--b2)), #0000 96%, #000 100%), radial-gradient(circle calc(0.78rem * var(--b2)) at calc(100% + 0.6rem + -4.57rem * var(--b2)) calc(0% + -0.6rem + 0.48rem * var(--b2)), #0000 96%, #000 100%);
+    -webkit-mask-composite: source-in;
+    mask-composite: intersect;
+  }
+  .db-bites-4 {
+    -webkit-mask-image: radial-gradient(circle calc(3.23rem * var(--b1)) at calc(30% + 0rem) calc(0% + -1.4rem), #0000 96%, #000 100%), radial-gradient(circle calc(0.61rem * var(--b1)) at calc(30% + 0rem + 2.68rem * var(--b1)) calc(0% + -1.4rem + 1.81rem * var(--b1)), #0000 96%, #000 100%), radial-gradient(circle calc(0.61rem * var(--b1)) at calc(30% + 0rem + 2.08rem * var(--b1)) calc(0% + -1.4rem + 2.47rem * var(--b1)), #0000 96%, #000 100%), radial-gradient(circle calc(0.61rem * var(--b1)) at calc(30% + 0rem + 1.31rem * var(--b1)) calc(0% + -1.4rem + 2.95rem * var(--b1)), #0000 96%, #000 100%), radial-gradient(circle calc(0.61rem * var(--b1)) at calc(30% + 0rem + 0.45rem * var(--b1)) calc(0% + -1.4rem + 3.2rem * var(--b1)), #0000 96%, #000 100%), radial-gradient(circle calc(0.61rem * var(--b1)) at calc(30% + 0rem + -0.45rem * var(--b1)) calc(0% + -1.4rem + 3.2rem * var(--b1)), #0000 96%, #000 100%), radial-gradient(circle calc(0.61rem * var(--b1)) at calc(30% + 0rem + -1.31rem * var(--b1)) calc(0% + -1.4rem + 2.95rem * var(--b1)), #0000 96%, #000 100%), radial-gradient(circle calc(0.61rem * var(--b1)) at calc(30% + 0rem + -2.08rem * var(--b1)) calc(0% + -1.4rem + 2.47rem * var(--b1)), #0000 96%, #000 100%), radial-gradient(circle calc(0.61rem * var(--b1)) at calc(30% + 0rem + -2.68rem * var(--b1)) calc(0% + -1.4rem + 1.81rem * var(--b1)), #0000 96%, #000 100%), radial-gradient(circle calc(3.31rem * var(--b2)) at calc(100% + 1.4rem) calc(38% + 0rem), #0000 96%, #000 100%), radial-gradient(circle calc(0.61rem * var(--b2)) at calc(100% + 1.4rem + -1.85rem * var(--b2)) calc(38% + 0rem + 2.75rem * var(--b2)), #0000 96%, #000 100%), radial-gradient(circle calc(0.61rem * var(--b2)) at calc(100% + 1.4rem + -2.54rem * var(--b2)) calc(38% + 0rem + 2.13rem * var(--b2)), #0000 96%, #000 100%), radial-gradient(circle calc(0.61rem * var(--b2)) at calc(100% + 1.4rem + -3.03rem * var(--b2)) calc(38% + 0rem + 1.35rem * var(--b2)), #0000 96%, #000 100%), radial-gradient(circle calc(0.61rem * var(--b2)) at calc(100% + 1.4rem + -3.28rem * var(--b2)) calc(38% + 0rem + 0.46rem * var(--b2)), #0000 96%, #000 100%), radial-gradient(circle calc(0.61rem * var(--b2)) at calc(100% + 1.4rem + -3.28rem * var(--b2)) calc(38% + 0rem + -0.46rem * var(--b2)), #0000 96%, #000 100%), radial-gradient(circle calc(0.61rem * var(--b2)) at calc(100% + 1.4rem + -3.03rem * var(--b2)) calc(38% + 0rem + -1.35rem * var(--b2)), #0000 96%, #000 100%), radial-gradient(circle calc(0.61rem * var(--b2)) at calc(100% + 1.4rem + -2.54rem * var(--b2)) calc(38% + 0rem + -2.13rem * var(--b2)), #0000 96%, #000 100%), radial-gradient(circle calc(0.61rem * var(--b2)) at calc(100% + 1.4rem + -1.85rem * var(--b2)) calc(38% + 0rem + -2.75rem * var(--b2)), #0000 96%, #000 100%);
+    mask-image: radial-gradient(circle calc(3.23rem * var(--b1)) at calc(30% + 0rem) calc(0% + -1.4rem), #0000 96%, #000 100%), radial-gradient(circle calc(0.61rem * var(--b1)) at calc(30% + 0rem + 2.68rem * var(--b1)) calc(0% + -1.4rem + 1.81rem * var(--b1)), #0000 96%, #000 100%), radial-gradient(circle calc(0.61rem * var(--b1)) at calc(30% + 0rem + 2.08rem * var(--b1)) calc(0% + -1.4rem + 2.47rem * var(--b1)), #0000 96%, #000 100%), radial-gradient(circle calc(0.61rem * var(--b1)) at calc(30% + 0rem + 1.31rem * var(--b1)) calc(0% + -1.4rem + 2.95rem * var(--b1)), #0000 96%, #000 100%), radial-gradient(circle calc(0.61rem * var(--b1)) at calc(30% + 0rem + 0.45rem * var(--b1)) calc(0% + -1.4rem + 3.2rem * var(--b1)), #0000 96%, #000 100%), radial-gradient(circle calc(0.61rem * var(--b1)) at calc(30% + 0rem + -0.45rem * var(--b1)) calc(0% + -1.4rem + 3.2rem * var(--b1)), #0000 96%, #000 100%), radial-gradient(circle calc(0.61rem * var(--b1)) at calc(30% + 0rem + -1.31rem * var(--b1)) calc(0% + -1.4rem + 2.95rem * var(--b1)), #0000 96%, #000 100%), radial-gradient(circle calc(0.61rem * var(--b1)) at calc(30% + 0rem + -2.08rem * var(--b1)) calc(0% + -1.4rem + 2.47rem * var(--b1)), #0000 96%, #000 100%), radial-gradient(circle calc(0.61rem * var(--b1)) at calc(30% + 0rem + -2.68rem * var(--b1)) calc(0% + -1.4rem + 1.81rem * var(--b1)), #0000 96%, #000 100%), radial-gradient(circle calc(3.31rem * var(--b2)) at calc(100% + 1.4rem) calc(38% + 0rem), #0000 96%, #000 100%), radial-gradient(circle calc(0.61rem * var(--b2)) at calc(100% + 1.4rem + -1.85rem * var(--b2)) calc(38% + 0rem + 2.75rem * var(--b2)), #0000 96%, #000 100%), radial-gradient(circle calc(0.61rem * var(--b2)) at calc(100% + 1.4rem + -2.54rem * var(--b2)) calc(38% + 0rem + 2.13rem * var(--b2)), #0000 96%, #000 100%), radial-gradient(circle calc(0.61rem * var(--b2)) at calc(100% + 1.4rem + -3.03rem * var(--b2)) calc(38% + 0rem + 1.35rem * var(--b2)), #0000 96%, #000 100%), radial-gradient(circle calc(0.61rem * var(--b2)) at calc(100% + 1.4rem + -3.28rem * var(--b2)) calc(38% + 0rem + 0.46rem * var(--b2)), #0000 96%, #000 100%), radial-gradient(circle calc(0.61rem * var(--b2)) at calc(100% + 1.4rem + -3.28rem * var(--b2)) calc(38% + 0rem + -0.46rem * var(--b2)), #0000 96%, #000 100%), radial-gradient(circle calc(0.61rem * var(--b2)) at calc(100% + 1.4rem + -3.03rem * var(--b2)) calc(38% + 0rem + -1.35rem * var(--b2)), #0000 96%, #000 100%), radial-gradient(circle calc(0.61rem * var(--b2)) at calc(100% + 1.4rem + -2.54rem * var(--b2)) calc(38% + 0rem + -2.13rem * var(--b2)), #0000 96%, #000 100%), radial-gradient(circle calc(0.61rem * var(--b2)) at calc(100% + 1.4rem + -1.85rem * var(--b2)) calc(38% + 0rem + -2.75rem * var(--b2)), #0000 96%, #000 100%);
+    -webkit-mask-composite: source-in;
+    mask-composite: intersect;
+  }
+  .db-edge-gold {
+    -webkit-mask-image: radial-gradient(circle calc(5.4rem * var(--b1)) at calc(78% + 0rem) calc(0% + -2.2rem), #0000 96%, #000 100%), radial-gradient(circle calc(0.85rem * var(--b1)) at calc(78% + 0rem + 4.77rem * var(--b1)) calc(0% + -2.2rem + 2.54rem * var(--b1)), #0000 96%, #000 100%), radial-gradient(circle calc(0.85rem * var(--b1)) at calc(78% + 0rem + 4.03rem * var(--b1)) calc(0% + -2.2rem + 3.6rem * var(--b1)), #0000 96%, #000 100%), radial-gradient(circle calc(0.85rem * var(--b1)) at calc(78% + 0rem + 3.05rem * var(--b1)) calc(0% + -2.2rem + 4.45rem * var(--b1)), #0000 96%, #000 100%), radial-gradient(circle calc(0.85rem * var(--b1)) at calc(78% + 0rem + 1.91rem * var(--b1)) calc(0% + -2.2rem + 5.05rem * var(--b1)), #0000 96%, #000 100%), radial-gradient(circle calc(0.85rem * var(--b1)) at calc(78% + 0rem + 0.65rem * var(--b1)) calc(0% + -2.2rem + 5.36rem * var(--b1)), #0000 96%, #000 100%), radial-gradient(circle calc(0.85rem * var(--b1)) at calc(78% + 0rem + -0.65rem * var(--b1)) calc(0% + -2.2rem + 5.36rem * var(--b1)), #0000 96%, #000 100%), radial-gradient(circle calc(0.85rem * var(--b1)) at calc(78% + 0rem + -1.91rem * var(--b1)) calc(0% + -2.2rem + 5.05rem * var(--b1)), #0000 96%, #000 100%), radial-gradient(circle calc(0.85rem * var(--b1)) at calc(78% + 0rem + -3.05rem * var(--b1)) calc(0% + -2.2rem + 4.45rem * var(--b1)), #0000 96%, #000 100%), radial-gradient(circle calc(0.85rem * var(--b1)) at calc(78% + 0rem + -4.03rem * var(--b1)) calc(0% + -2.2rem + 3.6rem * var(--b1)), #0000 96%, #000 100%), radial-gradient(circle calc(0.85rem * var(--b1)) at calc(78% + 0rem + -4.77rem * var(--b1)) calc(0% + -2.2rem + 2.54rem * var(--b1)), #0000 96%, #000 100%), radial-gradient(circle calc(5.4rem * var(--b1)) at calc(18% + 0rem) calc(100% + 2.2rem), #0000 96%, #000 100%), radial-gradient(circle calc(0.85rem * var(--b1)) at calc(18% + 0rem + 4.77rem * var(--b1)) calc(100% + 2.2rem + -2.54rem * var(--b1)), #0000 96%, #000 100%), radial-gradient(circle calc(0.85rem * var(--b1)) at calc(18% + 0rem + 4.03rem * var(--b1)) calc(100% + 2.2rem + -3.6rem * var(--b1)), #0000 96%, #000 100%), radial-gradient(circle calc(0.85rem * var(--b1)) at calc(18% + 0rem + 3.05rem * var(--b1)) calc(100% + 2.2rem + -4.45rem * var(--b1)), #0000 96%, #000 100%), radial-gradient(circle calc(0.85rem * var(--b1)) at calc(18% + 0rem + 1.91rem * var(--b1)) calc(100% + 2.2rem + -5.05rem * var(--b1)), #0000 96%, #000 100%), radial-gradient(circle calc(0.85rem * var(--b1)) at calc(18% + 0rem + 0.65rem * var(--b1)) calc(100% + 2.2rem + -5.36rem * var(--b1)), #0000 96%, #000 100%), radial-gradient(circle calc(0.85rem * var(--b1)) at calc(18% + 0rem + -0.65rem * var(--b1)) calc(100% + 2.2rem + -5.36rem * var(--b1)), #0000 96%, #000 100%), radial-gradient(circle calc(0.85rem * var(--b1)) at calc(18% + 0rem + -1.91rem * var(--b1)) calc(100% + 2.2rem + -5.05rem * var(--b1)), #0000 96%, #000 100%), radial-gradient(circle calc(0.85rem * var(--b1)) at calc(18% + 0rem + -3.05rem * var(--b1)) calc(100% + 2.2rem + -4.45rem * var(--b1)), #0000 96%, #000 100%), radial-gradient(circle calc(0.85rem * var(--b1)) at calc(18% + 0rem + -4.03rem * var(--b1)) calc(100% + 2.2rem + -3.6rem * var(--b1)), #0000 96%, #000 100%), radial-gradient(circle calc(0.85rem * var(--b1)) at calc(18% + 0rem + -4.77rem * var(--b1)) calc(100% + 2.2rem + -2.54rem * var(--b1)), #0000 96%, #000 100%);
+    mask-image: radial-gradient(circle calc(5.4rem * var(--b1)) at calc(78% + 0rem) calc(0% + -2.2rem), #0000 96%, #000 100%), radial-gradient(circle calc(0.85rem * var(--b1)) at calc(78% + 0rem + 4.77rem * var(--b1)) calc(0% + -2.2rem + 2.54rem * var(--b1)), #0000 96%, #000 100%), radial-gradient(circle calc(0.85rem * var(--b1)) at calc(78% + 0rem + 4.03rem * var(--b1)) calc(0% + -2.2rem + 3.6rem * var(--b1)), #0000 96%, #000 100%), radial-gradient(circle calc(0.85rem * var(--b1)) at calc(78% + 0rem + 3.05rem * var(--b1)) calc(0% + -2.2rem + 4.45rem * var(--b1)), #0000 96%, #000 100%), radial-gradient(circle calc(0.85rem * var(--b1)) at calc(78% + 0rem + 1.91rem * var(--b1)) calc(0% + -2.2rem + 5.05rem * var(--b1)), #0000 96%, #000 100%), radial-gradient(circle calc(0.85rem * var(--b1)) at calc(78% + 0rem + 0.65rem * var(--b1)) calc(0% + -2.2rem + 5.36rem * var(--b1)), #0000 96%, #000 100%), radial-gradient(circle calc(0.85rem * var(--b1)) at calc(78% + 0rem + -0.65rem * var(--b1)) calc(0% + -2.2rem + 5.36rem * var(--b1)), #0000 96%, #000 100%), radial-gradient(circle calc(0.85rem * var(--b1)) at calc(78% + 0rem + -1.91rem * var(--b1)) calc(0% + -2.2rem + 5.05rem * var(--b1)), #0000 96%, #000 100%), radial-gradient(circle calc(0.85rem * var(--b1)) at calc(78% + 0rem + -3.05rem * var(--b1)) calc(0% + -2.2rem + 4.45rem * var(--b1)), #0000 96%, #000 100%), radial-gradient(circle calc(0.85rem * var(--b1)) at calc(78% + 0rem + -4.03rem * var(--b1)) calc(0% + -2.2rem + 3.6rem * var(--b1)), #0000 96%, #000 100%), radial-gradient(circle calc(0.85rem * var(--b1)) at calc(78% + 0rem + -4.77rem * var(--b1)) calc(0% + -2.2rem + 2.54rem * var(--b1)), #0000 96%, #000 100%), radial-gradient(circle calc(5.4rem * var(--b1)) at calc(18% + 0rem) calc(100% + 2.2rem), #0000 96%, #000 100%), radial-gradient(circle calc(0.85rem * var(--b1)) at calc(18% + 0rem + 4.77rem * var(--b1)) calc(100% + 2.2rem + -2.54rem * var(--b1)), #0000 96%, #000 100%), radial-gradient(circle calc(0.85rem * var(--b1)) at calc(18% + 0rem + 4.03rem * var(--b1)) calc(100% + 2.2rem + -3.6rem * var(--b1)), #0000 96%, #000 100%), radial-gradient(circle calc(0.85rem * var(--b1)) at calc(18% + 0rem + 3.05rem * var(--b1)) calc(100% + 2.2rem + -4.45rem * var(--b1)), #0000 96%, #000 100%), radial-gradient(circle calc(0.85rem * var(--b1)) at calc(18% + 0rem + 1.91rem * var(--b1)) calc(100% + 2.2rem + -5.05rem * var(--b1)), #0000 96%, #000 100%), radial-gradient(circle calc(0.85rem * var(--b1)) at calc(18% + 0rem + 0.65rem * var(--b1)) calc(100% + 2.2rem + -5.36rem * var(--b1)), #0000 96%, #000 100%), radial-gradient(circle calc(0.85rem * var(--b1)) at calc(18% + 0rem + -0.65rem * var(--b1)) calc(100% + 2.2rem + -5.36rem * var(--b1)), #0000 96%, #000 100%), radial-gradient(circle calc(0.85rem * var(--b1)) at calc(18% + 0rem + -1.91rem * var(--b1)) calc(100% + 2.2rem + -5.05rem * var(--b1)), #0000 96%, #000 100%), radial-gradient(circle calc(0.85rem * var(--b1)) at calc(18% + 0rem + -3.05rem * var(--b1)) calc(100% + 2.2rem + -4.45rem * var(--b1)), #0000 96%, #000 100%), radial-gradient(circle calc(0.85rem * var(--b1)) at calc(18% + 0rem + -4.03rem * var(--b1)) calc(100% + 2.2rem + -3.6rem * var(--b1)), #0000 96%, #000 100%), radial-gradient(circle calc(0.85rem * var(--b1)) at calc(18% + 0rem + -4.77rem * var(--b1)) calc(100% + 2.2rem + -2.54rem * var(--b1)), #0000 96%, #000 100%);
+    -webkit-mask-composite: source-in;
+    mask-composite: intersect;
+  }
+  .db-edge-toast {
+    -webkit-mask-image: radial-gradient(circle calc(5.4rem * var(--b1)) at calc(24% + 0rem) calc(0% + -2.2rem), #0000 96%, #000 100%), radial-gradient(circle calc(0.85rem * var(--b1)) at calc(24% + 0rem + 4.77rem * var(--b1)) calc(0% + -2.2rem + 2.54rem * var(--b1)), #0000 96%, #000 100%), radial-gradient(circle calc(0.85rem * var(--b1)) at calc(24% + 0rem + 4.03rem * var(--b1)) calc(0% + -2.2rem + 3.6rem * var(--b1)), #0000 96%, #000 100%), radial-gradient(circle calc(0.85rem * var(--b1)) at calc(24% + 0rem + 3.05rem * var(--b1)) calc(0% + -2.2rem + 4.45rem * var(--b1)), #0000 96%, #000 100%), radial-gradient(circle calc(0.85rem * var(--b1)) at calc(24% + 0rem + 1.91rem * var(--b1)) calc(0% + -2.2rem + 5.05rem * var(--b1)), #0000 96%, #000 100%), radial-gradient(circle calc(0.85rem * var(--b1)) at calc(24% + 0rem + 0.65rem * var(--b1)) calc(0% + -2.2rem + 5.36rem * var(--b1)), #0000 96%, #000 100%), radial-gradient(circle calc(0.85rem * var(--b1)) at calc(24% + 0rem + -0.65rem * var(--b1)) calc(0% + -2.2rem + 5.36rem * var(--b1)), #0000 96%, #000 100%), radial-gradient(circle calc(0.85rem * var(--b1)) at calc(24% + 0rem + -1.91rem * var(--b1)) calc(0% + -2.2rem + 5.05rem * var(--b1)), #0000 96%, #000 100%), radial-gradient(circle calc(0.85rem * var(--b1)) at calc(24% + 0rem + -3.05rem * var(--b1)) calc(0% + -2.2rem + 4.45rem * var(--b1)), #0000 96%, #000 100%), radial-gradient(circle calc(0.85rem * var(--b1)) at calc(24% + 0rem + -4.03rem * var(--b1)) calc(0% + -2.2rem + 3.6rem * var(--b1)), #0000 96%, #000 100%), radial-gradient(circle calc(0.85rem * var(--b1)) at calc(24% + 0rem + -4.77rem * var(--b1)) calc(0% + -2.2rem + 2.54rem * var(--b1)), #0000 96%, #000 100%);
+    mask-image: radial-gradient(circle calc(5.4rem * var(--b1)) at calc(24% + 0rem) calc(0% + -2.2rem), #0000 96%, #000 100%), radial-gradient(circle calc(0.85rem * var(--b1)) at calc(24% + 0rem + 4.77rem * var(--b1)) calc(0% + -2.2rem + 2.54rem * var(--b1)), #0000 96%, #000 100%), radial-gradient(circle calc(0.85rem * var(--b1)) at calc(24% + 0rem + 4.03rem * var(--b1)) calc(0% + -2.2rem + 3.6rem * var(--b1)), #0000 96%, #000 100%), radial-gradient(circle calc(0.85rem * var(--b1)) at calc(24% + 0rem + 3.05rem * var(--b1)) calc(0% + -2.2rem + 4.45rem * var(--b1)), #0000 96%, #000 100%), radial-gradient(circle calc(0.85rem * var(--b1)) at calc(24% + 0rem + 1.91rem * var(--b1)) calc(0% + -2.2rem + 5.05rem * var(--b1)), #0000 96%, #000 100%), radial-gradient(circle calc(0.85rem * var(--b1)) at calc(24% + 0rem + 0.65rem * var(--b1)) calc(0% + -2.2rem + 5.36rem * var(--b1)), #0000 96%, #000 100%), radial-gradient(circle calc(0.85rem * var(--b1)) at calc(24% + 0rem + -0.65rem * var(--b1)) calc(0% + -2.2rem + 5.36rem * var(--b1)), #0000 96%, #000 100%), radial-gradient(circle calc(0.85rem * var(--b1)) at calc(24% + 0rem + -1.91rem * var(--b1)) calc(0% + -2.2rem + 5.05rem * var(--b1)), #0000 96%, #000 100%), radial-gradient(circle calc(0.85rem * var(--b1)) at calc(24% + 0rem + -3.05rem * var(--b1)) calc(0% + -2.2rem + 4.45rem * var(--b1)), #0000 96%, #000 100%), radial-gradient(circle calc(0.85rem * var(--b1)) at calc(24% + 0rem + -4.03rem * var(--b1)) calc(0% + -2.2rem + 3.6rem * var(--b1)), #0000 96%, #000 100%), radial-gradient(circle calc(0.85rem * var(--b1)) at calc(24% + 0rem + -4.77rem * var(--b1)) calc(0% + -2.2rem + 2.54rem * var(--b1)), #0000 96%, #000 100%);
+    -webkit-mask-composite: source-in;
+    mask-composite: intersect;
   }
 
-  /* Shared type */
-  .db-eyebrow, .db-num, .db-kick, .db-cap span {
-    font-family: var(--sans);
-    font-size: .72rem;
+  /* Shared */
+  .db-chip {
+    display: inline-block;
+    padding: .3rem .85rem .32rem;
+    border-radius: 999px;
+    background: var(--toast);
+    color: var(--flour);
     font-weight: 700;
-    letter-spacing: .2em;
+    font-size: .78rem;
+    letter-spacing: .1em;
     text-transform: uppercase;
   }
-  .db-num { display: flex; align-items: center; gap: .9rem; color: var(--muted); }
-  .db-num span { font-family: var(--serif); font-style: italic; font-weight: 400; font-size: 1.05rem; letter-spacing: 0; color: var(--caramel); }
-  .db-num::after { content: ''; flex: 1; height: 1px; background: var(--rule); }
   .db-h2 {
-    font-family: var(--serif);
-    font-weight: 350;
-    font-variation-settings: 'opsz' 144;
-    font-size: clamp(2.6rem, 12vw, 5.6rem);
-    line-height: .95;
-    letter-spacing: -.035em;
-    margin-top: 1.25rem;
+    margin-top: .9rem !important;
+    font-family: var(--display);
+    font-weight: 400;
+    font-size: clamp(2.6rem, 12.5vw, 5.6rem);
+    line-height: 1;
+    letter-spacing: -.01em;
+    text-wrap: balance;
   }
-  .db-h2 em, .db-h2 b { font-weight: 400; }
-  .db-h2 em { color: var(--caramel); }
+  .db-h2 span { color: var(--crust); }
+  .db-sub { margin-top: 1rem !important; max-width: 34ch; font-size: 1.1rem; color: var(--muted); }
+  .db-sec { width: min(100% - 2 * var(--gut), var(--max)); margin-inline: auto; padding-block: clamp(4rem, 12vw, 8rem); }
 
-  .db-sec { width: min(100% - 2 * var(--gut), var(--max)); margin-inline: auto; padding-block: clamp(4.5rem, 14vw, 9rem); }
-
-  /* Buttons */
-  .db-actions { display: grid; grid-template-columns: 1fr 1fr; gap: .65rem; }
   .db-btn {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    gap: .55rem;
-    min-height: 3.4rem;
-    padding: .85rem 1.25rem;
+    gap: .5rem;
+    min-height: 3.5rem;
+    padding: .8rem 1.1rem;
     border-radius: 999px;
-    font-weight: 700;
-    font-size: 1rem;
-    letter-spacing: -.005em;
+    font: 700 1.05rem/1.1 var(--body);
     text-decoration: none;
-    transition: background-color .3s ease, color .3s ease, transform .3s ease;
+    white-space: nowrap;
+    transition: background-color .25s ease, color .25s ease, translate .25s ease;
   }
+  .db-btn:hover { translate: 0 -2px; }
   .db-btn svg { width: 1.1rem; height: 1.1rem; fill: currentColor; flex: none; }
-  .db-btn-ink { background: var(--ink); color: var(--paper) !important; }
-  .db-btn-ink:hover { background: var(--caramel); }
-  .db-btn-line { border: 1px solid var(--ink); }
-  .db-btn-line:hover { background: var(--ink); color: var(--paper) !important; }
+  .db-btn-toast { background: var(--toast); color: var(--flour) !important; }
+  .db-btn-toast:hover { background: var(--crust); }
+  .db-btn-line { border: 2.5px solid var(--toast); color: var(--toast) !important; }
+  .db-btn-line:hover { background: var(--toast); color: var(--flour) !important; }
+  .db-btn-butter { background: var(--butter); color: var(--toast) !important; }
+  .db-btn-ghost { border: 2.5px solid #fbf3e499; color: var(--flour) !important; }
+  .db-btn-ghost:hover { border-color: var(--flour); }
+  .db-cta { display: grid; grid-template-columns: 1fr 1fr; gap: .65rem; }
 
-  /* Masthead */
-  .db-mast {
+  /* Top bar */
+  .db-top {
     width: min(100% - 2 * var(--gut), var(--max));
     margin-inline: auto;
-    padding-top: 1rem;
+    padding-top: .9rem;
     display: flex;
     align-items: center;
     gap: .75rem;
   }
-  .db-seal-mini { display: grid; place-items: center; width: 44px; height: 44px; flex: none; }
-  .db-seal-mini svg { width: 40px; height: 40px; }
-  .db-seal-mini circle { fill: none; stroke: var(--ink); stroke-width: 1; }
-  .db-seal-mini text { font-family: var(--serif); font-style: italic; font-size: 20px; fill: var(--ink); }
-  .db-status {
-    font-size: .8rem;
-    font-weight: 600;
-    color: var(--muted);
-    display: inline-flex;
-    align-items: center;
-    gap: .5rem;
-    min-width: 0;
-  }
-  .db-status::before { content: ''; width: .45rem; height: .45rem; border-radius: 50%; background: #a08670; flex: none; }
-  .db-status.is-open { color: #1e5a30; }
-  .db-status.is-open::before { background: #2b8a46; box-shadow: 0 0 0 3px #2b8a4626; }
-  .db-mast-call {
-    margin-left: auto;
-    font-size: .82rem;
-    font-weight: 700;
-    text-decoration: none;
-    white-space: nowrap;
-    min-height: 44px;
-    display: none;
-    align-items: center;
-  }
+  .db-mark { display: grid; place-items: center; width: 48px; height: 48px; flex: none; }
+  .db-mark svg { width: 46px; height: 46px; }
+  .db-mark circle { fill: var(--toast); }
+  .db-mark text { font-family: var(--display); font-size: 19px; fill: var(--butter); }
+  .db-top-call { margin-left: auto; display: inline-flex; align-items: center; min-height: 44px; font-weight: 700; text-decoration: none; white-space: nowrap; }
 
   /* Hero */
   .db-hero {
     width: min(100% - 2 * var(--gut), var(--max));
     margin-inline: auto;
-    padding: clamp(2rem, 7vw, 4rem) 0 clamp(3rem, 8vw, 5rem);
+    padding: clamp(1.5rem, 6vw, 3rem) 0 clamp(4rem, 10vw, 6rem);
     display: grid;
-    gap: 3rem;
+    gap: 2.75rem;
   }
-  .db-eyebrow { color: var(--caramel); }
-  .db-eyebrow span { color: var(--rule); margin-inline: .25rem; }
-  .db-name {
-    margin-top: 1.25rem !important;
-    font-family: var(--serif);
-    font-weight: 330;
-    font-variation-settings: 'opsz' 144;
-    font-size: clamp(5.4rem, 30vw, 11.5rem);
-    line-height: .82;
-    letter-spacing: -.05em;
+  .db-kicker { font-weight: 700; font-size: .82rem; letter-spacing: .12em; text-transform: uppercase; color: var(--crust); }
+  .db-name { margin-top: .6rem !important; font-weight: 400; line-height: .9; }
+  .db-name-dos, .db-name-bocas { display: block; font-family: var(--display); font-size: clamp(5rem, 26vw, 10.5rem); letter-spacing: -.01em; }
+  .db-name-dos { color: var(--toast); }
+  .db-name-bocas { color: var(--crust); margin-top: -.08em; padding-left: .35em; }
+  .db-bitten-word {
+    display: inline-block;
+    padding-right: .04em;
+    -webkit-mask-image: radial-gradient(circle .38em at 100% .18em, #0000 96%, #000 100%), radial-gradient(circle .085em at calc(100% - .066em) .554em, #0000 96%, #000 100%), radial-gradient(circle .085em at calc(100% - .207em) .499em, #0000 96%, #000 100%), radial-gradient(circle .085em at calc(100% - .315em) .392em, #0000 96%, #000 100%), radial-gradient(circle .085em at calc(100% - .373em) .253em, #0000 96%, #000 100%);
+    mask-image: radial-gradient(circle .38em at 100% .18em, #0000 96%, #000 100%), radial-gradient(circle .085em at calc(100% - .066em) .554em, #0000 96%, #000 100%), radial-gradient(circle .085em at calc(100% - .207em) .499em, #0000 96%, #000 100%), radial-gradient(circle .085em at calc(100% - .315em) .392em, #0000 96%, #000 100%), radial-gradient(circle .085em at calc(100% - .373em) .253em, #0000 96%, #000 100%);
+    -webkit-mask-composite: source-in;
+    mask-composite: intersect;
   }
-  .db-line { display: block; overflow: hidden; padding-bottom: .06em; }
-  .db-line > * { display: inline-block; }
-  .db-name em { font-style: italic; font-weight: 300; color: var(--caramel); margin-left: .32em; letter-spacing: -.04em; }
-  .db-line-small {
-    font-family: var(--sans);
-    font-size: clamp(.85rem, 3.6vw, 1.15rem);
-    font-weight: 700;
-    letter-spacing: .62em;
+  .db-name-bakery {
+    display: inline-block;
+    margin-top: .6rem;
+    padding: .25rem .9rem;
+    border-radius: 999px;
+    background: var(--gold);
+    font-family: var(--body);
+    font-weight: 800;
+    font-size: clamp(.95rem, 4vw, 1.2rem);
+    letter-spacing: .4em;
     text-transform: uppercase;
-    line-height: 1;
-    margin-top: .9rem;
-    padding-left: .2em;
+    line-height: 1.3;
+    rotate: -3deg;
   }
-  .db-lede {
-    margin-top: 1.75rem !important;
-    font-family: var(--serif);
-    font-weight: 380;
-    font-size: clamp(1.3rem, 5.4vw, 1.65rem);
-    line-height: 1.25;
-    letter-spacing: -.015em;
-    max-width: 24ch;
-  }
-  .db-lede span { display: block; font-style: italic; color: var(--muted); margin-top: .3rem; }
-  .db-hero .db-actions { margin-top: 2rem; max-width: 28rem; }
-  .db-rating {
-    margin-top: 1.5rem !important;
-    display: flex;
-    align-items: center;
-    gap: .6rem;
-    font-size: .88rem;
-    color: var(--muted);
-  }
-  .db-rating b { font-family: var(--serif); font-weight: 400; font-size: 1.6rem; color: var(--ink); letter-spacing: -.02em; }
-  .db-star { color: var(--caramel); margin-left: -.35rem; }
-  .db-rating-sep { width: 1.5rem; height: 1px; background: var(--rule); }
+  .db-lede { margin-top: 1.4rem !important; max-width: 25ch; font-size: clamp(1.25rem, 5.4vw, 1.6rem); line-height: 1.28; font-weight: 500; }
+  .db-lede b { display: block; margin-top: .35rem; font-family: var(--display); font-weight: 400; color: var(--crust); font-size: 1.1em; }
+  .db-hero .db-cta { margin-top: 1.6rem; max-width: 27rem; }
+  .db-rating { margin-top: 1.2rem !important; display: flex; flex-wrap: wrap; align-items: center; gap: .2rem .55rem; font-size: .95rem; color: var(--muted); }
+  .db-rating b { font-family: var(--display); font-weight: 400; font-size: 1.6rem; line-height: 1; color: var(--toast); }
+  .db-rating-stars { color: var(--crust); letter-spacing: .06em; }
 
-  .db-hero-fig { position: relative; }
-  .db-arch {
-    border-radius: 999px 999px 0 0;
-    overflow: hidden;
-    aspect-ratio: 4 / 5;
-    background: var(--paper-2);
-  }
-  .db-arch-img { width: 100%; height: 100%; object-fit: cover; object-position: 40% 78%; }
-  .db-seal {
-    position: absolute;
-    top: -1.5rem;
-    right: -.75rem;
-    width: clamp(7rem, 30vw, 9.5rem);
-    height: auto;
-  }
-  .db-seal-bg { fill: var(--ink); }
-  .db-seal text { fill: var(--paper); font-family: var(--sans); font-size: 12.6px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
-  .db-seal .db-seal-mark { font-family: var(--serif); font-style: italic; font-weight: 300; font-size: 50px; letter-spacing: -.02em; text-transform: none; fill: var(--glaze); }
-  .db-seal-spin { transform-origin: 100px 100px; }
-
-  .db-cap {
-    margin-top: .85rem;
-    font-size: .85rem;
-    line-height: 1.45;
-    color: var(--muted);
-    display: flex;
-    gap: .75rem;
-    align-items: baseline;
-  }
-  .db-cap span { color: var(--caramel); white-space: nowrap; font-size: .66rem; }
-  .db-plate-mostrador .db-cap { max-width: 40%; flex-direction: column; gap: .2rem; }
-
-  /* Marquee */
-  .db-marquee {
-    border-block: 1px solid var(--rule);
-    overflow: hidden;
-    padding: 1.1rem 0;
-  }
-  .db-marquee-track { display: flex; width: max-content; }
-  .db-marquee span {
-    display: inline-flex;
-    align-items: center;
-    font-family: var(--serif);
-    font-style: italic;
-    font-weight: 300;
-    font-size: clamp(2rem, 8vw, 3.4rem);
-    line-height: 1.1;
-    letter-spacing: -.02em;
-    white-space: nowrap;
-  }
-  .db-marquee i { font-style: normal; font-size: .4em; color: var(--caramel); margin: 0 1.6rem; }
-
-  /* 01 quote */
-  .db-pull { margin-top: 2.5rem !important; }
-  .db-pull blockquote p {
-    font-family: var(--serif);
-    font-weight: 300;
-    font-variation-settings: 'opsz' 144;
-    font-size: clamp(2.05rem, 9.4vw, 5rem);
-    line-height: 1.06;
-    letter-spacing: -.02em;
-    word-spacing: .04em;
-    text-wrap: balance;
-  }
-  .db-pull em { font-style: italic; color: var(--caramel); }
-  .db-pull figcaption { margin-top: 1.75rem; font-size: .9rem; color: var(--muted); }
-  .db-stars { color: var(--caramel); letter-spacing: .12em; margin-left: .4rem; }
-
-  /* 02 showcase */
-  .db-vitrina { padding-top: 0; }
-  .db-plates { margin-top: 3rem; display: grid; grid-template-columns: repeat(12, 1fr); gap: 3.25rem 0; }
-  .db-plate { min-width: 0; }
-  .db-frame { overflow: hidden; background: var(--paper-2); }
+  .db-bite-box { position: relative; }
+  .db-photo { overflow: hidden; border-radius: 1.4rem; background: var(--flour-2); }
   .db-img { width: 100%; height: 100%; object-fit: cover; }
-  .db-plate-rollos { grid-column: 1 / -1; }
-  .db-plate-rollos .db-frame { aspect-ratio: 4 / 5; }
-  .db-plate-rollos .db-img { object-position: 30% 60%; }
-  .db-plate-bandeja { grid-column: 3 / -1; }
-  .db-round { border-radius: 50%; overflow: hidden; aspect-ratio: 1; box-shadow: 0 1.5rem 3rem -1.5rem #1e151166; }
-  .db-round .db-img { scale: 1.12; }
-  .db-plate-bandeja .db-cap { justify-content: flex-end; text-align: right; }
-  .db-plate-costillas { grid-column: 1 / 10; }
-  .db-frame-paper { padding: .6rem; background: #fbf7ef; box-shadow: 0 1px 0 var(--rule), 0 1.25rem 2.5rem -1.5rem #1e151155; rotate: -2deg; }
-  .db-frame-paper .db-img { aspect-ratio: 3 / 4; }
+  .db-hero-photo { aspect-ratio: 4 / 4.4; }
+  .db-hero-photo .db-img { object-position: 30% 60%; }
+  .db-hero-fig figcaption, .db-plate figcaption { margin-top: .8rem; font-size: .92rem; color: var(--muted); }
+  .db-hero-fig figcaption span { font-style: italic; }
 
-  .db-counter { margin-top: clamp(5rem, 14vw, 9rem); display: grid; grid-template-columns: repeat(12, 1fr); gap: 2rem .75rem; align-items: end; }
-  .db-counter-text { grid-column: 1 / -1; }
-  .db-kick { color: var(--caramel); }
-  .db-counter-lede { margin-top: .9rem !important; font-family: var(--serif); font-weight: 350; font-size: clamp(1.6rem, 6.6vw, 2.6rem); line-height: 1.1; letter-spacing: -.025em; max-width: 20ch; }
+  /* Crumbs fly off the first bite */
+  .db-crumbs { position: absolute; top: 2.2rem; right: 1.6rem; width: 0; height: 0; pointer-events: none; }
+  .db-crumbs-l { top: auto; right: auto; left: 2.2rem; top: 2.4rem; }
+  .db-crumbs i { position: absolute; width: .55rem; height: .45rem; border-radius: 45% 55% 50% 40%; background: #c98637; opacity: 0; }
+  .db-crumbs i:nth-child(2n) { width: .38rem; height: .34rem; background: #e7b46a; }
+  .db-bite-box.is-bitten .db-crumbs i { animation: db-crumb 1s cubic-bezier(.2, .7, .4, 1) .3s both; }
+  .db-crumbs i:nth-child(1) { --x: 3.2rem; --y: -2.4rem; }
+  .db-crumbs i:nth-child(2) { --x: 4.4rem; --y: .4rem; }
+  .db-crumbs i:nth-child(3) { --x: 2rem; --y: -3.6rem; }
+  .db-crumbs i:nth-child(4) { --x: 3.6rem; --y: 2.4rem; }
+  .db-crumbs i:nth-child(5) { --x: 1.2rem; --y: -1.6rem; }
+  .db-crumbs-l i { --x: -3rem !important; }
+  .db-bite-box.is-bitten .db-crumbs-l i { animation-delay: .75s; }
+  @keyframes db-crumb {
+    0% { opacity: 1; translate: 0 0; rotate: 0deg; }
+    70% { opacity: 1; }
+    100% { opacity: 0; translate: var(--x) calc(var(--y) + 3rem); rotate: 160deg; }
+  }
+  .db-nam {
+    position: absolute;
+    right: -.4rem;
+    top: 4.6rem;
+    display: grid;
+    place-items: center;
+    width: 4.6rem;
+    height: 4.6rem;
+    border-radius: 50%;
+    background: var(--butter);
+    color: var(--toast);
+    font-family: var(--display);
+    font-size: 1.15rem;
+    rotate: 12deg;
+    box-shadow: 0 .4rem 1rem -.4rem #2a160966;
+  }
+
+  /* Gold section: the three breads */
+  .db-gold {
+    position: relative;
+    padding: clamp(5.5rem, 16vw, 8rem) var(--gut) clamp(6rem, 16vw, 9rem);
+    background-color: var(--gold);
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cg fill='%23fff' fill-opacity='.55'%3E%3Ccircle cx='58' cy='27' r='0.8'/%3E%3Ccircle cx='13' cy='96' r='1.2'/%3E%3Ccircle cx='105' cy='164' r='1'/%3E%3Ccircle cx='7' cy='78' r='0.8'/%3E%3Ccircle cx='43' cy='99' r='0.8'/%3E%3Ccircle cx='149' cy='22' r='1'/%3E%3Ccircle cx='114' cy='105' r='0.8'/%3E%3Ccircle cx='104' cy='71' r='1'/%3E%3Ccircle cx='8' cy='155' r='1.2'/%3E%3Ccircle cx='75' cy='97' r='2'/%3E%3Ccircle cx='56' cy='147' r='1'/%3E%3Ccircle cx='19' cy='103' r='1'/%3E%3Ccircle cx='67' cy='99' r='0.8'/%3E%3Ccircle cx='102' cy='111' r='1.5'/%3E%3Ccircle cx='122' cy='77' r='1.2'/%3E%3Ccircle cx='84' cy='166' r='1.2'/%3E%3Ccircle cx='54' cy='143' r='1'/%3E%3Ccircle cx='15' cy='54' r='1.5'/%3E%3Ccircle cx='158' cy='131' r='1.2'/%3E%3Ccircle cx='110' cy='13' r='2'/%3E%3Ccircle cx='75' cy='136' r='1'/%3E%3Ccircle cx='168' cy='76' r='0.8'/%3E%3Ccircle cx='138' cy='103' r='1.2'/%3E%3Ccircle cx='61' cy='63' r='1.5'/%3E%3Ccircle cx='104' cy='82' r='0.8'/%3E%3Ccircle cx='170' cy='85' r='0.8'/%3E%3C/g%3E%3C/svg%3E"), linear-gradient(180deg, #f2b552, #e59c35);
+    text-align: center;
+  }
+  .db-gold .db-chip { background: var(--toast); }
+  .db-gold .db-h2 span { color: var(--flour); text-shadow: 0 .06em 0 var(--toast); }
+  .db-breads { margin: 2.5rem auto 0 !important; max-width: 68rem; display: grid; gap: 1.25rem; }
+  .db-bread {
+    padding: 1.25rem 1.25rem 1.5rem;
+    border-radius: 1.6rem;
+    background: var(--flour);
+    box-shadow: 0 1.25rem 2rem -1.25rem #6b34107a;
+  }
+  .db-bread svg { display: block; width: min(100%, 17rem); height: auto; margin: 0 auto; overflow: visible; }
+  .db-bread h3 { margin-top: .4rem !important; font-family: var(--display); font-weight: 400; font-size: clamp(2rem, 9vw, 2.6rem); line-height: 1; color: var(--crust); }
+  .db-bread p { margin-top: .45rem !important; font-size: 1.05rem; color: var(--muted); }
+  .db-shadow { fill: #6b3410; opacity: .16; }
+  .db-crust-line { stroke: #6b3410; stroke-width: 3; }
+  .db-layer { fill: none; stroke: #a5561a; stroke-opacity: .5; stroke-width: 3; stroke-linecap: round; }
+  .db-drizzle { fill: none; stroke: #fff6e0; stroke-opacity: .75; stroke-width: 3; stroke-linecap: round; }
+  .db-cream { fill: #fff7e2; stroke: #6b3410; stroke-width: 3; }
+  .db-swirl { fill: none; stroke: #e3b56b; stroke-width: 3; stroke-linecap: round; }
+  .db-shine { fill: none; stroke: #fff; stroke-opacity: .5; stroke-width: 6; stroke-linecap: round; }
+  .db-score { fill: none; stroke: #f6d796; stroke-width: 7; stroke-linecap: round; }
+  .db-score-soft { stroke: #fcebc4; stroke-width: 5; }
+  .db-flour { fill: #fff; opacity: .7; }
+  .db-crumb-dots { fill: #c98637; }
+  .db-quote { margin: 3rem auto 0 !important; max-width: 50rem; }
+  .db-quote p { font-family: var(--display); font-weight: 400; font-size: clamp(1.75rem, 7.6vw, 3.4rem); line-height: 1.14; text-wrap: balance; }
+  .db-quote em { font-style: normal; color: var(--flour); text-shadow: 0 .06em 0 var(--toast); }
+  .db-quote figcaption { margin-top: 1.1rem; font-weight: 600; }
+  .db-stars { margin-left: .3rem; letter-spacing: .06em; color: var(--crust); }
+  .db-gold .db-stars { color: var(--toast); }
+
+  /* Showcase */
+  .db-plates { margin-top: 2.5rem; display: grid; grid-template-columns: repeat(12, 1fr); gap: 2.75rem 0; }
+  .db-plate { min-width: 0; }
+  .db-plate-mesa { grid-column: 1 / -1; }
+  .db-plate-mesa .db-photo { aspect-ratio: 4 / 3.4; }
+  .db-plate-mesa .db-img { object-position: 45% 70%; }
+  .db-plate-bandeja { grid-column: 2 / -1; }
+  .db-round { border-radius: 50%; aspect-ratio: 1; box-shadow: 0 1.5rem 2.5rem -1.5rem #2a160966; }
+  .db-round .db-img { scale: 1.1; }
+  .db-plate-bandeja figcaption { text-align: right; }
+  .db-plate-costillas { grid-column: 1 / 10; }
+  .db-plate-costillas .db-photo { aspect-ratio: 4 / 4.6; }
+
+  /* Hot counter */
+  .db-counter { display: grid; grid-template-columns: repeat(12, 1fr); gap: 2.5rem .75rem; padding-top: 0; }
+  .db-counter-copy { grid-column: 1 / -1; }
   .db-plate-mostrador { grid-column: 1 / -1; }
-  .db-plate-mostrador .db-frame { aspect-ratio: 4 / 3; }
-  .db-plate-mostrador .db-img { object-position: 50% 50%; }
-  .db-plate-arroz { grid-column: 6 / -1; margin-top: -6.5rem; position: relative; }
-  .db-plate-arroz .db-frame { aspect-ratio: 3 / 4; border: .5rem solid var(--paper); }
+  .db-plate-mostrador .db-photo { aspect-ratio: 4 / 3; }
+  .db-plate-arroz { grid-column: 5 / -1; margin-top: -1rem; }
+  .db-plate-arroz .db-photo { aspect-ratio: 4 / 4.4; }
   .db-plate-arroz .db-img { object-position: 45% 40%; }
 
-  /* 03 voices */
+  /* Reviews */
   .db-voices { padding-top: 0; }
-  .db-voices .db-h2 b { font-weight: 350; }
-  .db-voice-list { margin-top: 2.5rem !important; border-top: 1px solid var(--ink); }
-  .db-voice-list li { padding: 1.75rem 0; border-bottom: 1px solid var(--rule); }
-  .db-voice-list blockquote p { font-family: var(--serif); font-weight: 380; font-size: clamp(1.3rem, 5.4vw, 1.75rem); line-height: 1.25; letter-spacing: -.015em; }
-  .db-who { margin-top: .8rem !important; font-size: .82rem; color: var(--muted); }
+  .db-voices .db-h2 b { font-weight: 400; color: var(--toast); }
+  .db-voice-list { margin-top: 2.25rem !important; display: grid; gap: 1.1rem; }
+  .db-voice {
+    position: relative;
+    padding: 1.4rem 4.5rem 1.4rem 1.4rem;
+    border-radius: 1.4rem;
+    background: var(--flour-2);
+    -webkit-mask-image: radial-gradient(circle 2.6rem at calc(100% + .3rem) -.3rem, #0000 96%, #000 100%), radial-gradient(circle .85rem at calc(100% - 2.1rem) 1rem, #0000 96%, #000 100%), radial-gradient(circle .85rem at calc(100% - 1.25rem) 2.05rem, #0000 96%, #000 100%), radial-gradient(circle .85rem at calc(100% - .1rem) 2.4rem, #0000 96%, #000 100%);
+    mask-image: radial-gradient(circle 2.6rem at calc(100% + .3rem) -.3rem, #0000 96%, #000 100%), radial-gradient(circle .85rem at calc(100% - 2.1rem) 1rem, #0000 96%, #000 100%), radial-gradient(circle .85rem at calc(100% - 1.25rem) 2.05rem, #0000 96%, #000 100%), radial-gradient(circle .85rem at calc(100% - .1rem) 2.4rem, #0000 96%, #000 100%);
+    -webkit-mask-composite: source-in;
+    mask-composite: intersect;
+  }
+  .db-voice:nth-child(2) { background: #f8dc95; }
+  .db-voice:nth-child(3) { background: #f3c98a; }
+  .db-voice blockquote p { font-size: 1.15rem; line-height: 1.42; font-weight: 500; }
+  .db-who { margin-top: .75rem !important; font-weight: 700; font-size: .92rem; }
 
-  /* 04 hours */
-  .db-hours-sec { padding-top: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 2.5rem; }
-  .db-hours-sec > * { min-width: 0; }
+  /* Hours */
+  .db-hours-sec { padding-top: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 2.25rem; }
   .db-five {
-    margin-top: 1rem !important;
-    font-family: var(--serif);
-    font-weight: 250;
-    font-variation-settings: 'opsz' 144;
-    font-size: clamp(7rem, 42vw, 17rem);
-    line-height: .8;
-    letter-spacing: -.045em;
-    color: var(--ink);
+    margin-top: .5rem !important;
+    font-family: var(--display);
+    font-weight: 400;
+    font-size: clamp(6.5rem, 38vw, 15rem);
+    line-height: .9;
+    color: var(--crust);
+  }
+  .db-five span { font-size: .32em; color: var(--toast); }
+  .db-hours-lede { margin-top: 1rem !important; max-width: 34ch; font-size: 1.1rem; color: var(--muted); }
+  /* The loaf: pan de agua sliced into the week */
+  .db-loaf { position: relative; max-width: 26rem; width: 100%; margin-inline: auto; padding-inline: .6rem; }
+  .db-loaf-label { margin: 0 0 1rem !important; font-size: .95rem; color: var(--muted); text-align: center; }
+  .db-loaf-label b { display: block; font-family: var(--display); font-weight: 400; font-size: 1.5rem; color: var(--crust); }
+  .db-heel {
+    height: 3.2rem;
+    background:
+      radial-gradient(ellipse 34% 26% at 50% 70%, #f6cf6a99, transparent 70%),
+      linear-gradient(var(--gold), #c47a26);
+    box-shadow: inset 0 0 0 .3rem var(--crust);
+  }
+  .db-heel-top { border-radius: 50% 50% .6rem .6rem / 100% 100% .6rem .6rem; position: relative; }
+  /* the one long score a pan de agua carries */
+  .db-heel-top::after {
+    content: ''; position: absolute; left: 22%; right: 22%; top: 46%; height: .45rem;
+    border-radius: 999px; background: #f6cf6a; box-shadow: inset 0 2px 0 #8a451066; rotate: -4deg;
+  }
+  .db-heel-end {
+    border-radius: .6rem .6rem 50% 50% / .6rem .6rem 100% 100%;
+    margin-top: .45rem;
+    /* somebody already had the cantito */
+    -webkit-mask:
+      radial-gradient(circle 1.7rem at calc(100% - 3rem) -.3rem, #0000 96%, #000 100%),
+      radial-gradient(circle .52rem at calc(100% - 3rem) 1.4rem, #0000 96%, #000 100%),
+      radial-gradient(circle .52rem at calc(100% - 3.85rem) 1.17rem, #0000 96%, #000 100%),
+      radial-gradient(circle .52rem at calc(100% - 2.15rem) 1.17rem, #0000 96%, #000 100%);
+    -webkit-mask-composite: source-in;
+    mask:
+      radial-gradient(circle 1.7rem at calc(100% - 3rem) -.3rem, #0000 96%, #000 100%),
+      radial-gradient(circle .52rem at calc(100% - 3rem) 1.4rem, #0000 96%, #000 100%),
+      radial-gradient(circle .52rem at calc(100% - 3.85rem) 1.17rem, #0000 96%, #000 100%),
+      radial-gradient(circle .52rem at calc(100% - 2.15rem) 1.17rem, #0000 96%, #000 100%);
+    mask-composite: intersect;
+  }
+  .db-slices { list-style: none; padding: 0; margin: 0 !important; display: grid; }
+  .db-slice {
+    position: relative;
     display: flex;
-    align-items: flex-start;
+    align-items: center;
+    justify-content: space-between;
+    gap: .75rem;
+    min-height: 3.5rem;
+    margin-top: .45rem;
+    padding: .8rem 1.4rem;
+    border-radius: 1.1rem;
+    background:
+      radial-gradient(circle at 18% 35%, #e9d3ab 0 .14rem, transparent .16rem) 0 0 / 2.3rem 1.6rem,
+      radial-gradient(circle at 70% 70%, #ead6b1 0 .1rem, transparent .12rem) 0 0 / 1.7rem 1.3rem,
+      #fdf7ec;
+    box-shadow: inset 0 0 0 .3rem var(--crust), inset 0 0 0 .55rem #e0a45a, 0 .25rem 0 #2a160914;
+    font-variant-numeric: tabular-nums;
+    rotate: calc((var(--i) - 3) * .5deg);
+    transition: translate .45s cubic-bezier(.3, 1.5, .5, 1), margin .45s ease;
   }
-  .db-five span { color: var(--rule); margin-left: .04em; }
-  .db-five em { font-style: italic; font-weight: 400; font-size: .17em; letter-spacing: 0; color: var(--caramel); margin: .35em 0 0 .3em; }
-  .db-hours-lede { margin-top: 1.5rem !important; max-width: 32ch; color: var(--muted); }
-  .db-status-big { margin-top: 1.25rem !important; font-size: .95rem; }
-  .db-hours { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
-  .db-hours tr { border-bottom: 1px solid var(--rule); }
-  .db-hours tr:first-child { border-top: 1px solid var(--ink); }
-  .db-hours th, .db-hours td { padding: 1rem 0; text-align: left; font-weight: 400; vertical-align: baseline; }
-  .db-hours th { font-family: var(--serif); font-style: italic; font-size: 1.25rem; white-space: nowrap; padding-right: .75rem; }
-  .db-dots { width: 100%; background: radial-gradient(circle, var(--rule) 1px, transparent 1.5px) 0 72% / 7px 7px repeat-x; }
-  .db-time { white-space: nowrap; padding-left: .75rem !important; text-align: right !important; font-size: .95rem; }
-  .db-today { display: none; font-family: var(--sans); font-style: normal; font-size: .7rem; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: var(--caramel); }
-  .db-hours tr.is-today .db-today { display: inline; }
-  .db-hours tr.is-today th, .db-hours tr.is-today .db-time { color: var(--caramel); font-weight: 600; }
-
-  /* 05 where */
-  .db-where { padding-top: 0; }
-  .db-where-road {
-    margin-top: 1.5rem !important;
-    font-family: var(--serif);
-    font-weight: 300;
-    font-variation-settings: 'opsz' 144;
-    font-size: clamp(5rem, 28vw, 12rem);
-    line-height: .85;
-    letter-spacing: -.06em;
+  .db-slice-day { font-weight: 800; font-size: 1.05rem; }
+  .db-slice-time { white-space: nowrap; font-weight: 500; }
+  .db-slice-sun .db-slice-time::first-letter { font-weight: 800; color: var(--crust); }
+  .db-today {
+    display: none;
+    position: absolute;
+    right: -.55rem;
+    top: -.75rem;
+    padding: .1rem .6rem;
+    border-radius: 999px;
+    background: var(--toast);
+    color: var(--butter);
+    font-family: var(--display);
+    font-weight: 400;
+    font-size: .95rem;
+    rotate: 6deg;
   }
-  .db-where-road em { font-style: italic; color: var(--caramel); }
-  .db-where address { margin-top: 1.25rem; font-size: 1.15rem; line-height: 1.45; }
-  .db-where-links { margin-top: 2rem; display: flex; flex-wrap: wrap; gap: 1rem 1.75rem; align-items: center; }
-  .db-ig { font-weight: 700; font-size: .95rem; text-decoration: none; border-bottom: 1px solid var(--ink); padding: .6rem 0 .2rem; }
-  .db-ig:hover { color: var(--caramel); border-color: var(--caramel); }
+  .db-slice.is-today {
+    translate: .7rem 0;
+    background: radial-gradient(ellipse 30% 40% at 50% 50%, #fff4c4, transparent 75%), var(--butter);
+    color: var(--toast);
+    z-index: 1;
+  }
+  .db-slice.is-today .db-today { display: block; }
+  .db-loaf-note { margin: 1rem 0 0 !important; text-align: center; font-size: .95rem; color: var(--muted); }
+  .db-loaf-note b { color: var(--crust); }
+  /* the loaf arrives whole, then the knife goes through */
+  .js .db-loaf.reveal .db-slice { margin-top: 0; }
+  .js .db-loaf.reveal.is-in .db-slice { margin-top: .45rem; }
 
   /* Last call */
   .db-last {
-    background: var(--ink);
-    color: var(--paper);
+    position: relative;
+    padding: clamp(6rem, 18vw, 9rem) var(--gut) clamp(4.5rem, 12vw, 7rem);
+    background: var(--toast);
+    color: var(--flour);
     text-align: center;
-    padding: clamp(5rem, 16vw, 9rem) var(--gut);
   }
-  .db-last h2 {
-    font-family: var(--serif);
-    font-weight: 300;
-    font-variation-settings: 'opsz' 144;
-    font-size: clamp(3.4rem, 17vw, 8rem);
-    line-height: .9;
-    letter-spacing: -.05em;
-  }
-  .db-last h2 em { font-style: italic; color: var(--glaze); }
-  .db-last > p { margin-top: 1.25rem; color: #d9cbb6; }
-  .db-actions-last { margin: 2.25rem auto 0; max-width: 30rem; grid-template-columns: 1fr; }
-  .db-btn-caramel { background: var(--glaze); color: var(--ink) !important; }
-  .db-btn-caramel:hover { background: var(--paper); }
-  .db-btn-ghost { border: 1px solid #f4ecdf80; color: var(--paper) !important; }
-  .db-btn-ghost:hover { border-color: var(--paper); }
+  .db-last-h { font-family: var(--display); font-weight: 400; font-size: clamp(3rem, 15vw, 7.5rem); line-height: 1; text-wrap: balance; }
+  .db-last-h span { color: var(--gold); }
+  .db-where { margin-top: 1.5rem; display: grid; gap: .2rem; font-size: 1.1rem; color: #ecdcc2; }
+  .db-where b { font-family: var(--display); font-weight: 400; font-size: 2.2rem; line-height: 1.1; color: var(--flour); }
+  .db-cta-last { margin: 2rem auto 0; max-width: 30rem; grid-template-columns: 1fr; }
+  .db-ig { display: inline-flex; align-items: center; min-height: 44px; margin-top: 1.25rem; font-weight: 700; text-underline-offset: .25em; }
 
-  /* Slim call bar (phones) */
+  /* Call bar (phones) */
   .db-bar { display: none; }
   .js .db-bar {
     position: fixed;
-    z-index: 20;
+    z-index: 30;
     left: .75rem;
     right: .75rem;
     bottom: calc(.75rem + env(safe-area-inset-bottom));
     display: grid;
     grid-template-columns: 1fr 1fr;
-    background: var(--ink);
-    border-radius: 999px;
+    gap: .3rem;
     padding: .3rem;
-    box-shadow: 0 1rem 2rem -1rem #1e1511aa;
-    translate: 0 160%;
-    transition: translate .5s cubic-bezier(.2, .8, .2, 1);
+    border-radius: 999px;
+    background: var(--toast);
+    box-shadow: 0 1rem 2rem -1rem #2a1609aa;
+    translate: 0 170%;
+    transition: translate .45s cubic-bezier(.2, .8, .2, 1);
   }
   .js .db-bar.is-on { translate: 0 0; }
-  .db-bar a {
-    min-height: 2.9rem;
-    display: grid;
-    place-items: center;
-    border-radius: 999px;
-    color: var(--paper) !important;
-    text-decoration: none;
-    font-weight: 700;
-    font-size: .95rem;
-  }
-  .db-bar a:first-child { background: var(--glaze); color: var(--ink) !important; }
+  .db-bar a { display: grid; place-items: center; min-height: 2.9rem; border-radius: 999px; font-weight: 700; text-decoration: none; color: var(--flour) !important; }
+  .db-bar a:first-child { background: var(--butter); color: var(--toast) !important; }
 
-  /* The Demo layout's footer, in this page's ink and paper */
+  /* The Demo layout's footer, toasted */
   .demo-footer {
-    background: var(--ink, #1e1511);
-    background: #1e1511;
-    color: #d9cbb6;
+    background: #2a1609;
+    color: #ecdcc2;
     padding: 2.25rem 1.5rem calc(6rem + env(safe-area-inset-bottom));
     text-align: center;
-    font-family: 'Manrope', system-ui, sans-serif;
-    font-size: .82rem;
+    font-family: 'Bricolage Grotesque', system-ui, sans-serif;
+    font-size: .88rem;
     line-height: 1.5;
-    border-top: 1px solid #3a2d25;
+    border-top: 1px solid #4a2c17;
   }
   .demo-footer p { margin: 0 auto; max-width: 38rem; }
   .demo-footer p + p { margin-top: .75rem; }
-  .demo-footer a { color: #e2a45c; }
+  .demo-footer a { color: #f6cf6a; }
 
-  /* Motion: content is visible unless the script is there to show it */
-  .js .db-in { animation: db-up 1.1s cubic-bezier(.16, 1, .3, 1) both; animation-delay: calc(var(--d, 0) * 90ms + 100ms); }
-  .js .db-line .db-in { animation-name: db-line; }
+  /* Motion */
+  .js .db-in { animation: db-up .9s cubic-bezier(.2, 1.2, .4, 1) both; animation-delay: calc(var(--d, 0) * 80ms + 80ms); }
   @keyframes db-up { from { opacity: 0; translate: 0 1.25rem; } to { opacity: 1; translate: 0 0; } }
-  @keyframes db-line { from { translate: 0 105%; } to { translate: 0 0; } }
-  .js .db-arch { animation: db-wipe 1.5s cubic-bezier(.7, 0, .2, 1) .35s both; }
-  @keyframes db-wipe { from { clip-path: inset(100% 0 0 0); } to { clip-path: inset(0 0 0 0); } }
-  .js .db-arch-img { animation: db-settle 2.2s cubic-bezier(.16, 1, .3, 1) .35s both; }
-  @keyframes db-settle { from { scale: 1.18; } to { scale: 1; } }
-  .js .db-seal { animation: db-up 1s cubic-bezier(.16, 1, .3, 1) 1.2s both; }
-  .db-seal-spin { animation: db-turn 40s linear infinite; }
-  @keyframes db-turn { to { rotate: 360deg; } }
-  .db-marquee-track { animation: db-slide 60s linear infinite; }
-  @keyframes db-slide { to { translate: -33.333% 0; } }
-
-  .js .reveal { opacity: 0; translate: 0 1.75rem; transition: opacity 1s ease, translate 1.1s cubic-bezier(.16, 1, .3, 1); transition-delay: calc(var(--i, 0) * 90ms); }
+  .js .reveal { opacity: 0; translate: 0 1.75rem; transition: opacity .8s ease, translate .9s cubic-bezier(.2, 1, .4, 1); transition-delay: calc(var(--i, 0) * 90ms); }
   .js .reveal.is-in { opacity: 1; translate: 0 0; }
-  .js .db-plate.reveal .db-frame, .js .db-plate.reveal .db-round { clip-path: inset(12% 0 0 0); transition: clip-path 1.3s cubic-bezier(.7, 0, .2, 1); }
-  .js .db-plate.reveal.is-in .db-frame, .js .db-plate.reveal.is-in .db-round { clip-path: inset(0 0 0 0); }
-  .js .db-plate.reveal .db-round { clip-path: circle(38% at 50% 50%); }
-  .js .db-plate.reveal.is-in .db-round { clip-path: circle(50% at 50% 50%); }
 
-  /* The signature: the round tray turns as it passes */
-  @supports (animation-timeline: view()) {
-    .db-spin { animation: db-tray linear both; animation-timeline: view(); }
-    @keyframes db-tray { from { rotate: -28deg; } to { rotate: 28deg; } }
-  }
+  /* The signature: the bites are taken as each photo comes in */
+  .db-biting .db-bite-box:not(.is-bitten) .db-bite-anim { --b1: 0; --b2: 0; }
+  .db-biting .db-bite-anim { transition: --b1 .16s cubic-bezier(.6, 0, .9, .4) .05s, --b2 .16s cubic-bezier(.6, 0, .9, .4) .6s; }
+  .db-biting .db-bite-box .db-bite-anim .db-img { transition: scale .3s ease .05s; }
+  .db-biting .db-bite-box.is-bitten .db-bite-anim:not(.db-round) .db-img { animation: db-jolt .9s ease .05s; }
+  @keyframes db-jolt { 0%, 100% { scale: 1; } 12% { scale: 1.025; } 30% { scale: 1; } 66% { scale: 1.025; } 80% { scale: 1; } }
+  .db-biting .db-bite-box:not(.is-bitten) .db-nam { opacity: 0; scale: .3; }
+  .db-nam { transition: opacity .3s ease .7s, scale .5s cubic-bezier(.3, 1.6, .5, 1) .7s; }
 
   @media (min-width: 30rem) {
-    .db-mast-call { display: inline-flex; }
+    .db-top-call { display: inline-flex; }
+  }
+
+  @media (min-width: 48rem) {
+    .db-breads { grid-template-columns: repeat(3, 1fr); }
+    .db-voice-list { grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
   }
 
   @media (min-width: 60rem) {
     .db-bar, .js .db-bar { display: none; }
     .demo-footer { padding-bottom: 2.5rem; }
-    .db-mast { padding-top: 1.5rem; }
-    .db-hero {
-      grid-template-columns: repeat(12, 1fr);
-      gap: 0 2rem;
-      align-items: end;
-      padding-top: 3rem;
-    }
-    .db-hero-copy { grid-column: 1 / 8; padding-bottom: 2rem; }
-    .db-hero-fig { grid-column: 8 / -1; }
-    .db-name { font-size: clamp(7rem, 13vw, 12.5rem); }
-    .db-arch { aspect-ratio: 4 / 5.2; }
-    .db-seal { left: -4.5rem; right: auto; top: 3rem; width: 10rem; }
 
-    .db-quote { display: grid; grid-template-columns: repeat(12, 1fr); gap: 0 2rem; }
-    .db-quote .db-num { grid-column: 1 / -1; }
-    .db-pull { grid-column: 2 / 12; }
+    .db-hero { grid-template-columns: 1.05fr 1fr; gap: 3.5rem; align-items: center; padding-top: 2.5rem; min-height: min(calc(100svh - 5rem), 52rem); }
+    .db-name-dos, .db-name-bocas { font-size: clamp(7rem, 11.5vw, 10.5rem); }
+    .db-hero-photo { aspect-ratio: 4 / 4.6; }
+    .db-nam { width: 5.6rem; height: 5.6rem; font-size: 1.4rem; right: -1.4rem; }
 
-    .db-sec-head { display: grid; grid-template-columns: repeat(12, 1fr); gap: 0 2rem; }
-    .db-sec-head .db-num { grid-column: 1 / -1; }
-    .db-sec-head .db-h2 { grid-column: 1 / 10; }
-    .db-plates { gap: 0 2rem; margin-top: 4rem; }
-    .db-plate-rollos { grid-column: 1 / 7; grid-row: 1 / 3; align-self: start; position: sticky; top: 3rem; }
-    .db-plate-mostrador .db-cap { max-width: none; flex-direction: row; gap: .75rem; }
-    .db-plate-bandeja { grid-column: 8 / 13; grid-row: 1; margin-top: 4rem; }
-    .db-plate-costillas { grid-column: 8 / 12; grid-row: 2; margin-top: 4rem; align-self: start; }
-    .db-plate-rollos .db-frame { aspect-ratio: 4 / 5.4; }
+    .db-vitrina { display: grid; grid-template-columns: repeat(12, 1fr); column-gap: 2rem; }
+    .db-vitrina > .db-chip { grid-column: 1 / -1; justify-self: start; }
+    .db-vitrina > .db-h2, .db-vitrina > .db-sub { grid-column: 1 / 8; }
+    .db-plates { grid-column: 1 / -1; gap: 0 2rem; margin-top: 3.5rem; }
+    .db-plate-mesa { grid-column: 1 / 8; grid-row: 1 / 3; }
+    .db-plate-mesa .db-photo { aspect-ratio: 4 / 4.9; }
+    .db-plate-mesa .db-img { object-position: 38% 60%; }
+    .db-plate-bandeja { grid-column: 8 / 13; grid-row: 1; margin-top: -9rem; }
+    .db-plate-costillas { grid-column: 9 / 13; grid-row: 2; margin-top: 2.5rem; }
+    .db-plate-costillas .db-photo { aspect-ratio: 4 / 3.6; }
 
-    .db-counter { gap: 0 2rem; }
-    .db-counter-text { grid-column: 1 / 5; align-self: start; padding-top: 2rem; }
+    .db-counter { gap: 0 2rem; align-items: end; }
+    .db-counter-copy { grid-column: 1 / 5; align-self: start; padding-top: 2rem; }
+    .db-counter .db-h2 { font-size: clamp(2.6rem, 5vw, 4.4rem); }
     .db-plate-mostrador { grid-column: 5 / 11; grid-row: 1; }
-    .db-plate-arroz { grid-column: 10 / 13; grid-row: 1; margin-top: 0; align-self: end; translate: 0 4rem; }
+    .db-plate-arroz { grid-column: 10 / 13; grid-row: 1; margin-top: 0; translate: 0 4rem; position: relative; }
 
-    .db-voices .db-h2 { grid-column: 1 / 11; }
-    .db-voice-list { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0 2rem; border-top: 0; }
-    .db-voice-list li { border-top: 1px solid var(--ink); border-bottom: 0; padding-top: 2rem; }
-
-    .db-hours-sec { grid-template-columns: repeat(12, 1fr); gap: 0 2rem; align-items: end; }
+    .db-hours-sec { grid-template-columns: repeat(12, 1fr); gap: 0 2rem; align-items: center; }
     .db-hours-head { grid-column: 1 / 7; }
-    .db-hours { grid-column: 8 / 13; }
-    .db-five { font-size: clamp(12rem, 22vw, 20rem); }
+    .db-loaf { grid-column: 8 / 13; }
 
-    .db-where { display: grid; grid-template-columns: repeat(12, 1fr); gap: 0 2rem; align-items: end; }
-    .db-where .db-num { grid-column: 1 / -1; }
-    .db-where-road { grid-column: 1 / 8; }
-    .db-where address { grid-column: 8 / 13; font-size: 1.35rem; }
-    .db-where-links { grid-column: 8 / 13; }
-
-    .db-actions-last { grid-template-columns: 1fr 1fr; }
+    .db-cta-last { grid-template-columns: 1fr 1fr; }
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .js .db-in, .js .db-arch, .js .db-arch-img, .js .db-seal, .db-seal-spin, .db-marquee-track, .db-spin { animation: none !important; }
-    .js .reveal, .js .db-plate.reveal .db-frame, .js .db-plate.reveal .db-round { opacity: 1; translate: none; clip-path: none; transition: none; }
-    .db-marquee-track { flex-wrap: wrap; width: auto; justify-content: center; padding-inline: var(--gut); }
-    .db-marquee-track span:nth-child(n + 6) { display: none; }
-    .js .db-bar { transition: none; }
-    .db-btn { transition: none; }
+    .js .db-in, .db-crumbs i, .db-bite-anim .db-img { animation: none !important; }
+    .js .reveal { opacity: 1; translate: none; transition: none; }
+    .db-bite-anim, .db-nam, .db-btn, .js .db-bar, .db-slice { transition: none !important; }
+    .js .db-loaf.reveal .db-slice { margin-top: .45rem; }
   }
 </style>

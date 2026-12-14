@@ -1,0 +1,51 @@
+---
+/* Sabana's drawn burger, layer by layer. The underscore keeps Astro from
+   making this file a page. Every layer is its own <g class="ly" data-n="…">,
+   bottom (1) to top (5), so the page can drop them in one at a time.
+   The buns take their colour from --bun, set on any parent. */
+interface Props {
+  class?: string;
+  title?: string;
+}
+const { class: cls = '', title } = Astro.props;
+---
+<svg class={`sb-burger ${cls}`} viewBox="0 0 400 372" role={title ? 'img' : undefined} aria-hidden={title ? undefined : 'true'} aria-label={title}>
+  <ellipse class="sb-b-plate" cx="200" cy="352" rx="176" ry="14" />
+  <g class="sb-b-ghost">
+    <path d="M42 290 H358 Q366 290 363 304 Q354 348 304 350 H96 Q46 348 37 304 Q34 290 42 290 Z" />
+    <path d="M30 270 Q30 242 64 242 H336 Q370 242 370 270 Q370 298 336 298 H64 Q30 298 30 270 Z" />
+    <path d="M38 214 Q28 214 30 200 Q42 62 200 58 Q358 62 370 200 Q372 214 362 214 Z" />
+  </g>
+  <g class="sb-b-stack">
+    <g class="ly" data-n="1">
+      <path class="sb-b-bun" d="M42 290 H358 Q366 290 363 304 Q354 348 304 350 H96 Q46 348 37 304 Q34 290 42 290 Z" />
+      <path class="sb-b-shine" d="M78 308 Q84 326 108 330" />
+    </g>
+    <g class="ly" data-n="2">
+      <path class="sb-b-patty" d="M30 270 Q30 242 64 242 H336 Q370 242 370 270 Q370 298 336 298 H64 Q30 298 30 270 Z" />
+      <path class="sb-b-grill" d="M78 262 h26 M142 280 h30 M214 260 h26 M282 282 h30 M318 258 h16" />
+    </g>
+    <g class="ly" data-n="3">
+      <path class="sb-b-cheese" d="M38 228 H362 L356 248 H330 Q326 286 312 248 H246 Q242 272 230 248 H146 Q140 294 124 248 H50 Z" />
+    </g>
+    <g class="ly" data-n="4">
+      <path class="sb-b-lettuce" d="M24 206 H376 L380 222 q-17.4 30 -34.8 0 q-17.4 30 -34.8 0 q-17.4 30 -34.8 0 q-17.4 30 -34.8 0 q-17.4 30 -34.8 0 q-17.4 30 -34.8 0 q-17.4 30 -34.8 0 q-17.4 30 -34.8 0 q-17.4 30 -34.8 0 q-17.4 30 -34.8 0 Z" />
+    </g>
+    <g class="ly" data-n="5">
+      <path class="sb-b-bun" d="M38 214 Q28 214 30 200 Q42 62 200 58 Q358 62 370 200 Q372 214 362 214 Z" />
+      <path class="sb-b-shine sb-b-shine-top" d="M92 128 Q118 94 168 82" />
+      <g class="sb-b-seeds">
+        <ellipse cx="128" cy="116" rx="8" ry="4" transform="rotate(-30 128 116)" />
+        <ellipse cx="182" cy="92" rx="8" ry="4" transform="rotate(-8 182 92)" />
+        <ellipse cx="240" cy="96" rx="8" ry="4" transform="rotate(14 240 96)" />
+        <ellipse cx="292" cy="124" rx="8" ry="4" transform="rotate(32 292 124)" />
+        <ellipse cx="160" cy="150" rx="8" ry="4" transform="rotate(-16 160 150)" />
+        <ellipse cx="216" cy="136" rx="8" ry="4" transform="rotate(4 216 136)" />
+        <ellipse cx="266" cy="166" rx="8" ry="4" transform="rotate(22 266 166)" />
+        <ellipse cx="102" cy="172" rx="8" ry="4" transform="rotate(-38 102 172)" />
+        <ellipse cx="318" cy="176" rx="8" ry="4" transform="rotate(38 318 176)" />
+        <ellipse cx="206" cy="182" rx="8" ry="4" transform="rotate(-4 206 182)" />
+      </g>
+    </g>
+  </g>
+</svg>

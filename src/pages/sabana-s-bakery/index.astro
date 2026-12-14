@@ -1,16 +1,20 @@
 ---
 /* The Demo for Sabana's Bakery: https://demo.esensee.app/sabana-s-bakery/
 
-   Everything this Demo needs lives in this folder: its page and its styles
-   (the <style> below). The business has posted no photos we can use, so the
-   page has none: it is set in type and drawn ornament.
+   Everything this Demo needs lives in this folder: this page, its styles (the
+   <style> below) and its drawn burger (_Burger.astro). The business has posted
+   no photos we can use, so the page has none: it is drawn.
 
-   The look: "pan azul". A cobalt ground with cream type, after the blue bun a
-   reviewer got, Instrument Serif's tall italics over Hanken Grotesk, and a
-   menu set like a printed card. Its signature: a drawn seal whose burger bun
-   slowly changes colour, as the bread there does, and a week of opening hours
-   drawn as bars (Friday and Saturday reach further). */
+   The idea: "arma la burger". Sabana's is known for burgers on bread it bakes
+   itself, in colours (a reviewer got "el pan azul"). So the page is a stack:
+   every section is a layer with a rounded bun edge and a different bun colour
+   (azul, crema, amarillo, rosa, verde), set in Bagel Fat One over Fredoka.
+   Its signature: as you scroll, a big drawn burger builds itself layer by
+   layer (pan, carne, queso, lechuga, pan), each landing with a bounce, and at
+   the top you choose the colour of your bun. With reduced motion or no
+   script, the burger is simply whole. */
 import Demo from '../../layouts/Demo.astro';
+import Burger from './_Burger.astro';
 
 const tel = 'tel:+17877480185';
 const phone = '(787) 748-0185';
@@ -19,219 +23,302 @@ const facebook = 'https://www.facebook.com/p/Sabanas-Bakery-100064319035134/';
 
 /* Google Business Profile hours. day: 0 is Sunday, like Date.getDay(). */
 const hours = [
-  { day: 1, name: 'Lunes', short: 'L', open: 6, close: 20 },
-  { day: 2, name: 'Martes', short: 'M', open: 6, close: 20 },
-  { day: 3, name: 'Miércoles', short: 'M', open: 6, close: 20 },
-  { day: 4, name: 'Jueves', short: 'J', open: 6, close: 20 },
-  { day: 5, name: 'Viernes', short: 'V', open: 6, close: 22 },
-  { day: 6, name: 'Sábado', short: 'S', open: 6, close: 22 },
-  { day: 0, name: 'Domingo', short: 'D', open: 6, close: 20 },
+  { day: 1, name: 'Lunes', open: 6, close: 20 },
+  { day: 2, name: 'Martes', open: 6, close: 20 },
+  { day: 3, name: 'Miércoles', open: 6, close: 20 },
+  { day: 4, name: 'Jueves', open: 6, close: 20 },
+  { day: 5, name: 'Viernes', open: 6, close: 22 },
+  { day: 6, name: 'Sábado', open: 6, close: 22 },
+  { day: 0, name: 'Domingo', open: 6, close: 20 },
 ];
 const clock = (h: number) => `${h > 12 ? h - 12 : h}:00 ${h >= 12 ? 'p.m.' : 'a.m.'}`;
-const short = (h: number) => `${h > 12 ? h - 12 : h}`;
 
-/* The card: only what its Google reviews name. */
-const carta = [
-  { item: 'Hamburguesas en pan de colores', note: 'Pan hecho por ellos mismos · de tripleta o de mozzarella' },
-  { item: 'Quesitos', note: '«Súper blanditos, cremosos y ricos»' },
-  { item: 'Desayunos y café', note: 'Desde las 6:00 a.m., todos los días' },
-  { item: 'Comida criolla y frituras', note: 'Para el almuerzo' },
-  { item: 'Alitas con tostones', note: '«De la vida», según una reseña' },
-  { item: 'Dulces de repostería', note: '«Buenos dulces»' },
+/* The build: one step per layer. Only what its Google reviews say. */
+const steps = [
+  { n: 1, layer: 'El pan', head: 'Primero, el pan.', text: 'Lo hacen ellos mismos, ahí en la panadería. Nada de pan de bolsa.' },
+  { n: 2, layer: 'La carne', head: 'La carne.', text: 'Hay hamburguesa de tripleta…', quote: '“Tienen disponible la hamburguesa de tripleta y también de mozzarella con precios accesibles.”' },
+  { n: 3, layer: 'El queso', head: '…o de mozzarella.', text: 'Tú escoges. Las dos salen con el pan de la casa.' },
+  { n: 4, layer: 'La lechuga', head: 'Todo fresco.', quote: '“Todos los ingredientes frescos y en su punto.”' },
+  { n: 5, layer: 'El pan de arriba', head: '¿Y el pan de arriba?', text: 'Sale en colores. A Mary le tocó azul. ¿Qué color te toca a ti?' },
+];
+
+const buns = [
+  { name: 'Azul', color: '#5b8cff' },
+  { name: 'Rosa', color: '#ff86bf' },
+  { name: 'Verde', color: '#5fdc95' },
+  { name: 'Dorado', color: '#f6b748' },
+];
+
+/* "Y no es solo burger": only what the reviews name. */
+const menu = [
+  { item: 'Hamburguesas', note: 'De tripleta o de mozzarella, en pan de colores.', tone: 'azul' },
+  { item: 'Desayunos y café', note: 'Abren a las 6 a.m., todos los días.', tone: 'crema' },
+  { item: 'Quesitos', note: '«Súper blanditos, cremosos y ricos»', tone: 'rosa' },
+  { item: 'Alitas con tostones', note: '«De la vida»', tone: 'verde' },
+  { item: 'Comida criolla', note: 'Para el almuerzo.', tone: 'crema' },
+  { item: 'Frituras', note: 'Pa’ picar.', tone: 'azul' },
+  { item: 'Dulces de repostería', note: '«Buenos dulces»', tone: 'rosa' },
+  { item: 'Pan', note: 'Hecho por ellos mismos.', tone: 'verde' },
 ];
 ---
 <Demo
   business="Sabana's Bakery"
-  description="Panadería en Quebrada Grande, Trujillo Alto: pan hecho allí, desayunos, café, comida criolla y hamburguesas en pan de colores."
+  description="Panadería en Quebrada Grande, Trujillo Alto: hamburguesas en pan de colores hecho allí, desayunos, café, comida criolla y dulces."
   lang="es"
-  brand="#1f3da8"
+  brand="#2a5bff"
 >
   <Fragment slot="head">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Hanken+Grotesk:wght@400..700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Fredoka:wght@400..700&display=swap" rel="stylesheet">
     <script is:inline>document.documentElement.classList.add('js');</script>
   </Fragment>
 
   <main class="sb">
-    <!-- Hero: cobalt -->
+    <!-- Hero: pan azul -->
     <header class="sb-hero">
       <div class="sb-top">
-        <p class="sb-status" data-status>Abre todos los días a las 6:00 a.m.</p>
         <a class="sb-top-call" href={tel}>{phone}</a>
       </div>
 
-      <div class="sb-hero-in">
-        <p class="sb-eyebrow sb-in" style="--d:0">Panadería <span aria-hidden="true">✦</span> Trujillo Alto</p>
+      <div class="sb-hero-copy">
+        <p class="sb-kicker sb-in" style="--d:0">Panadería · Trujillo Alto</p>
         <h1 class="sb-name">
-          <span class="sb-mask"><span class="sb-in" style="--d:1">Sabana’s</span></span>
-          <span class="sb-name-sub sb-in" style="--d:2">Bakery</span>
+          <span class="sb-name-big sb-in" style="--d:1">Sabana’s</span>
+          <span class="sb-name-tag sb-in" style="--d:2">Bakery</span>
         </h1>
-        <p class="sb-lede sb-in" style="--d:3">Pan hecho aquí. Hasta el de la hamburguesa, <em>y en colores.</em></p>
-        <div class="sb-cta sb-in" style="--d:4">
-          <a class="sb-btn sb-btn-cream" href={tel}>
+        <p class="sb-lede sb-in" style="--d:3">Hamburguesas en <b>pan de colores</b>. El pan lo hacen ellos.</p>
+        <div class="sb-cta sb-in" style="--d:4" data-hero-cta>
+          <a class="sb-btn sb-btn-yellow" href={tel}>
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>
             Llamar
           </a>
-          <a class="sb-btn sb-btn-line" href={maps} target="_blank" rel="noopener">
+          <a class="sb-btn sb-btn-cream" href={maps} target="_blank" rel="noopener">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>
             Cómo llegar
           </a>
         </div>
-        <p class="sb-rating sb-in" style="--d:5"><b>4.5</b> <span aria-hidden="true">★</span> <i aria-hidden="true"></i> 182 reseñas en Google</p>
+        <p class="sb-rating sb-in" style="--d:5"><b>4.5</b> <span class="sb-rating-stars" aria-hidden="true">★★★★★</span> <span>182 reseñas en Google</span></p>
       </div>
 
-      <figure class="sb-seal-fig sb-in" style="--d:3">
-        <svg class="sb-seal" viewBox="0 0 300 300" role="img" aria-labelledby="sb-seal-t">
-          <title id="sb-seal-t">Sello de Sabana’s Bakery: una hamburguesa dibujada cuyo pan cambia de color</title>
-          <defs><path id="sb-ring" d="M150 150m-121 0a121 121 0 1 1 242 0a121 121 0 1 1-242 0" /></defs>
-          <circle cx="150" cy="150" r="147" class="sb-seal-line" />
-          <circle cx="150" cy="150" r="103" class="sb-seal-line sb-thin" />
-          <g class="sb-seal-spin">
-            <text class="sb-seal-text"><textPath href="#sb-ring" textLength="756" lengthAdjust="spacing">Pan hecho aquí ✦ Quebrada Grande ✦ Trujillo Alto ✦</textPath></text>
-          </g>
-          <g class="sb-burger">
-            <path class="sb-bun" d="M94 160c0-38 25-60 56-60s56 22 56 60z" />
-            <g class="sb-seeds">
-              <ellipse cx="128" cy="128" rx="4" ry="2" transform="rotate(-25 128 128)" />
-              <ellipse cx="150" cy="118" rx="4" ry="2" />
-              <ellipse cx="172" cy="128" rx="4" ry="2" transform="rotate(25 172 128)" />
-              <ellipse cx="140" cy="142" rx="4" ry="2" transform="rotate(-10 140 142)" />
-              <ellipse cx="162" cy="143" rx="4" ry="2" transform="rotate(12 162 143)" />
+      <figure class="sb-hero-bun sb-in" style="--d:3">
+        <svg viewBox="0 0 420 292" aria-hidden="true">
+          <defs>
+            <g id="sb-hb-deco">
+              <path d="M92 128 Q118 94 168 82" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="10" stroke-linecap="round" />
+              <g fill="#fff4e0" stroke="#1b1340" stroke-width="2.5">
+                <ellipse cx="128" cy="116" rx="8" ry="4" transform="rotate(-30 128 116)" />
+                <ellipse cx="182" cy="92" rx="8" ry="4" transform="rotate(-8 182 92)" />
+                <ellipse cx="240" cy="96" rx="8" ry="4" transform="rotate(14 240 96)" />
+                <ellipse cx="292" cy="124" rx="8" ry="4" transform="rotate(32 292 124)" />
+                <ellipse cx="160" cy="150" rx="8" ry="4" transform="rotate(-16 160 150)" />
+                <ellipse cx="216" cy="136" rx="8" ry="4" transform="rotate(4 216 136)" />
+                <ellipse cx="266" cy="166" rx="8" ry="4" transform="rotate(22 266 166)" />
+                <ellipse cx="102" cy="172" rx="8" ry="4" transform="rotate(-38 102 172)" />
+                <ellipse cx="318" cy="176" rx="8" ry="4" transform="rotate(38 318 176)" />
+              </g>
             </g>
-            <path class="sb-leaf" d="M88 168q7-7 14 0t14 0 14 0 14 0 14 0 14 0 14 0 14 0 14 0" />
-            <rect class="sb-patty" x="92" y="176" width="116" height="15" rx="7.5" />
-            <path class="sb-bun" d="M94 198h112v4c0 13-9 20-22 20h-68c-13 0-22-7-22-20z" />
-          </g>
+          </defs>
+          <g class="sb-hb sb-hb-1" transform="translate(0 40) rotate(-14 112 80) scale(.56)"><path class="sb-hb-bun" style="fill:#ff86bf" d="M38 214 Q28 214 30 200 Q42 62 200 58 Q358 62 370 200 Q372 214 362 214 Z" /><use href="#sb-hb-deco" /></g>
+          <g class="sb-hb sb-hb-2" transform="translate(106 -4) scale(.56)"><path class="sb-hb-bun" style="fill:#5fdc95" d="M38 214 Q28 214 30 200 Q42 62 200 58 Q358 62 370 200 Q372 214 362 214 Z" /><use href="#sb-hb-deco" /></g>
+          <g class="sb-hb sb-hb-3" transform="translate(212 40) rotate(14 112 80) scale(.56)"><path class="sb-hb-bun" style="fill:#f6b748" d="M38 214 Q28 214 30 200 Q42 62 200 58 Q358 62 370 200 Q372 214 362 214 Z" /><use href="#sb-hb-deco" /></g>
+          <g class="sb-hb sb-hb-0" transform="translate(22 74) scale(.94)"><path class="sb-hb-bun" d="M38 214 Q28 214 30 200 Q42 62 200 58 Q358 62 370 200 Q372 214 362 214 Z" /><use href="#sb-hb-deco" /></g>
         </svg>
-        <figcaption>“A nosotros nos tocó el <em>pan azul</em>”</figcaption>
+        <figcaption><span>“A nosotros nos tocó el pan azul 💙”</span> <small>Mary V., en Google</small></figcaption>
       </figure>
+
+      <p class="sb-scroll" aria-hidden="true">Baja y ármala <span>↓</span></p>
     </header>
 
-    <!-- I. The card -->
-    <section class="sb-carta" aria-labelledby="sb-carta-h">
-      <p class="sb-roman reveal">I</p>
-      <h2 id="sb-carta-h" class="sb-h2 reveal">La <em>carta</em></h2>
-      <p class="sb-sub reveal">Lo que piden y celebran sus clientes en Google.</p>
-      <div class="sb-card reveal">
-        <svg class="sb-flourish" viewBox="0 0 160 20" aria-hidden="true"><path d="M2 10h56M102 10h56" /><path d="M80 3l7 7-7 7-7-7z" /><circle cx="64" cy="10" r="2" /><circle cx="96" cy="10" r="2" /></svg>
-        <ul class="sb-menu">
-          {carta.map((c) => (
-            <li>
-              <h3>{c.item}</h3>
-              <p>{c.note}</p>
+    <!-- The build: the burger stacks as you scroll -->
+    <section class="sb-layer sb-build" aria-labelledby="sb-build-h" data-build>
+      <div class="sb-build-head">
+        <p class="sb-chip">Capa por capa</p>
+        <h2 id="sb-build-h" class="sb-h2">Vamos a <span>armarla.</span></h2>
+      </div>
+
+      <div class="sb-build-grid">
+        <div class="sb-stage" data-stage data-layers="5" style="--bun:#5b8cff">
+          <div class="sb-stage-sun" aria-hidden="true"></div>
+          <Burger class="sb-stage-burger" title="Hamburguesa dibujada: pan, carne, queso, lechuga y pan" />
+          <p class="sb-counter" aria-hidden="true"><span data-count>5</span>/5 · <b data-layer-name>¡Lista!</b></p>
+        </div>
+
+        <ol class="sb-steps">
+          {steps.map((s) => (
+            <li class="sb-step" data-step={s.n}>
+              <div class="sb-card">
+                <p class="sb-card-n"><span>{s.n}</span> {s.layer}</p>
+                <h3>{s.head}</h3>
+                {s.text && <p>{s.text}</p>}
+                {s.quote && <blockquote><p>{s.quote}</p><footer>Mary V., en Google</footer></blockquote>}
+                {s.n === 5 && (
+                  <div class="sb-swatches" role="group" aria-label="Escoge el color del pan">
+                    {buns.map((b, i) => (
+                      <button type="button" class="sb-swatch" data-bun={b.color} aria-pressed={i === 0 ? 'true' : 'false'} style={`--c:${b.color}`}>
+                        <span aria-hidden="true"></span>{b.name}
+                      </button>
+                    ))}
+                  </div>
+                )}
+              </div>
             </li>
           ))}
-        </ul>
-        <svg class="sb-flourish" viewBox="0 0 160 20" aria-hidden="true"><path d="M2 10h56M102 10h56" /><path d="M80 3l7 7-7 7-7-7z" /><circle cx="64" cy="10" r="2" /><circle cx="96" cy="10" r="2" /></svg>
+        </ol>
       </div>
     </section>
 
-    <!-- II. The quote -->
-    <section class="sb-voice" aria-labelledby="sb-voice-h">
-      <p class="sb-roman reveal">II</p>
-      <h2 id="sb-voice-h" class="sr-only">Lo que dicen sus clientes</h2>
-      <figure class="sb-pull reveal">
+    <!-- Menu: pan amarillo -->
+    <section class="sb-layer sb-menu" aria-labelledby="sb-menu-h">
+      <p class="sb-chip reveal">Y no es solo burger</p>
+      <h2 id="sb-menu-h" class="sb-h2 reveal">Desde el <span>desayuno</span> hasta la noche.</h2>
+      <ul class="sb-menu-list">
+        {menu.map((m, i) => (
+          <li class={`sb-sticker sb-t-${m.tone} reveal`} style={`--i:${i % 4}; --r:${[-2.5, 1.8, -1.2, 2.4][i % 4]}deg`}>
+            <h3>{m.item}</h3>
+            <p>{m.note}</p>
+          </li>
+        ))}
+      </ul>
+      <p class="sb-menu-note reveal">Lo que sus clientes nombran en Google. Para el menú del día, llama.</p>
+    </section>
+
+    <!-- Reviews: pan rosa -->
+    <section class="sb-layer sb-voices" aria-labelledby="sb-voices-h">
+      <h2 id="sb-voices-h" class="sb-chip reveal">Lo que dicen en Google</h2>
+      <figure class="sb-big-quote reveal">
         <blockquote>
-          <p>“El pan es hecho por ellos mismo y te lo sirven en colores variado, a nosotros nos tocó el <mark>pan azul</mark>…”</p>
+          <p>“El pan es hecho por ellos mismo y te lo sirven en colores variado, a nosotros nos tocó el <mark>pan azul</mark> 💙 ¡Súper lindo!”</p>
         </blockquote>
-        <figcaption>Mary <span aria-hidden="true">·</span> Reseña en Google <span class="sb-stars" aria-label="5 de 5 estrellas">★★★★★</span></figcaption>
+        <figcaption>Mary V. <span class="sb-stars" aria-label="5 de 5 estrellas">★★★★★</span></figcaption>
       </figure>
-      <div class="sb-duo">
-        <figure class="reveal">
+
+      <div class="sb-bubbles">
+        <figure class="sb-bubble reveal">
           <blockquote><p>“Cocinan unas alitas con tostones de la vida, muy ricas como para repetir muchas veces y el servicio es super brutal y muy atentos.”</p></blockquote>
-          <figcaption>Luis <span aria-hidden="true">·</span> Reseña en Google</figcaption>
+          <figcaption>Luis C. <span class="sb-stars" aria-label="5 de 5 estrellas">★★★★★</span></figcaption>
         </figure>
-        <figure class="reveal" style="--i:1">
-          <blockquote><p>“Buena panadería, buenos dulces, trato de excelente.”</p></blockquote>
-          <figcaption>J. Santana <span aria-hidden="true">·</span> Reseña en Google</figcaption>
+        <figure class="sb-bubble sb-bubble-alt reveal" style="--i:1">
+          <blockquote><p>“Pues tuve que entrar porque se me explotó una go.a y encima me dio hambre, el estómago primero, buena panadería, Buenos dulces, trato de excelente.”</p></blockquote>
+          <figcaption>J. Santana <span class="sb-stars" aria-label="5 de 5 estrellas">★★★★★</span></figcaption>
+        </figure>
+        <figure class="sb-bubble reveal" style="--i:2">
+          <blockquote><p>“Los quesitos de ellos súper blanditos, cremosos y ricos.”</p></blockquote>
+          <figcaption>Mary V. <span class="sb-stars" aria-label="5 de 5 estrellas">★★★★★</span></figcaption>
         </figure>
       </div>
-      <p class="sb-score reveal"><b>4.5</b> de 5 <span aria-hidden="true">·</span> 182 reseñas en Google</p>
+
+      <p class="sb-score reveal"><b>4.5</b> <span aria-hidden="true">★</span> de 5 · 182 reseñas</p>
     </section>
 
-    <!-- III. Hours as a week of bars -->
-    <section class="sb-week" aria-labelledby="sb-week-h">
-      <div class="sb-week-head">
-        <p class="sb-roman sb-roman-light reveal">III</p>
-        <h2 id="sb-week-h" class="sb-h2 reveal">De 6 a 8, <em>todos los días.</em></h2>
-        <p class="sb-week-lede reveal">Viernes y sábado, hasta las 10 de la noche.</p>
-        <p class="sb-status sb-status-light reveal" data-status>Abre todos los días a las 6:00 a.m.</p>
+    <!-- Hours: pan verde. The week is one big burger: a layer per day, Fri and Sat thicker -->
+    <section class="sb-layer sb-hours" aria-labelledby="sb-hours-h">
+      <div class="sb-hours-head">
+        <p class="sb-chip reveal">Horario</p>
+        <h2 id="sb-hours-h" class="sb-h2 reveal">La semana, <span>bien armada.</span></h2>
+        <p class="sb-hours-lede reveal">Abren a las 6 a.m. todos los días. Viernes y sábado la capa es más gruesa: hasta las 10 de la noche.</p>
       </div>
-      <div class="sb-chart reveal">
-        <p class="sb-axis" aria-hidden="true"><span>6 a.m.</span></p>
-        <ul class="sb-days">
-          {hours.map((h) => (
-            <li data-day={h.day} data-open={h.open} data-close={h.close} style={`--len:${(h.close - h.open) / 16}`}>
-              <span class="sr-only">{h.name}: {clock(h.open)} a {clock(h.close)}</span>
-              <span class="sb-bar" aria-hidden="true"><span>{short(h.close)}<br>p.m.</span></span>
-              <span class="sb-day" aria-hidden="true">{h.short}</span>
+      <div class="sb-tower reveal">
+        <div class="sb-tower-top" aria-hidden="true"><span>Lun a Dom · desde las 6 a.m.</span></div>
+        <ol class="sb-week" aria-label="Horario de la semana">
+          {hours.map((h, i) => (
+            <li class={`sb-day sb-day-${['lechuga', 'tomate', 'queso', 'carne', 'doble', 'queso2', 'pan'][i]}`} data-day={h.day} style={`--i:${i}`}>
+              <span class="sb-week-day">{h.name}</span>
+              <span class="sb-week-time">{clock(h.open)} – {clock(h.close)}</span>
+              {h.close === 22 && <span class="sb-extra" aria-hidden="true">+2 h</span>}
+              <b class="sb-today">Hoy</b>
             </li>
           ))}
-        </ul>
+        </ol>
       </div>
     </section>
 
-    <!-- IV. Where -->
-    <section class="sb-where" aria-labelledby="sb-where-h">
-      <p class="sb-roman reveal">IV</p>
-      <h2 id="sb-where-h" class="sb-where-name reveal">Quebrada <em>Grande</em></h2>
-      <address class="reveal">Trujillo Alto 00976, Puerto Rico</address>
-      <div class="sb-where-links reveal">
-        <a class="sb-btn sb-btn-blue" href={maps} target="_blank" rel="noopener">Abrir en Google Maps</a>
-        <a class="sb-fb" href={facebook} target="_blank" rel="noopener">Sabana’s Bakery en Facebook <span aria-hidden="true">↗</span></a>
+    <!-- Where + last call: pan azul again -->
+    <section class="sb-layer sb-last" aria-labelledby="sb-last-h">
+      <div class="sb-last-burger reveal" style="--bun:#5b8cff" data-last-bun>
+        <Burger />
       </div>
-    </section>
-
-    <!-- Last call -->
-    <section class="sb-last" aria-labelledby="sb-last-h">
-      <svg class="sb-last-bun" viewBox="80 90 140 140" aria-hidden="true">
-        <path class="sb-bun" d="M94 160c0-38 25-60 56-60s56 22 56 60z" />
-        <path class="sb-leaf" d="M88 168q7-7 14 0t14 0 14 0 14 0 14 0 14 0 14 0 14 0 14 0" />
-        <rect class="sb-patty" x="92" y="176" width="116" height="15" rx="7.5" />
-        <path class="sb-bun" d="M94 198h112v4c0 13-9 20-22 20h-68c-13 0-22-7-22-20z" />
-      </svg>
-      <h2 id="sb-last-h" class="reveal">¿De qué color te toca <em>hoy?</em></h2>
-      <p class="reveal">Llama o pasa por la panadería, en Quebrada Grande.</p>
+      <h2 id="sb-last-h" class="sb-last-h reveal">¿De qué color te toca <span>hoy?</span></h2>
+      <address class="sb-where reveal">
+        <b>Quebrada Grande</b>
+        Trujillo Alto 00976, Puerto Rico
+      </address>
       <div class="sb-cta sb-cta-last reveal">
-        <a class="sb-btn sb-btn-cream" href={tel}>Llamar · {phone}</a>
-        <a class="sb-btn sb-btn-line" href={maps} target="_blank" rel="noopener">Cómo llegar</a>
+        <a class="sb-btn sb-btn-yellow" href={tel}>Llamar · {phone}</a>
+        <a class="sb-btn sb-btn-cream" href={maps} target="_blank" rel="noopener">Cómo llegar</a>
       </div>
+      <a class="sb-fb reveal" href={facebook} target="_blank" rel="noopener">Sabana’s Bakery en Facebook <span aria-hidden="true">↗</span></a>
     </section>
+
+    <!-- Call bar on phones, once the hero's buttons are gone -->
+    <nav class="sb-bar" aria-label="Contacto rápido" data-bar>
+      <a href={tel}>Llamar</a>
+      <a href={maps} target="_blank" rel="noopener">Cómo llegar</a>
+    </nav>
   </main>
 </Demo>
 
 <script>
-  /* Today's bar, and whether it's open now. The bakery's clock is Puerto Rico's. */
-  const parts = new Intl.DateTimeFormat('en-US', {
-    timeZone: 'America/Puerto_Rico', weekday: 'short', hour: 'numeric', minute: 'numeric', hourCycle: 'h23',
-  }).formatToParts(new Date());
-  const get = (type: string) => parts.find((part) => part.type === type)?.value ?? '';
-  const today = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].indexOf(get('weekday'));
-  const now = (Number(get('hour')) % 24) + Number(get('minute')) / 60;
-  const clock = (h: number) => `${h > 12 ? h - 12 : h}:00 ${h >= 12 ? 'p.m.' : 'a.m.'}`;
-  const day = (d: number) => document.querySelector<HTMLElement>(`.sb-days li[data-day="${d}"]`);
+  /* Today's layer gets a flag. The bakery's clock is Puerto Rico's. */
+  const weekday = new Intl.DateTimeFormat('en-US', { timeZone: 'America/Puerto_Rico', weekday: 'short' }).format(new Date());
+  const today = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].indexOf(weekday);
+  document.querySelector(`.sb-week li[data-day="${today}"]`)?.classList.add('is-today');
 
-  const row = day(today);
-  if (row) {
-    row.classList.add('is-today');
-    const open = Number(row.dataset.open);
-    const close = Number(row.dataset.close);
-    let text = '';
-    let isOpen = false;
-    if (now >= open && now < close) {
-      text = `Abierto ahora · hasta las ${clock(close)}`;
-      isOpen = true;
-    } else if (now < open) {
-      text = `Cerrado · abre hoy a las ${clock(open)}`;
+  const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* The signature: the burger builds itself as its steps scroll past. */
+  const stage = document.querySelector<HTMLElement>('[data-stage]');
+  const stepEls = [...document.querySelectorAll<HTMLElement>('.sb-step')];
+  const names = ['Plato vacío', 'El pan', 'La carne', 'El queso', 'La lechuga', '¡Lista!'];
+  if (stage && stepEls.length) {
+    const layers = [...stage.querySelectorAll<SVGGElement>('.ly')];
+    const stack = stage.querySelector<SVGGElement>('.sb-b-stack');
+    const count = stage.querySelector<HTMLElement>('[data-count]');
+    const label = stage.querySelector<HTMLElement>('[data-layer-name]');
+    let shown = -1;
+    const show = (n: number) => {
+      if (n === shown) return;
+      const grew = n > shown && shown !== -1;
+      shown = n;
+      layers.forEach((g) => g.classList.toggle('is-on', Number(g.dataset.n) <= n));
+      stepEls.forEach((s) => s.classList.toggle('is-active', Number(s.dataset.step) === n));
+      stage.dataset.layers = String(n);
+      if (count) count.textContent = String(n);
+      if (label) label.textContent = names[n];
+      if (grew && stack && !still) {
+        stack.classList.remove('is-squish');
+        void stack.getBoundingClientRect();
+        window.setTimeout(() => stack.classList.add('is-squish'), 380);
+      }
+    };
+    if (still) {
+      show(5);
     } else {
-      text = `Cerrado · abre mañana a las ${clock(Number(day((today + 1) % 7)?.dataset.open ?? open))}`;
+      stage.classList.add('is-building');
+      let ticking = false;
+      const measure = () => {
+        ticking = false;
+        const line = window.innerHeight * 0.78;
+        let n = 0;
+        for (const s of stepEls) if (s.getBoundingClientRect().top < line) n = Number(s.dataset.step);
+        show(n);
+      };
+      measure();
+      window.addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(measure); } }, { passive: true });
+      window.addEventListener('resize', measure);
     }
-    document.querySelectorAll<HTMLElement>('[data-status]').forEach((el) => {
-      el.textContent = text;
-      el.classList.toggle('is-open', isOpen);
-    });
   }
+
+  /* Pick your bun colour: both burgers take it. */
+  const lastBun = document.querySelector<HTMLElement>('[data-last-bun]');
+  document.querySelectorAll<HTMLButtonElement>('.sb-swatch').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const c = btn.dataset.bun ?? '';
+      stage?.style.setProperty('--bun', c);
+      lastBun?.style.setProperty('--bun', c);
+      document.querySelectorAll('.sb-swatch').forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+    });
+  });
 
   /* Sections come in as they're reached. */
   const targets = document.querySelectorAll('.reveal');
@@ -244,6 +331,18 @@ const carta = [
       }
     }, { rootMargin: '0px 0px -8% 0px' });
     targets.forEach((el) => seen.observe(el));
+
+    /* The call bar shows once the hero's own buttons are out of view, and hides at the end. */
+    const cta = document.querySelector('[data-hero-cta]');
+    const bar = document.querySelector<HTMLElement>('[data-bar]');
+    const last = document.querySelector('.sb-cta-last');
+    if (cta && bar) {
+      let past = false;
+      let atEnd = false;
+      const sync = () => bar.classList.toggle('is-on', past && !atEnd);
+      new IntersectionObserver(([e]) => { past = !e.isIntersecting && e.boundingClientRect.top < 0; sync(); }).observe(cta);
+      if (last) new IntersectionObserver(([e]) => { atEnd = e.isIntersecting || e.boundingClientRect.top < 0; sync(); }).observe(last);
+    }
   } else {
     targets.forEach((el) => el.classList.add('is-in'));
   }
@@ -252,335 +351,571 @@ const carta = [
 <style is:global>
   /* Sabana's Bakery's look, and only this Demo's. */
   .sb {
-    --blue: #1f3da8;
-    --blue-ink: #0f1c52;
-    --cream: #f6f0e4;
-    --cream-2: #ece3d1;
-    --ink: #141a33;
-    --muted: #4a4f66;
-    --rose: #f2a7b8;
-    --on-blue-muted: #c9d3f5;
-    --serif: 'Instrument Serif', 'Times New Roman', serif;
-    --sans: 'Hanken Grotesk', system-ui, -apple-system, 'Segoe UI', sans-serif;
+    --ink: #1b1340;
+    --cream: #fff4e0;
+    --azul: #2a5bff;
+    --azul-soft: #5b8cff;
+    --amarillo: #ffc829;
+    --rosa: #ff6fae;
+    --verde: #36d07c;
+    --patty: #7a3d1c;
+    --display: 'Bagel Fat One', 'Arial Black', system-ui, sans-serif;
+    --body: 'Fredoka', 'Trebuchet MS', system-ui, sans-serif;
     --gut: clamp(1.25rem, 6vw, 4rem);
+    --edge: clamp(2.25rem, 9vw, 4.5rem);
+    --line: 4px;
 
     overflow-x: clip;
-    background: var(--cream);
+    background: var(--ink);
     color: var(--ink);
-    font: 1.0625rem/1.55 var(--sans);
+    font: 500 1.0625rem/1.5 var(--body);
   }
 
   *, *::before, *::after { box-sizing: border-box; }
   html { -webkit-text-size-adjust: 100%; }
-  body { margin: 0; background: #1f3da8; -webkit-font-smoothing: antialiased; }
-  .sb :where(h1, h2, h3, p, ul, figure, blockquote, address) { margin: 0; padding: 0; }
-  .sb ul { list-style: none; }
+  body { margin: 0; background: #1b1340; -webkit-font-smoothing: antialiased; }
+  .sb :where(h1, h2, h3, p, ul, ol, figure, blockquote, address) { margin: 0; padding: 0; }
+  .sb :where(ul, ol) { list-style: none; }
   .sb address { font-style: normal; }
   .sb a { color: inherit; }
-  .sb :focus-visible { outline: 2px solid var(--rose); outline-offset: 4px; border-radius: 4px; }
-  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .sb :focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; border-radius: 6px; }
+  .sb-hero :focus-visible, .sb-last :focus-visible { outline-color: var(--amarillo); }
 
   /* Shared */
-  .sb-eyebrow, .sb-sub, .sb-axis, .sb-day {
-    font-size: .72rem;
-    font-weight: 600;
-    letter-spacing: .22em;
+  .sb-chip {
+    display: inline-block;
+    padding: .35rem .9rem .3rem;
+    border: 3px solid var(--ink);
+    border-radius: 999px;
+    background: var(--cream);
+    color: var(--ink);
+    font: 600 .8rem/1.2 var(--body);
+    letter-spacing: .08em;
     text-transform: uppercase;
+    box-shadow: 3px 3px 0 var(--ink);
   }
-  .sb-roman {
-    font-family: var(--serif);
-    font-style: italic;
-    font-size: 1.35rem;
-    line-height: 1;
-    color: var(--blue);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 1rem;
-  }
-  .sb-roman::before, .sb-roman::after { content: ''; width: 2.5rem; height: 1px; background: currentColor; opacity: .5; }
-  .sb-roman-light { color: var(--rose); }
   .sb-h2 {
     margin-top: 1rem !important;
-    font-family: var(--serif);
+    font-family: var(--display);
     font-weight: 400;
-    font-size: clamp(3.2rem, 15vw, 7rem);
-    line-height: .92;
-    letter-spacing: -.02em;
-    text-align: center;
+    font-size: clamp(2.6rem, 12.5vw, 6rem);
+    line-height: .95;
+    letter-spacing: -.01em;
     text-wrap: balance;
   }
-  .sb-h2 em { color: var(--blue); }
 
   .sb-btn {
     display: inline-flex;
     align-items: center;
     justify-content: center;
     gap: .55rem;
-    min-height: 3.4rem;
-    padding: .85rem 1.4rem;
-    border-radius: .35rem;
-    font-weight: 600;
-    font-size: 1rem;
-    letter-spacing: .01em;
+    min-height: 3.5rem;
+    padding: .8rem 1rem;
+    border: var(--line) solid var(--ink);
+    white-space: nowrap;
+    border-radius: 999px;
+    font: 600 1.08rem/1.1 var(--body);
     text-decoration: none;
-    transition: background-color .3s ease, color .3s ease, border-color .3s ease;
+    box-shadow: 4px 5px 0 var(--ink);
+    transition: translate .2s ease, box-shadow .2s ease, background-color .2s ease;
   }
-  .sb-btn svg { width: 1.1rem; height: 1.1rem; fill: currentColor; flex: none; }
-  .sb-btn-cream { background: var(--cream); color: var(--blue-ink) !important; }
-  .sb-btn-cream:hover { background: var(--rose); }
-  .sb-btn-line { border: 1px solid #f6f0e480; color: var(--cream) !important; }
-  .sb-btn-line:hover { border-color: var(--cream); background: #f6f0e414; }
-  .sb-btn-blue { background: var(--blue); color: var(--cream) !important; }
-  .sb-btn-blue:hover { background: var(--blue-ink); }
-  .sb-cta { display: grid; grid-template-columns: 1fr 1fr; gap: .65rem; }
+  .sb-btn:hover { translate: -2px -2px; box-shadow: 6px 7px 0 var(--ink); }
+  .sb-btn:active { translate: 3px 4px; box-shadow: 1px 1px 0 var(--ink); }
+  .sb-btn svg { width: 1.15rem; height: 1.15rem; fill: currentColor; flex: none; }
+  .sb-btn-yellow { background: var(--amarillo); color: var(--ink) !important; }
+  .sb-btn-cream { background: var(--cream); color: var(--ink) !important; }
+  .sb-cta { display: grid; grid-template-columns: 1fr 1fr; gap: .75rem; }
 
-  .sb-status {
-    display: inline-flex;
-    align-items: center;
-    gap: .5rem;
-    font-size: .8rem;
-    font-weight: 600;
-    color: var(--on-blue-muted);
+  /* Layers: every section after the hero is stacked on the one before, with a bun's rounded edge */
+  .sb-layer {
+    position: relative;
+    margin-top: calc(var(--edge) * -1);
+    padding: calc(var(--edge) + 2.5rem) var(--gut) calc(var(--edge) + 3.5rem);
+    border-top: var(--line) solid var(--ink);
+    border-radius: var(--edge) var(--edge) 0 0;
   }
-  .sb-status::before { content: ''; width: .45rem; height: .45rem; border-radius: 50%; background: #9aa6cf; flex: none; }
-  .sb-status.is-open { color: var(--cream); }
-  .sb-status.is-open::before { background: #7ee0a0; box-shadow: 0 0 0 3px #7ee0a033; }
+  .sb-build { z-index: 1; background: var(--cream); }
+  .sb-menu { z-index: 2; background: var(--amarillo); }
+  .sb-voices { z-index: 3; background: var(--rosa); }
+  .sb-hours { z-index: 4; background: var(--verde); }
+  .sb-last { z-index: 5; background: var(--azul); color: var(--cream); }
 
   /* Hero */
   .sb-hero {
-    background: var(--blue);
-    color: var(--cream);
-    padding: 1rem var(--gut) clamp(4rem, 12vw, 7rem);
     position: relative;
+    background-color: var(--azul);
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cg fill='%23fff4e0' fill-opacity='.16'%3E%3Cellipse cx='22' cy='26' rx='8' ry='4' transform='rotate(-30 22 26)'/%3E%3Cellipse cx='92' cy='38' rx='8' ry='4' transform='rotate(24 92 38)'/%3E%3Cellipse cx='52' cy='96' rx='8' ry='4' transform='rotate(-8 52 96)'/%3E%3Cellipse cx='120' cy='112' rx='8' ry='4' transform='rotate(40 120 112)'/%3E%3C/g%3E%3C/svg%3E");
+    color: var(--cream);
+    padding: .9rem var(--gut) calc(var(--edge) + 3rem);
   }
-  .sb-top { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 44px; }
-  .sb-top-call { font-size: .82rem; font-weight: 600; text-decoration: none; white-space: nowrap; min-height: 44px; display: none; align-items: center; }
-  .sb-hero-in { text-align: center; padding-top: clamp(2.5rem, 9vw, 4rem); }
-  .sb-eyebrow { color: var(--on-blue-muted); }
-  .sb-eyebrow span { color: var(--rose); margin-inline: .35rem; font-size: .8em; }
-  .sb-name { margin-top: 1.25rem !important; font-weight: 400; }
-  .sb-mask { display: block; overflow: hidden; padding: 0 .08em .08em; }
-  .sb-mask > span {
-    display: inline-block;
-    font-family: var(--serif);
-    font-style: italic;
-    font-size: clamp(5.2rem, 27vw, 15rem);
-    line-height: .9;
-    letter-spacing: -.035em;
-  }
-  .sb-name-sub {
+  .sb-top { display: flex; align-items: center; justify-content: flex-end; gap: 1rem; min-height: 44px; }
+  .sb-top-call { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; text-decoration: none; }
+  .sb-hero-copy { padding-top: clamp(1.75rem, 7vw, 3rem); text-align: center; }
+  .sb-kicker { font-weight: 600; font-size: .95rem; letter-spacing: .06em; text-transform: uppercase; }
+  .sb-name { margin-top: .5rem !important; font-weight: 400; }
+  .sb-name-big {
     display: block;
-    margin-top: .4rem;
-    font-family: var(--sans);
-    font-size: clamp(.8rem, 3.4vw, 1.05rem);
-    font-weight: 600;
-    letter-spacing: .7em;
-    text-transform: uppercase;
-    padding-left: .7em;
-    color: var(--on-blue-muted);
+    font-family: var(--display);
+    font-size: clamp(4.1rem, 21vw, 10rem);
+    line-height: .95;
+    letter-spacing: -.01em;
+    color: var(--cream);
+    text-shadow: .045em .06em 0 var(--ink);
+    -webkit-text-stroke: 0;
+  }
+  .sb-name-tag {
+    display: inline-block;
+    margin-top: .35rem;
+    padding: .2rem 1.1rem .3rem;
+    border: var(--line) solid var(--ink);
+    border-radius: 999px;
+    background: var(--amarillo);
+    color: var(--ink);
+    font-family: var(--display);
+    font-size: clamp(1.6rem, 8vw, 3rem);
+    line-height: 1.1;
+    rotate: -4deg;
+    box-shadow: 4px 5px 0 var(--ink);
   }
   .sb-lede {
-    margin: 1.75rem auto 0 !important;
-    font-family: var(--serif);
-    font-size: clamp(1.55rem, 6.6vw, 2.2rem);
-    line-height: 1.12;
-    max-width: 18ch;
+    margin: 1.6rem auto 0 !important;
+    max-width: 19ch;
+    font-size: clamp(1.4rem, 6vw, 1.9rem);
+    font-weight: 600;
+    line-height: 1.2;
     text-wrap: balance;
   }
-  .sb-lede em { color: var(--rose); }
-  .sb-hero .sb-cta { margin: 2rem auto 0; max-width: 26rem; }
-  .sb-rating { margin-top: 1.4rem !important; display: flex; justify-content: center; align-items: center; gap: .55rem; font-size: .88rem; color: var(--on-blue-muted); }
-  .sb-rating b { font-family: var(--serif); font-weight: 400; font-size: 1.7rem; line-height: 1; color: var(--cream); }
-  .sb-rating span { color: var(--rose); margin-left: -.3rem; }
-  .sb-rating i { width: 1.25rem; height: 1px; background: #f6f0e466; }
+  .sb-lede b { font-weight: 700; color: var(--amarillo); }
+  .sb-hero .sb-cta { margin: 1.75rem auto 0; max-width: 26rem; }
+  .sb-rating { margin-top: 1.25rem !important; display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: .2rem .55rem; font-size: .95rem; }
+  .sb-rating b { font-family: var(--display); font-weight: 400; font-size: 1.6rem; line-height: 1; }
+  .sb-rating-stars { color: var(--amarillo); letter-spacing: .08em; }
 
-  .sb-seal-fig { margin: 3.5rem auto 0 !important; width: min(78vw, 22rem); text-align: center; }
-  .sb-seal { display: block; width: 100%; height: auto; overflow: visible; }
-  .sb-seal-line { fill: none; stroke: var(--cream); stroke-width: 1; }
-  .sb-thin { stroke-opacity: .45; }
-  .sb-seal-text { fill: var(--cream); font-family: var(--sans); font-size: 13px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; }
-  .sb-seal-spin { transform-origin: 150px 150px; }
-  .sb-bun { fill: var(--bun, #8fb5ff); stroke: var(--cream); stroke-width: 2; stroke-linejoin: round; }
-  .sb-seeds { fill: var(--blue-ink); }
-  .sb-leaf { fill: none; stroke: var(--cream); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-  .sb-patty { fill: var(--blue-ink); stroke: var(--cream); stroke-width: 2; }
-  .sb-seal-fig figcaption { margin-top: 1.25rem; font-family: var(--serif); font-size: 1.25rem; color: var(--on-blue-muted); }
-  .sb-seal-fig figcaption em { color: var(--cream); }
+  .sb-hero-bun { margin: 2.75rem auto 0 !important; width: min(82vw, 24rem); text-align: center; }
+  .sb-hero-bun svg { display: block; width: 100%; height: auto; overflow: visible; }
+  .sb-hb-bun { fill: var(--azul-soft); stroke: var(--ink); stroke-width: 6; stroke-linejoin: round; }
+  .sb-hb { animation: sb-hop 3.2s ease-in-out infinite; }
+  .sb-hb-1 { animation-delay: -.8s; }
+  .sb-hb-2 { animation-delay: -1.6s; }
+  .sb-hb-3 { animation-delay: -2.4s; }
+  .sb-hb-0 { animation: none; }
+  @keyframes sb-hop { 0%, 100% { translate: 0 0; } 50% { translate: 0 -9px; } }
+  .sb-hero-bun figcaption { margin-top: 1rem; display: grid; gap: .25rem; }
+  .sb-hero-bun figcaption span { font-size: 1.2rem; font-weight: 600; }
+  .sb-hero-bun figcaption small { font-size: .85rem; opacity: .85; }
+  .sb-scroll { margin-top: 2rem !important; text-align: center; font-weight: 600; font-size: .95rem; }
+  .sb-scroll span { display: inline-block; margin-left: .3rem; }
 
-  /* I. The card */
-  .sb-carta { padding: clamp(5rem, 15vw, 9rem) var(--gut) clamp(4rem, 12vw, 7rem); text-align: center; }
-  .sb-sub { margin-top: 1.25rem !important; color: var(--muted); letter-spacing: .16em; line-height: 1.6; }
+  /* The build */
+  .sb-build-head { text-align: center; }
+  .sb-build .sb-h2 span { color: var(--azul); }
+  .sb-build-grid { margin-top: 1.5rem; }
+  .sb-stage {
+    position: sticky;
+    top: 0;
+    z-index: 2;
+    height: min(54svh, 28rem);
+    margin-inline: calc(var(--gut) * -1);
+    padding: 1rem var(--gut) .75rem;
+    display: grid;
+    grid-template-rows: 1fr auto;
+    place-items: center;
+    background: var(--cream);
+    border-bottom: 3px dashed #1b134033;
+  }
+  .sb-stage-sun {
+    position: absolute;
+    left: 50%;
+    top: 46%;
+    width: min(72vw, 21rem);
+    aspect-ratio: 1;
+    translate: -50% -50%;
+    border-radius: 50%;
+    background: var(--sun, #ffe2a3);
+    transition: background-color .6s ease;
+  }
+  .sb-stage[data-layers="0"] { --sun: #ffe9bd; }
+  .sb-stage[data-layers="1"] { --sun: #cfe0ff; }
+  .sb-stage[data-layers="2"] { --sun: #ffd3c2; }
+  .sb-stage[data-layers="3"] { --sun: #ffe9a6; }
+  .sb-stage[data-layers="4"] { --sun: #c9f2d8; }
+  .sb-stage[data-layers="5"] { --sun: #ffd1e6; }
+  .sb-stage-burger { position: relative; width: min(84vw, 25rem); height: auto; max-height: 100%; overflow: visible; }
+  .sb-counter {
+    position: relative;
+    font-weight: 600;
+    font-size: .95rem;
+    padding: .3rem .9rem;
+    border: 3px solid var(--ink);
+    border-radius: 999px;
+    background: #fff;
+    box-shadow: 3px 3px 0 var(--ink);
+  }
+  .sb-counter span { font-family: var(--display); font-weight: 400; }
+
+  /* The burger drawing */
+  .sb-burger { display: block; overflow: visible; }
+  .sb-b-plate { fill: var(--ink); opacity: .18; }
+  .sb-b-bun { fill: var(--bun, #5b8cff); stroke: var(--ink); stroke-width: 6; stroke-linejoin: round; transition: fill .5s ease; }
+  .sb-b-shine { fill: none; stroke: #fff; stroke-opacity: .55; stroke-width: 9; stroke-linecap: round; }
+  .sb-b-patty { fill: var(--patty); stroke: var(--ink); stroke-width: 6; stroke-linejoin: round; }
+  .sb-b-grill { fill: none; stroke: #4a2210; stroke-width: 7; stroke-linecap: round; }
+  .sb-b-cheese { fill: var(--amarillo); stroke: var(--ink); stroke-width: 6; stroke-linejoin: round; }
+  .sb-b-lettuce { fill: #46cf6c; stroke: var(--ink); stroke-width: 6; stroke-linejoin: round; }
+  .sb-b-seeds { fill: var(--cream); stroke: var(--ink); stroke-width: 2.5; }
+  .sb-b-stack { transform-origin: 200px 350px; }
+  .sb-b-ghost { display: none; fill: none; stroke: var(--ink); stroke-opacity: .28; stroke-width: 3; stroke-dasharray: 9 9; stroke-linejoin: round; }
+  .js .sb-stage.is-building .sb-b-ghost { display: inline; }
+
+  .js .sb-stage.is-building .ly {
+    opacity: 0;
+    transform: translateY(-260px);
+    transition: transform .7s cubic-bezier(.3, 1.55, .55, 1), opacity .25s ease;
+  }
+  .js .sb-stage.is-building .ly.is-on { opacity: 1; transform: none; }
+  .sb-b-stack.is-squish { animation: sb-squish .45s ease-out; }
+  @keyframes sb-squish {
+    0% { scale: 1 1; }
+    30% { scale: 1.05 .92; }
+    65% { scale: .98 1.03; }
+    100% { scale: 1 1; }
+  }
+
+  .sb-steps { position: relative; z-index: 1; padding-bottom: 8svh !important; }
+  .sb-step { min-height: 58svh; padding-top: 2.25rem; }
   .sb-card {
-    margin: 3rem auto 0;
-    max-width: 40rem;
-    padding: 2.25rem 1.25rem;
-    background: #fbf8f1;
-    border: 1px solid var(--blue);
-    outline: 1px solid var(--blue);
-    outline-offset: -7px;
-    box-shadow: 0 2rem 3rem -2rem #0f1c5240;
+    max-width: 30rem;
+    margin-inline: auto;
+    padding: 1.4rem 1.4rem 1.5rem;
+    border: var(--line) solid var(--ink);
+    border-radius: 1.5rem;
+    background: #fff;
+    box-shadow: 6px 7px 0 var(--ink);
+    transition: rotate .4s ease, scale .4s ease;
   }
-  .sb-flourish { display: block; width: 9rem; height: auto; margin: 0 auto; fill: none; stroke: var(--blue); stroke-width: 1.2; }
-  .sb-flourish circle, .sb-flourish path:nth-child(2) { fill: var(--blue); stroke: none; }
-  .sb-menu { margin: 1.5rem 0 !important; }
-  .sb-menu li { padding: 1.25rem .5rem; }
-  .sb-menu li + li { border-top: 1px dashed #1f3da84d; }
-  .sb-menu h3 { font-family: var(--serif); font-style: italic; font-weight: 400; font-size: clamp(1.9rem, 8vw, 2.6rem); line-height: 1.02; color: var(--blue-ink); text-wrap: balance; }
-  .sb-menu li:first-child h3 { color: var(--blue); }
-  .sb-menu p { margin-top: .5rem !important; font-size: .9rem; color: var(--muted); }
-
-  /* II. Voices */
-  .sb-voice { padding: 0 var(--gut) clamp(5rem, 14vw, 8rem); text-align: center; }
-  .sb-pull { margin: 2rem auto 0 !important; max-width: 60rem; }
-  .sb-pull p {
-    font-family: var(--serif);
-    font-size: clamp(2.15rem, 9.6vw, 5rem);
-    line-height: 1.02;
-    letter-spacing: -.015em;
-    text-wrap: balance;
+  .sb-step.is-active .sb-card { rotate: -1.2deg; }
+  .sb-card-n { display: flex; align-items: center; gap: .6rem; font-weight: 600; font-size: .85rem; letter-spacing: .08em; text-transform: uppercase; }
+  .sb-card-n span {
+    display: grid;
+    place-items: center;
+    width: 2.1rem;
+    height: 2.1rem;
+    border-radius: 50%;
+    border: 3px solid var(--ink);
+    background: var(--amarillo);
+    font-family: var(--display);
+    font-size: 1.05rem;
+    letter-spacing: 0;
   }
-  .sb-pull mark {
-    background: none;
-    color: var(--blue);
-    font-style: italic;
-    background-image: linear-gradient(var(--rose), var(--rose));
-    background-size: 100% .12em;
-    background-position: 0 92%;
-    background-repeat: no-repeat;
-    padding: 0 .05em;
+  .sb-card h3 { margin-top: .75rem !important; font-family: var(--display); font-weight: 400; font-size: clamp(1.9rem, 8.5vw, 2.6rem); line-height: 1; }
+  .sb-card > p { margin-top: .6rem !important; font-size: 1.1rem; }
+  .sb-card blockquote { margin-top: .9rem !important; padding: .85rem 1rem; border-radius: 1rem; background: #ffe9f3; }
+  .sb-card blockquote p { font-size: 1.1rem; font-weight: 600; line-height: 1.35; }
+  .sb-card blockquote footer { margin-top: .4rem; font-size: .85rem; }
+
+  .sb-swatches { margin-top: 1.1rem; display: grid; grid-template-columns: 1fr 1fr; gap: .6rem; }
+  .sb-swatch {
+    display: inline-flex;
+    align-items: center;
+    gap: .55rem;
+    min-height: 3rem;
+    padding: .4rem .8rem;
+    border: 3px solid var(--ink);
+    border-radius: 999px;
+    background: #fff;
+    color: var(--ink);
+    font: 600 1rem/1 var(--body);
+    cursor: pointer;
+    box-shadow: 3px 3px 0 var(--ink);
+    transition: translate .15s ease, box-shadow .15s ease;
   }
-  .sb-pull figcaption, .sb-duo figcaption { margin-top: 1.5rem; font-size: .85rem; color: var(--muted); }
-  .sb-stars { color: var(--blue); letter-spacing: .14em; margin-left: .3rem; }
-  .sb-duo { margin: 3.5rem auto 0; max-width: 62rem; display: grid; gap: 2.25rem; text-align: left; }
-  .sb-duo figure { border-top: 1px solid var(--ink); padding-top: 1.25rem; }
-  .sb-duo p { font-family: var(--serif); font-size: clamp(1.45rem, 6vw, 1.9rem); line-height: 1.15; }
-  .sb-duo figcaption { margin-top: .9rem; }
-  .sb-score { margin-top: 3rem !important; font-size: .88rem; color: var(--muted); }
-  .sb-score b { font-family: var(--serif); font-weight: 400; font-size: 1.6rem; color: var(--ink); }
+  .sb-swatch span { width: 1.5rem; height: 1.5rem; border-radius: 50%; border: 3px solid var(--ink); background: var(--c); flex: none; }
+  .sb-swatch[aria-pressed="true"] { background: var(--c); translate: 2px 2px; box-shadow: 1px 1px 0 var(--ink); }
+  .sb-swatch:hover { translate: -1px -1px; box-shadow: 4px 4px 0 var(--ink); }
 
-  /* III. Week */
-  .sb-week { background: var(--blue-ink); color: var(--cream); padding: clamp(5rem, 14vw, 8rem) var(--gut); }
-  .sb-week .sb-h2 em { color: var(--rose); display: block; }
-  .sb-week-head { text-align: center; }
-  .sb-week-lede { margin-top: 1.25rem !important; color: var(--on-blue-muted); font-size: 1.05rem; }
-  .sb-status-light { margin-top: 1rem !important; }
-  .sb-chart { margin: 3rem auto 0; max-width: 34rem; }
-  .sb-axis { color: var(--on-blue-muted); border-bottom: 1px solid #f6f0e44d; padding-bottom: .5rem; margin-bottom: .6rem !important; }
-  .sb-days { display: grid; grid-template-columns: repeat(7, 1fr); gap: .45rem; height: 15rem; }
-  .sb-days li { display: flex; flex-direction: column; align-items: stretch; height: 100%; }
-  .sb-bar { position: relative; flex: none; height: calc(var(--len) * (100% - 2.2rem)); border-radius: .2rem .2rem 999px 999px; background: #f6f0e429; border: 1px solid #f6f0e466; }
-  .sb-bar span { position: absolute; left: 0; right: 0; bottom: .7rem; text-align: center; font-size: .74rem; font-weight: 700; line-height: 1.05; color: var(--cream); }
-  .sb-days li[data-close="22"] .sb-bar { background: #f6f0e4; border-color: #f6f0e4; }
-  .sb-days li[data-close="22"] .sb-bar span { color: var(--blue-ink); }
-  .sb-days li.is-today .sb-bar { background: var(--rose); border-color: var(--rose); }
-  .sb-days li.is-today .sb-bar span { color: var(--blue-ink); }
-  .sb-day { margin-top: auto; text-align: center; padding-top: .6rem; letter-spacing: .05em; color: var(--on-blue-muted); }
-  .sb-days li.is-today .sb-day { color: var(--rose); }
+  /* Menu stickers */
+  .sb-menu { text-align: center; }
+  .sb-menu .sb-h2 span { display: inline-block; padding: 0 .2em; background: var(--cream); border: var(--line) solid var(--ink); border-radius: .4em; rotate: 2deg; }
+  .sb-menu-list { margin: 2.5rem auto 0 !important; max-width: 70rem; display: grid; grid-template-columns: 1fr 1fr; gap: 1rem .8rem; text-align: left; }
+  .sb-sticker {
+    padding: 1rem .95rem 1.1rem;
+    border: var(--line) solid var(--ink);
+    border-radius: 1.25rem;
+    box-shadow: 4px 5px 0 var(--ink);
+    rotate: var(--r, 0deg);
+  }
+  .sb-sticker h3 { font-family: var(--display); font-weight: 400; font-size: clamp(1.3rem, 5.6vw, 1.9rem); line-height: 1.02; overflow-wrap: anywhere; hyphens: manual; }
+  .sb-sticker p { margin-top: .45rem !important; font-size: .95rem; line-height: 1.3; }
+  .sb-t-azul { background: #a9c4ff; }
+  .sb-t-crema { background: var(--cream); }
+  .sb-t-rosa { background: #ffb3d4; }
+  .sb-t-verde { background: #9ae8bc; }
+  .sb-sticker:first-child { grid-column: 1 / -1; background: var(--azul); color: var(--cream); }
+  .sb-sticker:first-child h3 { font-size: clamp(2rem, 9vw, 3rem); }
+  .sb-sticker:last-child { grid-column: 1 / -1; }
+  .sb-menu-note { margin-top: 2rem !important; font-weight: 600; }
 
-  /* IV. Where */
-  .sb-where { padding: clamp(5rem, 14vw, 8rem) var(--gut); text-align: center; }
-  .sb-where-name { margin-top: 1rem !important; font-family: var(--serif); font-weight: 400; font-size: clamp(3.6rem, 17vw, 9rem); line-height: .88; letter-spacing: -.025em; }
-  .sb-where-name em { display: block; color: var(--blue); }
-  .sb-where address { margin-top: 1.25rem; font-size: 1.05rem; color: var(--muted); }
-  .sb-where-links { margin-top: 2rem; display: flex; flex-direction: column; align-items: center; gap: 1.25rem; }
-  .sb-fb { font-weight: 600; font-size: .95rem; text-decoration: none; border-bottom: 1px solid currentColor; padding: .6rem 0 .2rem; color: var(--blue) !important; }
+  /* Reviews */
+  .sb-voices { text-align: center; }
+  .sb-big-quote { margin: 1.75rem auto 0 !important; max-width: 56rem; }
+  .sb-big-quote p { font-family: var(--display); font-weight: 400; font-size: clamp(1.85rem, 8.4vw, 4rem); line-height: 1.16; text-wrap: balance; }
+  .sb-big-quote mark { background: linear-gradient(transparent 30%, var(--azul-soft) 30%, var(--azul-soft) 88%, transparent 88%); color: var(--ink); padding: 0 .1em; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+  .sb-big-quote figcaption { margin-top: 1.25rem; font-weight: 600; }
+  .sb-stars { margin-left: .35rem; letter-spacing: .06em; }
+  .sb-bubbles { margin: 2.75rem auto 0; max-width: 72rem; display: grid; gap: 1.5rem; text-align: left; }
+  .sb-bubble {
+    position: relative;
+    padding: 1.25rem 1.3rem 1.3rem;
+    border: var(--line) solid var(--ink);
+    border-radius: 1.5rem 1.5rem 1.5rem .4rem;
+    background: #fff;
+    box-shadow: 5px 6px 0 var(--ink);
+  }
+  .sb-bubble-alt { background: var(--cream); border-radius: 1.5rem 1.5rem .4rem 1.5rem; }
+  .sb-bubble p { font-size: 1.12rem; line-height: 1.4; font-weight: 500; }
+  .sb-bubble figcaption { margin-top: .75rem; font-weight: 600; font-size: .92rem; }
+  .sb-score { margin-top: 2.5rem !important; font-weight: 600; font-size: 1.05rem; }
+  .sb-score b { font-family: var(--display); font-weight: 400; font-size: 2.6rem; vertical-align: -.15em; }
+
+  /* Hours: the week as one big burger */
+  .sb-hours-head { text-align: center; }
+  .sb-hours .sb-h2 span { display: block; color: var(--cream); text-shadow: 3px 3px 0 var(--ink); }
+  .sb-hours-lede { margin: 1rem auto 0 !important; max-width: 30ch; font-size: 1.15rem; font-weight: 600; }
+  .sb-tower { margin: 2.5rem auto 0; max-width: 30rem; padding-inline: .25rem; }
+  .sb-tower-top {
+    position: relative;
+    width: 94%;
+    margin: 0 auto;
+    height: 6.5rem;
+    display: grid;
+    place-items: end center;
+    padding-bottom: 1rem;
+    border: var(--line) solid var(--ink);
+    border-radius: 50% 50% 1.1rem 1.1rem / 85% 85% 1.1rem 1.1rem;
+    background-color: var(--bun-week, #5b8cff);
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='40'%3E%3Cg fill='%23fff4e0' stroke='%231b1340' stroke-width='1.6'%3E%3Cellipse cx='14' cy='12' rx='6' ry='3' transform='rotate(-25 14 12)'/%3E%3Cellipse cx='46' cy='26' rx='6' ry='3' transform='rotate(20 46 26)'/%3E%3C/g%3E%3C/svg%3E"), radial-gradient(ellipse 40% 30% at 28% 22%, #ffffff70, transparent 70%);
+    background-size: 64px 40px, 100% 100%;
+    background-position: 10px 10px, 0 0;
+    box-shadow: inset 0 -.6rem 0 #1b134022;
+    z-index: 9;
+  }
+  .sb-tower-top span { position: relative; padding: .15rem .7rem; border-radius: 999px; background: var(--cream); border: 3px solid var(--ink); font-weight: 600; font-size: .85rem; }
+  .sb-week { position: relative; display: grid; margin: 0 !important; }
+  .sb-day {
+    position: relative;
+    z-index: calc(8 - var(--i));
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: .75rem;
+    margin: -.3rem auto 0;
+    padding: .75rem 1.25rem;
+    min-height: 3.6rem;
+    border: var(--line) solid var(--ink);
+    border-radius: 1.6rem;
+    font-weight: 600;
+  }
+  .sb-week-day { font-family: var(--display); font-weight: 400; font-size: 1.3rem; line-height: 1; }
+  .sb-week-time { font-variant-numeric: tabular-nums; white-space: nowrap; font-size: 1.02rem; }
+  /* lettuce: frilly bottom edge */
+  .sb-day-lechuga { width: 100%; background: #46cf6c; border-radius: 1rem 1rem 1.4rem 1.4rem; }
+  .sb-day-lechuga::after {
+    content: ''; position: absolute; left: 4%; right: 4%; bottom: -.85rem; height: .9rem;
+    background: radial-gradient(circle at 50% 0, #46cf6c .42rem, var(--ink) .44rem .62rem, transparent .64rem) 0 0 / 1.3rem 100% repeat-x;
+  }
+  .sb-day-tomate { width: 91%; background: #ff5a4e; border-radius: 2rem; }
+  .sb-day-queso, .sb-day-queso2 { width: 97%; background: var(--amarillo); border-radius: .6rem; }
+  .sb-day-queso::after, .sb-day-queso2::after {
+    content: ''; position: absolute; left: 18%; bottom: -1.15rem; width: .9rem; height: 1.3rem;
+    background: var(--amarillo); border: var(--line) solid var(--ink); border-top: 0; border-radius: 0 0 1rem 1rem;
+    box-shadow: 0 0 0 0 transparent;
+  }
+  .sb-day-queso2::after { left: auto; right: 22%; height: 1.6rem; bottom: -1.45rem; }
+  .sb-day-carne, .sb-day-doble {
+    width: 95%;
+    color: var(--cream);
+    background: repeating-linear-gradient(100deg, transparent 0 2.2rem, #4a221066 2.2rem 2.9rem), var(--patty);
+  }
+  .sb-day-doble, .sb-day-queso2 { min-height: 5.4rem; }
+  .sb-day:has(.sb-extra) { z-index: 9; }
+  .sb-day-doble::before {
+    content: ''; position: absolute; left: 6%; right: 6%; top: 50%; height: 4px; background: var(--ink); opacity: .55; border-radius: 4px;
+  }
+  .sb-day-doble .sb-week-day, .sb-day-doble .sb-week-time, .sb-day-doble .sb-extra { position: relative; z-index: 1; padding: .1rem .35rem; border-radius: .4rem; background: var(--patty); }
+  .sb-day-pan {
+    width: 94%;
+    margin-top: .1rem;
+    padding-bottom: 1.1rem;
+    background: var(--bun-week, #5b8cff);
+    border-radius: 1rem 1rem 2.6rem 2.6rem;
+  }
+  .sb-extra {
+    position: absolute;
+    right: 1rem;
+    bottom: -.2rem;
+    translate: 0 50%;
+    padding: .05rem .55rem;
+    border: 3px solid var(--ink);
+    border-radius: 999px;
+    background: var(--cream);
+    color: var(--ink);
+    font-weight: 700;
+    font-size: .8rem;
+    white-space: nowrap;
+    rotate: -4deg;
+    z-index: 9;
+  }
+  .sb-day-doble .sb-extra { background: var(--cream); }
+  .sb-today {
+    display: none;
+    position: absolute;
+    left: -.6rem;
+    top: -.95rem;
+    padding: .1rem .55rem;
+    border: 3px solid var(--ink);
+    border-radius: .5rem;
+    background: var(--ink);
+    color: var(--amarillo);
+    font-family: var(--display);
+    font-weight: 400;
+    font-size: .95rem;
+    rotate: -8deg;
+    z-index: 3;
+  }
+  .sb-day.is-today { outline: 4px dashed var(--ink); outline-offset: 3px; }
+  .sb-day.is-today .sb-today { display: block; }
+  .js .sb-tower.reveal .sb-day, .js .sb-tower.reveal .sb-tower-top { opacity: 0; translate: 0 -2.5rem; transition: opacity .3s ease, translate .6s cubic-bezier(.3, 1.6, .5, 1); transition-delay: calc((7 - var(--i, -1)) * 90ms); }
+  .js .sb-tower.reveal .sb-tower-top { --i: -1; }
+  .js .sb-tower.reveal.is-in .sb-day, .js .sb-tower.reveal.is-in .sb-tower-top { opacity: 1; translate: 0 0; }
+  .js .sb-tower.reveal { opacity: 1; translate: none; }
 
   /* Last call */
-  .sb-last { background: var(--blue); color: var(--cream); padding: clamp(5rem, 15vw, 8rem) var(--gut); text-align: center; }
-  .sb-last-bun { width: 5.5rem; height: auto; display: block; margin: 0 auto 1.75rem; }
-  .sb-last h2 { font-family: var(--serif); font-weight: 400; font-size: clamp(3rem, 14vw, 7rem); line-height: .95; letter-spacing: -.02em; max-width: 12ch; margin-inline: auto; text-wrap: balance; }
-  .sb-last h2 em { color: var(--rose); }
-  .sb-last > p { margin-top: 1.25rem; color: var(--on-blue-muted); }
-  .sb-cta-last { margin: 2.25rem auto 0; max-width: 30rem; grid-template-columns: 1fr; }
-
-  /* The Demo layout's footer, in this page's blue */
-  .demo-footer {
-    background: #0f1c52;
-    color: #c9d3f5;
-    padding: 2.25rem 1.5rem 2.75rem;
+  .sb-last {
     text-align: center;
-    font-family: 'Hanken Grotesk', system-ui, sans-serif;
-    font-size: .82rem;
+    padding-bottom: 4.5rem;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cg fill='%23fff4e0' fill-opacity='.14'%3E%3Cellipse cx='22' cy='26' rx='8' ry='4' transform='rotate(-30 22 26)'/%3E%3Cellipse cx='92' cy='38' rx='8' ry='4' transform='rotate(24 92 38)'/%3E%3Cellipse cx='52' cy='96' rx='8' ry='4' transform='rotate(-8 52 96)'/%3E%3Cellipse cx='120' cy='112' rx='8' ry='4' transform='rotate(40 120 112)'/%3E%3C/g%3E%3C/svg%3E");
+  }
+  .sb-last-burger { width: min(62vw, 17rem); margin: 0 auto; }
+  .sb-last-burger svg { width: 100%; height: auto; }
+  .sb-last-burger .sb-b-plate { fill: #000; }
+  .sb-last-h { margin-top: 1.5rem !important; font-family: var(--display); font-weight: 400; font-size: clamp(2.6rem, 12vw, 6rem); line-height: .98; text-wrap: balance; text-shadow: .04em .05em 0 var(--ink); }
+  .sb-last-h span { color: var(--amarillo); }
+  .sb-where { margin-top: 1.5rem; display: grid; gap: .2rem; font-size: 1.1rem; }
+  .sb-where b { font-family: var(--display); font-weight: 400; font-size: 1.7rem; line-height: 1.1; }
+  .sb-cta-last { margin: 2rem auto 0; max-width: 30rem; grid-template-columns: 1fr; }
+  .sb-fb { display: inline-flex; align-items: center; min-height: 44px; margin-top: 1.25rem; font-weight: 600; text-underline-offset: .25em; }
+
+  /* Call bar (phones) */
+  .sb-bar { display: none; }
+  .js .sb-bar {
+    position: fixed;
+    z-index: 30;
+    left: .75rem;
+    right: .75rem;
+    bottom: calc(.75rem + env(safe-area-inset-bottom));
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: .35rem;
+    padding: .35rem;
+    border: 3px solid var(--ink);
+    border-radius: 999px;
+    background: var(--cream);
+    box-shadow: 4px 5px 0 var(--ink);
+    translate: 0 170%;
+    transition: translate .45s cubic-bezier(.3, 1.4, .5, 1);
+  }
+  .js .sb-bar.is-on { translate: 0 0; }
+  .sb-bar a {
+    display: grid;
+    place-items: center;
+    min-height: 2.9rem;
+    border-radius: 999px;
+    font-weight: 600;
+    text-decoration: none;
+    color: var(--ink) !important;
+  }
+  .sb-bar a:first-child { background: var(--amarillo); border: 3px solid var(--ink); }
+
+  /* The Demo layout's footer, in this page's ink */
+  .demo-footer {
+    background: #1b1340;
+    color: #e6e0ff;
+    padding: 2.25rem 1.5rem calc(6rem + env(safe-area-inset-bottom));
+    text-align: center;
+    font-family: 'Fredoka', system-ui, sans-serif;
+    font-size: .88rem;
     line-height: 1.5;
   }
   .demo-footer p { margin: 0 auto; max-width: 38rem; }
   .demo-footer p + p { margin-top: .75rem; }
-  .demo-footer a { color: #f6f0e4; }
+  .demo-footer a { color: #ffc829; }
 
-  /* Motion. The bun's colour changes slowly; the seal turns. */
-  .sb-burger .sb-bun, .sb-last-bun .sb-bun { animation: sb-colours 14s ease-in-out infinite; }
-  @keyframes sb-colours {
-    0%, 20% { fill: #8fb5ff; }
-    25%, 45% { fill: #f2a7b8; }
-    50%, 70% { fill: #f1cf7a; }
-    75%, 95% { fill: #9fd6b4; }
-    100% { fill: #8fb5ff; }
-  }
-  .sb-seal-spin { animation: sb-turn 60s linear infinite; }
-  @keyframes sb-turn { to { rotate: 360deg; } }
+  /* Motion */
+  .sb-hero-bun svg { animation: sb-bob 4.5s ease-in-out infinite; }
+  @keyframes sb-bob { 0%, 100% { translate: 0 0; rotate: -3deg; } 50% { translate: 0 -10px; rotate: 2deg; } }
+  .sb-scroll span { animation: sb-nudge 1.6s ease-in-out infinite; }
+  @keyframes sb-nudge { 0%, 100% { translate: 0 0; } 50% { translate: 0 5px; } }
 
-  .js .sb-in { animation: sb-up 1.1s cubic-bezier(.16, 1, .3, 1) both; animation-delay: calc(var(--d, 0) * 100ms + 120ms); }
-  .js .sb-mask .sb-in { animation-name: sb-line; }
-  @keyframes sb-up { from { opacity: 0; translate: 0 1.25rem; } to { opacity: 1; translate: 0 0; } }
-  @keyframes sb-line { from { translate: 0 105%; } to { translate: 0 0; } }
+  .js .sb-in { animation: sb-pop .8s cubic-bezier(.3, 1.45, .5, 1) both; animation-delay: calc(var(--d, 0) * 90ms + 80ms); }
+  @keyframes sb-pop { from { opacity: 0; translate: 0 1.5rem; scale: .9; } to { opacity: 1; translate: 0 0; scale: 1; } }
+  .js .sb-name-tag.sb-in { animation-name: sb-pop-tag; }
+  @keyframes sb-pop-tag { from { opacity: 0; scale: .4; rotate: -20deg; } to { opacity: 1; scale: 1; rotate: -4deg; } }
 
-  .js .reveal { opacity: 0; translate: 0 1.5rem; transition: opacity 1s ease, translate 1.1s cubic-bezier(.16, 1, .3, 1); transition-delay: calc(var(--i, 0) * 100ms); }
+  .js .reveal { opacity: 0; translate: 0 1.75rem; transition: opacity .7s ease, translate .8s cubic-bezier(.3, 1.4, .5, 1); transition-delay: calc(var(--i, 0) * 80ms); }
   .js .reveal.is-in { opacity: 1; translate: 0 0; }
-  .js .sb-chart.reveal .sb-bar { transform-origin: top; scale: 1 0; transition: scale 1.2s cubic-bezier(.16, 1, .3, 1); }
-  .js .sb-chart.reveal.is-in .sb-bar { scale: 1 1; }
-  .js .sb-chart.reveal li:nth-child(2) .sb-bar { transition-delay: 60ms; }
-  .js .sb-chart.reveal li:nth-child(3) .sb-bar { transition-delay: 120ms; }
-  .js .sb-chart.reveal li:nth-child(4) .sb-bar { transition-delay: 180ms; }
-  .js .sb-chart.reveal li:nth-child(5) .sb-bar { transition-delay: 240ms; }
-  .js .sb-chart.reveal li:nth-child(6) .sb-bar { transition-delay: 300ms; }
-  .js .sb-chart.reveal li:nth-child(7) .sb-bar { transition-delay: 360ms; }
 
   @media (min-width: 30rem) {
     .sb-top-call { display: inline-flex; }
   }
 
+  @media (min-width: 48rem) {
+    .sb-menu-list { grid-template-columns: repeat(3, 1fr); gap: 1.5rem 1.25rem; max-width: 60rem; }
+    .sb-sticker:first-child { grid-column: span 2; }
+    .sb-sticker:last-child { grid-column: auto; }
+    .sb-bubbles { grid-template-columns: repeat(3, 1fr); }
+  }
+
   @media (min-width: 60rem) {
-    .sb-hero { padding-top: 1.5rem; display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: auto 1fr; column-gap: 4rem; align-items: center; min-height: min(100svh, 56rem); }
+    .sb-bar, .js .sb-bar { display: none; }
+    .demo-footer { padding-bottom: 2.5rem; }
+
+    .sb-hero {
+      display: grid;
+      grid-template-columns: 1.1fr 1fr;
+      grid-template-rows: auto 1fr auto;
+      column-gap: 3rem;
+      align-items: center;
+      min-height: min(100svh, 58rem);
+      padding-inline: max(var(--gut), calc((100% - 78rem) / 2));
+    }
     .sb-top { grid-column: 1 / -1; }
-    .sb-hero-in { text-align: left; padding-top: 2rem; }
-    .sb-mask { padding-left: 0; margin-left: -.06em; }
-    .sb-name-sub { padding-left: 0; }
+    .sb-hero-copy { text-align: left; padding-top: 0; }
+    .sb-name-big { font-size: clamp(7rem, 11vw, 10.5rem); }
     .sb-lede { margin-left: 0 !important; }
     .sb-hero .sb-cta { margin-left: 0; }
     .sb-rating { justify-content: flex-start; }
-    .sb-seal-fig { width: min(100%, 30rem); margin: 0 auto !important; }
-    .sb-mask > span { font-size: clamp(8rem, 13vw, 14rem); }
+    .sb-hero-bun { width: min(100%, 34rem); margin: 0 auto !important; }
+    .sb-scroll { grid-column: 1 / -1; }
 
-    .sb-card { padding: 3rem 3rem; }
-    .sb-menu { display: grid; grid-template-columns: 1fr 1fr; column-gap: 2rem; }
-    .sb-menu li + li { border-top: 0; }
-    .sb-menu li:nth-child(n + 3) { border-top: 1px dashed #1f3da84d; }
-    .sb-menu li:first-child { grid-column: 1 / -1; }
-    .sb-menu li:first-child h3 { font-size: 3.2rem; }
-    .sb-menu li:nth-child(2) { border-top: 1px dashed #1f3da84d; }
-    .sb-card { max-width: 52rem; }
-    .sb-menu li:last-child:nth-child(even) { grid-column: 1 / -1; }
-    .sb-bar span { font-size: .85rem; }
+    .sb-build-grid { display: grid; grid-template-columns: 1.15fr 1fr; gap: 3rem; max-width: 78rem; margin: 2rem auto 0; }
+    .sb-stage { height: 100svh; margin: 0; border-bottom: 0; background: transparent; align-self: start; padding: 5rem 0 3rem; }
+    .sb-stage-sun { width: min(34vw, 30rem); }
+    .sb-stage-burger { width: min(40vw, 32rem); }
+    .sb-steps { padding-top: 18svh !important; padding-bottom: 30svh !important; }
+    .sb-step { min-height: 75svh; padding-top: 0; }
 
-    .sb-duo { grid-template-columns: 1fr 1fr; gap: 3rem; }
+    .sb-hours { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center; padding-inline: max(var(--gut), calc((100% - 72rem) / 2)); }
+    .sb-hours-head { text-align: left; }
+    .sb-hours .sb-h2 { font-size: clamp(3rem, 5.4vw, 4.75rem); }
+    .sb-tower { margin: 0; width: 100%; }
+    .sb-hours .sb-h2 span { display: inline; }
 
-    .sb-week { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center; padding-inline: max(var(--gut), calc((100% - 72rem) / 2)); }
-    .sb-week-head { text-align: left; }
-    .sb-week .sb-roman { justify-content: flex-start; }
-    .sb-week .sb-roman::before { display: none; }
-    .sb-week .sb-h2 { text-align: left; }
-    .sb-chart { margin: 0; width: 100%; }
-    .sb-days { height: 20rem; gap: .75rem; }
-
-    .sb-where-links { flex-direction: row; justify-content: center; gap: 2rem; }
     .sb-cta-last { grid-template-columns: 1fr 1fr; }
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .sb-burger .sb-bun, .sb-last-bun .sb-bun, .sb-seal-spin, .js .sb-in { animation: none !important; }
-    .js .reveal { opacity: 1; translate: none; transition: none; }
-    .js .sb-chart.reveal .sb-bar { scale: 1 1; transition: none; }
-    .sb-btn { transition: none; }
+    .sb-hero-bun svg, .sb-hb, .sb-scroll span, .js .sb-in, .sb-b-stack.is-squish { animation: none !important; }
+    .js .reveal, .js .sb-tower.reveal .sb-day, .js .sb-tower.reveal .sb-tower-top { opacity: 1; translate: none; transition: none; }
+    .sb-btn, .sb-swatch, .js .sb-bar, .sb-card, .sb-stage-sun, .sb-b-bun { transition: none; }
   }
 </style>

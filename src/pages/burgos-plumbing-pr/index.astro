@@ -9,113 +9,176 @@
    page: no photos, no hours, no address, no reviews, no list of services.
    When the business shares them, they get their sections.
 
-   The look: a copper manifold on petrol green and bone. The name is set wide
-   and heavy (Unbounded), the text plain (Inter). With one fact that matters
-   most, the phone number becomes the design. The signature: "el
-   colector", a copper riser with three branches, each feeding one group of
-   the number, water moving through it, and the whole thing one tap to call. */
+   The look: a copper and iron workshop. Cast-iron plate (CSS noise), brushed
+   copper and brass, rivets, all drawn in CSS and SVG. Alfa Slab One for the
+   stamped and cast letters, IBM Plex Sans Condensed for the rest. With one
+   fact that matters most, the phone number becomes the design. The
+   signature: the number is built out of copper pipe, fed by an iron main.
+   It arrives with loose, dripping joints; as you scroll, every fitting
+   turns tight and the drips stop. The whole thing is one tap to call. */
 import Demo from '../../layouts/Demo.astro';
 
 const phone = '787-478-1575';
 const tel = 'tel:+17874781575';
 const groups = ['787', '478', '1575'];
-const band = ['Plomería', 'San Juan', 'Puerto Rico', phone];
+
+/* The number in pipe: seven-segment digits, each segment a copper pipe, each
+   corner a fitting. Built here, at build time, as SVG. */
+const W = 56, H = 100, T = 18, J = 14, GAP = 34, PAD = 20, INLET = 30;
+const SEG: Record<string, [[number, number], [number, number]]> = {
+  a: [[0, 0], [1, 0]], b: [[1, 0], [1, 1]], c: [[1, 1], [1, 2]], d: [[0, 2], [1, 2]],
+  e: [[0, 1], [0, 2]], f: [[0, 0], [0, 1]], g: [[0, 1], [1, 1]],
+};
+const MAP: Record<string, string> = {
+  '0': 'abcdef', '1': 'bc', '2': 'abged', '3': 'abgcd', '4': 'fgbc',
+  '5': 'afgcd', '6': 'afgedc', '7': 'abc', '8': 'abcdefg', '9': 'abcdfg',
+};
+const build = (group: string) => {
+  let x = PAD;
+  const segs: { x: number; y: number; w: number; h: number; hz: boolean }[] = [];
+  const nodes = new Map<string, [number, number]>();
+  for (const ch of group) {
+    const w = ch === '1' ? 0 : W;
+    for (const s of MAP[ch]) {
+      const [[c1, r1], [c2, r2]] = SEG[s];
+      const p1: [number, number] = [x + c1 * w, PAD + (r1 * H) / 2];
+      const p2: [number, number] = [x + c2 * w, PAD + (r2 * H) / 2];
+      const hz = p1[1] === p2[1];
+      segs.push(hz
+        ? { x: Math.min(p1[0], p2[0]), y: p1[1] - T / 2, w: Math.abs(p2[0] - p1[0]), h: T, hz }
+        : { x: p1[0] - T / 2, y: Math.min(p1[1], p2[1]), w: T, h: Math.abs(p2[1] - p1[1]), hz });
+      nodes.set(p1.join(), p1);
+      nodes.set(p2.join(), p2);
+    }
+    x += w + GAP;
+  }
+  return { segs, nodes: [...nodes.values()], width: x - GAP + PAD, height: H + PAD * 2 + 16 };
+};
+const pipes = groups.map((g) => ({ g, ...build(g) }));
 ---
 <Demo
   business="Burgos Plumbing PR"
   description="Plomería en San Juan, Puerto Rico. Llama al 787-478-1575."
   lang="es"
-  brand="#0e3b36"
+  brand="#c27a46"
 >
   <Fragment slot="head">
-    <script is:inline>document.documentElement.classList.add('bg-js');</script>
+    <script is:inline>document.documentElement.classList.add('bp-js');</script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;600;800&family=Inter:wght@400;500;600&display=swap">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=IBM+Plex+Sans+Condensed:wght@400;600;700&display=swap">
   </Fragment>
 
-  <div class="bg">
-    <header class="bg-bar">
-      <a class="bg-brand" href="#bg-top">
-        <svg viewBox="0 0 40 40" aria-hidden="true">
-          <circle cx="20" cy="20" r="19" class="bg-brand__c" />
-          <path d="M14 11h8a5 5 0 0 1 0 10h-8zM14 21h9a5 5 0 0 1 0 10h-9z" class="bg-brand__b" />
-        </svg>
-        <span>Burgos <b>Plumbing PR</b></span>
+  <!-- Shared copper paints for the pipe SVGs -->
+  <svg class="bp-defs" width="0" height="0" aria-hidden="true" focusable="false">
+    <defs>
+      <linearGradient id="bp-cu-h" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#6a3112" /><stop offset=".28" stop-color="#f2b47f" />
+        <stop offset=".5" stop-color="#c8743d" /><stop offset="1" stop-color="#5e2a0e" />
+      </linearGradient>
+      <linearGradient id="bp-cu-v" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0" stop-color="#6a3112" /><stop offset=".28" stop-color="#f2b47f" />
+        <stop offset=".5" stop-color="#c8743d" /><stop offset="1" stop-color="#5e2a0e" />
+      </linearGradient>
+      <radialGradient id="bp-fit" cx="35%" cy="30%" r="80%">
+        <stop offset="0" stop-color="#ffd2ab" /><stop offset=".4" stop-color="#c06c35" /><stop offset="1" stop-color="#4f230a" />
+      </radialGradient>
+    </defs>
+  </svg>
+
+  <div class="bp">
+    <header class="bp-bar">
+      <a class="bp-brand" href="#bp-top" aria-label="Burgos Plumbing PR, inicio">
+        <span class="bp-brand__b" aria-hidden="true">B</span>
+        <span class="bp-brand__t">Burgos <small>Plumbing PR</small></span>
       </a>
-      <a class="bg-bar__call" href={tel}>Llamar</a>
+      <a class="bp-bar__call" href={tel}>Llamar</a>
     </header>
 
-    <main id="bg-top">
-      <!-- Hero -->
-      <section class="bg-hero" aria-labelledby="bg-title">
-        <p class="bg-eyebrow bg-up" style="--d:0"><span>Plomería</span><span>San Juan, Puerto Rico</span></p>
-        <h1 id="bg-title" class="bg-title">
-          <span class="bg-mask"><span style="--d:1">Burgos</span></span>
-          <span class="bg-sub bg-up" style="--d:2">
-            <span>Plumbing PR</span>
-            <span class="bg-run" aria-hidden="true"><i></i></span>
-          </span>
-        </h1>
-        <p class="bg-lede bg-up" style="--d:3">¿Problema de plomería en San Juan? Llama a Burgos.</p>
-        <a class="bg-call bg-up" style="--d:4" href={tel}>
-          <span class="bg-call__k">Llamar a Burgos</span>
-          <span class="bg-call__n">{phone}</span>
-          <span class="bg-call__i" aria-hidden="true">
-            <svg viewBox="0 0 24 24"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>
-          </span>
-        </a>
+    <main id="bp-top">
+      <!-- Hero: a cast-iron plate with the name cast in copper. -->
+      <section class="bp-hero bp-iron" aria-labelledby="bp-title">
+        <div class="bp-rivets" aria-hidden="true"></div>
+        <div class="bp-hero__in">
+          <p class="bp-label">Plomería · San Juan, Puerto Rico</p>
+          <h1 id="bp-title" class="bp-title">
+            <span class="bp-title__b">Burgos</span>
+            <span class="bp-title__plate"><span>Plumbing PR</span></span>
+          </h1>
+          <p class="bp-lede">¿Problema de plomería en San Juan? <strong>Llama a Burgos.</strong></p>
+          <a class="bp-call" href={tel} aria-label={`Llamar a Burgos Plumbing PR al ${phone}`}>
+            <span class="bp-call__k">Llamar a Burgos</span>
+            <span class="bp-call__n">{phone}</span>
+            <i class="bp-r bp-r--1" aria-hidden="true"></i><i class="bp-r bp-r--2" aria-hidden="true"></i>
+            <i class="bp-r bp-r--3" aria-hidden="true"></i><i class="bp-r bp-r--4" aria-hidden="true"></i>
+          </a>
+        </div>
+        <div class="bp-run" aria-hidden="true"></div>
+        <div class="bp-rivets bp-rivets--b" aria-hidden="true"></div>
       </section>
 
-      <!-- The one slow marquee: what is known, on a copper band. -->
-      <div class="bg-band" aria-hidden="true">
-        <div class="bg-band__track">
-          {[0, 1].map(() => (
-            <span class="bg-band__set">
-              {band.map((w) => <span>{w}<i></i></span>)}
-            </span>
-          ))}
-        </div>
-      </div>
-
-      <!-- Signature: el colector. The number, fed by one copper riser. -->
-      <section class="bg-man" aria-labelledby="bg-man-t">
-        <div class="bg-man__in">
-          <div class="bg-man__head">
-            <p class="bg-kicker bg-reveal">El número</p>
-            <h2 id="bg-man-t" class="bg-h2 bg-reveal">Todo pasa<br>por aquí.</h2>
+      <!-- Signature: the number, in copper pipe. Joints tighten as you scroll. -->
+      <section class="bp-work" aria-labelledby="bp-work-t">
+        <div class="bp-work__in">
+          <div class="bp-work__head">
+            <p class="bp-label">El número</p>
+            <h2 id="bp-work-t" class="bp-h2">Todo pasa<br>por aquí.</h2>
           </div>
-          <a class="bg-manifold bg-reveal" href={tel} aria-label={`Llamar a Burgos Plumbing PR al ${phone}`}>
-            <span class="bg-riser" aria-hidden="true"><span class="bg-riser__water"></span></span>
-            {groups.map((g, i) => (
-              <span class="bg-branch" style={`--i:${i}`}>
-                <span class="bg-branch__pipe" aria-hidden="true"><i class="bg-valve"></i></span>
-                <span class="bg-branch__digits">{g}</span>
+
+          <a class="bp-number" href={tel} aria-label={`Llamar a Burgos Plumbing PR al ${phone}`} data-number>
+            <span class="bp-main" aria-hidden="true"></span>
+            {pipes.map((p, gi) => (
+              <span class="bp-row" style={`--gi:${gi}`}>
+                <svg class="bp-digits" preserveAspectRatio="xMinYMin meet" viewBox={`${-INLET} 0 ${p.width + INLET} ${p.height}`} aria-hidden="true" style={`--w:${p.width}`}>
+                  <rect x={-INLET} y={PAD - T / 2} width={INLET + PAD} height={T} fill="url(#bp-cu-h)" />
+                  <g class="bp-pipes">
+                    {p.segs.map((s, i) => (
+                      <rect x={s.x} y={s.y} width={s.w} height={s.h}
+                        fill={s.hz ? 'url(#bp-cu-h)' : 'url(#bp-cu-v)'}
+                        class={s.hz ? 'bp-seg bp-seg--h' : 'bp-seg bp-seg--v'} style={`--s:${i % 2 ? 1 : -1}`} />
+                    ))}
+                  </g>
+                  <g class="bp-drops">
+                    {p.nodes.map(([x, y], i) => (
+                      <path d={`M${x} ${y + J + 3}c-3.2 4.6-4.4 7-4.4 9a4.4 4.4 0 0 0 8.8 0c0-2-1.2-4.4-4.4-9z`} class="bp-drop" style={`--dd:${(i * 0.37) % 1.6}s`} />
+                    ))}
+                  </g>
+                  <g class="bp-fits">
+                    {p.nodes.map(([x, y], i) => (
+                      <g class="bp-fit" style={`--s:${i % 2 ? 1 : -1}`}>
+                        <rect x={x - J} y={y - J} width={J * 2} height={J * 2} rx="4" />
+                        <path d={`M${x - J} ${y - 3}h${J * 2}M${x - J} ${y + 3}h${J * 2}`} class="bp-fit__band" />
+                      </g>
+                    ))}
+                  </g>
+                </svg>
               </span>
             ))}
-            <span class="bg-manifold__tap">Toca para llamar <span aria-hidden="true">→</span></span>
+            <span class="bp-number__tap">Toca para llamar <span aria-hidden="true">→</span></span>
+            <span class="bp-sr">{phone}</span>
           </a>
         </div>
       </section>
 
-      <!-- Help for the Customer: what to have ready for the call. -->
-      <section class="bg-ready" aria-labelledby="bg-ready-t">
-        <div class="bg-ready__in">
-          <p class="bg-kicker bg-kicker--light bg-reveal">Antes de llamar</p>
-          <h2 id="bg-ready-t" class="bg-h2 bg-h2--light bg-reveal">Ten esto<br>a la mano.</h2>
-          <ol class="bg-steps">
-            <li class="bg-reveal" style="--i:0">
-              <span class="bg-steps__n" aria-hidden="true">01</span>
+      <!-- Help for the Customer: what to have ready, on brass tags. -->
+      <section class="bp-ready bp-iron" aria-labelledby="bp-ready-t">
+        <div class="bp-rivets" aria-hidden="true"></div>
+        <div class="bp-ready__in">
+          <p class="bp-label">Antes de llamar</p>
+          <h2 id="bp-ready-t" class="bp-h2">Ten esto<br>a la mano.</h2>
+          <ol class="bp-tags">
+            <li style="--r:-2deg">
+              <span class="bp-tag__n" aria-hidden="true">01</span>
               <h3>Qué está pasando</h3>
               <p>Cuéntalo con tus palabras. No hace falta saber de plomería.</p>
             </li>
-            <li class="bg-reveal" style="--i:1">
-              <span class="bg-steps__n" aria-hidden="true">02</span>
+            <li style="--r:1.5deg">
+              <span class="bp-tag__n" aria-hidden="true">02</span>
               <h3>Dónde está</h3>
               <p>En qué parte de la casa o del negocio.</p>
             </li>
-            <li class="bg-reveal" style="--i:2">
-              <span class="bg-steps__n" aria-hidden="true">03</span>
+            <li style="--r:-1deg">
+              <span class="bp-tag__n" aria-hidden="true">03</span>
               <h3>Desde cuándo</h3>
               <p>Hoy, esta semana o hace tiempo.</p>
             </li>
@@ -124,23 +187,21 @@ const band = ['Plomería', 'San Juan', 'Puerto Rico', phone];
       </section>
 
       <!-- Last word -->
-      <section class="bg-end" aria-labelledby="bg-end-t">
-        <div class="bg-end__in">
-          <h2 id="bg-end-t" class="bg-end__t bg-reveal">Llama a<br><em>Burgos.</em></h2>
-          <p class="bg-end__p bg-reveal">Burgos Plumbing PR · Plomería en San Juan, Puerto Rico</p>
-          <a class="bg-call bg-call--dark bg-reveal" href={tel}>
-            <span class="bg-call__k">Llamar</span>
-            <span class="bg-call__n">{phone}</span>
-            <span class="bg-call__i" aria-hidden="true">
-              <svg viewBox="0 0 24 24"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>
-            </span>
+      <section class="bp-end" aria-labelledby="bp-end-t">
+        <div class="bp-end__in">
+          <h2 id="bp-end-t" class="bp-end__t">Llama a<br><span>Burgos.</span></h2>
+          <p class="bp-end__p">Burgos Plumbing PR · Plomería en San Juan, Puerto Rico</p>
+          <a class="bp-call" href={tel} aria-label={`Llamar a Burgos Plumbing PR al ${phone}`}>
+            <span class="bp-call__k">Llamar</span>
+            <span class="bp-call__n">{phone}</span>
+            <i class="bp-r bp-r--1" aria-hidden="true"></i><i class="bp-r bp-r--2" aria-hidden="true"></i>
+            <i class="bp-r bp-r--3" aria-hidden="true"></i><i class="bp-r bp-r--4" aria-hidden="true"></i>
           </a>
         </div>
       </section>
     </main>
 
-    <a class="bg-dock" href={tel} aria-label={`Llamar a Burgos Plumbing PR al ${phone}`}>
-      <span class="bg-dock__dot" aria-hidden="true"></span>
+    <a class="bp-dock" href={tel} aria-label={`Llamar a Burgos Plumbing PR al ${phone}`}>
       <span>Llamar a Burgos</span>
       <b>{phone}</b>
     </a>
@@ -148,240 +209,291 @@ const band = ['Plomería', 'San Juan', 'Puerto Rico', phone];
 </Demo>
 
 <script>
-  const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  /* Tighten the joints. --k goes from 0 (loose, dripping) to 1 (tight) as the
+     number scrolls up the screen, and never loosens again. With reduced motion
+     or no JS, the CSS default is 1: tight from the start. */
   const root = document.documentElement;
-  if (still || !('IntersectionObserver' in window)) {
-    root.classList.add('bg-still');
-  } else {
-    const io = new IntersectionObserver((entries) => {
-      for (const e of entries) if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); }
-    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.05 });
-    document.querySelectorAll('.bg-reveal').forEach((el) => io.observe(el));
-    requestAnimationFrame(() => root.classList.add('bg-go'));
+  const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const num = document.querySelector<HTMLElement>('[data-number]');
+  if (num && !still) {
+    root.classList.add('bp-anim');
+    let k = 0;
+    let ticking = false;
+    const set = () => {
+      ticking = false;
+      const r = num.getBoundingClientRect();
+      const v = (innerHeight - r.top) / (innerHeight * 0.5 + r.height * 0.55);
+      const next = Math.min(1, Math.max(0, v));
+      if (next > k) {
+        k = next;
+        num.style.setProperty('--k', k.toFixed(3));
+        num.classList.toggle('is-tight', k >= 0.995);
+      }
+    };
+    const ask = () => { if (!ticking) { ticking = true; requestAnimationFrame(set); } };
+    num.style.setProperty('--k', '0');
+    addEventListener('scroll', ask, { passive: true });
+    addEventListener('resize', ask);
+    set();
   }
 </script>
 
 <style is:global>
-  /* Burgos Plumbing PR: petrol green, bone, copper. */
+  /* Burgos Plumbing PR: cast iron, brushed copper, brass. */
   :root {
-    --bg-petrol: #0e3b36;
-    --bg-petrol-2: #0a2b27;
-    --bg-bone: #f1ece2;
-    --bg-bone-2: #e6dfd1;
-    --bg-copper: #c8682f;
-    --bg-copper-hi: #eb9a62;
-    --bg-copper-lo: #8f4316;
-    --bg-copper-ink: #9a4718; /* copper for text on bone (AA) */
-    --bg-mint: #cfe3dc;
-    --bg-ink: #10221f;
-    --bg-pad: clamp(1.25rem, 5vw, 4rem);
-    --bg-display: 'Unbounded', 'Arial Black', sans-serif;
-    --bg-sans: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
-    --bg-copper-grad: linear-gradient(90deg, var(--bg-copper-lo), var(--bg-copper-hi) 38%, var(--bg-copper) 62%, var(--bg-copper-lo));
+    --bp-iron: #2a2c2e;
+    --bp-iron-d: #151617;
+    --bp-bone: #f1e9dc;
+    --bp-mute: #c3b8a8;
+    --bp-cu: #c8743d;
+    --bp-cu-hi: #f2b47f;
+    --bp-cu-lo: #6a3112;
+    --bp-ink: #1d1006;
+    --bp-pad: clamp(1.25rem, 5vw, 4rem);
+    --bp-slab: 'Alfa Slab One', 'Rockwell', 'Georgia', serif;
+    --bp-sans: 'IBM Plex Sans Condensed', 'Arial Narrow', system-ui, sans-serif;
+    --bp-noise: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .6 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    /* brushed copper that dark text can sit on (AA) */
+    --bp-copper: repeating-linear-gradient(90deg, rgba(255,255,255,.07) 0 1px, transparent 1px 3px),
+      repeating-linear-gradient(90deg, rgba(60,20,0,.07) 0 1px, transparent 1px 7px),
+      linear-gradient(100deg, #c27a46, #e9a874 22%, #f3c096 36%, #d08a55 52%, #c47b45 70%, #eab07f 88%, #c27a46);
+    --bp-brass: repeating-linear-gradient(90deg, rgba(255,255,255,.08) 0 1px, transparent 1px 4px),
+      linear-gradient(115deg, #c39445, #ecd08f 30%, #d6ad5c 55%, #f0d899 80%, #c39445);
+    --k: 1;
   }
 
   html { -webkit-text-size-adjust: 100%; }
-  body { margin: 0; background: var(--bg-petrol); color: var(--bg-bone); font-family: var(--bg-sans); font-size: 1.0625rem; line-height: 1.6; }
-  .bg { overflow-x: clip; position: relative; }
-  .bg *, .bg *::before, .bg *::after { box-sizing: border-box; }
-  .bg :where(h1, h2, h3, p, ol) { margin: 0; padding: 0; }
-  .bg a { color: inherit; }
-  .bg :focus-visible, .demo-footer :focus-visible { outline: 3px solid var(--bg-copper-hi); outline-offset: 3px; border-radius: 6px; }
+  body { margin: 0; background: var(--bp-iron-d); color: var(--bp-bone); font-family: var(--bp-sans); font-size: 1.125rem; line-height: 1.55; }
+  .bp-defs { position: absolute; width: 0; height: 0; overflow: hidden; }
+  .bp { overflow-x: clip; position: relative; }
+  .bp *, .bp *::before, .bp *::after { box-sizing: border-box; }
+  .bp :where(h1, h2, h3, p, ol) { margin: 0; padding: 0; }
+  .bp a { color: inherit; }
+  .bp :focus-visible, .demo-footer :focus-visible { outline: 3px solid var(--bp-cu-hi); outline-offset: 4px; }
+  .bp-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
-  .bg-kicker { font-size: .75rem; font-weight: 600; letter-spacing: .2em; text-transform: uppercase; color: var(--bg-copper-ink); }
-  .bg-kicker--light { color: var(--bg-copper-hi); }
-  .bg-h2 { margin-top: .9rem !important; font-family: var(--bg-display); font-weight: 800; font-size: clamp(2.2rem, 10vw, 4.8rem); line-height: 1; letter-spacing: -.035em; text-transform: uppercase; }
-  .bg-h2--light { color: var(--bg-bone); }
+  /* Cast iron */
+  .bp-iron {
+    background-color: #3b3e41;
+    background-image:
+      var(--bp-noise),
+      radial-gradient(120% 90% at 30% 10%, rgba(255,255,255,.08), transparent 60%),
+      linear-gradient(180deg, #34373a, #1f2123);
+    background-size: 220px 220px, 100% 100%, 100% 100%;
+  }
+  .bp-rivets {
+    height: 30px;
+    background:
+      radial-gradient(circle at 50% 50%, #c9ccce 0 1.5px, #7d8286 3px, #2d3033 6.5px, rgba(0,0,0,.6) 7.5px, transparent 8.5px) 0 50% / 44px 30px repeat-x;
+    border-bottom: 2px solid rgba(0,0,0,.5);
+  }
+  .bp-rivets--b { border-bottom: 0; border-top: 2px solid rgba(255,255,255,.06); }
+
+  .bp-label {
+    font-family: var(--bp-sans); font-weight: 700; font-size: .9rem; letter-spacing: .22em; text-transform: uppercase; color: var(--bp-mute);
+  }
 
   /* ── Bar ── */
-  .bg-bar {
+  .bp-bar {
     position: sticky; top: 0; z-index: 10;
     display: flex; align-items: center; justify-content: space-between; gap: 1rem;
-    padding: .5rem var(--bg-pad);
-    background: rgba(14, 59, 54, .88);
-    -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
-    border-bottom: 1px solid rgba(241, 236, 226, .12);
+    padding: .5rem var(--bp-pad);
+    background: #121314; border-bottom: 4px solid transparent;
+    border-image: linear-gradient(90deg, #6a3112, #f2b47f 30%, #c8743d 60%, #6a3112) 1;
   }
-  .bg-brand { white-space: nowrap; display: inline-flex; align-items: center; gap: .6rem; min-height: 44px; text-decoration: none; font-family: var(--bg-display); font-weight: 800; font-size: clamp(.72rem, 3.2vw, .85rem); letter-spacing: -.01em; text-transform: uppercase; }
-  .bg-brand b { font-weight: 400; color: var(--bg-mint); }
-  .bg-brand svg { width: 32px; height: 32px; }
-  .bg-brand__c { fill: var(--bg-copper); }
-  .bg-brand__b { fill: none; stroke: var(--bg-petrol); stroke-width: 3; }
-  .bg-bar__call {
-    display: inline-flex; align-items: center; min-height: 44px; padding: 0 1.2rem; border-radius: 12px;
-    background: var(--bg-bone); color: var(--bg-petrol) !important; text-decoration: none;
-    font-family: var(--bg-display); font-weight: 600; font-size: .75rem; letter-spacing: .04em; text-transform: uppercase;
+  .bp-brand { display: inline-flex; align-items: center; gap: .65rem; min-height: 48px; text-decoration: none; }
+  .bp-brand__b {
+    display: grid; place-items: center; width: 42px; height: 42px; border-radius: 50%;
+    background: var(--bp-copper); color: var(--bp-ink); font-family: var(--bp-slab); font-size: 1.45rem;
+    box-shadow: inset 0 2px 1px rgba(255,255,255,.5), inset 0 -3px 2px rgba(0,0,0,.35), 0 0 0 3px #2a2c2e;
+  }
+  .bp-brand__t { font-family: var(--bp-slab); font-size: 1.3rem; line-height: 1; letter-spacing: .02em; }
+  .bp-brand__t small { display: block; margin-top: .2rem; font-family: var(--bp-sans); font-weight: 700; font-size: .72rem; letter-spacing: .24em; text-transform: uppercase; color: var(--bp-mute); }
+  .bp-bar__call {
+    display: inline-flex; align-items: center; min-height: 48px; padding: 0 1.2rem; border-radius: 4px;
+    background: var(--bp-copper); color: var(--bp-ink) !important; text-decoration: none;
+    font-family: var(--bp-slab); font-size: 1.1rem; letter-spacing: .06em; text-transform: uppercase;
+    box-shadow: inset 0 2px 0 rgba(255,255,255,.45), inset 0 -3px 0 rgba(0,0,0,.25);
   }
 
   /* ── Hero ── */
-  .bg-hero {
-    position: relative;
-    padding: clamp(2.5rem, 8vw, 6rem) var(--bg-pad) clamp(3.5rem, 8vw, 6rem);
-    max-width: 90rem; margin: 0 auto;
+  .bp-hero__in { max-width: 84rem; margin: 0 auto; padding: clamp(2rem, 6vw, 5rem) var(--bp-pad) clamp(2.5rem, 6vw, 5rem); }
+  .bp-title { margin-top: 1rem !important; font-weight: 400; }
+  .bp-title__b {
+    display: block; font-family: var(--bp-slab); font-weight: 400;
+    font-size: clamp(4.6rem, 22vw, 14rem); line-height: .95; letter-spacing: .01em;
+    background: linear-gradient(180deg, #ffd6b2 0%, #e9a571 30%, #b8622c 60%, #f0ad78 85%, #8a4319 100%);
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+    filter: drop-shadow(-1px -1px 0 rgba(255,255,255,.35)) drop-shadow(3px 4px 0 #0d0e0f) drop-shadow(0 10px 14px rgba(0,0,0,.6));
   }
-  @media (max-width: 899px) {
-    .bg-hero { display: flex; flex-direction: column; min-height: calc(100svh - 61px - 58px); }
-    .bg-hero .bg-title { margin-top: auto !important; padding-top: 2.5rem; }
+  .bp-title__plate {
+    position: relative; display: inline-block; margin-top: .9rem; padding: .5rem 2.2rem .45rem;
+    background: var(--bp-copper); border-radius: 4px;
+    box-shadow: inset 0 2px 1px rgba(255,255,255,.5), inset 0 -3px 2px rgba(0,0,0,.3), 0 6px 0 #0d0e0f;
   }
-  .bg-hero::after {
-    content: ''; position: absolute; z-index: -1; inset: 0;
-    background: radial-gradient(70% 60% at 100% 0%, rgba(235, 154, 98, .14), transparent 70%);
-    pointer-events: none;
+  .bp-title__plate::before, .bp-title__plate::after {
+    content: ''; position: absolute; top: 50%; width: 12px; height: 12px; margin-top: -6px; border-radius: 50%;
+    background: radial-gradient(circle at 35% 30%, #ffe2c8, #a4592a 55%, #4f230a);
   }
-  .bg-eyebrow { display: flex; flex-wrap: wrap; gap: .4rem .9rem; font-size: .75rem; font-weight: 600; letter-spacing: .2em; text-transform: uppercase; color: var(--bg-mint); }
-  .bg-eyebrow span + span::before { content: ''; display: inline-block; width: .5em; height: .5em; margin-right: .9rem; border-radius: 50%; background: var(--bg-copper); vertical-align: .1em; }
-  .bg-title { margin-top: clamp(1.75rem, 6vw, 3rem) !important; font-family: var(--bg-display); text-transform: uppercase; }
-  .bg-mask { display: block; overflow: hidden; }
-  .bg-mask > span { display: block; font-weight: 800; font-size: clamp(3.6rem, 16.4vw, 14rem); line-height: .92; letter-spacing: -.05em; margin-left: -.04em; }
-  .bg-sub { display: flex; align-items: flex-start; gap: .8rem; margin-top: .6rem; font-weight: 400; font-size: clamp(1.15rem, 5.4vw, 3.2rem); letter-spacing: -.01em; color: var(--bg-mint); }
-  .bg-sub > span { white-space: nowrap; line-height: 1; }
-  .bg-run { position: relative; flex: 1; align-self: center; height: 12px; margin-right: calc(-1 * var(--bg-pad)); background: linear-gradient(180deg, var(--bg-copper-hi), var(--bg-copper) 55%, var(--bg-copper-lo)); }
-  .bg-run::before { content: ''; position: absolute; left: 0; top: -5px; width: 8px; height: 22px; border-radius: 2px; background: var(--bg-copper-lo); }
-  .bg-run::after {
-    content: ''; position: absolute; right: clamp(.6rem, 4vw, 3rem); bottom: 0; width: 12px; height: min(52svh, 34rem);
-    background: linear-gradient(90deg, var(--bg-copper-lo), var(--bg-copper-hi) 38%, var(--bg-copper) 62%, var(--bg-copper-lo));
+  .bp-title__plate::before { left: .7rem; }
+  .bp-title__plate::after { right: .7rem; }
+  .bp-title__plate span {
+    font-family: var(--bp-slab); font-size: clamp(1.6rem, 7.6vw, 3.2rem); line-height: 1; letter-spacing: .08em;
+    text-transform: uppercase; color: var(--bp-ink);
+    text-shadow: 0 1px 0 rgba(255,255,255,.45), 0 -1px 0 rgba(0,0,0,.35);
   }
-  .bg-run i { position: absolute; left: 28%; top: 3px; width: 6px; height: 6px; border-radius: 50%; background: rgba(255, 246, 236, .9); }
-  .bg-lede { text-wrap: balance; margin-top: 1.6rem !important; max-width: 28ch; font-size: clamp(1.15rem, 4.4vw, 1.4rem); line-height: 1.45; color: var(--bg-bone); }
+  .bp-lede { margin-top: 1.5rem !important; max-width: 24ch; font-size: clamp(1.3rem, 5.4vw, 1.7rem); line-height: 1.3; font-weight: 600; }
+  .bp-lede strong { color: var(--bp-cu-hi); }
 
-  .bg-call {
-    display: grid; grid-template-columns: 1fr auto; align-items: center; column-gap: 1rem;
-    margin-top: 2rem; max-width: 30rem; min-height: 5rem; padding: .9rem .9rem .9rem 1.4rem; border-radius: 20px;
-    background: var(--bg-bone); color: var(--bg-petrol) !important; text-decoration: none;
-    box-shadow: 0 0 0 1px rgba(241, 236, 226, .2), 0 24px 50px -20px rgba(0, 0, 0, .55);
-    transition: transform .25s ease;
+  .bp-call {
+    position: relative; display: grid; margin-top: 1.6rem; max-width: 30rem;
+    padding: .9rem 1.6rem 1rem; border-radius: 6px;
+    background: var(--bp-copper); color: var(--bp-ink) !important; text-decoration: none;
+    box-shadow: inset 0 2px 1px rgba(255,255,255,.55), inset 0 -4px 2px rgba(0,0,0,.28), 0 7px 0 #0d0e0f, 0 18px 30px -10px rgba(0,0,0,.7);
+    transition: transform .15s ease, box-shadow .15s ease;
   }
-  .bg-call:hover { transform: translateY(-2px); }
-  .bg-call__k { font-size: .75rem; font-weight: 600; letter-spacing: .18em; text-transform: uppercase; color: #3c5652; }
-  .bg-call__n { grid-row: 2; font-family: var(--bg-display); font-weight: 800; font-size: clamp(1.5rem, 7vw, 2rem); letter-spacing: -.03em; line-height: 1.1; }
-  .bg-call__i { grid-row: 1 / span 2; grid-column: 2; display: grid; place-items: center; width: 3.4rem; height: 3.4rem; border-radius: 14px; background: var(--bg-copper); }
-  .bg-call__i svg { width: 22px; height: 22px; fill: var(--bg-ink); }
-  .bg-call--dark { background: var(--bg-petrol); color: var(--bg-bone) !important; }
-  .bg-call--dark .bg-call__k { color: var(--bg-mint); }
+  .bp-call:active { transform: translateY(5px); box-shadow: inset 0 2px 1px rgba(255,255,255,.55), inset 0 -4px 2px rgba(0,0,0,.28), 0 2px 0 #0d0e0f; }
+  .bp-call__k { font-weight: 700; font-size: .85rem; letter-spacing: .24em; text-transform: uppercase; }
+  .bp-call__n { font-family: var(--bp-slab); font-size: clamp(2.2rem, 10.4vw, 3.4rem); line-height: 1.05; letter-spacing: .01em; white-space: nowrap; text-shadow: 0 1px 0 rgba(255,255,255,.45); }
+  .bp-r { position: absolute; width: 9px; height: 9px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #ffe2c8, #a4592a 55%, #4f230a); }
+  .bp-r--1 { left: 7px; top: 7px; } .bp-r--2 { right: 7px; top: 7px; } .bp-r--3 { left: 7px; bottom: 7px; } .bp-r--4 { right: 7px; bottom: 7px; }
 
-  /* ── Band ── */
-  .bg-band { background: var(--bg-copper-grad); background-size: 100% 100%; color: var(--bg-ink); overflow: hidden; border-block: 2px solid var(--bg-copper-lo); }
-  .bg-band { background: linear-gradient(180deg, var(--bg-copper-hi), var(--bg-copper) 55%, var(--bg-copper-lo)); }
-  .bg-band__track { display: flex; width: max-content; }
-  .bg-band__set { display: flex; }
-  .bg-band__set > span { display: inline-flex; align-items: center; gap: 1.4rem; padding: 1rem 0 1rem 1.4rem; font-family: var(--bg-display); font-weight: 600; font-size: 1.05rem; letter-spacing: -.01em; text-transform: uppercase; white-space: nowrap; }
-  .bg-band__set i { width: 10px; height: 10px; border: 2px solid var(--bg-ink); border-radius: 50%; }
-
-  /* ── El colector ── */
-  .bg-man { background: var(--bg-bone); color: var(--bg-ink); padding: clamp(4rem, 10vw, 8rem) var(--bg-pad); }
-  .bg-man__in { max-width: 90rem; margin: 0 auto; display: grid; gap: 2.5rem; }
-  .bg-manifold {
-    --riser: 22px;
-    position: relative; display: grid; gap: clamp(.6rem, 2vw, 1.2rem);
-    padding: 1.2rem 0 1.4rem calc(var(--riser) + .2rem);
-    text-decoration: none;
-  }
-  .bg-riser {
-    position: absolute; left: 0; top: 0; bottom: 3.2rem; width: var(--riser); border-radius: 4px 4px 0 0;
-    background: var(--bg-copper-grad); overflow: hidden;
-    box-shadow: inset 0 0 0 1px rgba(0,0,0,.1);
-  }
-  .bg-riser::before, .bg-riser::after { content: ''; position: absolute; left: -4px; right: -4px; height: 12px; background: var(--bg-copper-lo); border-radius: 2px; }
-  .bg-riser::before { top: 0; }
-  .bg-riser::after { bottom: 0; }
-  .bg-riser__water {
-    position: absolute; left: 50%; top: 0; bottom: 0; width: 4px; margin-left: -2px;
-    background: repeating-linear-gradient(180deg, rgba(255, 246, 236, .95) 0 12px, transparent 12px 26px);
-  }
-  .bg-branch { display: flex; align-items: center; }
-  .bg-branch__pipe {
-    position: relative; flex: 0 0 clamp(1.6rem, 7vw, 5rem); height: 14px;
-    background: linear-gradient(180deg, var(--bg-copper-hi), var(--bg-copper) 55%, var(--bg-copper-lo));
-  }
-  .bg-branch__pipe::after { content: ''; position: absolute; right: -4px; top: -5px; width: 8px; height: 24px; border-radius: 2px; background: var(--bg-copper-lo); }
-  .bg-valve { position: absolute; left: 40%; top: -15px; width: 22px; height: 6px; margin-left: -11px; border-radius: 3px; background: var(--bg-petrol); transform-origin: 50% 150%; }
-  .bg-valve::after { content: ''; position: absolute; left: 50%; top: 6px; width: 4px; height: 9px; margin-left: -2px; background: var(--bg-petrol); }
-  .bg-branch__digits {
-    padding-left: clamp(.6rem, 2vw, 1.4rem);
-    font-family: var(--bg-display); font-weight: 800; font-size: clamp(3.9rem, 20vw, 13rem); line-height: .9; letter-spacing: -.06em;
-    color: var(--bg-petrol);
-    transition: color .3s ease;
-  }
-  .bg-branch:nth-child(3) .bg-branch__digits { color: var(--bg-ink); }
-  .bg-manifold:hover .bg-branch__digits { color: var(--bg-copper-ink); }
-  .bg-manifold__tap {
-    display: inline-flex; align-items: center; gap: .6rem; min-height: 44px; margin-top: .6rem; margin-left: clamp(1.6rem, 7vw, 5rem);
-    padding-left: clamp(.6rem, 2vw, 1.4rem);
-    font-size: .8rem; font-weight: 600; letter-spacing: .18em; text-transform: uppercase; color: var(--bg-copper-ink);
+  /* A copper line along the bottom of the plate, with its couplings */
+  .bp-run {
+    height: 26px; margin-bottom: 1.2rem;
+    background:
+      repeating-linear-gradient(90deg, transparent 0 150px, rgba(0,0,0,.55) 150px 152px, transparent 152px 182px, rgba(0,0,0,.55) 182px 184px, transparent 184px 300px),
+      repeating-linear-gradient(90deg, transparent 0 150px, rgba(255,214,178,.35) 150px 184px, transparent 184px 300px),
+      linear-gradient(180deg, #6a3112, #f2b47f 30%, #c8743d 55%, #5e2a0e);
+    box-shadow: 0 6px 10px rgba(0,0,0,.6);
   }
 
-  /* ── Ready ── */
-  .bg-ready { background: var(--bg-petrol-2); padding: clamp(4rem, 10vw, 8rem) var(--bg-pad); }
-  .bg-ready__in { max-width: 90rem; margin: 0 auto; }
-  .bg-steps { list-style: none; display: grid; gap: 1rem; margin-top: 2.5rem !important; }
-  .bg-steps li { position: relative; padding: 1.5rem 1.4rem 1.6rem; border-radius: 22px; background: rgba(241, 236, 226, .06); border: 1px solid rgba(241, 236, 226, .14); }
-  .bg-steps__n { font-family: var(--bg-display); font-weight: 600; font-size: .9rem; color: var(--bg-copper-hi); }
-  .bg-steps h3 { margin-top: 1.6rem !important; font-family: var(--bg-display); font-weight: 600; font-size: 1.35rem; letter-spacing: -.02em; line-height: 1.15; }
-  .bg-steps p { margin-top: .5rem !important; color: var(--bg-mint); }
+  /* ── The pipe number ── */
+  .bp-work { background: radial-gradient(90% 60% at 70% 40%, #24272a, #121314 70%); border-top: 3px solid #000; }
+  .bp-work__in { max-width: 84rem; margin: 0 auto; padding: clamp(3rem, 8vw, 6rem) var(--bp-pad) clamp(3.5rem, 8vw, 6rem); }
+  .bp-h2 {
+    margin-top: .7rem !important; font-family: var(--bp-slab); font-weight: 400;
+    font-size: clamp(2.9rem, 13vw, 6.5rem); line-height: .98; color: var(--bp-bone);
+    text-shadow: -1px -1px 0 rgba(255,255,255,.2), 3px 3px 0 #000;
+  }
+  .bp-number {
+    position: relative; display: grid; justify-items: start; gap: .6rem;
+    margin-top: 2rem; padding: 1rem 0 0 24px; text-decoration: none;
+  }
+  .bp-main {
+    position: absolute; left: 0; top: 0; bottom: 3.2rem; width: 26px; border-radius: 4px;
+    background:
+      repeating-linear-gradient(180deg, transparent 0 calc(33.33% - 18px), #1a1b1c calc(33.33% - 18px) calc(33.33% - 14px), #55595d calc(33.33% - 14px) calc(33.33% - 4px), #1a1b1c calc(33.33% - 4px) 33.33%),
+      var(--bp-noise),
+      linear-gradient(90deg, #121314, #6a6e72 35%, #3a3d40 60%, #121314);
+    background-size: 100% 100%, 220px 220px, 100% 100%;
+    box-shadow: 3px 0 8px rgba(0,0,0,.6);
+  }
+  .bp-row { position: relative; display: flex; align-items: center; margin-top: -.6rem; }
+  .bp-row:first-of-type { margin-top: 0; }
+  .bp-digits { display: block; height: clamp(9rem, 41vw, 13rem); width: auto; max-width: calc(100vw - 2 * var(--bp-pad) - 24px); overflow: visible; }
+  .bp-fit rect { fill: url(#bp-fit); stroke: #3d1c08; stroke-width: 1.5; }
+  .bp-fit__band { stroke: #4f230a; stroke-width: 1.4; opacity: .7; }
+  .bp-drop { fill: #8fd3f5; }
+  .bp-number__tap {
+    margin-top: .8rem; display: inline-flex; align-items: center; gap: .5rem; min-height: 48px; padding: 0 1.1rem; border-radius: 4px;
+    background: var(--bp-copper); color: var(--bp-ink);
+    font-family: var(--bp-slab); font-size: 1.05rem; letter-spacing: .06em; text-transform: uppercase;
+    box-shadow: inset 0 2px 0 rgba(255,255,255,.45), 0 4px 0 #000;
+  }
+  .bp-number:hover .bp-number__tap { filter: brightness(1.08); }
+
+  /* Loose → tight, driven by --k */
+  .bp-seg { transform-box: fill-box; transform-origin: center; }
+  .bp-seg--h { transform: translateY(calc((1 - var(--k)) * var(--s) * 4px)) scaleX(calc(.74 + .26 * var(--k))); }
+  .bp-seg--v { transform: translateX(calc((1 - var(--k)) * var(--s) * 4px)) scaleY(calc(.74 + .26 * var(--k))); }
+  .bp-fit { transform-box: fill-box; transform-origin: center; transform: rotate(calc((1 - var(--k)) * var(--s) * 40deg)) scale(calc(1.12 - .12 * var(--k))); }
+  .bp-drops { opacity: calc(1 - var(--k) * 1.25); }
+  .bp-anim .bp-drop { animation: bp-drip 1.6s ease-in infinite; animation-delay: var(--dd); }
+  @keyframes bp-drip { 0% { transform: translateY(0); opacity: 0; } 20% { opacity: 1; } 100% { transform: translateY(16px); opacity: 0; } }
+  .bp-number.is-tight .bp-fit rect { animation: bp-shine .8s ease-out 1; }
+  @keyframes bp-shine { 0% { filter: brightness(1); } 40% { filter: brightness(1.6); } 100% { filter: brightness(1); } }
+
+  /* ── Brass tags ── */
+  .bp-ready__in { max-width: 84rem; margin: 0 auto; padding: clamp(3rem, 8vw, 6rem) var(--bp-pad) clamp(3.5rem, 8vw, 6rem); }
+  .bp-tags { list-style: none; display: grid; gap: 2.4rem; margin-top: 2.6rem !important; }
+  .bp-tags li {
+    position: relative; padding: 2.4rem 1.4rem 1.4rem; border-radius: 10px 10px 10px 10px;
+    background: var(--bp-brass); color: var(--bp-ink);
+    transform: rotate(var(--r)); transform-origin: 50% 0;
+    box-shadow: inset 0 2px 1px rgba(255,255,255,.55), inset 0 -3px 2px rgba(0,0,0,.25), 0 10px 18px -6px rgba(0,0,0,.7);
+  }
+  .bp-tags li::before {
+    content: ''; position: absolute; left: 50%; top: .7rem; width: 18px; height: 18px; margin-left: -9px; border-radius: 50%;
+    background: #1b1c1d; box-shadow: inset 0 2px 3px #000, 0 1px 0 rgba(255,255,255,.5);
+  }
+  .bp-tags li::after {
+    content: ''; position: absolute; left: 50%; top: -1.9rem; width: 3px; height: 2.9rem; margin-left: -1.5px;
+    background: linear-gradient(90deg, #555a5e, #c9ccce, #555a5e);
+  }
+  .bp-tag__n {
+    position: absolute; right: 1rem; top: .75rem; font-family: var(--bp-slab); font-size: 1.3rem; color: rgba(29,16,6,.55);
+    text-shadow: 0 1px 0 rgba(255,255,255,.5);
+  }
+  .bp-tags h3 { font-family: var(--bp-slab); font-weight: 400; font-size: clamp(1.6rem, 7vw, 2.1rem); line-height: 1.05; text-transform: uppercase; text-shadow: 0 1px 0 rgba(255,255,255,.5); }
+  .bp-tags p { margin-top: .5rem !important; font-weight: 600; font-size: 1.1rem; }
 
   /* ── End ── */
-  .bg-end { background: var(--bg-copper); color: var(--bg-ink); padding: clamp(4rem, 10vw, 8rem) var(--bg-pad); background: linear-gradient(180deg, #d27238, var(--bg-copper)); }
-  .bg-end__in { max-width: 90rem; margin: 0 auto; }
-  .bg-end__t { font-family: var(--bg-display); font-weight: 800; text-transform: uppercase; font-size: clamp(3rem, 14.5vw, 10rem); line-height: .92; letter-spacing: -.05em; }
-  .bg-end__t em { font-style: normal; color: var(--bg-bone); -webkit-text-stroke: 0; }
-  .bg-end__p { text-wrap: balance; margin-top: 1.25rem !important; font-weight: 500; color: var(--bg-ink); }
+  .bp-end { background: #121314; border-top: 3px solid #000; }
+  .bp-end__in { max-width: 84rem; margin: 0 auto; padding: clamp(3.5rem, 9vw, 7rem) var(--bp-pad) clamp(5rem, 10vw, 8rem); }
+  .bp-end__t {
+    font-family: var(--bp-slab); font-weight: 400; font-size: clamp(3.6rem, 17vw, 9rem); line-height: .95;
+    text-shadow: -1px -1px 0 rgba(255,255,255,.2), 4px 4px 0 #000;
+  }
+  .bp-end__t span {
+    background: linear-gradient(180deg, #ffd6b2 0%, #e9a571 30%, #b8622c 60%, #f0ad78 85%, #8a4319 100%);
+    -webkit-background-clip: text; background-clip: text; color: transparent; text-shadow: none;
+    filter: drop-shadow(4px 4px 0 #000);
+  }
+  .bp-end__p { margin-top: 1.25rem !important; color: var(--bp-mute); font-weight: 600; }
 
   /* ── Dock ── */
-  .bg-dock {
-    position: fixed; z-index: 20; left: 12px; right: 12px; bottom: max(12px, env(safe-area-inset-bottom));
-    display: flex; align-items: center; gap: .7rem;
-    min-height: 58px; padding: 0 1.1rem; border-radius: 18px;
-    background: var(--bg-bone); color: var(--bg-petrol) !important; text-decoration: none;
-    box-shadow: 0 16px 34px -12px rgba(0, 0, 0, .55);
-    font-size: .75rem; font-weight: 600; letter-spacing: .14em; text-transform: uppercase;
+  .bp-dock {
+    position: fixed; z-index: 20; left: 10px; right: 10px; bottom: max(10px, env(safe-area-inset-bottom));
+    display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 60px; padding: 0 1.1rem; border-radius: 6px;
+    background: var(--bp-copper); color: var(--bp-ink) !important; text-decoration: none;
+    box-shadow: inset 0 2px 1px rgba(255,255,255,.5), inset 0 -3px 2px rgba(0,0,0,.28), 0 0 0 3px #121314, 0 14px 28px -8px rgba(0,0,0,.8);
   }
-  .bg-dock b { margin-left: auto; font-family: var(--bg-display); font-weight: 800; font-size: 1.05rem; letter-spacing: -.03em; }
-  .bg-dock__dot { width: 10px; height: 10px; border-radius: 50%; background: var(--bg-copper); }
+  .bp-dock span { font-weight: 700; font-size: .85rem; letter-spacing: .2em; text-transform: uppercase; }
+  .bp-dock b { font-family: var(--bp-slab); font-weight: 400; font-size: 1.45rem; white-space: nowrap; }
 
   /* ── Footer from the Demo layout ── */
-  .demo-footer { background: var(--bg-petrol-2); color: var(--bg-mint); padding: 2.25rem var(--bg-pad) 7rem; font-size: .8125rem; line-height: 1.7; }
-  .demo-footer p { margin: 0 auto; max-width: 90rem; }
+  .demo-footer {
+    background: #0c0d0e; color: #cbc2b5; border-top: 4px solid #000;
+    padding: 2rem var(--bp-pad) calc(2rem + 80px);
+    font-family: var(--bp-sans); font-size: 1rem; line-height: 1.6;
+  }
+  .demo-footer p { margin: 0 auto; max-width: 84rem; }
   .demo-footer p + p { margin-top: .6rem; }
-  .demo-footer a { color: var(--bg-bone); }
+  .demo-footer a { color: var(--bp-cu-hi); }
 
   /* ── Wider screens ── */
   @media (min-width: 900px) {
-    .bg-hero { display: grid; grid-template-columns: 1fr auto; column-gap: 3rem; align-items: end; }
-    .bg-hero > * { grid-column: 1 / -1; }
-    .bg-hero .bg-lede { grid-column: 1; }
-    .bg-hero .bg-call { grid-column: 2; grid-row: 3; min-width: 26rem; margin-top: 2rem; }
-    .bg-man__in { grid-template-columns: 4fr 8fr; align-items: center; gap: 4rem; }
-    .bg-manifold { --riser: 28px; }
-    .bg-branch__digits { font-size: clamp(6rem, 11vw, 11rem); }
-    .bg-steps { grid-template-columns: repeat(3, 1fr); }
-    .bg-steps h3 { margin-top: 4rem !important; }
-    .bg-end__in { display: grid; grid-template-columns: 1fr auto; align-items: end; column-gap: 3rem; }
-    .bg-end__p { text-wrap: balance; grid-column: 1; }
-    .bg-end .bg-call { grid-column: 2; grid-row: 1 / span 2; align-self: end; min-width: 24rem; }
-    .bg-dock { display: none; }
-    .demo-footer { padding-bottom: 2.25rem; }
+    .bp-hero__in { display: grid; grid-template-columns: 1.15fr 1fr; column-gap: 4rem; align-items: end; }
+    .bp-hero__in > .bp-label { grid-column: 1 / -1; }
+    .bp-title { grid-row: 2 / span 2; }
+    .bp-title__b { font-size: clamp(8rem, 15vw, 14rem); }
+    .bp-lede { grid-column: 2; grid-row: 2; }
+    .bp-call { grid-column: 2; grid-row: 3; align-self: end; max-width: 100%; }
+    .bp-call__n { font-size: clamp(2.2rem, 3.3vw, 3.4rem); }
+    .bp-work__in { display: grid; grid-template-columns: 1fr 1.7fr; column-gap: 3rem; align-items: center; }
+    .bp-work .bp-h2 { font-size: clamp(3.4rem, 5.4vw, 6rem); }
+    .bp-number { margin-top: 0; }
+    .bp-digits { height: clamp(10rem, 13.5vw, 15rem); max-width: none; }
+    .bp-tags { grid-template-columns: repeat(3, 1fr); gap: 2rem; }
+    .bp-end__in { display: grid; grid-template-columns: 1fr auto; align-items: end; column-gap: 3rem; }
+    .bp-end__p { grid-column: 1; }
+    .bp-end .bp-call { grid-column: 2; grid-row: 1 / span 2; }
+    .bp-dock { display: none; }
+    .demo-footer { padding-bottom: 2rem; }
   }
 
-  /* ── Motion ── */
-  .bg-js:not(.bg-still) .bg-mask > span { transform: translateY(102%); transition: transform 1.1s cubic-bezier(.2, .75, .15, 1); transition-delay: calc(var(--d) * 120ms); }
-  .bg-js:not(.bg-still) .bg-up { opacity: 0; transform: translateY(16px); transition: opacity .9s ease, transform .9s cubic-bezier(.2, .75, .15, 1); transition-delay: calc(var(--d) * 120ms + 150ms); }
-  .bg-go .bg-mask > span, .bg-go .bg-up { transform: none !important; opacity: 1 !important; }
-  .bg-js:not(.bg-still) .bg-run { transform: scaleX(0); transform-origin: left; transition: transform 1.6s cubic-bezier(.6, 0, .2, 1) .8s; }
-  .bg-go .bg-run { transform: none !important; }
-  .bg-js:not(.bg-still) .bg-run i { animation: bg-drip 2.6s linear infinite 2.4s; }
-  @keyframes bg-drip { from { left: 4%; opacity: 0; } 15% { opacity: 1; } to { left: 100%; opacity: 0; } }
-  .bg-js:not(.bg-still) .bg-reveal { opacity: 0; transform: translateY(24px); transition: opacity .9s ease, transform .9s cubic-bezier(.2, .75, .15, 1); transition-delay: calc(var(--i, 0) * 110ms); }
-  .bg-js:not(.bg-still) .bg-reveal.is-in { opacity: 1; transform: none; }
-  .bg-js:not(.bg-still) .bg-band__track { animation: bg-marquee 38s linear infinite; }
-  .bg-js:not(.bg-still) .bg-riser__water { animation: bg-flow 1.2s linear infinite; }
-  .bg-js:not(.bg-still) .bg-manifold .bg-branch { opacity: 0; transform: translateX(-12px); transition: opacity .7s ease, transform .7s cubic-bezier(.2, .75, .15, 1); transition-delay: calc(.35s + var(--i) * .18s); }
-  .bg-js:not(.bg-still) .bg-manifold.is-in .bg-branch { opacity: 1; transform: none; }
-  .bg-js:not(.bg-still) .bg-manifold .bg-valve { transform: rotate(-90deg); transition: transform .8s cubic-bezier(.2, .75, .15, 1); transition-delay: calc(.8s + var(--i) * .18s); }
-  .bg-js:not(.bg-still) .bg-manifold.is-in .bg-valve { transform: none; }
-  @keyframes bg-marquee { to { transform: translateX(-50%); } }
-  @keyframes bg-flow { from { background-position: 0 0; } to { background-position: 0 26px; } }
-
   @media (prefers-reduced-motion: reduce) {
-    .bg *, .bg *::before, .bg *::after { animation: none !important; transition: none !important; }
+    .bp *, .bp *::before, .bp *::after { animation: none !important; transition: none !important; }
   }
 </style>
