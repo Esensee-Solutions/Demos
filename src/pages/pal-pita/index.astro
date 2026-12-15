@@ -1,0 +1,449 @@
+---
+/* The Demo for Pa'l Pita: https://demo.esensee.app/pal-pita/
+
+   Everything this Demo needs lives in this folder: its page, its styles (the
+   <style> below) and its photos and logo in _assets/. Deleting the folder
+   takes the Demo down.
+
+   Where each fact comes from (all public):
+   - Instagram, @palpitapr: the name, its bio ("#CorazonMediterraneo en PR",
+     "Comida fresh, liviana y llena de sabor"), its two places, where to find
+     the counter in Plaza Las Américas (second floor, by the main atrium
+     stairs; in from the north parking), the falafel started 24 hours ahead,
+     the tandoori-seasoned chicken at the truck, and the lines quoted on the
+     page ("Comida que hace que nuestro corazón palpite", "¿Cuándo vienes?",
+     "Existe un mood, se crea un antojo y se pide").
+   - Its Google Business Profiles: the truck's address (1006 PR-25, San
+     Juan), its phone (787-222-2181) and both places' hours.
+   - Its menu as it publishes it for ordering (Uber Eats): the dish names and
+     what goes in each. No prices, ratings or reviews: those are the
+     platform's, not the business's, and a menu board can differ.
+   - The photos and the logo are the business's own Instagram posts and
+     profile picture.
+   No phone for the Plaza counter: its Google profile shows none.
+
+   The look: the blue and white of the logo and the truck, and the Greek key
+   the business prints on its own walls and posts. The name is a heartbeat
+   (Pa'l Pita, palpita), so the hero draws one: a pulse that runs into the
+   key. Type is Bricolage Grotesque, served from this site, close to the
+   logo's friendly hand-lettered caps. */
+import '@fontsource-variable/bricolage-grotesque';
+import Demo from '../../layouts/Demo.astro';
+import logo from './_assets/logo.png';
+import bowl from './_assets/bowl.jpg';
+import gyroFries from './_assets/gyro-fries.jpg';
+import truck from './_assets/truck.jpg';
+import truckWindow from './_assets/truck-window.jpg';
+import plaza from './_assets/plaza.jpg';
+
+const phone = { href: 'tel:+17872222181', text: '787-222-2181' };
+const instagram = 'https://www.instagram.com/palpitapr/';
+const facebook = 'https://www.facebook.com/palpitapr/';
+
+const places = [
+  {
+    id: 'plaza',
+    name: 'Plaza Las Américas',
+    where: 'Segundo piso, junto a las escaleras del atrio principal.',
+    tip: 'Los que saben, saben: por el parking norte llegas directito.',
+    photo: plaza,
+    alt: 'El letrero azul de Pa’l Pita sobre su mostrador en Plaza Las Américas, entre flores y madera',
+    hours: [
+      ['Lunes a sábado', '11 a.m. – 8 p.m.'],
+      ['Domingo', '11 a.m. – 7 p.m.'],
+    ],
+    maps: 'https://www.google.com/maps/search/?api=1&query=Pa%27l%20Pita%20Plaza%20Las%20Am%C3%A9ricas&query_place_id=ChIJ6SlAM8dpA4wROmp85JVU1cg',
+    call: null,
+  },
+  {
+    id: 'miramar',
+    name: 'Miramar Food Truck Park',
+    where: '1006 PR-25, San Juan. El truck azul de gyros, bowls y salads.',
+    tip: 'Se come bueno, fresco y bajo el solcito.',
+    photo: truck,
+    alt: 'El food truck azul de Pa’l Pita en el Miramar Food Truck Park',
+    hours: [
+      ['Martes', '11:30 a.m. – 3 p.m.'],
+      ['Miércoles a domingo', '12 – 10 p.m.'],
+      ['Lunes', 'Cerrado'],
+    ],
+    maps: 'https://www.google.com/maps/search/?api=1&query=Pa%27l%20Pita%20Miramar%20Food%20Truck%20Park&query_place_id=ChIJa4FkYVtvA4wRxPZCf6Lr1W0',
+    call: phone,
+  },
+];
+
+const ways = [
+  { name: 'Gyro', what: 'Envuelto en pita con lechuga, cebolla, tomate, hummus, feta y tzatziki.' },
+  { name: 'Pita Bowl', what: 'Arroz pilaf, ensalada griega, hummus, pita y tzatziki.' },
+  { name: 'Loaded Hummus', what: 'Hummus cubierto con tu proteína, tzatziki y pita.' },
+  { name: 'Loaded Fries', what: 'Papas cubiertas con tu proteína y tzatziki.' },
+];
+
+const picar = [
+  'Hummus & pita',
+  'Falafel & tzatziki',
+  'Ensalada griega',
+  'Greek fries',
+  'Empanada de cordero',
+  'Empanada de espinaca y queso',
+];
+---
+<Demo
+  business="Pa'l Pita"
+  description="Comida mediterránea fresh, liviana y llena de sabor en Plaza Las Américas y el Miramar Food Truck Park, San Juan."
+  brand="#2f6ab2"
+>
+  <div class="pp">
+    <header class="top">
+      <a class="mark" href="#inicio" aria-label="Pa’l Pita, al inicio">
+        <img src={logo.src} width="44" height="44" alt="" />
+        <span>Pa’l Pita</span>
+      </a>
+      <nav aria-label="Secciones">
+        <a href="#menu">Menú</a>
+        <a href="#donde">Dónde</a>
+      </nav>
+    </header>
+
+    <main id="inicio">
+      <section class="hero">
+        <div class="hero-copy">
+          <p class="tag">#CorazonMediterraneo en PR</p>
+          <h1>Comida que hace que el corazón <em>palpite.</em></h1>
+          <svg class="pulse" viewBox="0 0 360 40" aria-hidden="true" focusable="false">
+            <path pathLength="1" d="M0 26 H44 L52 26 L60 6 L70 38 L78 18 L84 26 H120 V8 H144 V26 H132 V16 H138 M150 26 H168 V8 H192 V26 H180 V16 H186 M198 26 H216 V8 H240 V26 H228 V16 H234 M246 26 H264 V8 H288 V26 H276 V16 H282 M294 26 H312 V8 H336 V26 H324 V16 H330 M342 26 H360" />
+          </svg>
+          <p class="lede">Gyros, bowls, hummus y falafel. Comida fresh, liviana y llena de sabor, en Plaza Las Américas y en el Miramar Food Truck Park.</p>
+          <div class="actions">
+            <a class="btn solid" href="#donde">Dónde encontrarnos</a>
+            <a class="btn line" href="#menu">Ver el menú</a>
+          </div>
+        </div>
+        <figure class="hero-photo">
+          <img src={bowl.src} width={bowl.width} height={bowl.height} alt="Un pita bowl con hummus, ensalada griega, tzatziki y pita, en Plaza Las Américas" fetchpriority="high" />
+        </figure>
+      </section>
+
+      <div class="key" aria-hidden="true"></div>
+
+      <section class="where" id="donde" aria-labelledby="donde-h">
+        <div class="wrap">
+          <h2 id="donde-h">Dos lugares, <span>el mismo sabor.</span></h2>
+          <div class="places">
+            {places.map((p) => (
+              <article class="place" id={p.id}>
+                <img class="place-photo" src={p.photo.src} width={p.photo.width} height={p.photo.height} alt={p.alt} loading="lazy" />
+                <div class="place-body">
+                  <h3>{p.name}</h3>
+                  <p class="place-where">{p.where}</p>
+                  <p class="place-tip">{p.tip}</p>
+                  <dl class="hours">
+                    {p.hours.map(([day, time]) => (
+                      <div><dt>{day}</dt><dd>{time}</dd></div>
+                    ))}
+                  </dl>
+                  <div class="place-actions">
+                    <a class="btn solid" href={p.maps} rel="noopener">Cómo llegar</a>
+                    {p.call && <a class="btn line" href={p.call.href}>Llamar · {p.call.text}</a>}
+                  </div>
+                </div>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section class="menu" id="menu" aria-labelledby="menu-h">
+        <div class="wrap">
+          <p class="tag on-blue">El menú</p>
+          <h2 id="menu-h">Escoge cómo. <span>Escoge con qué.</span></h2>
+          <p class="fillings">Todo viene con <b>Pollo</b>, <b>Cordero</b> o <b>Falafel</b>.</p>
+          <ol class="ways">
+            {ways.map((w, i) => (
+              <li>
+                <span class="num" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+                <h3>{w.name}</h3>
+                <p>{w.what}</p>
+              </li>
+            ))}
+          </ol>
+          <div class="side">
+            <div>
+              <h3>Pa’picar</h3>
+              <ul>{picar.map((item) => <li>{item}</li>)}</ul>
+            </div>
+            <div>
+              <h3>Postre</h3>
+              <ul><li>Baklava de pistacho</li></ul>
+            </div>
+          </div>
+          <p class="share">¿No sabes cuál pedir? El tip de la casa: comparte con alguien.</p>
+        </div>
+      </section>
+
+      <div class="key" aria-hidden="true"></div>
+
+      <section class="made" aria-labelledby="made-h">
+        <div class="wrap">
+          <h2 id="made-h">Hecho con intención.</h2>
+          <div class="stories">
+            <figure>
+              <img src={gyroFries.src} width={gyroFries.width} height={gyroFries.height} alt="Un gyro envuelto y un plato de loaded fries con tzatziki, cebolla y feta" loading="lazy" />
+              <figcaption>
+                <h3>Falafel desde el día antes</h3>
+                <p>El proceso de cada falafel empieza 24 horas antes, para que salga fresco, crujiente y con la mejor calidad.</p>
+              </figcaption>
+            </figure>
+            <figure>
+              <img src={truckWindow.src} width={truckWindow.width} height={truckWindow.height} alt="Una orden sale por la ventana del truck de Pa’l Pita en Miramar" loading="lazy" />
+              <figcaption>
+                <h3>El pollo tandoori del truck</h3>
+                <p>En Miramar, el pollo se marina con seasoning tandoori: especias aromáticas y yogurt, para un pollo jugoso, con su sabor y su color.</p>
+              </figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <section class="come" aria-labelledby="come-h">
+        <div class="wrap">
+          <p class="mood">Existe un mood, se crea un antojo y se pide.</p>
+          <h2 id="come-h">¿Cuándo vienes?</h2>
+          <div class="actions center">
+            <a class="btn white" href="#donde">Ver horarios</a>
+            <a class="btn ghost" href={instagram} rel="noopener">Instagram @palpitapr</a>
+            <a class="btn ghost" href={facebook} rel="noopener">Facebook</a>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+</Demo>
+
+<style is:global>
+  .pp, .pp *, .demo-footer { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: #fff;
+    color: var(--ink, #12305a);
+    font-family: 'Bricolage Grotesque Variable', system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  .pp {
+    --blue: #2f6ab2;
+    --deep: #12305a;
+    --ink: #12305a;
+    --sea: #eaf1fa;
+    --line: #c9d9ee;
+    --pad: clamp(1.25rem, 5vw, 3rem);
+    --max: 72rem;
+    overflow-x: clip;
+  }
+  .pp img { display: block; max-width: 100%; height: auto; }
+  .pp a { color: inherit; }
+  .pp :focus-visible, .demo-footer :focus-visible { outline: 3px solid #f2b705; outline-offset: 3px; border-radius: 4px; }
+  .pp h1, .pp h2, .pp h3 { margin: 0; line-height: 1.02; letter-spacing: -0.02em; font-weight: 750; }
+  .pp p { margin: 0; }
+  .wrap { max-width: var(--max); margin: 0 auto; padding: 0 var(--pad); }
+
+  .tag {
+    display: inline-block;
+    font-size: 0.8125rem;
+    font-weight: 650;
+    letter-spacing: 0.04em;
+    color: var(--blue);
+    background: var(--sea);
+    padding: 0.35rem 0.7rem;
+    border-radius: 999px;
+  }
+  .tag.on-blue { background: rgba(255, 255, 255, 0.14); color: #fff; }
+
+  /* Buttons */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 3rem;
+    padding: 0.75rem 1.25rem;
+    border-radius: 999px;
+    font-weight: 650;
+    font-size: 1rem;
+    text-decoration: none;
+    border: 2px solid var(--blue);
+    transition: background-color 0.2s, color 0.2s, transform 0.2s;
+  }
+  .btn.solid { background: var(--blue); color: #fff; }
+  .btn.solid:hover { background: var(--deep); border-color: var(--deep); }
+  .btn.line { color: var(--blue); background: #fff; }
+  .btn.line:hover { background: var(--sea); }
+  .btn.white { background: #fff; color: var(--blue); border-color: #fff; }
+  .btn.white:hover { background: var(--sea); }
+  .btn.ghost { color: #fff; border-color: rgba(255, 255, 255, 0.6); }
+  .btn.ghost:hover { background: rgba(255, 255, 255, 0.12); }
+  .btn:active { transform: translateY(1px); }
+  .actions { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+  .actions.center { justify-content: center; }
+
+  /* Header */
+  .top {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.625rem var(--pad);
+    background: rgba(255, 255, 255, 0.94);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--line);
+  }
+  .mark { display: flex; align-items: center; gap: 0.6rem; text-decoration: none; font-weight: 750; font-size: 1.125rem; color: var(--blue) !important; }
+  .mark img { border-radius: 50%; }
+  .top nav { display: flex; gap: 0.25rem; }
+  .top nav a {
+    text-decoration: none;
+    font-weight: 600;
+    padding: 0.6rem 0.85rem;
+    border-radius: 999px;
+    color: var(--deep);
+  }
+  .top nav a:hover { background: var(--sea); }
+
+  /* Hero */
+  .hero {
+    max-width: var(--max);
+    margin: 0 auto;
+    padding: clamp(1.75rem, 6vw, 4.5rem) var(--pad) clamp(2.5rem, 6vw, 4.5rem);
+    display: grid;
+    gap: 2rem;
+    align-items: center;
+  }
+  .hero h1 {
+    margin-top: 1rem;
+    font-size: clamp(2.6rem, 11vw, 5.25rem);
+    color: var(--deep);
+    font-variation-settings: 'opsz' 96;
+  }
+  .hero h1 em { font-style: normal; color: var(--blue); }
+  .pulse { display: block; width: min(100%, 22rem); height: auto; margin: 1.25rem 0 1.25rem; overflow: visible; }
+  .pulse path {
+    fill: none;
+    stroke: var(--blue);
+    stroke-width: 3;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-dasharray: 1;
+    stroke-dashoffset: 0;
+    animation: draw 2.2s cubic-bezier(0.65, 0, 0.35, 1) 0.2s both;
+  }
+  @keyframes draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+  .lede { font-size: clamp(1.0625rem, 3.6vw, 1.25rem); line-height: 1.5; max-width: 34rem; color: #33496b; margin-bottom: 1.75rem; }
+  .hero-photo { margin: 0; position: relative; }
+  .hero-photo::before {
+    content: '';
+    position: absolute;
+    inset: 0.9rem -0.9rem -0.9rem 0.9rem;
+    border-radius: 1.5rem;
+    background: var(--blue);
+    z-index: -1;
+  }
+  .hero-photo img { border-radius: 1.5rem; aspect-ratio: 4 / 5; object-fit: cover; width: 100%; }
+  .hero-photo { isolation: isolate; margin-right: 0.9rem; }
+
+  /* The Greek key band */
+  .key {
+    height: 26px;
+    background-color: var(--blue);
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='26' height='26' viewBox='0 0 26 26'%3E%3Cpath d='M0 23H26M0 3H26M4 23V7H20V17H10V12H15' fill='none' stroke='%23fff' stroke-width='2'/%3E%3C/svg%3E");
+    background-size: 26px 26px;
+    background-repeat: repeat-x;
+  }
+
+  /* Where */
+  .where { padding: clamp(3rem, 8vw, 5.5rem) 0; background: var(--sea); }
+  .where h2, .made h2 { font-size: clamp(2rem, 8vw, 3.5rem); color: var(--deep); margin-bottom: 2rem; }
+  .where h2 span { color: var(--blue); }
+  .places { display: grid; gap: 1.5rem; }
+  .place {
+    background: #fff;
+    border-radius: 1.5rem;
+    overflow: hidden;
+    box-shadow: 0 1px 0 var(--line), 0 18px 40px -28px rgba(18, 48, 90, 0.45);
+    display: flex;
+    flex-direction: column;
+  }
+  .place-photo { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; }
+  #plaza .place-photo { object-position: 50% 30%; }
+  #miramar .place-photo { object-position: 50% 62%; }
+  .place-body { padding: 1.5rem; display: flex; flex-direction: column; gap: 0.75rem; flex: 1; }
+  .place h3 { font-size: 1.625rem; color: var(--blue); }
+  .place-where { font-size: 1.0625rem; line-height: 1.45; font-weight: 550; }
+  .place-tip { color: #4a5f80; line-height: 1.45; }
+  .hours { margin: 0.5rem 0 0.5rem; border-top: 1px solid var(--line); }
+  .hours div { display: flex; justify-content: space-between; gap: 1rem; padding: 0.6rem 0; border-bottom: 1px solid var(--line); }
+  .hours dt { font-weight: 600; }
+  .hours dd { margin: 0; text-align: right; font-variant-numeric: tabular-nums; color: #33496b; }
+  .place-actions { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: auto; padding-top: 0.5rem; }
+
+  /* Menu */
+  .menu { background: var(--blue); color: #fff; padding: clamp(3rem, 8vw, 5.5rem) 0; }
+  .menu h2 { font-size: clamp(2rem, 8vw, 3.5rem); margin: 1rem 0 1rem; }
+  .menu h2 span { color: #cfe0f6; }
+  .fillings { font-size: 1.125rem; line-height: 1.5; margin-bottom: 2rem; }
+  .fillings b { font-weight: 700; border-bottom: 2px solid rgba(255, 255, 255, 0.5); }
+  .ways { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; border-top: 1px solid rgba(255, 255, 255, 0.35); }
+  .ways li {
+    display: grid;
+    grid-template-columns: 2.75rem 1fr;
+    column-gap: 0.75rem;
+    row-gap: 0.35rem;
+    padding: 1.25rem 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.35);
+  }
+  .ways .num { grid-row: span 2; font-weight: 700; font-size: 0.9375rem; color: #cfe0f6; padding-top: 0.35rem; font-variant-numeric: tabular-nums; }
+  .ways h3 { font-size: clamp(1.5rem, 6vw, 2rem); }
+  .ways p { line-height: 1.5; color: #e7effa; }
+  .side { display: grid; gap: 1.75rem; margin-top: 2.5rem; }
+  .side h3 { font-size: 1.25rem; margin-bottom: 0.85rem; }
+  .side ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  .side li { border: 1.5px solid rgba(255, 255, 255, 0.55); border-radius: 999px; padding: 0.45rem 0.9rem; font-weight: 550; }
+  .share { margin-top: 2.5rem; font-size: 1.0625rem; line-height: 1.5; color: #e7effa; }
+
+  /* Made with intention */
+  .made { padding: clamp(3rem, 8vw, 5.5rem) 0; }
+  .stories { display: grid; gap: 2rem; }
+  .stories figure { margin: 0; }
+  .stories img { border-radius: 1.25rem; aspect-ratio: 4 / 3; object-fit: cover; width: 100%; }
+  .stories figure:first-child img { object-position: 50% 55%; }
+  .stories figure:last-child img { object-position: 50% 40%; }
+  .stories figcaption { padding-top: 1.1rem; }
+  .stories h3 { font-size: 1.5rem; color: var(--blue); margin-bottom: 0.5rem; }
+  .stories p { line-height: 1.55; color: #33496b; max-width: 32rem; }
+
+  /* Come */
+  .come { background: var(--deep); color: #fff; text-align: center; padding: clamp(3.5rem, 9vw, 6rem) 0; }
+  .mood { color: #cfe0f6; font-size: 1.0625rem; margin-bottom: 0.75rem; }
+  .come h2 { font-size: clamp(2.5rem, 11vw, 5rem); margin-bottom: 2rem; }
+
+  /* The Demo note and the Credit */
+  .demo-footer { padding: 1.75rem var(--pad, 1.25rem) 2.5rem; background: #0b1f3d; color: #c3d3ea; font-size: 0.8125rem; text-align: center; line-height: 1.5; }
+  .demo-footer p { margin: 0 auto; max-width: 40rem; }
+  .demo-footer p + p { margin-top: 0.75rem; }
+  .demo-footer a { color: inherit; }
+
+  @media (min-width: 760px) {
+    .hero { grid-template-columns: 1.1fr 0.9fr; gap: 3.5rem; }
+    .places { grid-template-columns: 1fr 1fr; }
+    .ways { grid-template-columns: 1fr 1fr; column-gap: 2.5rem; }
+    .side { grid-template-columns: 2fr 1fr; }
+    .stories { grid-template-columns: 1fr 1fr; gap: 2.5rem; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .pulse path { animation: none; }
+    .btn { transition: none; }
+  }
+</style>
