@@ -1,0 +1,350 @@
+---
+/* The Demo for Distrito 00694: https://demo.esensee.app/distrito-00694/
+
+   Everything this Demo needs lives in this folder: its page, its styles (the
+   <style> below) and its photos in _assets/. Deleting the folder
+   takes the Demo down.
+
+   Where each fact comes from (all public):
+   - Its own site, distrito00694.com: the name, "Donde cada rincón cuenta una
+     historia", the "lugar elegante con baños y barra completa", the list of
+     events it hosts, the address (Carr. #2 km 40.7, Bo. Algarrobo, Vega Baja
+     00693), the phone, the email and its hours (Monday to Friday, 9 to 5;
+     closed Saturday and Sunday).
+   - Its Instagram, @distrito00694: "Salón de Eventos en Vega Baja", the
+     three ways to book the space (small room up to 100, large room up to
+     250, both up to 350), what it offers (catering, open bar, Photo Booth
+     360, DJ, dance floor, "fácil acceso frente a la #2"), "Nosotros nos
+     encargamos de todo, llega a tu evento a disfrutar", and what to say when
+     calling (the date, the kind of event, about how many guests).
+   - The photos are the ones on its own site. Its logo is left out: the
+     site only shows it at 40px, too small to use.
+   No prices: its posts quote seasonal prices and offers that change by
+   month, so the page sends Customers to call for a quote, as the business
+   does.
+
+   The look: the business's own black and white (its sign, its trim, its
+   black ceilings) and the glossy terrazzo of its floors, drawn as a speckle
+   in the black bands. The name is a ZIP code, so the hero sets it like the
+   sign out front: a black plate, condensed caps, a little crooked. Type is
+   Archivo at its narrowest width for the sign, and Playfair Display, the
+   serif the business already uses, for its line. */
+import '@fontsource-variable/archivo/wdth.css';
+import '@fontsource-variable/playfair-display/wght-italic.css';
+import Demo from '../../layouts/Demo.astro';
+import fachada from './_assets/fachada.jpg';
+import salonA from './_assets/salon-a.jpg';
+import salonB from './_assets/salon-b.jpg';
+import salonC from './_assets/salon-c.jpg';
+
+const phone = { href: 'tel:+17876781383', text: '787-678-1383' };
+const maps =
+  'https://www.google.com/maps/search/?api=1&query=Distrito%2000694%2C%20Carr.%202%20km%2040.7%2C%20Bo.%20Algarrobo%2C%20Vega%20Baja%2C%20PR%2000693';
+const instagram = 'https://www.instagram.com/distrito00694/';
+const facebook = 'https://www.facebook.com/61551742276041/';
+
+const rooms = [
+  { name: 'Salón pequeño', guests: 100 },
+  { name: 'Salón grande', guests: 250 },
+  { name: 'Ambos salones', guests: 350 },
+];
+const most = Math.max(...rooms.map((r) => r.guests));
+
+const services = [
+  ['Catering', 'Servicio de catering para tu evento.'],
+  ['Open bar', 'Barra completa para tus invitados.'],
+  ['Photo Booth 360', 'Cámara 360 en tu celebración.'],
+  ['DJ y entretenimiento', 'Música y ambiente para tu fiesta.'],
+  ['Pista de baile', 'Espacio para bailar.'],
+  ['Baños en el salón', 'Un lugar cómodo para todos tus invitados.'],
+];
+
+const events = [
+  'Bodas', 'Quinceañeros', 'Cumpleaños', 'Graduaciones', 'Aniversarios', 'Baby showers',
+  'Gender reveals', 'Eventos corporativos', 'Reencuentros de clase', 'Talleres', 'Reuniones', 'Premiaciones',
+];
+---
+<Demo
+  business="Distrito 00694"
+  description="Salón de eventos en Vega Baja, frente a la #2: dos salones para hasta 350 personas, con catering, open bar, DJ y Photo Booth 360."
+  brand="#111111"
+>
+  <div class="d6">
+    <header class="top">
+      <div class="wrap top-in">
+        <span class="mark">
+          <span>Distrito 00694</span>
+        </span>
+        <a class="top-call" href={phone.href}>Llamar</a>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero speckle" aria-labelledby="hero-h">
+        <div class="wrap hero-in">
+          <p class="kicker">Salón de eventos · Vega Baja, PR</p>
+          <h1 id="hero-h" class="plate">
+            <span class="plate-a">Distrito</span>
+            <span class="plate-b">00694</span>
+          </h1>
+          <p class="line">Donde cada rincón cuenta una historia</p>
+          <p class="lede">Dos salones para hasta 350 invitados, frente a la #2. Nosotros nos encargamos de todo: tú llegas a disfrutar.</p>
+          <div class="actions">
+            <a class="btn light" href={phone.href}>Verifica tu fecha: {phone.text}</a>
+            <a class="btn ghost" href="#salones">Ver los salones</a>
+          </div>
+        </div>
+        <figure class="hero-photo">
+          <img src={fachada.src} width={fachada.width} height={fachada.height} alt="La entrada de Distrito 00694: un edificio blanco con borde negro, el letrero de Distrito 00694, dos leones de piedra y palmas" fetchpriority="high" />
+        </figure>
+      </section>
+
+      <section class="rooms" id="salones" aria-labelledby="salones-h">
+        <div class="wrap">
+          <p class="num">01</p>
+          <h2 id="salones-h">Escoge el espacio por tu lista de invitados</h2>
+          <p class="sub">Dos salones que se usan por separado o juntos.</p>
+          <ol class="room-list">
+            {rooms.map((r) => (
+              <li class="room">
+                <div class="room-head">
+                  <h3>{r.name}</h3>
+                  <p class="cap"><span class="cap-n">{r.guests}</span> <span class="cap-u">personas</span></p>
+                </div>
+                <div class="bar" aria-hidden="true"><span style={`--w: ${(r.guests / most) * 100}%`}></span></div>
+              </li>
+            ))}
+          </ol>
+          <p class="fine">Los servicios adicionales se cotizan por separado.</p>
+        </div>
+        <div class="gallery">
+          <img src={salonA.src} width={salonA.width} height={salonA.height} alt="Un salón vacío de piso brillante, techo negro con luces y cortinas negras al fondo" loading="lazy" />
+          <img src={salonB.src} width={salonB.width} height={salonB.height} alt="El salón con columnas negras, una tarima al fondo y la barra a la izquierda" loading="lazy" />
+          <img src={salonC.src} width={salonC.width} height={salonC.height} alt="El salón de lado, con ventanales a la luz del día y la barra al fondo" loading="lazy" />
+        </div>
+      </section>
+
+      <section class="all speckle" aria-labelledby="todo-h">
+        <div class="wrap">
+          <p class="num">02</p>
+          <h2 id="todo-h">Nosotros nos encargamos de todo</h2>
+          <p class="sub">Un lugar elegante con baños y barra completa, y lo que tu evento necesita, en un solo sitio.</p>
+          <ul class="svc">
+            {services.map(([name, what]) => (
+              <li><h3>{name}</h3><p>{what}</p></li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      <section class="events" aria-labelledby="eventos-h">
+        <div class="wrap">
+          <p class="num">03</p>
+          <h2 id="eventos-h">Para todo tipo de celebración</h2>
+          <ul class="tags">
+            {events.map((e) => <li>{e}</li>)}
+          </ul>
+        </div>
+      </section>
+
+      <section class="ask" id="fecha" aria-labelledby="fecha-h">
+        <div class="wrap ask-in">
+          <div>
+            <p class="num">04</p>
+            <h2 id="fecha-h">¿Tu fecha está disponible?</h2>
+            <p class="sub">Antes de escoger la decoración, el DJ o el menú, confirma la fecha. Llama y dinos:</p>
+            <ol class="steps">
+              <li><span>1</span>La fecha que quieres</li>
+              <li><span>2</span>El tipo de actividad</li>
+              <li><span>3</span>Cuántos invitados esperas, más o menos</li>
+            </ol>
+            <a class="btn dark" href={phone.href}>Llamar al {phone.text}</a>
+          </div>
+          <dl class="hours">
+            <dt>Horario</dt>
+            <dd><span>Lunes a viernes</span><span>9:00 a.m. – 5:00 p.m.</span></dd>
+            <dd><span>Sábado y domingo</span><span>Cerrado</span></dd>
+          </dl>
+        </div>
+      </section>
+
+      <section class="where speckle" aria-labelledby="donde-h">
+        <div class="wrap where-in">
+          <div>
+            <p class="num">05</p>
+            <h2 id="donde-h">Fácil de llegar, frente a la #2</h2>
+            <address>
+              Carr. #2 km 40.7<br />
+              Bo. Algarrobo, Vega Baja 00693
+            </address>
+            <div class="actions">
+              <a class="btn light" href={maps} rel="noopener">Cómo llegar</a>
+              <a class="btn ghost" href={phone.href}>{phone.text}</a>
+            </div>
+          </div>
+          <ul class="more">
+            <li><span>Correo</span>contacto@distrito00694.com</li>
+            <li><span>Instagram</span><a href={instagram} rel="noopener">@distrito00694</a></li>
+            <li><span>Facebook</span><a href={facebook} rel="noopener">Distrito 00694</a></li>
+          </ul>
+        </div>
+      </section>
+    </main>
+  </div>
+</Demo>
+
+<style is:global>
+  /* Distrito 00694's look, and only this Demo's. */
+  .d6, .d6 *, .demo-footer { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: #f4f2ee;
+    color: #111;
+    font-family: 'Archivo Variable', system-ui, sans-serif;
+    font-size: 1.0625rem;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+  }
+  .d6 {
+    --ink: #111;
+    --paper: #f4f2ee;
+    --sand: #cdb995;
+    --muted: #4a4743;
+    --pad: 1.25rem;
+    --max: 70rem;
+    overflow-x: clip;
+  }
+  .d6 :focus-visible, .demo-footer :focus-visible { outline: 3px solid var(--sand, #cdb995); outline-offset: 3px; }
+  :where(.d6) :where(h1, h2, h3, p, ul, ol, dl, dd, figure) { margin: 0; }
+  :where(.d6) :where(ul, ol) { padding: 0; list-style: none; }
+  .d6 img { display: block; max-width: 100%; height: auto; }
+  :where(.d6) a { color: inherit; }
+  .wrap { max-width: var(--max); margin: 0 auto; padding: 0 var(--pad); }
+
+  /* The terrazzo of its floors: a quiet speckle on the black bands. */
+  .speckle {
+    background-color: var(--ink);
+    background-image:
+      radial-gradient(circle at 20% 30%, rgb(205 185 149 / 0.16) 0 1px, transparent 1.6px),
+      radial-gradient(circle at 70% 60%, rgb(255 255 255 / 0.09) 0 1px, transparent 1.6px),
+      radial-gradient(circle at 40% 80%, rgb(205 185 149 / 0.1) 0 1.4px, transparent 2px);
+    background-size: 23px 23px, 31px 31px, 47px 47px;
+    color: #f4f2ee;
+  }
+
+  .top { background: var(--ink); color: #fff; border-bottom: 1px solid #2a2a2a; }
+  .top-in { display: flex; align-items: center; justify-content: space-between; min-height: 3.75rem; gap: 1rem; }
+  .mark { display: inline-flex; align-items: center; gap: 0.6rem; font-weight: 700; font-stretch: 75%; text-transform: uppercase; letter-spacing: 0.08em; font-size: 0.9375rem; }
+  .top-call {
+    font-weight: 700; font-size: 0.875rem; text-transform: uppercase; letter-spacing: 0.1em; text-decoration: none;
+    padding: 0.55rem 0.95rem; border: 1.5px solid #fff; min-height: 44px; display: inline-flex; align-items: center;
+  }
+
+  .num { font-stretch: 62%; font-weight: 800; font-size: 0.875rem; letter-spacing: 0.2em; color: var(--muted); margin-bottom: 0.75rem; }
+  .speckle .num { color: var(--sand); }
+  .d6 h2 { font-stretch: 70%; font-weight: 800; text-transform: uppercase; font-size: clamp(2rem, 8vw, 3.5rem); line-height: 0.98; letter-spacing: 0.005em; max-width: 18ch; }
+  .sub { margin-top: 0.9rem; max-width: 38rem; color: var(--muted); }
+  .speckle .sub { color: #cfcac2; }
+
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; text-align: center;
+    min-height: 48px; padding: 0.8rem 1.25rem; text-decoration: none;
+    font-weight: 700; font-size: 0.9375rem; letter-spacing: 0.06em; text-transform: uppercase;
+    transition: background-color 0.15s, color 0.15s;
+  }
+  .btn.light { background: #fff; color: var(--ink); }
+  .btn.light:hover { background: var(--sand); }
+  .btn.ghost { border: 1.5px solid currentColor; }
+  .btn.ghost:hover { background: rgb(255 255 255 / 0.1); }
+  .btn.dark { background: var(--ink); color: #fff; }
+  .btn.dark:hover { background: #333; }
+  .actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1.75rem; }
+
+  /* Hero: the name set like the sign out front. */
+  .hero { padding-top: 2.5rem; }
+  .kicker { font-weight: 700; font-size: 0.8125rem; text-transform: uppercase; letter-spacing: 0.18em; color: var(--sand); }
+  .plate {
+    display: inline-flex; flex-direction: column; align-items: center;
+    margin: 2rem 0 0.75rem 0.25rem; padding: 0.7rem 1.1rem 0.85rem;
+    background: #fff; color: var(--ink);
+    border: 3px solid var(--ink); outline: 1.5px solid #fff;
+    transform: rotate(-3deg);
+    font-stretch: 62%; font-weight: 800; text-transform: uppercase; line-height: 0.9;
+  }
+  .plate-a { font-size: clamp(3.25rem, 17vw, 6.5rem); letter-spacing: 0.04em; }
+  .plate-b { font-size: clamp(2.25rem, 11vw, 4.25rem); letter-spacing: 0.22em; padding-left: 0.22em; border-top: 2px solid var(--ink); margin-top: 0.15em; padding-top: 0.1em; }
+  .line { margin-top: 1.5rem; font-family: 'Playfair Display Variable', Georgia, serif; font-style: italic; font-size: clamp(1.5rem, 5.5vw, 2.25rem); line-height: 1.2; max-width: 20ch; }
+  .lede { margin-top: 0.9rem; max-width: 34rem; color: #d9d4cc; }
+  .hero-photo { margin-top: 2.5rem; }
+  .hero-photo img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; object-position: 22% 50%; }
+
+  /* Rooms */
+  .rooms { padding: 4rem 0 0; }
+  .room-list { margin-top: 2.25rem; display: grid; gap: 1px; background: #d3cec6; border: 1px solid #d3cec6; }
+  .room { background: var(--paper); padding: 1.4rem 1.25rem 1.5rem; }
+  .room-head { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; }
+  .room h3 { font-size: 1.125rem; font-weight: 700; }
+  .cap { text-align: right; white-space: nowrap; }
+  .cap-n { font-stretch: 62%; font-weight: 800; font-size: 2.75rem; line-height: 1; }
+  .cap-u { font-size: 0.8125rem; text-transform: uppercase; letter-spacing: 0.12em; color: var(--muted); }
+  .bar { margin-top: 0.75rem; height: 10px; background: #e3ded5; }
+  .bar span { display: block; height: 100%; width: var(--w); background: var(--ink); }
+  .fine { margin-top: 0.9rem; font-size: 0.875rem; color: var(--muted); }
+  .gallery { margin-top: 3rem; display: grid; grid-auto-flow: column; grid-auto-columns: 86%; gap: 0.5rem; overflow-x: auto; scroll-snap-type: x mandatory; padding: 0 var(--pad) 0.25rem; }
+  .gallery img { scroll-snap-align: center; width: 100%; aspect-ratio: 3 / 2; object-fit: cover; }
+
+  /* Everything included */
+  .all { padding: 4rem 0; margin-top: 4rem; }
+  .svc { margin-top: 2.25rem; display: grid; gap: 0; border-top: 1px solid #3a3835; }
+  .svc li { padding: 1.1rem 0; border-bottom: 1px solid #3a3835; display: grid; gap: 0.2rem; }
+  .svc h3 { font-stretch: 75%; font-weight: 800; text-transform: uppercase; font-size: 1.375rem; letter-spacing: 0.02em; }
+  .svc p { color: #cfcac2; font-size: 1rem; }
+
+  /* Events */
+  .events { padding: 4rem 0; }
+  .tags { margin-top: 1.75rem; display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  .tags li { padding: 0.45rem 0.85rem; border: 1.5px solid var(--ink); font-weight: 600; font-size: 0.9375rem; }
+  .tags li:nth-child(3n + 1) { background: var(--ink); color: #fff; }
+
+  /* Ask for the date */
+  .ask { padding: 0 0 4rem; }
+  .ask-in { display: grid; gap: 2.5rem; border-top: 3px solid var(--ink); padding-top: 3rem; }
+  .steps { margin: 1.5rem 0 1.75rem; display: grid; gap: 0.6rem; counter-reset: none; }
+  .steps li { display: flex; align-items: center; gap: 0.85rem; font-weight: 600; }
+  .steps span { flex: none; width: 2rem; height: 2rem; display: grid; place-items: center; background: var(--ink); color: #fff; font-stretch: 62%; font-weight: 800; }
+  .hours { border: 1.5px solid var(--ink); padding: 1.25rem; align-self: start; }
+  .hours dt { font-stretch: 70%; font-weight: 800; text-transform: uppercase; letter-spacing: 0.12em; font-size: 0.9375rem; margin-bottom: 0.6rem; }
+  .hours dd { display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; padding: 0.55rem 0; border-top: 1px solid #d3cec6; }
+  .hours dd span:last-child { font-weight: 700; }
+
+  /* Where */
+  .where { padding: 4rem 0; }
+  .where-in { display: grid; gap: 2.5rem; }
+  .where address { font-style: normal; margin-top: 1.25rem; font-size: 1.25rem; line-height: 1.45; }
+  .more { display: grid; gap: 0; border-top: 1px solid #3a3835; align-self: end; }
+  .more li { padding: 0.9rem 0; border-bottom: 1px solid #3a3835; display: grid; gap: 0.1rem; overflow-wrap: anywhere; }
+  .more li span { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.16em; color: var(--sand); }
+
+  .demo-footer { padding: 1.75rem 1.25rem 2.5rem; background: #0a0a0a; color: #bdb8b0; font-size: 0.8125rem; text-align: center; line-height: 1.5; border-top: 1px solid #2a2a2a; }
+  .demo-footer p { margin: 0 auto; max-width: 40rem; }
+  .demo-footer p + p { margin-top: 0.75rem; }
+  .demo-footer a { color: inherit; }
+
+  @media (min-width: 760px) {
+    .d6 { --pad: 2rem; }
+    .hero-in { padding-bottom: 0; }
+    .hero-photo { max-width: var(--max); margin: 3rem auto 0; padding: 0 var(--pad); }
+    .hero-photo img { aspect-ratio: auto; }
+    .room-list { grid-template-columns: repeat(3, 1fr); }
+    .gallery { grid-auto-flow: row; grid-template-columns: repeat(3, 1fr); max-width: var(--max); margin-inline: auto; overflow: visible; }
+    .svc { grid-template-columns: repeat(3, 1fr); column-gap: 2rem; }
+    .ask-in { grid-template-columns: 1.4fr 1fr; align-items: start; }
+    .where-in { grid-template-columns: 1.3fr 1fr; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .btn { transition: none; }
+  }
+</style>
