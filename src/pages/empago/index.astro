@@ -2,33 +2,40 @@
 /* The Demo for EmpaGo: https://demo.esensee.app/empago/
 
    Everything this Demo needs lives in this folder: its page, its styles (the
-   <style> below) and, once there are any, its photos and logo in _assets/.
-   Deleting the folder takes the Demo down.
+   <style> below) and its photos and logo in _assets/. Deleting the folder
+   takes the Demo down.
 
    Where each fact comes from (all public):
    - Instagram, @empagopr: the name, its bio ("Empanadas, frituras y comida
      criolla. Sabor boricua directo desde el Balneario La Monserrate,
-     Luquillo", "¡Pa' comer bien, empégate!", #EmpagoPR), and the dishes and
-     lines quoted on the page, each from one of its own posts: empanadillas
-     "con flow y sazón boricua", the smash burger with its "bordes doraditos",
-     the burger with bacon, papas con queso y bacon, two fish tacos with chips
-     and lime, carne frita with tostones and onion on top, pinchos, sodas
-     ("¿Olvidaste traer la bebida?") and "Coordina el paseo, avísale al
-     corillo y deja un espacio para comer en EmpaGo".
+     Luquillo", "¡Pa' comer bien, empégate!", #EmpagoPR), and the lines quoted
+     on the page, each from one of its own posts ("Luquillo, donde el paraíso
+     se come con las manos", "Coordina el paseo, avísale al corillo y deja un
+     espacio para comer en EmpaGo", "La playa pide tacos", "El antojo es
+     criollo", "Amor al primer bite", "¿Cuál te das hoy?").
+   - Its menu, as it posted it on Instagram (October 2026, two pages): every
+     dish, what goes in it and its price. Its phone is printed on it too.
    - Its Google Business Profile (claimed): the address (Balneario La
      Monserrate, Luquillo 00773), the phone (939-314-0305), the hours
      (Wednesday to Monday, 10 a.m. to 5 p.m.; closed Tuesday) and its
      wheelchair-accessible parking.
-   No prices, ratings or reviews: the menu the business posts is an image,
-   and ratings are Google's, not the business's.
-   No photos yet: its own Instagram photos are the ones to use, in _assets/.
+   - The photos are its own Instagram posts. The logo and the round mascot
+     are cut from its menu.
+   No ratings or reviews: those are Google's, not the business's.
 
-   The look: a beach kiosk. Sand, the gold of something just fried, the sea
-   at La Monserrate. The empanadilla's fork-crimped edge (the repulgue) runs
-   between sections, and the hero draws one, half-moon and all. Type is
-   Archivo, served from this site, set wide and heavy like a kiosk sign. */
+   The look: the logo's red-orange, its sun yellow and its black, the colors
+   of every post it makes, on the sand of La Monserrate. The empanadilla's
+   fork-crimped edge (the repulgue) runs between sections. Type is Archivo,
+   served from this site, set narrow and heavy like the hand-painted letters
+   on its menu and posts. */
 import '@fontsource-variable/archivo/wdth.css';
 import Demo from '../../layouts/Demo.astro';
+import logo from './_assets/logo.png';
+import mascot from './_assets/mascot.png';
+import beach from './_assets/beach-empanadilla.jpg';
+import smash from './_assets/smash.jpg';
+import tacos from './_assets/tacos.jpg';
+import carneFrita from './_assets/carne-frita.jpg';
 
 const phone = { href: 'tel:+19393140305', text: '939-314-0305' };
 const instagram = 'https://www.instagram.com/empagopr/';
@@ -41,25 +48,69 @@ const hours = [
   ['Martes', 'Cerrado'],
 ];
 
-const menu = [
-  { name: 'Empanadillas', what: 'Con flow y sazón boricua. La que da nombre a la casa.' },
-  { name: 'Smash burger', what: 'Carne con los bordes doraditos, queso y una buena mordida.' },
-  { name: 'Burger con bacon', what: 'Burger jugosa y bacon crujiente. El combo que no falla.' },
-  { name: 'Carne frita', what: 'Con sus tostones y cebollita por encima.' },
-  { name: 'Fish tacos', what: 'Dos, con chips al lado y un chorrito de limón.' },
-  { name: 'Papas con queso y bacon', what: '“Yo solo voy a probar una.” Ajá.' },
+const empanadas = ['Carne y queso', 'Pollo y queso', 'Carne', 'Pollo', 'Queso', 'Pionono', 'Pizza'];
+
+const posts = [
+  { img: smash, alt: 'Una smash burger con dos carnes y queso americano, en un post de EmpaGo que dice “Smash, amor al primer bite”' },
+  { img: tacos, alt: 'Fish tacos con pico de gallo, spicy mayo y chips, en un post de EmpaGo que dice “La playa pide tacos”' },
+  { img: carneFrita, alt: 'Carne frita con tostones, cebolla y salsita, en un post de EmpaGo que dice “El antojo es criollo”' },
 ];
 
-const more = ['Frituras', 'Pinchos', 'Comida criolla', 'Refrescos'];
+const burgers = [
+  { name: 'Classic Smash', price: '$14', what: '1 medallón de carne, queso americano, lechuga, tomate, cebolla, pepinillo y salsa de la casa.' },
+  { name: 'Smash Cheese Burger', price: '$15', what: '2 medallones de carne, 3 lascas de queso americano, cebolla, pepinillo y salsa de la casa.' },
+  { name: 'Smash Bacon Jam', price: '$17', what: '2 medallones de carne, queso muenster, queso americano, mermelada de bacon, salsa Emmy y pepinillo.' },
+  { name: 'Smash Oklahoma', price: '$16', what: '2 medallones de carne, queso americano, cebolla salteada, pepinillo y salsa de la casa.' },
+  { name: 'Chicken Burger', price: '$16', what: 'Pechuga de 6 oz., lechuga, tomate y queso muenster.' },
+];
+
+const comida = [
+  { name: 'Carne frita', price: '$16', what: '10 oz. Con papas fritas, tostones o amarillos.' },
+  { name: 'Chicken bites', price: '$12', what: '8 oz. Con papas fritas, tostones o amarillos.' },
+  { name: 'Mahi mahi tacos', price: '$20', what: 'Repollo, pico de gallo, spicy mayo y chips de malanga.' },
+  { name: 'Tacos de camarones (2)', price: '$20', what: 'Repollo, pico de gallo, spicy mayo y chips de malanga.' },
+  { name: 'Tacos de pollo (2)', price: '$18', what: 'Repollo, pico de gallo, spicy mayo y chips de malanga.' },
+  { name: 'Pincho de pollo', price: '$6', what: 'A la parrilla, con 2 tajadas de pan y una salsa.' },
+  { name: 'Papago', price: '$7', what: 'Papas, queso, bacon y salsa de la casa.' },
+  { name: 'Hot dog', price: '$6', what: 'Kétchup, mayonesa y mostaza. Sale con papas fritas.' },
+  { name: 'Chili dog', price: '$7', what: 'Hot dog, chili, cebolla y queso.' },
+];
+
+const frituras = [
+  ['Alcapurrias (carne o jueyes)', '$4'],
+  ['Arepas (2), regulares o de coco', '$4'],
+  ['Rellenos', '$4'],
+  ['Sorullo', '$4'],
+  ['Cheesedog', '$4'],
+  ['Tostones', '$5'],
+  ['Amarillos', '$4'],
+  ['Papas fritas', '$4'],
+  ['Queso frito', '$8'],
+  ['Jalapeño poppers', '$7'],
+];
+
+const bebidas = [
+  ['Piña colada, con o sin alcohol', 'desde $10'],
+  ['Mojitos', 'desde $10'],
+  ['Daiquiri', 'desde $12'],
+  ['Margaritas a la roca', '$11'],
+  ['Sangría artesanal', '$8'],
+  ['Smoothies', 'desde $9'],
+  ['Limonada', '$7'],
+  ['Cervezas', 'desde $3'],
+  ['Sodas y agua', '$2'],
+];
 ---
 <Demo
   business="EmpaGo"
-  description="Empanadillas, frituras y comida criolla en el Balneario La Monserrate, Luquillo. ¡Pa’ comer bien, empégate!"
-  brand="#e0791f"
+  description="Empanadillas, smash burgers, frituras y comida criolla en el Balneario La Monserrate, Luquillo. ¡Pa’ comer bien, empégate!"
+  brand="#e2401c"
 >
   <div class="eg">
     <header class="top">
-      <a class="mark" href="#inicio" aria-label="EmpaGo, al inicio">Empa<span>Go</span></a>
+      <a class="mark" href="#inicio">
+        <img src={logo.src} width="140" height="50" alt="EmpaGo, al inicio" />
+      </a>
       <nav aria-label="Secciones">
         <a href="#menu">Menú</a>
         <a href="#donde">Dónde</a>
@@ -70,61 +121,90 @@ const more = ['Frituras', 'Pinchos', 'Comida criolla', 'Refrescos'];
       <section class="hero" aria-labelledby="hero-h">
         <div class="hero-copy">
           <p class="tag">Balneario La Monserrate · Luquillo</p>
-          <h1 id="hero-h">Sabor boricua <span>con vista a la playa.</span></h1>
-          <p class="lede">Empanadillas, frituras y comida criolla, directo desde el balneario. Sal del agua, sacúdete la arena y pide.</p>
+          <h1 id="hero-h">Sol, playa <span>y una empanadilla.</span></h1>
+          <p class="lede">Empanadillas, smash burgers, frituras y comida criolla, directo desde el balneario. Luquillo, donde el paraíso se come con las manos.</p>
           <div class="actions">
-            <a class="btn solid" href="#menu">Ver qué hay</a>
+            <a class="btn solid" href="#menu">Ver el menú</a>
             <a class="btn line" href={phone.href}>Llamar · {phone.text}</a>
           </div>
         </div>
-        <div class="hero-art" aria-hidden="true">
-          <svg class="sun" viewBox="0 0 200 200" focusable="false">
-            <circle cx="100" cy="100" r="96" />
-          </svg>
-          <svg class="empa" viewBox="0 0 320 190" focusable="false">
-            <path class="fill" d="M20 168 A140 140 0 0 1 300 168 Z" />
-            <path class="crimp" pathLength="1" d="M20 168 A140 140 0 0 1 300 168" />
-            <g class="forks">
-              <line x1="34" y1="138" x2="50" y2="146" /><line x1="50" y1="106" x2="64" y2="118" />
-              <line x1="72" y1="80" x2="84" y2="95" /><line x1="100" y1="60" x2="108" y2="78" />
-              <line x1="131" y1="47" x2="135" y2="66" /><line x1="160" y1="42" x2="160" y2="62" />
-              <line x1="189" y1="47" x2="185" y2="66" /><line x1="220" y1="60" x2="212" y2="78" />
-              <line x1="248" y1="80" x2="236" y2="95" /><line x1="270" y1="106" x2="256" y2="118" />
-              <line x1="286" y1="138" x2="270" y2="146" />
-            </g>
-            <path class="base" d="M12 168 H308" />
-          </svg>
-          <svg class="sea" viewBox="0 0 320 40" preserveAspectRatio="none" focusable="false">
-            <path d="M0 14 Q20 4 40 14 T80 14 T120 14 T160 14 T200 14 T240 14 T280 14 T320 14 V40 H0 Z" />
-          </svg>
-        </div>
+        <figure class="hero-photo">
+          <img src={beach.src} width={beach.width} height={beach.height} alt="Una mano sostiene una empanadilla dorada con una mordida, frente a las palmas y el mar del Balneario La Monserrate" fetchpriority="high" />
+        </figure>
       </section>
 
       <div class="repulgue" aria-hidden="true"></div>
 
-      <section class="menu" id="menu" aria-labelledby="menu-h">
-        <div class="wrap">
-          <p class="tag on-sea">Lo que sale del kiosko</p>
-          <h2 id="menu-h">Pa’ comer bien. <span>Pa’ repetir sin culpa.</span></h2>
-          <ol class="dishes">
-            {menu.map((d, i) => (
-              <li>
-                <span class="num" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
-                <h3>{d.name}</h3>
-                <p>{d.what}</p>
-              </li>
-            ))}
-          </ol>
-          <div class="more">
-            <h3>Y también</h3>
-            <ul>{more.map((item) => <li>{item}</li>)}</ul>
+      <section class="empas" aria-labelledby="empas-h">
+        <div class="wrap empas-grid">
+          <div>
+            <p class="tag on-red">La de la casa</p>
+            <h2 id="empas-h">Empanadas</h2>
+            <p class="each"><b>$4</b> cada una</p>
           </div>
-          <p class="drink">¿Olvidaste traer la bebida? No te preocupes: hay variedad de refrescos pa’ que acompañes tu empanadilla.</p>
-          <a class="btn white" href={menuPost} rel="noopener">El menú completo, en Instagram</a>
+          <div>
+            <ul class="flavors">{empanadas.map((f) => <li>{f}</li>)}</ul>
+            <img class="mascot" src={mascot.src} width="140" height="140" alt="" loading="lazy" />
+          </div>
         </div>
       </section>
 
       <div class="repulgue flip" aria-hidden="true"></div>
+
+      <section class="posts" aria-label="De su Instagram">
+        <ul class="post-row">
+          {posts.map((p) => (
+            <li><img src={p.img.src} width={p.img.width} height={p.img.height} alt={p.alt} loading="lazy" /></li>
+          ))}
+        </ul>
+      </section>
+
+      <section class="menu" id="menu" aria-labelledby="menu-h">
+        <div class="wrap">
+          <p class="tag">El menú</p>
+          <h2 id="menu-h">Pa’ comer bien. <span>Pa’ repetir sin culpa.</span></h2>
+
+          <div class="block">
+            <h3>Smash burgers <small>Incluyen papas</small></h3>
+            <ul class="items">
+              {burgers.map((d) => (
+                <li><div class="row"><b>{d.name}</b><span class="price">{d.price}</span></div><p>{d.what}</p></li>
+              ))}
+            </ul>
+          </div>
+
+          <div class="block">
+            <h3>Comida</h3>
+            <ul class="items">
+              {comida.map((d) => (
+                <li><div class="row"><b>{d.name}</b><span class="price">{d.price}</span></div><p>{d.what}</p></li>
+              ))}
+            </ul>
+          </div>
+
+          <div class="two">
+            <div class="block">
+              <h3>Frituras</h3>
+              <ul class="items short">
+                {frituras.map(([name, price]) => (
+                  <li><div class="row"><b>{name}</b><span class="price">{price}</span></div></li>
+                ))}
+              </ul>
+            </div>
+            <div class="block drinks">
+              <h3>Bebidas <small>¿Cuál te das hoy?</small></h3>
+              <ul class="items short">
+                {bebidas.map(([name, price]) => (
+                  <li><div class="row"><b>{name}</b><span class="price">{price}</span></div></li>
+                ))}
+              </ul>
+            </div>
+          </div>
+
+          <p class="fine">Precios según el menú que EmpaGo publicó en Instagram. Añade queso, bacon o salsas a tu gusto.</p>
+          <a class="btn solid" href={menuPost} rel="noopener">Ver el menú en Instagram</a>
+        </div>
+      </section>
 
       <section class="plan" aria-labelledby="plan-h">
         <div class="wrap">
@@ -164,7 +244,7 @@ const more = ['Frituras', 'Pinchos', 'Comida criolla', 'Refrescos'];
         <div class="wrap">
           <h2 id="come-h">¡Pa’ comer bien, <span>empégate!</span></h2>
           <div class="actions center">
-            <a class="btn sun-btn" href={instagram} rel="noopener">Instagram @empagopr</a>
+            <a class="btn sun" href={instagram} rel="noopener">Instagram @empagopr</a>
           </div>
           <p class="hash">#EmpagoPR</p>
         </div>
@@ -178,43 +258,40 @@ const more = ['Frituras', 'Pinchos', 'Comida criolla', 'Refrescos'];
   html { scroll-behavior: smooth; }
   body {
     margin: 0;
-    background: #fbf1df;
-    color: #24190f;
+    background: #fff6e6;
+    color: #17110c;
     font-family: 'Archivo Variable', system-ui, sans-serif;
     -webkit-font-smoothing: antialiased;
   }
   .eg {
-    --sand: #fbf1df;
-    --sand-2: #f4e2c2;
-    --gold: #f2a23a;
-    --fry: #e0791f;
-    --rust: #a5440c;
-    --ink: #24190f;
-    --soft: #5a4632;
-    --sea: #0d4c58;
-    --sea-2: #0a3b45;
-    --foam: #d8efee;
+    --sand: #fff6e6;
+    --sand-2: #fbe7c4;
+    --red: #e2401c;
+    --red-deep: #b8300f;
+    --sun: #f7b81e;
+    --ink: #17110c;
+    --soft: #5b4634;
     --pad: clamp(1.25rem, 5vw, 3rem);
     --max: 70rem;
     overflow-x: clip;
   }
+  .eg img { display: block; max-width: 100%; height: auto; }
   .eg a { color: inherit; }
-  .eg :focus-visible, .demo-footer :focus-visible { outline: 3px solid var(--sea, #0d4c58); outline-offset: 3px; border-radius: 4px; }
-  .menu :focus-visible, .come :focus-visible { outline-color: var(--gold); }
-  .eg h1, .eg h2, .eg h3 { margin: 0; line-height: 0.98; letter-spacing: -0.015em; font-weight: 850; font-stretch: 112%; }
+  .eg :focus-visible, .demo-footer :focus-visible { outline: 3px solid var(--red-deep, #b8300f); outline-offset: 3px; border-radius: 4px; }
+  .empas :focus-visible, .come :focus-visible { outline-color: var(--sun); }
+  .eg h1, .eg h2, .eg h3 { margin: 0; line-height: 0.95; letter-spacing: -0.01em; font-weight: 900; font-stretch: 72%; text-transform: uppercase; }
   :where(.eg) p { margin: 0; }
   .wrap { max-width: var(--max); margin: 0 auto; padding: 0 var(--pad); }
 
   .tag {
     display: inline-block;
     font-size: 0.8125rem;
-    font-weight: 700;
-    font-stretch: 100%;
+    font-weight: 750;
     letter-spacing: 0.06em;
     text-transform: uppercase;
-    color: var(--rust);
+    color: var(--red-deep);
   }
-  .tag.on-sea { color: var(--gold); }
+  .tag.on-red { color: var(--ink); background: var(--sun); padding: 0.3rem 0.65rem; border-radius: 0.4rem; }
 
   /* Buttons */
   .btn {
@@ -223,20 +300,19 @@ const more = ['Frituras', 'Pinchos', 'Comida criolla', 'Refrescos'];
     justify-content: center;
     min-height: 3rem;
     padding: 0.75rem 1.3rem;
-    border-radius: 0.9rem;
-    font-weight: 750;
+    border-radius: 0.8rem;
+    font-weight: 800;
     font-size: 1rem;
     text-decoration: none;
     border: 2.5px solid var(--ink);
     transition: transform 0.15s, box-shadow 0.15s, background-color 0.15s;
   }
-  .btn.solid { background: var(--ink); color: var(--sand); box-shadow: 4px 4px 0 var(--fry); }
+  .btn.solid { background: var(--ink); color: #fff; box-shadow: 4px 4px 0 var(--red); }
+  .btn.solid:hover { box-shadow: 5px 5px 0 var(--red); }
   .btn.line { background: transparent; color: var(--ink); }
   .btn.line:hover { background: var(--sand-2); }
-  .btn.white { background: var(--sand); color: var(--sea-2); border-color: var(--sand); margin-top: 2rem; }
-  .btn.sun-btn { background: var(--gold); color: var(--ink); border-color: var(--gold); }
+  .btn.sun { background: var(--sun); color: var(--ink); border-color: var(--sun); }
   .btn:hover { transform: translate(-1px, -1px); }
-  .btn.solid:hover { box-shadow: 5px 5px 0 var(--fry); }
   .btn:active { transform: translate(1px, 1px); }
   .actions { display: flex; flex-wrap: wrap; gap: 0.75rem; }
   .actions.center { justify-content: center; }
@@ -250,99 +326,104 @@ const more = ['Frituras', 'Pinchos', 'Comida criolla', 'Refrescos'];
     align-items: center;
     justify-content: space-between;
     gap: 1rem;
-    padding: 0.7rem var(--pad);
-    background: rgba(251, 241, 223, 0.94);
+    padding: 0.5rem var(--pad);
+    background: rgba(255, 246, 230, 0.95);
     backdrop-filter: blur(8px);
-    border-bottom: 2px solid var(--ink);
+    border-bottom: 2.5px solid var(--ink);
   }
-  .mark { text-decoration: none; font-weight: 900; font-stretch: 120%; font-size: 1.5rem; letter-spacing: -0.02em; }
-  .mark span { color: var(--rust); }
+  .mark img { width: 140px; height: auto; }
   .top nav { display: flex; gap: 0.25rem; }
-  .top nav a { text-decoration: none; font-weight: 700; padding: 0.6rem 0.85rem; border-radius: 0.7rem; }
+  .top nav a { text-decoration: none; font-weight: 750; padding: 0.6rem 0.85rem; border-radius: 0.6rem; }
   .top nav a:hover { background: var(--sand-2); }
 
   /* Hero */
   .hero {
     max-width: var(--max);
     margin: 0 auto;
-    padding: clamp(2rem, 6vw, 4.5rem) var(--pad) clamp(2.5rem, 6vw, 4rem);
+    padding: clamp(1.75rem, 6vw, 4.5rem) var(--pad) clamp(2.5rem, 6vw, 4.5rem);
     display: grid;
-    gap: 2.5rem;
+    gap: 2.25rem;
     align-items: center;
   }
-  .hero h1 { margin: 0.9rem 0 1.25rem; font-size: clamp(2.7rem, 12vw, 5.5rem); }
-  .hero h1 span { display: block; color: var(--rust); }
+  .hero h1 { margin: 0.9rem 0 1.25rem; font-size: clamp(2.6rem, 13vw, 6.5rem); }
+  .hero > *, .empas-grid > *, .where-grid > * { min-width: 0; }
+  .hero h1 span { display: block; color: var(--red); }
   .lede { font-size: clamp(1.0625rem, 3.6vw, 1.25rem); line-height: 1.5; max-width: 32rem; color: var(--soft); margin-bottom: 1.75rem; }
-
-  .hero-art { position: relative; aspect-ratio: 16 / 11; max-width: 30rem; width: 100%; justify-self: center; }
-  .hero-art svg { position: absolute; display: block; }
-  .sun { width: 52%; right: 4%; top: 0; }
-  .sun circle { fill: var(--gold); }
-  .empa { width: 92%; left: 4%; bottom: 14%; overflow: visible; }
-  .empa .fill { fill: #f7c36b; stroke: var(--ink); stroke-width: 5; stroke-linejoin: round; }
-  .empa .crimp {
-    fill: none;
-    stroke: var(--rust);
-    stroke-width: 6;
-    stroke-dasharray: 0.012 0.022;
-    stroke-linecap: round;
-    transform: scale(0.93);
-    transform-origin: 160px 168px;
+  .hero-photo { margin: 0 0.9rem 0.9rem 0; position: relative; isolation: isolate; }
+  .hero-photo::before {
+    content: '';
+    position: absolute;
+    inset: 0.9rem -0.9rem -0.9rem 0.9rem;
+    border-radius: 1.5rem;
+    background: var(--red);
+    z-index: -1;
   }
-  .empa .forks line { stroke: var(--rust); stroke-width: 4; stroke-linecap: round; opacity: 0.55; }
-  .empa .base { stroke: var(--ink); stroke-width: 5; stroke-linecap: round; }
-  .sea { width: 100%; height: 18%; left: 0; bottom: 0; }
-  .sea path { fill: var(--sea); }
-  .empa { animation: bob 4s ease-in-out infinite; }
-  @keyframes bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+  .hero-photo img { border-radius: 1.5rem; aspect-ratio: 4 / 5; object-fit: cover; width: 100%; border: 2.5px solid var(--ink); }
 
   /* The repulgue: the empanadilla's crimped edge, between sections */
   .repulgue {
     height: 22px;
     background:
       radial-gradient(circle at 11px 0, var(--sand) 10px, transparent 10.5px) 0 0 / 22px 22px repeat-x,
-      var(--sea);
+      var(--red);
   }
   .repulgue.flip {
     background:
-      radial-gradient(circle at 11px 22px, var(--sand-2) 10px, transparent 10.5px) 0 0 / 22px 22px repeat-x,
-      var(--sea);
+      radial-gradient(circle at 11px 22px, var(--sand) 10px, transparent 10.5px) 0 0 / 22px 22px repeat-x,
+      var(--red);
   }
+
+  /* Empanadas */
+  .empas { background: var(--red); color: var(--ink); padding: clamp(2rem, 6vw, 3.5rem) 0; }
+  .empas-grid { display: grid; gap: 1.75rem; align-items: center; }
+  .empas h2 { font-size: clamp(3rem, 16vw, 7rem); margin-top: 0.75rem; color: #fff; -webkit-text-stroke: 2px var(--ink); paint-order: stroke fill; }
+  .each { font-size: 1.375rem; font-weight: 800; margin-top: 0.4rem; }
+  .each b { font-size: 3rem; font-weight: 900; font-stretch: 72%; color: var(--sun); -webkit-text-stroke: 2px var(--ink); paint-order: stroke fill; vertical-align: -0.15em; }
+  .empas-grid > div:last-child { position: relative; }
+  .flavors { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.55rem; max-width: 30rem; }
+  .flavors li { background: var(--sand); border: 2.5px solid var(--ink); border-radius: 999px; padding: 0.5rem 1rem; font-weight: 800; }
+  .mascot { width: 104px; margin-top: 1.25rem; transform: rotate(-8deg); }
+
+  /* Posts */
+  .posts { padding: clamp(2.5rem, 6vw, 4rem) 0 0; }
+  .post-row {
+    list-style: none;
+    margin: 0 auto;
+    max-width: var(--max);
+    padding: 0 var(--pad) 0.5rem;
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: 72%;
+    gap: 1rem;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding: 0 var(--pad);
+  }
+  .post-row li { scroll-snap-align: start; }
+  .post-row img { border-radius: 1rem; border: 2.5px solid var(--ink); aspect-ratio: 1136 / 1408; object-fit: cover; width: 100%; }
 
   /* Menu */
-  .menu { background: var(--sea); color: #fff; padding: clamp(2.5rem, 7vw, 5rem) 0 clamp(3rem, 8vw, 5.5rem); }
-  .menu h2 { font-size: clamp(2.1rem, 8.5vw, 3.75rem); margin: 0.9rem 0 2.25rem; }
-  .menu h2 span { display: block; color: var(--gold); }
-  .dishes { list-style: none; margin: 0; padding: 0; border-top: 2px solid rgba(255, 255, 255, 0.3); }
-  .dishes li {
-    display: grid;
-    grid-template-columns: 2.6rem 1fr;
-    column-gap: 0.75rem;
-    row-gap: 0.4rem;
-    padding: 1.3rem 0;
-    border-bottom: 2px solid rgba(255, 255, 255, 0.3);
-  }
-  .dishes .num { grid-row: span 2; font-weight: 800; color: var(--gold); padding-top: 0.3rem; font-variant-numeric: tabular-nums; }
-  .dishes h3 { font-size: clamp(1.5rem, 6.5vw, 2.1rem); }
-  .dishes p { line-height: 1.5; color: var(--foam); }
-  .more { margin-top: 2.5rem; }
-  .more h3 { font-size: 1.25rem; margin-bottom: 0.9rem; }
-  .more ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.5rem; }
-  .more li { border: 2px solid rgba(255, 255, 255, 0.6); border-radius: 999px; padding: 0.45rem 0.95rem; font-weight: 650; }
-  .drink { margin-top: 2rem; max-width: 34rem; line-height: 1.55; color: var(--foam); font-size: 1.0625rem; }
+  .menu { padding: clamp(2.5rem, 7vw, 5rem) 0 clamp(3rem, 8vw, 5.5rem); }
+  .menu h2 { font-size: clamp(2.6rem, 12vw, 4.75rem); margin: 0.75rem 0 2rem; }
+  .menu h2 span { display: block; color: var(--red); }
+  .block { margin-top: 2.25rem; }
+  .block h3 { font-size: clamp(1.9rem, 8vw, 2.6rem); color: var(--red-deep); padding-bottom: 0.6rem; border-bottom: 3px solid var(--ink); display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.25rem 0.75rem; }
+  .block h3 small { font-size: 0.875rem; font-stretch: 100%; font-weight: 750; letter-spacing: 0.04em; color: var(--ink); }
+  .items { list-style: none; margin: 0; padding: 0; }
+  .items li { padding: 0.95rem 0; border-bottom: 1.5px dashed #cdb08a; }
+  .items .row { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; }
+  .items b { font-size: 1.125rem; font-weight: 800; }
+  .items .price { font-weight: 850; font-variant-numeric: tabular-nums; white-space: nowrap; color: var(--red-deep); }
+  .items p { margin-top: 0.3rem; color: var(--soft); line-height: 1.45; }
+  .items.short li { padding: 0.7rem 0; }
+  .items.short b { font-size: 1.0625rem; font-weight: 700; }
+  .fine { margin: 2rem 0 1.5rem; color: var(--soft); font-size: 0.9375rem; line-height: 1.5; }
 
   /* The beach plan */
-  .plan { background: var(--sand-2); padding: clamp(2.75rem, 7vw, 4.5rem) 0; }
-  .plan h2 { font-size: clamp(2rem, 8vw, 3.25rem); margin-bottom: 1.75rem; }
+  .plan { background: var(--sun); padding: clamp(2.75rem, 7vw, 4.5rem) 0; }
+  .plan h2 { font-size: clamp(2.5rem, 11vw, 4.25rem); margin-bottom: 1.75rem; }
   .steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.9rem; }
-  .steps li {
-    display: flex;
-    align-items: center;
-    gap: 1rem;
-    font-size: clamp(1.15rem, 4.4vw, 1.5rem);
-    font-weight: 750;
-    line-height: 1.25;
-  }
+  .steps li { display: flex; align-items: center; gap: 1rem; font-size: clamp(1.15rem, 4.4vw, 1.5rem); font-weight: 800; line-height: 1.25; }
   .steps span {
     flex: none;
     display: grid;
@@ -351,53 +432,51 @@ const more = ['Frituras', 'Pinchos', 'Comida criolla', 'Refrescos'];
     height: 2.75rem;
     border-radius: 50%;
     background: var(--ink);
-    color: var(--gold);
-    font-weight: 850;
+    color: var(--sun);
+    font-weight: 900;
   }
-  .steps li:last-child { color: var(--rust); }
 
   /* Where */
   .where { padding: clamp(3rem, 8vw, 5.5rem) 0; }
   .where-grid { display: grid; gap: 2rem; align-items: start; }
-  .where h2 { font-size: clamp(2rem, 8vw, 3.25rem); margin: 0.9rem 0 1.1rem; }
-  .addr { font-size: 1.125rem; font-weight: 650; line-height: 1.45; }
+  .where h2 { font-size: clamp(2.5rem, 11vw, 4.25rem); margin: 0.75rem 0 1.1rem; }
+  .addr { font-size: 1.125rem; font-weight: 700; line-height: 1.45; }
   .note { margin-top: 0.6rem; color: var(--soft); line-height: 1.45; }
-  .card {
-    background: #fffaf1;
-    border: 2.5px solid var(--ink);
-    border-radius: 1.25rem;
-    padding: 1.5rem;
-    box-shadow: 6px 6px 0 var(--gold);
-  }
-  .card h3 { font-size: 1.5rem; }
+  .card { background: #fff; border: 2.5px solid var(--ink); border-radius: 1.25rem; padding: 1.5rem; box-shadow: 6px 6px 0 var(--sun); }
+  .card h3 { font-size: 2rem; }
   .hours { margin: 1rem 0 1.5rem; border-top: 2px solid var(--sand-2); }
   .hours div { display: flex; justify-content: space-between; gap: 1rem; padding: 0.7rem 0; border-bottom: 2px solid var(--sand-2); }
-  .hours dt { font-weight: 700; }
+  .hours dt { font-weight: 750; }
   .hours dd { margin: 0; text-align: right; font-variant-numeric: tabular-nums; color: var(--soft); }
 
   /* Come */
-  .come { background: var(--ink); color: var(--sand); text-align: center; padding: clamp(3.5rem, 9vw, 6rem) 0; }
-  .come h2 { font-size: clamp(2.4rem, 11vw, 5rem); margin-bottom: 2rem; }
-  .come h2 span { display: block; color: var(--gold); }
-  .hash { margin-top: 1.25rem; color: #d9c7a8; font-weight: 650; letter-spacing: 0.04em; }
+  .come { background: var(--ink); color: #fff; text-align: center; padding: clamp(3.5rem, 9vw, 6rem) 0; }
+  .come h2 { font-size: clamp(3rem, 14vw, 6.5rem); margin-bottom: 2rem; }
+  .come h2 span { display: block; color: var(--sun); }
+  .hash { margin-top: 1.25rem; color: #e3cfae; font-weight: 700; letter-spacing: 0.04em; }
 
   /* The Demo note and the Credit */
-  .demo-footer { padding: 1.75rem var(--pad, 1.25rem) 2.5rem; background: #160f08; color: #d9c7a8; font-size: 0.8125rem; text-align: center; line-height: 1.5; }
+  .demo-footer { padding: 1.75rem var(--pad, 1.25rem) 2.5rem; background: #0c0805; color: #e3cfae; font-size: 0.8125rem; text-align: center; line-height: 1.5; }
   .demo-footer p { margin: 0 auto; max-width: 40rem; }
   .demo-footer p + p { margin-top: 0.75rem; }
   .demo-footer a { color: inherit; }
 
   @media (min-width: 760px) {
-    .hero { grid-template-columns: 1.15fr 0.85fr; gap: 3rem; }
-    .dishes { display: grid; grid-template-columns: 1fr 1fr; column-gap: 3rem; }
+    .hero { grid-template-columns: 1.1fr 0.9fr; gap: 3rem; }
+    .empas-grid { grid-template-columns: 1fr 1.2fr; gap: 3rem; }
+    .post-row { grid-auto-flow: row; grid-template-columns: repeat(3, 1fr); overflow: visible; }
+    .two { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; }
     .where-grid { grid-template-columns: 1fr 1fr; gap: 3rem; }
     .steps { grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
     .steps li { flex-direction: column; align-items: flex-start; }
   }
+  @media (min-width: 1000px) {
+    .menu .block:not(.two .block) .items { columns: 2; column-gap: 3rem; }
+    .menu .block:not(.two .block) .items li { break-inside: avoid; }
+  }
 
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
-    .empa { animation: none; }
     .btn { transition: none; }
     .btn:hover, .btn:active { transform: none; }
   }
