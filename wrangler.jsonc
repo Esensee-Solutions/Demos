@@ -12,11 +12,11 @@
     // A Demo that was taken down, or a mistyped address, gets dist/404.html.
     "not_found_handling": "404-page"
   },
-  // Until demo.esensee.app is on Esensee's Cloudflare account, the Demos answer
-  // on the Worker's own workers.dev address. The pull request that connects the
-  // domain uncomments "routes" and sets "workers_dev" to false, so they answer
-  // on one address.
-  // "routes": [{ "pattern": "demo.esensee.app", "custom_domain": true }],
+  // The Demos answer at demos.estable.studio. Cloudflare makes the DNS record and
+  // certificate for it on deploy (estable.studio is on Esensee's Cloudflare account).
+  "routes": [{ "pattern": "demos.estable.studio", "custom_domain": true }],
+  // Kept on for now: Demo links already sent on the workers.dev address keep
+  // working. A later pull request sets it to false, so Demos answer on one address.
   "workers_dev": true,
   // Keeps the per-version preview links that pull requests get.
   "preview_urls": true,

@@ -2,7 +2,7 @@
 
 One site that holds every Demo: a pitch page Esensee makes for a business that isn't a Client
 yet, to show its owner what their site could be. Each one answers at
-`https://demo.esensee.app/<business>/`. Working rules are in `CLAUDE.md`.
+`https://demos.estable.studio/<business>/`. Working rules are in `CLAUDE.md`.
 
 ## Making a Demo
 
@@ -23,7 +23,7 @@ yet, to show its owner what their site could be. Each one answers at
 4. **Check it**: `npm run build`, `npm run check`, then `npm run dev` and open
    `http://localhost:4321/cafe-luna/` at phone width.
 5. **Open a pull request.** Its preview link plus `/cafe-luna/` shows the Demo. Merging puts it
-   at `https://demo.esensee.app/cafe-luna/`, the link to send the business.
+   at `https://demos.estable.studio/cafe-luna/`, the link to send the business.
 
 ## Taking a Demo down
 
@@ -81,7 +81,7 @@ that the business hasn't already made public.
 
 ## The domain
 
-`demo.esensee.app` is set in `astro.config.mjs`. Until the domain is on Esensee's Cloudflare
-account, the Demos answer on the Worker's own address (`https://demos.<account>.workers.dev`).
-To connect it: add `esensee.app` to the Cloudflare account, then in `wrangler.jsonc` uncomment
-`"routes"` and set `"workers_dev": false`, in a pull request.
+`demos.estable.studio` is set in `astro.config.mjs` and connected in `wrangler.jsonc`
+(`"routes"`, as a Cloudflare custom domain: Cloudflare makes its DNS record and certificate on
+deploy). The Worker's own address (`https://demos.<account>.workers.dev`) also stays on, so links
+already sent there keep working; setting `"workers_dev": false` turns it off.
