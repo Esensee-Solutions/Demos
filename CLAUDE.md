@@ -2,7 +2,7 @@
 
 Every **Demo** Esensee makes lives here: a pitch page for a business that isn't a Client yet,
 made from what's public about it, to show the owner what their site could be. Each Demo answers
-at `https://demo.esensee.app/<business>/`.
+at `https://demos.estable.studio/<business>/`.
 
 ## Words
 
@@ -32,7 +32,7 @@ Use these in code, commits and pull requests.
    The Demo is at that link plus `/<business>/`.
 2. **Esensee looks at it on a phone.** A Demo goes to a business only after Esensee's yes.
 3. **Merge into `main`.** GitHub Actions deploys it: the Demo is live within a minute at
-   `https://demo.esensee.app/<business>/`. That is the link sent to the business.
+   `https://demos.estable.studio/<business>/`. That is the link sent to the business.
 
 Going back: `npx wrangler rollback` returns to the previous version.
 

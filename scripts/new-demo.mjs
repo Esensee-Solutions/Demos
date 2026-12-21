@@ -3,7 +3,7 @@
 //
 // Starts a Demo: writes src/pages/<business>/index.astro with a stand-in page
 // that has no look, ready to be designed. The Demo's address is
-// https://demo.esensee.app/<business>/.
+// https://demos.estable.studio/<business>/.
 import { existsSync, mkdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { parseArgs } from 'node:util';
@@ -45,7 +45,7 @@ writeFileSync(join(dir, '_assets', '.gitkeep'), '');
 writeFileSync(
   join(dir, 'index.astro'),
   `---
-/* The Demo for ${name}: https://demo.esensee.app/${slug}/
+/* The Demo for ${name}: https://demos.estable.studio/${slug}/
 
    Everything this Demo needs lives in this folder: its page, its styles (the
    <style> below) and its photos and logo in _assets/, used like this:
@@ -67,5 +67,5 @@ import Demo from '../../layouts/Demo.astro';
 );
 
 console.log(`Started src/pages/${slug}/index.astro
-Its address will be https://demo.esensee.app/${slug}/
+Its address will be https://demos.estable.studio/${slug}/
 Next: npm run dev, and open http://localhost:4321/${slug}/`);
